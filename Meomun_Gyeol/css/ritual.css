@@ -356,6 +356,10 @@
 .ritual-question-prompt { margin-top: 1.5625vw; font-family: "MaruBuri", serif; font-size: clamp(17px, 1.354167vw, 26px); font-weight: 600; line-height: 1.6; letter-spacing: .08em; word-break: keep-all; }
 .ritual-question-prompt span { display: block; }
 .ritual-question-viewport { position: relative; min-width: 0; }
+/* 큰 화면의 기존 3열 배치는 유지하고 실제 넘침이 있을 때만 가로 조작을 허용 */
+.ritual-question-viewport.is-carousel-scrollable { overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.ritual-question-viewport.is-carousel-scrollable::-webkit-scrollbar { display: none; }
+.is-carousel-scrollable .ritual-choice { scroll-snap-align: center; }
 .ritual-question-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4.258944%; }
 .ritual-choice { display: block; width: 100%; min-width: 0; padding: 0; border: 0; background: transparent; text-align: center; color: inherit; font-family: "Pretendard", sans-serif; font-weight: 400; letter-spacing: .06em; }
 /* Time·Weather·Mood 질문 번호는 마루부리, 선택지 문구는 프리텐다드 사용 */
@@ -546,10 +550,6 @@ body.is-ritual-testing { height: 100dvh; }
   .ritual-question.is-moment .ritual-choice-title { margin-top: calc(10px * var(--ritual-fit, 1)); font-size: calc(16px * var(--ritual-fit, 1)); }
 }
 
-/* 모바일 반복 구간 보정과 모션 감소 설정 */
-.ritual-question-viewport.is-loop-reset .ritual-choice img,
-.ritual-question-viewport.is-loop-reset .ritual-choice-image,
-.ritual-question-viewport.is-loop-reset .ritual-choice-image::after { transition: none; }
 @media (max-width: 600px) and (prefers-reduced-motion: reduce) {
   .ritual-choice img,
   .ritual-choice-image,

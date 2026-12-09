@@ -94,6 +94,11 @@
   let hoveringChoice = false;
   let cancelLoading = null;
   let keyboardNavigation = false;
+  let autoplayFinished = false;
+  let autoplayNextIndex = 1;
+  let autoplayEpoch = 0;
+  let dragState = null;
+  let suppressDragClick = false;
 
   // 키보드로 질문을 전환할 때 제목의 포커스 표시를 유지합니다.
   function recordKeyboardNavigation() {
@@ -112,20 +117,96 @@
     header.classList.toggle("is-scrolled", window.scrollY > 0 || hovering);
   }
 
+  // 기존 3열 배치를 유지하고 실제 가로 넘침이 있는 큰 화면에만 스크롤을 허용합니다.
+  function syncCarouselViewport() {
+    viewport.classList.remove("is-carousel-scrollable");
+    viewport.classList.toggle("is-carousel-scrollable", !mobile.matches && viewport.scrollWidth > viewport.clientWidth + 1);
+  }
+
+  // 모바일 또는 가로 넘침이 있는 화면에서만 슬라이드를 이동합니다.
+  function carouselCanScroll() {
+    return mobile.matches || viewport.classList.contains("is-carousel-scrollable");
+  }
+
+  // 질문의 자동재생을 영구 종료하고 남아 있는 자동 이동 예약을 취소합니다.
+  function completeCarouselAutoplay() {
+    autoplayFinished = true;
+    window.clearTimeout(autoplayTimer);
+    autoplayTimer = 0;
+  }
+
+  // 드래그 중 임시로 바꾼 선택·스냅 설정과 포인터 캡처를 복원합니다.
+  function resetCarouselDrag() {
+    if (!dragState) return;
+    const previous = dragState;
+    dragState = null;
+    viewport.style.scrollSnapType = previous.scrollSnapType;
+    viewport.style.userSelect = previous.userSelect;
+    if (viewport.hasPointerCapture?.(previous.pointerId)) viewport.releasePointerCapture(previous.pointerId);
+  }
+
+  // 클릭은 유지하고 스크롤 가능한 영역에서만 마우스 드래그를 준비합니다.
+  function beginCarouselPointer(event) {
+    if (current < 0 || (event.pointerType === "mouse" && event.button !== 0)) return;
+    suppressDragClick = false;
+    pointerActive = true;
+    stopCarousel();
+    if (event.pointerType !== "mouse" || !carouselCanScroll()) return;
+    dragState = {
+      pointerId: event.pointerId, startX: event.clientX, startScroll: viewport.scrollLeft,
+      scrollSnapType: viewport.style.scrollSnapType, userSelect: viewport.style.userSelect, moved: false
+    };
+  }
+
+  // 실제 드래그일 때만 스크롤하며 CSS 축소 비율과 양끝 경계를 반영합니다.
+  function moveCarouselPointer(event) {
+    if (!dragState || event.pointerId !== dragState.pointerId) return;
+    const delta = event.clientX - dragState.startX;
+    if (!dragState.moved && Math.abs(delta) < 6) return;
+    if (!dragState.moved) {
+      dragState.moved = true;
+      viewport.style.scrollSnapType = "none";
+      viewport.style.userSelect = "none";
+      viewport.setPointerCapture?.(event.pointerId);
+    }
+    if (event.cancelable) event.preventDefault();
+    const scale = viewport.getBoundingClientRect().width / Math.max(1, viewport.clientWidth);
+    const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+    viewport.scrollLeft = Math.max(0, Math.min(maxScroll, dragState.startScroll - delta / Math.max(.01, scale)));
+    requestCenterUpdate();
+  }
+
+  // 마우스 드래그 직후 발생한 클릭만 막아 답변이 의도치 않게 선택되지 않도록 합니다.
+  function preventCarouselDragClick(event) {
+    if (!suppressDragClick || event.detail === 0) return;
+    suppressDragClick = false;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
+
   // 자동 이동과 스크롤 완료 대기 타이머를 정리합니다.
   function stopCarousel() {
     window.clearTimeout(autoplayTimer);
     window.clearTimeout(settleTimer);
+    autoplayTimer = 0;
+    settleTimer = 0;
   }
 
-  // 사용자가 조작하지 않는 모바일 화면에서 3초 뒤 다음 카드로 이동합니다.
+  // 질문별로 1→2→3을 한 번만 재생하고 종료 후 어떤 이벤트로도 다시 예약하지 않습니다.
   function scheduleAutoplay() {
     window.clearTimeout(autoplayTimer);
-    if (current < 0 || cancelLoading || !mobile.matches || pointerActive || hoveringChoice || document.hidden || viewport.matches(":focus-within")) return;
+    autoplayTimer = 0;
+    if (autoplayFinished || current < 0 || cancelLoading || !carouselCanScroll() || pointerActive || hoveringChoice || document.hidden || viewport.matches(":focus-within")) return;
+    const cards = [...options.children];
+    const next = Math.max(autoplayNextIndex, activeChoice + 1);
+    if (next >= cards.length) { completeCarouselAutoplay(); return; }
+    const epoch = autoplayEpoch;
     autoplayTimer = window.setTimeout(() => {
-      const cards = [...options.children];
-      const centered = cards.findIndex((card) => card.classList.contains("is-centered"));
-      scrollToCard(cards[Math.min(cards.length - 1, centered + 1)], true);
+      if (epoch !== autoplayEpoch) return;
+      autoplayTimer = 0;
+      if (autoplayFinished || current < 0 || cancelLoading || pointerActive || hoveringChoice || document.hidden || !carouselCanScroll() || viewport.matches(":focus-within")) return;
+      autoplayNextIndex = next + 1;
+      scrollToCard(cards[next], true);
     }, 3000);
   }
 
@@ -140,41 +221,32 @@
     settleTimer = window.setTimeout(finishCarouselScroll, smooth && !reducedMotion ? 180 : 0);
   }
 
-  // 반복용 카드에 도착하면 같은 모습의 가운데 원본으로 위치를 조용히 보정합니다.
+  // 스크롤 정착 위치를 기록하며 마지막에 도달한 질문의 자동재생은 다시 시작하지 않습니다.
   function finishCarouselScroll() {
-    if (current < 0 || !mobile.matches || pointerActive) return;
+    if (current < 0 || !carouselCanScroll() || pointerActive) return;
     updateCenteredCard();
-    const cards = [...options.children];
-    const centered = cards.find((card) => card.classList.contains("is-centered"));
-    if (!centered) return;
-    activeChoice = Number(centered.dataset.index);
-    if (centered.dataset.copy === "true") {
-      const original = cards[3 + activeChoice];
-      viewport.classList.add("is-loop-reset");
-      viewport.scrollLeft += original.offsetLeft - centered.offsetLeft;
-      updateCenteredCard();
-      // 같은 카드의 크기를 즉시 맞춘 뒤 다음 이동부터 전환 효과를 복원합니다.
-      void viewport.offsetWidth;
-      viewport.classList.remove("is-loop-reset");
-    }
     scheduleAutoplay();
   }
 
-  // 터치 조작이 끝나면 관성 스크롤이 멈춘 뒤 자동 이동을 재개합니다.
-  function releaseCarousel() {
+  // 조작 종료 시 드래그 설정을 복원하고 기존 180ms 정착 대기를 유지합니다.
+  function releaseCarousel(event) {
+    if (!pointerActive) return;
+    if (dragState && event?.pointerId != null && event.pointerId !== dragState.pointerId) return;
+    suppressDragClick = Boolean(dragState?.moved);
     pointerActive = false;
+    resetCarouselDrag();
     window.clearTimeout(settleTimer);
     settleTimer = window.setTimeout(finishCarouselScroll, 180);
   }
 
-  // 모바일은 앞뒤 반복 카드를 함께 만들고 큰 화면은 원본 세 장만 표시합니다.
+  // 모든 화면에서 원본 카드만 표시해 첫 카드와 마지막 카드 사이의 반복을 막습니다.
   function renderChoices() {
+    resetCarouselDrag();
+    pointerActive = false;
     hoveringChoice = false;
     carouselMode = mobile.matches;
     const choices = steps[current].choices;
-    const cards = mobile.matches
-      ? Array.from({ length: 9 }, (_, index) => createChoice(choices[index % 3], index % 3, index < 3 || index > 5))
-      : choices.map((choice, index) => createChoice(choice, index));
+    const cards = choices.map((choice, index) => createChoice(choice, index));
     options.replaceChildren(...cards);
   }
 
@@ -182,7 +254,7 @@
   function positionProgressBar() {
     const imageArea = viewport.getBoundingClientRect();
     const questionArea = screen.getBoundingClientRect();
-    const card = mobile.matches ? options.children[3 + activeChoice] : null;
+    const card = mobile.matches ? options.children[activeChoice] : null;
     const width = card ? card.getBoundingClientRect().width : imageArea.width;
     progressStatus.style.width = `${width}px`;
     progressStatus.style.left = `${imageArea.left + imageArea.width / 2 - questionArea.left}px`;
@@ -238,39 +310,40 @@
       if (offset < distance) { nearest = card; distance = offset; }
     });
     cards.forEach((card) => card.classList.toggle("is-centered", card === nearest));
+    if (nearest && carouselCanScroll()) {
+      activeChoice = Number(nearest.dataset.index);
+      if (activeChoice === cards.length - 1) completeCarouselAutoplay();
+    }
   }
 
   // 스크롤 중 카드 위치 갱신을 화면 프레임당 한 번으로 제한합니다.
   function requestCenterUpdate() {
     if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateCenteredCard);
-    if (!mobile.matches || current < 0) return;
+    if (!carouselCanScroll() || current < 0) return;
     window.clearTimeout(autoplayTimer);
     window.clearTimeout(settleTimer);
     settleTimer = window.setTimeout(finishCarouselScroll, 180);
   }
 
-  // 모바일은 현재 카드의 가운데 원본을 중앙에 배치합니다.
+  // 기존 배치를 유지하며 스크롤 가능한 화면의 현재 카드를 중앙에 배치합니다.
   function positionCards() {
-    if (current < 0 || !mobile.matches) return;
-    const card = options.children[3 + activeChoice];
+    if (current < 0) return;
+    syncCarouselViewport();
+    if (!carouselCanScroll()) return;
+    const card = options.children[activeChoice];
     if (!card) return;
     viewport.scrollLeft = card.offsetLeft - (viewport.clientWidth - card.offsetWidth) / 2;
     updateCenteredCard();
   }
 
   // 이미지와 제목, 설명 전체를 하나의 선택 버튼으로 만듭니다.
-  function createChoice(choice, index, copy = false) {
+  function createChoice(choice, index) {
     const [value, title, description, image] = choice;
     const button = document.createElement("button");
     button.type = "button";
     button.className = "ritual-choice";
     button.dataset.value = value;
     button.dataset.index = String(index);
-    if (copy) {
-      button.dataset.copy = "true";
-      button.setAttribute("aria-hidden", "true");
-      button.tabIndex = -1;
-    }
     button.setAttribute("aria-label", description ? `${title}, ${description}` : title);
     const answerKey = steps[current].answerKey || steps[current].key;
     button.setAttribute("aria-pressed", String(answers[answerKey] === value));
@@ -294,7 +367,7 @@
     button.addEventListener("click", () => selectChoice(value));
     // 마우스나 펜을 카드 위에 두면 자동 슬라이드를 멈춥니다.
     button.addEventListener("pointerenter", (event) => {
-      if (event.pointerType === "touch" || !mobile.matches) return;
+      if (event.pointerType === "touch" || !carouselCanScroll()) return;
       hoveringChoice = true;
       stopCarousel();
     });
@@ -311,13 +384,10 @@
       stopCarousel();
       const last = steps[current].choices.length - 1;
       const next = event.key === "Home" ? 0 : event.key === "End" ? last
-        : (index + (event.key === "ArrowRight" ? 1 : -1) + 3) % 3;
-      const card = options.children[(mobile.matches ? 3 : 0) + next];
+        : Math.max(0, Math.min(last, index + (event.key === "ArrowRight" ? 1 : -1)));
+      const card = options.children[next];
       card.focus({ preventScroll: true });
-      if (mobile.matches) {
-        const physical = event.key === "ArrowRight" ? 4 + index : event.key === "ArrowLeft" ? 2 + index : 3 + next;
-        scrollToCard(options.children[physical], true);
-      }
+      if (carouselCanScroll()) scrollToCard(card, true);
     });
     return button;
   }
@@ -338,6 +408,11 @@
     }
     const wasTesting = current >= 0;
     stopCarousel();
+    resetCarouselDrag();
+    autoplayEpoch += 1;
+    autoplayFinished = false;
+    autoplayNextIndex = 1;
+    suppressDragClick = false;
     pointerActive = false;
     hoveringChoice = false;
     current = index;
@@ -375,8 +450,7 @@
       span.textContent = line;
       return span;
     }));
-    const selected = step.choices.findIndex((choice) => choice[0] === answers[step.answerKey || step.key]);
-    activeChoice = selected < 0 ? 0 : selected;
+    activeChoice = 0;
     renderChoices();
     fitQuestionToScreen();
     positionCards();
@@ -488,13 +562,16 @@
   back.addEventListener("click", goToPreviousQuestion);
   exit.addEventListener("click", exitRitual);
   viewport.addEventListener("scroll", requestCenterUpdate, { passive: true });
-  // 직접 스와이프하는 동안 자동 이동을 멈추고 조작 종료 후 다시 예약합니다.
-  viewport.addEventListener("pointerdown", () => { pointerActive = true; stopCarousel(); });
+  // 터치는 기본 스와이프를 유지하고 마우스는 드래그와 클릭을 구분합니다.
+  viewport.addEventListener("pointerdown", beginCarouselPointer);
+  viewport.addEventListener("pointermove", moveCarouselPointer);
+  viewport.addEventListener("lostpointercapture", releaseCarousel);
+  viewport.addEventListener("click", preventCarouselDragClick, true);
   window.addEventListener("pointerup", releaseCarousel);
   window.addEventListener("pointercancel", releaseCarousel);
   viewport.addEventListener("focusin", stopCarousel);
   viewport.addEventListener("focusout", scheduleAutoplay);
-  // 다른 탭에 머무는 동안 자동 이동을 멈추고 돌아오면 3초 후 재개합니다.
+  // 탭 복귀 시에도 종료된 질문은 재생하지 않고 진행 중인 질문만 이어갑니다.
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) stopCarousel();
     else scheduleAutoplay();
