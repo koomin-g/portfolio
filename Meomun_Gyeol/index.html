@@ -7,11 +7,12 @@
   <title>머문결 | Meomun Gyeol</title>
   <!-- 공통 파비콘 -->
   <link rel="icon" type="image/png" href="logo/favicon.png">
+  <link rel="preload" as="image" href="images/main_visual.png" fetchpriority="high">
   <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/common.css?v=header-surface-20261207">
-  <link rel="stylesheet" href="css/main.css?v=main-cta-navigation-20261209">
+  <link rel="stylesheet" href="css/main.css?v=visual-fallback-20261209">
   <script src="js/common.js?v=header-tools-disabled-20261202" defer></script>
-    <script src="js/main.js?v=main-cta-navigation-20261209" defer></script>
+    <script src="js/main.js?v=visual-fallback-20261209" defer></script>
 </head>
 <body class="home-page">
   <!-- 메인 비주얼 초기 투명 헤더 -->
@@ -60,6 +61,8 @@
   <main class="main-content">
     <section class="visual-section" aria-label="메인 비주얼">
       <div class="visual-video-slot">
+        <!-- 메인 비주얼 대체 이미지: 영상 첫 프레임 전과 재생 실패 시 유지 -->
+        <img class="visual-fallback" src="images/main_visual.png" alt="" width="1672" height="941" fetchpriority="high" decoding="async" aria-hidden="true">
         <!-- 메인 비주얼 배경 영상 -->
         <video class="visual-video" data-desktop-src="images/main_visual.mp4" data-mobile-src="images/main_visual_mobile.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
       </div>

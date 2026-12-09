@@ -1,18 +1,87 @@
-// 메인 비주얼 반응형 영상 선택
+// 메인 비주얼 반응형 영상 및 대체 이미지
 (() => {
   const video = document.querySelector(".visual-video");
-  if (!video) return;
+  const fallback = document.querySelector(".visual-fallback");
+  if (!video || !fallback) return;
   const mobile = window.matchMedia("(max-width: 600px)");
-  // 화면 크기에 맞는 주소 하나만 연결하고 같은 구간의 크기 변경에서는 재생을 유지합니다.
-  function selectVisualVideo() {
-    const source = mobile.matches ? video.dataset.mobileSrc : video.dataset.desktopSrc;
-    if (video.getAttribute("src") === source) return;
-    video.src = source;
-    video.load();
+  const videoFrames = typeof video.requestVideoFrameCallback === "function";
+  let frame = null;
+  let sourceVersion = 0;
+  let fallbackPainted = false;
+
+  // 이전 소스 또는 재생 상태에서 예약한 프레임 확인을 취소합니다.
+  function cancelVisualFrame() {
+    if (frame === null) return;
+    if (videoFrames) video.cancelVideoFrameCallback(frame);
+    else window.cancelAnimationFrame(frame);
+    frame = null;
   }
 
+  // 재생 실패 시 페이드 대기 없이 영상만 숨겨 아래의 대체 이미지를 즉시 유지합니다.
+  function showVisualFallback() {
+    cancelVisualFrame();
+    video.classList.remove("is-playing");
+  }
+
+  // 실제 재생 프레임을 확인한 경우에만 영상 레이어를 부드럽게 표시합니다.
+  function revealVisualFrame() {
+    frame = null;
+    if (!fallbackPainted || video.paused || video.error || video.readyState < 2) return;
+    video.classList.add("is-playing");
+  }
+
+  // playing 이벤트 뒤 화면에 제출되는 프레임을 기다려 검은 로딩 화면 노출을 방지합니다.
+  function waitForVisualFrame() {
+    cancelVisualFrame();
+    if (video.paused || video.error || video.readyState < 2) return;
+    frame = videoFrames ? video.requestVideoFrameCallback(revealVisualFrame)
+      : window.requestAnimationFrame(revealVisualFrame);
+  }
+
+  // 첫 재생 전의 대기에는 이미지를 유지하고 반복 중 짧은 버퍼링에는 마지막 정상 프레임을 유지합니다.
+  function handleVisualWaiting() {
+    if (!video.classList.contains("is-playing")) showVisualFallback();
+  }
+
+  // 대체 이미지가 먼저 그려진 뒤 현재 화면에 맞는 영상 하나만 로드하고 자동재생을 시도합니다.
+  function selectVisualVideo() {
+    if (!fallbackPainted) return;
+    const source = mobile.matches ? video.dataset.mobileSrc : video.dataset.desktopSrc;
+    if (video.getAttribute("src") === source) return;
+    const version = ++sourceVersion;
+    showVisualFallback();
+    video.src = source;
+    video.load();
+    const playback = video.play();
+    playback?.catch(() => {
+      if (version === sourceVersion) showVisualFallback();
+    });
+  }
+
+  // 이미지 디코딩과 첫 화면 페인트가 끝나기 전에는 영상 요청을 시작하지 않습니다.
+  function prepareVisualFallback() {
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        fallbackPainted = true;
+        selectVisualVideo();
+      });
+    });
+  }
+
+  video.addEventListener("playing", waitForVisualFrame);
+  video.addEventListener("pause", showVisualFallback);
+  video.addEventListener("error", showVisualFallback);
+  video.addEventListener("emptied", showVisualFallback);
+  video.addEventListener("abort", showVisualFallback);
+  video.addEventListener("waiting", handleVisualWaiting);
+  video.addEventListener("stalled", handleVisualWaiting);
   mobile.addEventListener("change", selectVisualVideo);
-  selectVisualVideo();
+  if (typeof fallback.decode === "function") fallback.decode().catch(() => {}).then(prepareVisualFallback);
+  else if (fallback.complete) prepareVisualFallback();
+  else {
+    fallback.addEventListener("load", prepareVisualFallback, { once: true });
+    fallback.addEventListener("error", prepareVisualFallback, { once: true });
+  }
 })();
 
 // 메인 페이지 영상 위 헤더 전환
