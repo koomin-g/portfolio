@@ -73,6 +73,7 @@
   const copies = [...section.querySelectorAll(".new-in-copy")];
   const originals = [...track.children];
   const dots = [...section.querySelectorAll(".new-in-pagination button")];
+  const mobile = window.matchMedia("(max-width: 600px)");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const count = originals.length;
   const duration = 1500;
@@ -85,6 +86,7 @@
   let displayedPosition = -1;
   let step = 0;
   let outgoingFadeDistance = 0;
+  let measuredMobile = null;
   let fadeStartDistance = 0;
   let shadowImageWidth = 0;
   let offset = 0;
@@ -111,9 +113,20 @@
 
   // 전체 1.5초 안에서 텍스트 페이드를 0.12초만 약하게 겹쳐 교체 공백을 줄입니다.
   function renderCopy(progress) {
+    if (mobile.matches) {
+      // 같은 이동 좌표를 반복 구간에 매핑해 이미지와 설명이 한 화면씩 함께 이동하게 합니다.
+      copies.forEach((copy, index) => {
+        const relative = ((index + 1 + offset / step + count / 2) % count + count) % count - count / 2;
+        copy.style.transform = `translate3d(${relative * step}px, 0, 0)`;
+        copy.style.opacity = "1";
+        copy.style.visibility = "visible";
+      });
+      return;
+    }
     const fadeOut = easeInOut(Math.min(1, Math.max(0, progress / .54)));
     const fadeIn = easeInOut(Math.min(1, Math.max(0, (progress - .46) / .54)));
     copies.forEach((copy, index) => {
+      copy.style.removeProperty("transform");
       let opacity = 0;
       if (textFrom === textTo) opacity = index === textTo ? 1 : 0;
       else if (index === textFrom) opacity = 1 - fadeOut;
@@ -127,6 +140,18 @@
   function renderAt(x, progress = 1) {
     offset = x;
     track.style.transform = `translate3d(${x}px, 0, 0)`;
+    if (mobile.matches) {
+      // 모바일은 페이드·크기 전환·경계 그림자 없이 이미지와 설명을 같은 프레임에 이동합니다.
+      slides.forEach((slide) => {
+        slide.element.style.setProperty("--new-focus", "1");
+        slide.image.style.setProperty("--new-opacity", "1");
+      });
+      imageViewport.style.setProperty("--new-edge-shadow", "0");
+      imageViewport.style.setProperty("--new-edge-shadow-focus", "1");
+      renderCopy(progress);
+      updateState(progress < .5 ? textFrom : textTo, progress < .5 ? fromPosition : position);
+      return;
+    }
     let edgeShadow = 0;
     let edgeShadowFocus = 1;
     slides.forEach((slide, index) => {
@@ -298,11 +323,12 @@
   // 패널 경계를 갱신하고 너비가 달라질 때만 실제 인접 세트의 배치 간격을 재측정합니다.
   function measureGallery() {
     const width = imageViewport.getBoundingClientRect().width;
-    if (Math.abs(width - measuredWidth) < .1) {
+    if (Math.abs(width - measuredWidth) < .1 && measuredMobile === mobile.matches) {
       measureOutgoingFade();
       return;
     }
     measuredWidth = width;
+    measuredMobile = mobile.matches;
     window.cancelAnimationFrame(animationFrame);
     moving = false;
     pending = null;
@@ -414,6 +440,7 @@
   });
   document.addEventListener("pointerdown", clearTouchHover, { capture: true, passive: true });
   document.addEventListener("visibilitychange", handleAutoplayVisibility);
+  mobile.addEventListener("change", measureGallery);
   new ResizeObserver(measureGallery).observe(imageViewport);
   window.addEventListener("resize", measureGallery);
   measureGallery();
@@ -464,6 +491,16 @@
     previous.disabled = next.disabled = cards.length <= visible;
   }
 
+  // 실제 표시 중인 원본·순환 카드의 상품 링크만 클릭과 키보드 접근을 허용합니다.
+  function updateProductLinks() {
+    const first = buffer + index;
+    [...track.children].forEach((card, cardIndex) => {
+      const shown = cardIndex >= first && cardIndex < first + visible;
+      card.inert = !shown;
+      card.setAttribute("aria-hidden", String(!shown));
+    });
+  }
+
   // 자동 재생 예약을 해제합니다.
   function stopAutoplay() { window.clearTimeout(autoplayTimer); }
 
@@ -482,6 +519,7 @@
       track.getBoundingClientRect();
       track.classList.remove("is-instant");
     }
+    updateProductLinks();
   }
 
   // 복제 구간에 도착하면 같은 원본 배치로 보정해 끊김 없이 순환합니다.

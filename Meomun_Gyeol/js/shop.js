@@ -135,6 +135,7 @@ function initializeShopCategory(section) {
   let headerHeight = 0;
   let layoutFrame = 0;
   let scrollFrame = 0;
+  let productAnchorFrame = 0;
 
   // PC에서는 상품을 이동하고 태블릿에서는 박스와 목록을 유지한 채 배경 사진만 움직입니다.
   function updateCategoryScroll() {
@@ -229,6 +230,45 @@ function initializeShopCategory(section) {
     window.dispatchEvent(new Event("shop:category-layout"));
   }
 
+  // 상품 링크로 들어온 경우에만 MORE 뒤 상품을 펼치고 기존 고정 스크롤 구간을 반영합니다.
+  function positionCategoryProduct() {
+    productAnchorFrame = 0;
+    let id;
+    try { id = decodeURIComponent(window.location.hash.slice(1)); }
+    catch { return; }
+    const target = items.find((item) => item.id === id);
+    if (!target) return;
+    if (compact.matches && target.hidden) revealRemainingCategory();
+    updateCategoryLayout();
+    viewport.scrollTop = 0;
+    viewport.scrollLeft = 0;
+    const targetBounds = target.getBoundingClientRect();
+    let top;
+    if (!compact.matches) {
+      const rowOffset = targetBounds.top - grid.getBoundingClientRect().top;
+      top = pinStart + Math.min(scrollDistance, Math.max(0, rowOffset));
+    } else if (!mobile.matches) {
+      const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+      const targetOffset = targetBounds.top - stage.getBoundingClientRect().top;
+      top = sectionTop + parseFloat(getComputedStyle(section).paddingTop) + tabletImageDistance + targetOffset - headerHeight - 24;
+    } else top = targetBounds.top + window.scrollY - headerHeight - 24;
+    window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+    updateCategoryScroll();
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+  }
+
+  // 전체 카테고리 측정과 글꼴 배치가 끝난 다음 상품 앵커를 정렬합니다.
+  function requestCategoryProductAnchor() {
+    window.cancelAnimationFrame(productAnchorFrame);
+    productAnchorFrame = window.requestAnimationFrame(() => {
+      productAnchorFrame = window.requestAnimationFrame(positionCategoryProduct);
+    });
+  }
+
+  window.addEventListener("hashchange", requestCategoryProductAnchor);
+  window.addEventListener("load", requestCategoryProductAnchor);
+  document.fonts.ready.then(requestCategoryProductAnchor);
   more.addEventListener("click", revealRemainingCategory);
   window.addEventListener("scroll", requestCategoryScroll, { passive: true });
   window.addEventListener("resize", requestCategoryLayout);

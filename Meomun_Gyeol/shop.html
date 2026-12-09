@@ -9,9 +9,9 @@
   <link rel="icon" type="image/png" href="logo/favicon.png">
   <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/common.css?v=header-surface-20261207">
-  <link rel="stylesheet" href="css/shop.css?v=explore-cursor-20261208">
+  <link rel="stylesheet" href="css/shop.css?v=product-anchors-20261209">
   <script src="js/common.js?v=header-tools-disabled-20261202" defer></script>
-  <script src="js/shop.js?v=carousel-autoplay-20261208" defer></script>
+  <script src="js/shop.js?v=product-anchors-20261209" defer></script>
 </head>
 <body id="shop-top">
   <!-- 헤더 -->
@@ -229,7 +229,7 @@
           <div class="category-products">
             <div class="category-products-viewport">
               <ul class="category-grid" id="incense-products">
-              <li class="shop-product-card category-item">
+              <li class="shop-product-card category-item" id="product-incense-collection">
                 <div class="shop-product-image"><img src="images/incense_collection.png" alt="Incense Collection" loading="lazy" draggable="false"></div>
                 <h3>Incense Collection</h3>
                 <p class="shop-product-description">인센스 스틱 · 6종 · 5개입</p>
@@ -241,13 +241,13 @@
                 <p class="shop-product-description">인센스 홀더</p>
                 <p class="shop-product-price">₩42,000</p>
               </li>
-              <li class="shop-product-card category-item">
+              <li class="shop-product-card category-item" id="product-ceramic-incense-holder">
                 <div class="shop-product-image"><img src="images/incense_holder_1.png" alt="Ceramic Incense Holder" loading="lazy" draggable="false"></div>
                 <h3>Ceramic Incense Holder</h3>
                 <p class="shop-product-description">인센스 홀더</p>
                 <p class="shop-product-price">₩15,000</p>
               </li>
-              <li class="shop-product-card category-item">
+              <li class="shop-product-card category-item" id="product-incense-3-set">
                 <div class="shop-product-image"><img src="images/incense_3set.png" alt="Incense 3 Set" loading="lazy" draggable="false"></div>
                 <h3>Incense 3 Set</h3>
                 <p class="shop-product-description">인센스 스틱 · 3종 · 15개입</p>
@@ -314,7 +314,7 @@
                 <p class="shop-product-description">잎차 · 30g · 6종</p>
                 <p class="shop-product-price">₩49,000</p>
               </li>
-              <li class="shop-product-card category-item">
+              <li class="shop-product-card category-item" id="product-rain-leaf-50g">
                 <div class="shop-product-image"><img src="images/tea_big_1.png" alt="Rain Leaf" loading="lazy" draggable="false"></div>
                 <h3>Rain Leaf</h3>
                 <p class="shop-product-description">잎차 · 50g</p>
@@ -326,13 +326,13 @@
                 <p class="shop-product-description">잎차 · 30g · 3종</p>
                 <p class="shop-product-price">₩34,000</p>
               </li>
-              <li class="shop-product-card category-item">
+              <li class="shop-product-card category-item" id="product-tea-bag-collection">
                 <div class="shop-product-image shop-product-image-right"><img src="images/tea_collection.png" alt="Tea Bag Collection" loading="lazy" draggable="false"></div>
                 <h3>Tea Bag Collection</h3>
                 <p class="shop-product-description">피라미드 티백 · 2g · 6개입</p>
                 <p class="shop-product-price">₩15,000</p>
               </li>
-              <li class="shop-product-card category-item">
+              <li class="shop-product-card category-item" id="product-teaware-set">
                 <div class="shop-product-image"><img src="images/tea_pot.png" alt="Teaware Set" loading="lazy" draggable="false"></div>
                 <h3>Teaware Set</h3>
                 <p class="shop-product-description">티웨어 세트</p>
@@ -344,13 +344,13 @@
                 <p class="shop-product-description">잎차 · 50g · 3종</p>
                 <p class="shop-product-price">₩45,000</p>
               </li>
-              <li class="shop-product-card category-item">
+              <li class="shop-product-card category-item" id="product-woodland-tea-30g">
                 <div class="shop-product-image"><img src="images/tea_small_2.png" alt="Woodland Tea" loading="lazy" draggable="false"></div>
                 <h3>Woodland Tea</h3>
                 <p class="shop-product-description">잎차 · 30g</p>
                 <p class="shop-product-price">₩14,000</p>
               </li>
-              <li class="shop-product-card category-item">
+              <li class="shop-product-card category-item" id="product-tea-ritual-set">
                 <div class="shop-product-image"><img src="images/tea_set.png" alt="Tea Ritual Set" loading="lazy" draggable="false"></div>
                 <h3>Tea Ritual Set</h3>
                 <p class="shop-product-description">다도 세트</p>
@@ -387,7 +387,7 @@
           <div class="category-products">
             <div class="category-products-viewport">
               <ul class="category-grid" id="coffee-products">
-              <li class="shop-product-card category-item">
+              <li class="shop-product-card category-item" id="product-breeze-500g">
                 <div class="shop-product-image"><img src="images/coffee_big.png" alt="Breeze" loading="lazy" draggable="false"></div>
                 <h3>Breeze</h3>
                 <p class="shop-product-description">블렌드 원두 · 500g</p>
@@ -405,7 +405,7 @@
                 <p class="shop-product-description">블렌드 원두 · 10g · 6개입</p>
                 <p class="shop-product-price">₩13,000</p>
               </li>
-              <li class="shop-product-card category-item">
+              <li class="shop-product-card category-item" id="product-breeze-200g">
                 <div class="shop-product-image"><img src="images/coffee_small.png" alt="Breeze" loading="lazy" draggable="false"></div>
                 <h3>Breeze</h3>
                 <p class="shop-product-description">블렌드 원두 · 200g</p>
@@ -417,7 +417,7 @@
                 <p class="shop-product-description">커피 핸드드립 세트</p>
                 <p class="shop-product-price">₩39,000</p>
               </li>
-              <li class="shop-product-card category-item">
+              <li class="shop-product-card category-item" id="product-coffee-3-set">
                 <div class="shop-product-image"><img src="images/coffee_3set_1.png" alt="Coffee 3 Set" loading="lazy" draggable="false"></div>
                 <h3>Coffee 3 Set</h3>
                 <p class="shop-product-description">블렌드 원두 · 200g · 3종</p>
