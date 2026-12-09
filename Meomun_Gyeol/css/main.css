@@ -110,7 +110,7 @@
 
 .new-in-image-viewport { grid-area: images; position: relative; z-index: 1; min-width: 0; height: var(--new-image-height); overflow: visible; clip-path: inset(0 -100vw 0 0); }
 
-/* New In 고정 이미지 경계: 왼쪽은 가리고 그림자는 이미지 안쪽으로만 퍼집니다. */
+/* New In 고정 이미지 경계: 이미지를 가리는 위치는 유지하고 겹치는 동안에만 약한 그림자를 표시합니다. */
 .new-in-image-viewport::after {
   content: "";
   position: absolute;
@@ -118,9 +118,17 @@
   top: 0;
   bottom: 0;
   left: 0;
-  width: 18px;
-  background: linear-gradient(to right, color-mix(in srgb, var(--color-brand-brown) 14%, transparent), transparent);
+  width: 10px;
+  background: linear-gradient(to right, transparent, color-mix(in srgb, var(--color-brand-brown) 4.2%, transparent) 25%, transparent);
+  opacity: var(--new-edge-shadow, 0);
+  --new-edge-shadow-inset: calc(6.15% * (1 - var(--new-edge-shadow-focus, 1)));
+  mask-image: linear-gradient(to bottom, transparent var(--new-edge-shadow-inset), #000 calc(var(--new-edge-shadow-inset) + 8px), #000 calc(100% - var(--new-edge-shadow-inset) - 8px), transparent calc(100% - var(--new-edge-shadow-inset)));
   pointer-events: none;
+}
+
+/* 태블릿·모바일의 고정 이미지 높이에 맞춰 그림자의 상하 끝만 부드럽게 처리합니다. */
+@media (max-width: 1024px) {
+  .new-in-image-viewport::after { --new-edge-shadow-inset: 0%; }
 }
 
 .new-in-track {

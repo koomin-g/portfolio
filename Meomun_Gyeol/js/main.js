@@ -76,7 +76,7 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const count = originals.length;
   const duration = 1500;
-  const autoplayInterval = 5000;
+  const autoplayInterval = 3000;
   let slides = [];
   let current = 0;
   let position = 1;
@@ -85,6 +85,8 @@
   let displayedPosition = -1;
   let step = 0;
   let outgoingFadeDistance = 0;
+  let fadeStartDistance = 0;
+  let shadowImageWidth = 0;
   let offset = 0;
   let measuredWidth = 0;
   let timer = 0;
@@ -92,7 +94,7 @@
   let animationFrame = 0;
   let moving = false;
   let pending = null;
-  let hovering = false;
+  let hoveredLink = null;
   let pointer = null;
   let textFrom = 0;
   let textTo = 0;
@@ -107,10 +109,10 @@
     }));
   }
 
-  // 고정된 설명과 번호를 0.75초씩 페이드아웃·페이드인하며 이미지와 같은 시간축을 사용합니다.
+  // 전체 1.5초 안에서 텍스트 페이드를 0.12초만 약하게 겹쳐 교체 공백을 줄입니다.
   function renderCopy(progress) {
-    const fadeOut = easeInOut(Math.min(1, Math.max(0, progress / .5)));
-    const fadeIn = easeInOut(Math.min(1, Math.max(0, (progress - .5) / .5)));
+    const fadeOut = easeInOut(Math.min(1, Math.max(0, progress / .54)));
+    const fadeIn = easeInOut(Math.min(1, Math.max(0, (progress - .46) / .54)));
     copies.forEach((copy, index) => {
       let opacity = 0;
       if (textFrom === textTo) opacity = index === textTo ? 1 : 0;
@@ -125,15 +127,35 @@
   function renderAt(x, progress = 1) {
     offset = x;
     track.style.transform = `translate3d(${x}px, 0, 0)`;
+    let edgeShadow = 0;
+    let edgeShadowFocus = 1;
     slides.forEach((slide, index) => {
       const relative = index + x / step;
       slide.element.style.setProperty("--new-focus", String(Math.max(0, 1 - Math.abs(relative))));
+      // 기존 시작 시각보다 0.2초 늦추되 완전히 사라지는 경계는 유지합니다.
+      const fadeDistance = outgoingFadeDistance || step;
+      const fadeStart = fadeStartDistance;
+      const fadeProgress = Math.min(1, Math.max(0, (-relative * step - fadeStart) / (fadeDistance - fadeStart)));
       const opacity = relative < 0 ? (outgoingFadeDistance > 0
-        ? 1 - easeInOut(Math.min(1, -relative * step / outgoingFadeDistance))
-        : Math.max(0, 1 + relative))
+        ? 1 - easeInOut(fadeProgress)
+        : 1 - fadeProgress)
         : relative <= 1 ? 1 - .45 * relative : Math.max(0, .55 * (2 - relative));
       slide.image.style.setProperty("--new-opacity", String(Math.min(1, opacity)));
+      // 경계에 걸쳐 있는 이미지의 진입·이탈 거리와 실제 투명도에만 그림자를 연동합니다.
+      const travel = -relative * step;
+      if (travel > 0 && travel < shadowImageWidth && opacity > 0) {
+        const ramp = Math.min(40, shadowImageWidth * .08);
+        const enter = Math.min(1, travel / ramp);
+        const leave = Math.min(1, (shadowImageWidth - travel) / ramp);
+        const strength = enter * enter * (3 - 2 * enter) * leave * leave * (3 - 2 * leave) * Math.min(1, opacity);
+        if (strength > edgeShadow) {
+          edgeShadow = strength;
+          edgeShadowFocus = Math.max(0, 1 - Math.abs(relative));
+        }
+      }
     });
+    imageViewport.style.setProperty("--new-edge-shadow", String(edgeShadow));
+    imageViewport.style.setProperty("--new-edge-shadow-focus", String(edgeShadowFocus));
     renderCopy(progress);
     updateState(progress < .5 ? textFrom : textTo, progress < .5 ? fromPosition : position);
   }
@@ -167,16 +189,16 @@
   // 자동 재생은 진행 중인 전환이나 사용자 조작을 끼어들지 않고 같은 이동 로직을 실행합니다.
   function autoplayNext() {
     timer = 0;
-    if (hovering || pointer || document.hidden || moving) return;
+    if (hoveredLink || pointer || document.hidden || moving) return;
     goTo(current + 1);
   }
 
-  // 예약 시각을 보관해 전환이 끝난 뒤에도 기존 5초 간격으로 하나의 타이머만 이어갑니다.
+  // 예약 시각을 보관해 전환 시작 간격을 3초로 유지하며 하나의 타이머만 이어갑니다.
   function scheduleAutoplay(reset = true) {
     stopAutoplay();
     if (reset) nextAutoplayAt = performance.now() + autoplayInterval;
-    if (hovering && !section.matches(":hover")) hovering = false;
-    if (hovering || pointer || document.hidden || moving) return;
+    if (hoveredLink && (!hoveredLink.matches(":hover") || !hoveredLink.closest(".new-in-copy").classList.contains("is-active"))) hoveredLink = null;
+    if (hoveredLink || pointer || document.hidden || moving) return;
     timer = window.setTimeout(autoplayNext, Math.max(0, nextAutoplayAt - performance.now()));
   }
 
@@ -196,6 +218,20 @@
       else upper = parameter;
     }
     return 3 * (1 - parameter) * parameter * parameter + parameter * parameter * parameter;
+  }
+
+  // 실제 이동 곡선에서 기존 페이드 시작 시각을 역산하고 200ms 뒤의 이동 거리로 환산합니다.
+  function measureDelayedFadeStart(fadeDistance) {
+    const oldDistanceProgress = fadeDistance * .12 / step;
+    let lower = 0;
+    let upper = 1;
+    for (let iteration = 0; iteration < 16; iteration++) {
+      const progress = (lower + upper) / 2;
+      if (easeInOut(progress) < oldDistanceProgress) lower = progress;
+      else upper = progress;
+    }
+    const delayedProgress = Math.min(1, (lower + upper) / 2 + 200 / duration);
+    return Math.min(fadeDistance * .8, step * easeInOut(delayedProgress));
   }
 
   // 전환 종료 시 동일한 원본 카드로 순환 위치를 보정하고 대기 중인 선택을 처리합니다.
@@ -256,6 +292,7 @@
     const distance = imageViewport.getBoundingClientRect().left - panelLeft;
     outgoingFadeDistance = window.matchMedia("(min-width: 601px)").matches && distance > 0
       ? Math.min(step, distance * .95) : 0;
+    fadeStartDistance = measureDelayedFadeStart(outgoingFadeDistance || step);
   }
 
   // 패널 경계를 갱신하고 너비가 달라질 때만 실제 인접 세트의 배치 간격을 재측정합니다.
@@ -273,7 +310,9 @@
     pointer = null;
     if (pointerId !== undefined && gallery.hasPointerCapture(pointerId)) gallery.releasePointerCapture(pointerId);
     gallery.classList.remove("is-dragging");
-    step = slides[1].element.getBoundingClientRect().left - slides[0].element.getBoundingClientRect().left;
+    const firstSlide = slides[0].element.getBoundingClientRect();
+    step = slides[1].element.getBoundingClientRect().left - firstSlide.left;
+    shadowImageWidth = firstSlide.width;
     measureOutgoingFade();
     position = current + 1;
     fromPosition = position;
@@ -316,21 +355,28 @@
     goTo(current + (Math.abs(distance) > Math.min(70, step * .14) ? (distance < 0 ? 1 : -1) : 0));
   }
 
-  // 마우스 호버 중에는 자동 재생을 중단합니다.
+  // View Product 링크에 실제 마우스가 올라간 동안에만 자동 재생을 중단합니다.
   function pauseOnHover(event) {
     if (event.pointerType !== "mouse") return;
-    hovering = true;
+    hoveredLink = event.currentTarget;
     stopAutoplay();
   }
 
-  // 마우스가 벗어나면 5초부터 자동 재생을 재개합니다.
+  // 정지 중인 링크에서 마우스가 벗어나면 3초 후 자동 재생을 재개합니다.
   function resumeOnLeave(event) {
-    if (event.pointerType !== "mouse") return;
-    hovering = false;
+    if (event.pointerType !== "mouse" || hoveredLink !== event.currentTarget) return;
+    hoveredLink = null;
     scheduleAutoplay();
   }
 
-  // 탭을 숨길 때 끊긴 드래그를 정리하고 복귀하면 새 5초 예약으로 자동 재생을 재개합니다.
+  // 터치·펜 조작이 시작되면 이전 마우스 링크 호버 상태가 남지 않도록 해제합니다.
+  function clearTouchHover(event) {
+    if (event.pointerType === "mouse" || !hoveredLink) return;
+    hoveredLink = null;
+    scheduleAutoplay();
+  }
+
+  // 탭을 숨길 때 끊긴 드래그를 정리하고 복귀하면 새 3초 예약으로 자동 재생을 재개합니다.
   function handleAutoplayVisibility() {
     if (document.hidden) {
       stopAutoplay();
@@ -362,8 +408,11 @@
   gallery.addEventListener("pointercancel", endDrag);
   gallery.addEventListener("lostpointercapture", endDrag);
   gallery.addEventListener("keydown", handleGalleryKey);
-  section.addEventListener("pointerenter", pauseOnHover);
-  section.addEventListener("pointerleave", resumeOnLeave);
+  section.querySelectorAll(".new-in-link").forEach((link) => {
+    link.addEventListener("pointerenter", pauseOnHover);
+    link.addEventListener("pointerleave", resumeOnLeave);
+  });
+  document.addEventListener("pointerdown", clearTouchHover, { capture: true, passive: true });
   document.addEventListener("visibilitychange", handleAutoplayVisibility);
   new ResizeObserver(measureGallery).observe(imageViewport);
   window.addEventListener("resize", measureGallery);
@@ -388,7 +437,6 @@
   let transitionTimer;
   let measuredWidth = 0;
   let autoplayTimer;
-  let hovering = false;
   let inView = false;
 
   // 양끝에 화면 한 폭만큼 상품을 복제해 마지막 상품 다음에도 첫 상품이 이어지게 합니다.
@@ -419,25 +467,11 @@
   // 자동 재생 예약을 해제합니다.
   function stopAutoplay() { window.clearTimeout(autoplayTimer); }
 
-  // 화면에 보이고 마우스가 올라가 있지 않을 때 3초 후 상품 한 칸을 이동합니다.
+  // 화면에 보이는 동안 호버 여부와 관계없이 3초 후 상품 한 칸을 이동합니다.
   function scheduleAutoplay() {
     stopAutoplay();
-    if (!inView || hovering || document.hidden || cards.length <= visible) return;
+    if (!inView || document.hidden || cards.length <= visible) return;
     autoplayTimer = window.setTimeout(() => moveBy(1), 3000);
-  }
-
-  // 마우스가 상품 영역에 있으면 내용을 살펴볼 수 있도록 자동 재생을 멈춥니다.
-  function pauseOnHover(event) {
-    if (event.pointerType !== "mouse") return;
-    hovering = true;
-    stopAutoplay();
-  }
-
-  // 마우스가 벗어나면 3초부터 자동 재생을 다시 시작합니다.
-  function resumeOnLeave(event) {
-    if (event.pointerType !== "mouse") return;
-    hovering = false;
-    scheduleAutoplay();
   }
 
   // 동일한 상품 배치의 원본 위치로 애니메이션 없이 이동합니다.
@@ -505,8 +539,6 @@
   next.addEventListener("click", () => moveBy(1));
   track.addEventListener("transitionend", handleTransitionEnd);
   viewport.addEventListener("keydown", handleArrowKey);
-  section.addEventListener("pointerenter", pauseOnHover);
-  section.addEventListener("pointerleave", resumeOnLeave);
   document.addEventListener("visibilitychange", scheduleAutoplay);
   createLoopCards();
   new ResizeObserver(measureCards).observe(viewport);
