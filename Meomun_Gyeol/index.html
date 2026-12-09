@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- 메인 페이지 공통 파일 -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>머문결 | Meomun Gyeol</title>
+  <!-- 공통 파비콘 -->
+  <link rel="icon" type="image/png" href="logo/favicon.png">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/common.css?v=header-surface-20261207">
+  <link rel="stylesheet" href="css/main.css?v=main-cta-cursor-visit-weight-20261208">
+  <script src="js/common.js?v=header-tools-disabled-20261202" defer></script>
+    <script src="js/main.js?v=responsive-visual-video-20261207" defer></script>
+</head>
+<body class="home-page">
+  <!-- 메인 비주얼 초기 투명 헤더 -->
+  <div class="home-intro-header" data-home-intro>
+    <button class="home-intro-menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button>
+    <a class="home-intro-logo" href="index.html" aria-label="머문결 홈">
+      <img src="logo/logo_h_header.png" alt="머문결 Meomun Gyeol" width="932" height="204">
+    </a>
+  </div>
+  <!-- 스크롤 후 기존 헤더 -->
+  <header class="site-header" data-header data-home-header inert aria-hidden="true">
+    <div class="header-inner">
+      <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button>
+      <a class="brand-logo" href="index.html" aria-label="머문결 홈">
+        <!-- 브랜드 로고: PNG 원본 -->
+        <img class="brand-logo-image" src="logo/logo_h_header.png" alt="머문결 Meomun Gyeol" width="932" height="204"></a>
+      <!-- 내비게이션 -->
+      <nav class="main-navigation" id="main-navigation" aria-label="메인 메뉴">
+        <ul class="navigation-list">
+          <li class="navigation-item">
+            <button class="navigation-link" type="button" aria-expanded="false" aria-controls="brand-submenu">BRAND</button>
+            <ul class="submenu" id="brand-submenu"><li><a href="brand.html#brand-top">Story</a></li><li><a href="brand.html#brand-visit-heading">Visit</a></li></ul>
+          </li>
+          <li class="navigation-item">
+            <button class="navigation-link" type="button" aria-expanded="false" aria-controls="shop-submenu">SHOP</button>
+            <ul class="submenu" id="shop-submenu"><li><a href="shop.html#incense">Incense</a></li><li><a href="shop.html#tea">Tea</a></li><li><a href="shop.html#coffee">Coffee</a></li></ul>
+          </li>
+          <li class="navigation-item"><a class="navigation-link" href="ritual.html">RITUAL</a></li>
+          <!-- Community 공통 메뉴 및 섹션별 서브메뉴 -->
+          <li class="navigation-item">
+            <button class="navigation-link" type="button" aria-expanded="false" aria-controls="community-submenu">COMMUNITY</button>
+            <ul class="submenu" id="community-submenu"><li><a href="community.html#notice">Notice</a></li><li><a href="community.html#experience">Experience</a></li><li><a href="community.html#moments">Moments</a></li></ul>
+          </li>
+        </ul>
+        <div class="mobile-login-cart"><a href="login.html">LOGIN</a><a href="cart.html">CART</a></div>
+      </nav>
+      <!-- 헤더 도구 -->
+      <div class="header-tools">
+        <a class="icon-button search-button" role="link" aria-disabled="true" aria-label="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></a>
+        <a class="icon-button" role="link" aria-disabled="true" aria-label="장바구니"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 6 2-3h10l2 3v15H5V6Z M5 6h14 M9 10v2a3 3 0 0 0 6 0v-2"/></svg></a>
+        <a class="icon-button" role="link" aria-disabled="true" aria-label="계정"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="2.5"/><path d="M7 18v-1a5 4 0 0 1 10 0v1"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <!-- 메인 비주얼 -->
+  <main class="main-content">
+    <section class="visual-section" aria-label="메인 비주얼">
+      <div class="visual-video-slot">
+        <!-- 메인 비주얼 배경 영상 -->
+        <video class="visual-video" data-desktop-src="images/main_visual.mp4" data-mobile-src="images/main_visual_mobile.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+      </div>
+    </section>
+    <!-- New In 상품 슬라이더 -->
+    <section class="new-in" aria-label="New In" aria-roledescription="캐러셀" data-new-in>
+      <!-- New In 설명 전환 및 이미지 카드 슬라이더 -->
+      <div class="new-in-gallery new-in-layout" aria-label="New In 상품 슬라이더" tabindex="0">
+        <!-- New In 상품 설명 -->
+        <div class="new-in-copy-stack">
+<div class="new-in-copy">
+              <p class="new-in-counter"><span data-new-in-number>01</span> / 04</p>
+              <h2>NEW IN</h2>
+              <article class="new-in-product" data-image="images/incense_collection.png" aria-label="1 / 4">
+              <h3>향이 천천히 번지는 시간.</h3>
+              <p class="new-in-name">Incense Collection</p>
+              <p class="new-in-notes">FRESH · WOODY · WARM</p>
+              <p class="new-in-description">맑은 숲의 공기부터 깊은 나무의 잔향까지<span>여섯 가지 향이 선사하는 일상의 고요한 순간</span></p>
+            </article>
+              <a class="new-in-link" role="link" aria-disabled="true">View Product <span aria-hidden="true">→</span></a>
+            </div>
+<div class="new-in-copy">
+              <p class="new-in-counter"><span data-new-in-number>02</span> / 04</p>
+              <h2>NEW IN</h2>
+              <article class="new-in-product" data-image="images/tea_collection.png" aria-label="2 / 4">
+              <h3>차 한 잔에 머무는 여유.</h3>
+              <p class="new-in-name">Tea Collection</p>
+              <p class="new-in-notes"></p>
+              <p class="new-in-description">싱그러운 잎의 향부터 포근한 여운까지<span>일상에 스며드는 작은 여백</span></p>
+            </article>
+              <a class="new-in-link" role="link" aria-disabled="true">View Product <span aria-hidden="true">→</span></a>
+            </div>
+<div class="new-in-copy">
+              <p class="new-in-counter"><span data-new-in-number>03</span> / 04</p>
+              <h2>NEW IN</h2>
+              <article class="new-in-product" data-image="images/tea_pot.png" aria-label="3 / 4">
+              <h3>차를 우리는 시간에 깃드는 작은 여백.</h3>
+              <p class="new-in-name">Ceramic Tea Set</p>
+              <p class="new-in-notes">SOFT · NATURAL · SIMPLE</p>
+              <p class="new-in-description">손끝에서 시작되는 부드러운 곡선,<span>차가 머무는 시간을 더욱 깊게 만들어주는 티 세트</span></p>
+            </article>
+              <a class="new-in-link" role="link" aria-disabled="true">View Product <span aria-hidden="true">→</span></a>
+            </div>
+<div class="new-in-copy">
+              <p class="new-in-counter"><span data-new-in-number>04</span> / 04</p>
+              <h2>NEW IN</h2>
+              <article class="new-in-product" data-image="images/coffee_blend.png" aria-label="4 / 4">
+              <h3>취향에 따라 즐기는 커피의 깊이.</h3>
+              <p class="new-in-name">Coffee Blend Set</p>
+              <p class="new-in-notes">LIGHT · DEEP · BALANCED</p>
+              <p class="new-in-description">서로 다른 향미와 깊이를 담은 세 가지 원두,<span>취향에 맞춰 즐기는 일상의 커피 한 잔</span></p>
+            </article>
+              <a class="new-in-link" role="link" aria-disabled="true">View Product <span aria-hidden="true">→</span></a>
+            </div>
+        </div>
+        <!-- New In 메인 이미지와 실제 다음 이미지 -->
+        <div class="new-in-image-viewport">
+          <div class="new-in-track">
+<div class="new-in-slide" role="group" aria-roledescription="슬라이드" aria-label="1 / 4"><div class="new-in-image"><img src="images/incense_collection.png" alt="Incense Collection" draggable="false"></div></div>
+<div class="new-in-slide" role="group" aria-roledescription="슬라이드" aria-label="2 / 4"><div class="new-in-image"><img src="images/tea_collection.png" alt="Tea Collection" draggable="false"></div></div>
+<div class="new-in-slide" role="group" aria-roledescription="슬라이드" aria-label="3 / 4"><div class="new-in-image"><img src="images/tea_pot.png" alt="Ceramic Tea Set" draggable="false"></div></div>
+<div class="new-in-slide" role="group" aria-roledescription="슬라이드" aria-label="4 / 4"><div class="new-in-image"><img src="images/coffee_blend.png" alt="Coffee Blend Set" draggable="false"></div></div>
+          </div>
+        </div>
+      </div>
+      <!-- New In 페이지네이션 -->
+      <div class="new-in-pagination" role="group" aria-label="New In 슬라이드 선택">
+        <button type="button" aria-label="1번 상품: Incense Collection" aria-current="true"></button>
+        <button type="button" aria-label="2번 상품: Tea Collection" aria-current="false"></button>
+        <button type="button" aria-label="3번 상품: Ceramic Tea Set" aria-current="false"></button>
+        <button type="button" aria-label="4번 상품: Coffee Blend Set" aria-current="false"></button>
+      </div>
+    </section>
+    <!-- Best Seller 상품 캐러셀 -->
+    <section class="best-seller" aria-labelledby="best-seller-heading" data-best-seller>
+      <h2 id="best-seller-heading">BEST SELLER</h2>
+      <div class="best-carousel" aria-roledescription="캐러셀" aria-label="Best Seller 상품">
+        <!-- Best Seller 이전 상품 -->
+        <button class="best-arrow best-arrow-prev" type="button" aria-label="이전 상품" aria-controls="best-seller-track">&lt;</button>
+        <!-- Best Seller 상품 목록 -->
+        <div class="best-viewport" tabindex="0" aria-label="Best Seller 상품 목록">
+          <ul class="best-track" id="best-seller-track">
+            <li class="best-card">
+              <div class="best-image-frame"><img class="best-image" src="images/coffee_big.png" alt="Breeze 블렌드 원두" width="1254" height="1254" loading="lazy" draggable="false"></div>
+              <h3>Breeze</h3>
+              <p class="best-description">블렌드 원두 · 500g</p>
+              <p class="best-price">₩28,000</p>
+            </li>
+            <li class="best-card">
+              <div class="best-image-frame"><img class="best-image" src="images/tea_small_2.png" alt="Woodland Tea 잎차" width="1108" height="1420" loading="lazy" draggable="false"></div>
+              <h3>Woodland Tea</h3>
+              <p class="best-description">잎차 · 30g</p>
+              <p class="best-price">₩14,000</p>
+            </li>
+            <li class="best-card">
+              <div class="best-image-frame"><img class="best-image" src="images/coffee_3set_1.png" alt="Coffee 3 Set 블렌드 원두 3종" width="1054" height="1492" loading="lazy" draggable="false"></div>
+              <h3>Coffee 3 Set</h3>
+              <p class="best-description">블렌드 원두 · 200g · 3종</p>
+              <p class="best-price">₩34,000</p>
+            </li>
+            <li class="best-card">
+              <div class="best-image-frame"><img class="best-image" src="images/incense_3set.png" alt="Incense 3 Set 인센스 스틱 3종" width="1136" height="1385" loading="lazy" draggable="false"></div>
+              <h3>Incense 3 Set</h3>
+              <p class="best-description">인센스 스틱 · 3종 · 15개입</p>
+              <p class="best-price">₩36,000</p>
+            </li>
+            <li class="best-card">
+              <div class="best-image-frame"><img class="best-image" src="images/tea_big_1.png" alt="Rain Leaf 잎차" width="1108" height="1420" loading="lazy" draggable="false"></div>
+              <h3>Rain Leaf</h3>
+              <p class="best-description">잎차 · 50g</p>
+              <p class="best-price">₩18,000</p>
+            </li>
+            <li class="best-card">
+              <div class="best-image-frame"><img class="best-image" src="images/incense_holder_1.png" alt="Ceramic Incense Holder 인센스 홀더" width="1086" height="1448" loading="lazy" draggable="false"></div>
+              <h3>Ceramic Incense Holder</h3>
+              <p class="best-description">인센스 홀더</p>
+              <p class="best-price">₩15,000</p>
+            </li>
+            <li class="best-card">
+              <div class="best-image-frame"><img class="best-image" src="images/coffee_small.png" alt="Breeze 블렌드 원두 200g" width="1054" height="1492" loading="lazy" draggable="false"></div>
+              <h3>Breeze</h3>
+              <p class="best-description">블렌드 원두 · 200g</p>
+              <p class="best-price">₩13,000</p>
+            </li>
+            <li class="best-card">
+              <div class="best-image-frame"><img class="best-image" src="images/tea_set.png" alt="Tea Ritual Set 다도 세트" width="1254" height="1254" loading="lazy" draggable="false"></div>
+              <h3>Tea Ritual Set</h3>
+              <p class="best-description">다도 세트</p>
+              <p class="best-price">₩42,000</p>
+            </li>
+          </ul>
+        </div>
+        <!-- Best Seller 다음 상품 -->
+        <button class="best-arrow best-arrow-next" type="button" aria-label="다음 상품" aria-controls="best-seller-track">&gt;</button>
+      </div>
+    </section>
+    <!-- Our Story 브랜드 스토리 -->
+    <section class="our-story" aria-labelledby="our-story-heading">
+      <!-- Our Story 이미지 콜라주 -->
+      <div class="story-visual" aria-hidden="true">
+        <img class="story-photo story-photo-main" src="images/story_1.png" alt="" width="1024" height="1536" loading="lazy">
+        <img class="story-photo story-photo-bowl" src="images/story_3.png" alt="" width="1305" height="1205" loading="lazy">
+        <img class="story-photo story-photo-stone" src="images/story_2.png" alt="" width="1305" height="1206" loading="lazy">
+      </div>
+      <img class="story-symbol" src="logo/symbol.png" alt="" width="390" height="252" loading="lazy" aria-hidden="true">
+      <!-- Our Story 브랜드 소개 문구 -->
+      <div class="story-copy">
+        <p class="story-kicker">Our Story</p>
+        <h2 id="our-story-heading">천천히,<br>나에게 머무는 시간</h2>
+        <div class="story-body">
+          <p>머문결은<br>빠르게 흘러가는 일상 속에서 잠시 멈추어<br>나에게 머무는 시간을 제안하는 브랜드입니다.</p>
+          <div class="story-ritual-copy">
+            <p class="story-paragraph-desktop">차를 천천히 우리고,<br>커피의 향을 기다리고,<br>은은하게 퍼지는 인센스의 향을 느끼는 것처럼<br>특별하지 않은 작은 행동에도 충분한 쉼과 여유가 담겨 있습니다.</p>
+            <p class="story-paragraph-compact">차를 천천히 우리고, 커피의 향을 기다리고,<br>은은하게 퍼지는 인센스의 향을 느끼며<br>작은 행동 속에서 쉼과 여유를 발견합니다.</p>
+          </div>
+          <p class="story-values-copy"><span class="story-desktop-intro">머문결은 이러한 느림의 순간과 자연의 감각을 일상에 스며들게 하여,<br>각자의 공간에서 편안하게 머물고 자신만의 휴식을 만들어갈 수 있도록 합니다.<br></span>자연에서 발견한 향과 질감, 소재의 아름다움을 바탕으로<br>NATURE · REST · SLOW의 가치를 담아냅니다.</p>
+        </div>
+        <!-- 브랜드 스토리 페이지가 준비되면 실제 주소를 연결합니다. -->
+        <a class="story-link" role="link" aria-disabled="true"><span>Discover Our Story</span><span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+    <!-- Find Your Moment 리추얼 -->
+    <section class="moment-ritual" aria-labelledby="moment-ritual-heading" data-moment-ritual>
+      <!-- Find Your Moment 시간대별 이미지 -->
+      <div class="moment-visual" id="moment-visual" role="img" aria-label="햇살과 인센스가 머무는 공간">
+        <img class="moment-image is-visible" src="images/ritual.png" alt="" width="1672" height="941" loading="lazy">
+        <img class="moment-image" src="images/ritual_morning.png" alt="" width="1672" height="941" loading="lazy">
+        <img class="moment-image" src="images/ritual_afternoon.png" alt="" width="1672" height="941" loading="lazy">
+        <img class="moment-image" src="images/ritual_evening.png" alt="" width="1670" height="942" loading="lazy">
+      </div>
+      <!-- Find Your Moment 소개 및 시간대 선택 -->
+      <div class="moment-copy">
+        <h2 id="moment-ritual-heading">Find Your Moment</h2>
+        <p class="moment-question">오늘은 어떤 순간에 머물고 싶나요?</p>
+        <p class="moment-subtitle">하루의 순간마다 달라지는 나만의 작은 의식</p>
+        <p class="moment-description">차를 우리고, 커피의 향을 느끼고,<br>인센스를 피우며<br>일상에 작은 쉼을 더해보세요.</p>
+        <div class="moment-options" role="group" aria-label="리추얼 시간대 선택">
+          <button type="button" data-moment="1" aria-pressed="false" aria-controls="moment-visual">MORNING</button>
+          <button type="button" data-moment="2" aria-pressed="false" aria-controls="moment-visual">AFTERNOON</button>
+          <button type="button" data-moment="3" aria-pressed="false" aria-controls="moment-visual">EVENING</button>
+        </div>
+        <!-- 리추얼 페이지가 준비되면 실제 주소를 연결합니다. -->
+        <a class="moment-link" role="link" tabindex="0" aria-disabled="true"><span class="moment-link-arrow" aria-hidden="true">←</span><span class="moment-link-label">Explore Ritual</span></a>
+      </div>
+    </section>
+    <!-- Visit 매장 안내 -->
+    <section class="visit-store" id="visit-store" aria-labelledby="visit-store-heading">
+      <img class="visit-store-image" src="images/store_out.png" alt="나무와 정원으로 둘러싸인 머문결 매장 외관" width="1536" height="1024" loading="lazy">
+      <div class="visit-store-copy">
+        <img class="visit-store-symbol" src="logo/symbol.png" alt="" width="390" height="252" loading="lazy" aria-hidden="true">
+        <h2 id="visit-store-heading">나만의 쉼을 만나는 공간</h2>
+        <!-- 매장 주소와 안내 페이지가 준비되면 실제 주소를 연결합니다. -->
+        <a class="visit-store-link" role="link" aria-disabled="true">오시는 길</a>
+      </div>
+    </section>
+  </main>
+  <!-- Footer 브랜드 및 이용 안내 -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <!-- Footer 브랜드 소개 -->
+        <div class="footer-brand">
+          <p class="footer-brand-name"><a class="footer-home" href="index.html" aria-label="머문결 메인페이지">머문결<span lang="en">Meomun Gyeol</span></a></p>
+          <p class="footer-tagline">천천히, 나에게 머무는 시간</p>
+        </div>
+        <!-- Footer 메뉴: 준비되지 않은 페이지는 실제 주소 확정 후 연결합니다. -->
+        <nav class="footer-navigation" aria-label="사이트 이용 안내">
+          <div class="footer-group">
+            <h2>CUSTOMER</h2>
+            <ul>
+              <li><a role="link" aria-disabled="true">고객센터</a></li>
+              <li><a role="link" aria-disabled="true">자주 묻는 질문</a></li>
+              <li><a role="link" aria-disabled="true">1:1 문의</a></li>
+            </ul>
+          </div>
+          <div class="footer-group">
+            <h2>POLICY</h2>
+            <ul>
+              <li><a role="link" aria-disabled="true">이용약관</a></li>
+              <li><a role="link" aria-disabled="true">개인정보처리방침</a></li>
+              <li><a role="link" aria-disabled="true">이용안내</a></li>
+            </ul>
+          </div>
+          <div class="footer-group">
+            <h2>COMPANY</h2>
+            <ul>
+              <li><a href="#our-story-heading">브랜드 소개</a></li>
+              <li><a href="#visit-store">매장 안내</a></li>
+              <li><a role="link" aria-disabled="true">사업자 정보 확인</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <!-- Footer 저작권 -->
+      <p class="footer-copyright">© 2026 MEOMUN GYEOL.<span> ALL RIGHTS RESERVED.</span></p>
+    </div>
+  </footer>
+  <!-- 페이지 맨 위로 이동 -->
+  <button class="scroll-top" type="button" aria-label="페이지 맨 위로 이동" aria-hidden="true" tabindex="-1" data-scroll-top>
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7" /></svg>
+  </button>
+</body>
+</html>

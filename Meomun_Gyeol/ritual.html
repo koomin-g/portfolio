@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- Ritual 페이지 공통 파일 -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ritual | 머문결 Meomun Gyeol</title>
+  <!-- 공통 파비콘 -->
+  <link rel="icon" type="image/png" href="logo/favicon.png">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/common.css?v=header-surface-20261207">
+  <link rel="stylesheet" href="css/ritual.css?v=css-structure-20261125">
+  <link rel="stylesheet" href="css/ritual-loader.css">
+  <script src="js/common.js?v=header-tools-disabled-20261202" defer></script>
+  <script src="js/ritual-loader.js" defer></script>
+  <script src="js/ritual.js" defer></script>
+</head>
+<body id="ritual-top">
+  <!-- 헤더 -->
+  <header class="site-header" data-header>
+    <div class="header-inner">
+      <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button>
+      <a class="brand-logo" href="index.html" aria-label="머문결 홈">
+        <!-- 브랜드 로고: PNG 원본 -->
+        <img class="brand-logo-image" src="logo/logo_h_header.png" alt="머문결 Meomun Gyeol" width="932" height="204"></a>
+      <!-- 내비게이션 -->
+      <nav class="main-navigation" id="main-navigation" aria-label="메인 메뉴">
+        <ul class="navigation-list">
+          <li class="navigation-item">
+            <button class="navigation-link" type="button" aria-expanded="false" aria-controls="brand-submenu">BRAND</button>
+            <ul class="submenu" id="brand-submenu"><li><a href="brand.html#brand-top">Story</a></li><li><a href="brand.html#brand-visit-heading">Visit</a></li></ul>
+          </li>
+          <li class="navigation-item">
+            <button class="navigation-link" type="button" aria-expanded="false" aria-controls="shop-submenu">SHOP</button>
+            <ul class="submenu" id="shop-submenu"><li><a href="shop.html#incense">Incense</a></li><li><a href="shop.html#tea">Tea</a></li><li><a href="shop.html#coffee">Coffee</a></li></ul>
+          </li>
+          <li class="navigation-item"><a class="navigation-link" href="ritual.html">RITUAL</a></li>
+          <!-- Community 공통 메뉴 및 섹션별 서브메뉴 -->
+          <li class="navigation-item">
+            <button class="navigation-link" type="button" aria-expanded="false" aria-controls="community-submenu">COMMUNITY</button>
+            <ul class="submenu" id="community-submenu"><li><a href="community.html#notice">Notice</a></li><li><a href="community.html#experience">Experience</a></li><li><a href="community.html#moments">Moments</a></li></ul>
+          </li>
+        </ul>
+        <div class="mobile-login-cart"><a href="login.html">LOGIN</a><a href="cart.html">CART</a></div>
+      </nav>
+      <!-- 헤더 도구 -->
+      <div class="header-tools">
+        <a class="icon-button search-button" role="link" aria-disabled="true" aria-label="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></a>
+        <a class="icon-button" role="link" aria-disabled="true" aria-label="장바구니"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 6 2-3h10l2 3v15H5V6Z M5 6h14 M9 10v2a3 3 0 0 0 6 0v-2"/></svg></a>
+        <a class="icon-button" role="link" aria-disabled="true" aria-label="계정"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="2.5"/><path d="M7 18v-1a5 4 0 0 1 10 0v1"/></svg></a>
+      </div>
+    </div>
+    <!-- 결과 화면 전용 심볼: 공통 헤더의 높이와 효과를 재사용 -->
+    <a class="ritual-home-symbol ritual-result-home" href="index.html" aria-label="머문결 메인 페이지로 이동"><img src="logo/symbol.png" alt="" width="390" height="252"></a>
+  </header>
+  <!-- Ritual 01 Hero -->
+  <main class="ritual-content">
+    <section class="ritual-hero" aria-labelledby="ritual-hero-heading" data-hero-typing>
+      <!-- Hero 공통 원본 이미지: 기기별 크롭은 Ritual CSS에서 관리 -->
+      <img class="ritual-hero-image" src="images/ritual_hero.png" alt="햇살이 드는 창가에서 인센스와 차를 곁에 두고 책을 읽는 모습" width="1920" height="781" fetchpriority="high">
+      <!-- Hero 제목: 공통 타이핑 애니메이션과 모바일 줄바꿈 -->
+      <h1 class="ritual-hero-heading" id="ritual-hero-heading" data-hero-title><span>온전히</span> <span>나에게 기울이는 시간</span></h1>
+    </section>
+    <!-- Ritual 02 Intro -->
+    <section class="ritual-intro" aria-labelledby="ritual-intro-heading">
+      <!-- Intro 물결과 나뭇잎 이미지 -->
+      <div class="ritual-intro-visual">
+        <img class="ritual-intro-water" src="images/ritual_intro_1.png" alt="햇빛이 반짝이는 잔잔한 물결" width="1299" height="1211" loading="lazy">
+        <img class="ritual-intro-leaf" src="images/ritual_intro_2.png" alt="맑은 이슬이 맺힌 초록 나뭇잎" width="1299" height="1211" loading="lazy">
+      </div>
+      <!-- Intro 제목과 소개 문구 -->
+      <div class="ritual-intro-copy">
+        <p class="ritual-intro-kicker" lang="en"><span>A Moment<span class="ritual-intro-kicker-end"> for You</span></span></p>
+        <h2 id="ritual-intro-heading">오늘은<br>어떤 순간에 머물고 싶나요?</h2>
+        <p class="ritual-intro-description">지금의 마음을 따라가 보세요.<br>당신에게 어울리는 시간을 찾아드릴게요.</p>
+        <!-- Intro 질문 시작 버튼 -->
+        <button class="ritual-intro-link" type="button" data-ritual-start lang="en">Experience Ritual <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+    <!-- Ritual 테스트 시작 안내 -->
+    <section class="ritual-welcome" aria-labelledby="ritual-welcome-heading" data-ritual-welcome hidden>
+      <!-- 테스트 시작 화면의 메인 페이지 이동 심볼 -->
+      <a class="ritual-home-symbol" href="index.html" aria-label="머문결 메인 페이지로 이동"><img src="logo/symbol.png" alt="" width="390" height="252"></a>
+      <div class="ritual-welcome-inner">
+        <h2 id="ritual-welcome-heading" tabindex="-1" lang="en">Find Your<br> Moment</h2>
+        <p>오늘의 나에게 어울리는<br> 작은 쉼을 찾아보세요.</p>
+        <!-- 테스트 첫 질문으로 이동 -->
+        <button class="ritual-welcome-start" type="button" data-ritual-begin lang="en">Start <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+    <!-- Ritual 03 Time · 04 Weather · 05 Mood · 06 Moment 분기 질문 화면 -->
+    <section class="ritual-question" aria-labelledby="ritual-question-heading" data-ritual-question hidden>
+      <!-- 질문 하단의 뒤로·나가기 버튼과 단계별 진행 바 -->
+      <div class="ritual-test-status">
+        <div class="ritual-test-status-labels">
+          <button class="ritual-test-back" type="button" data-ritual-back>뒤로</button>
+          <button class="ritual-test-exit" type="button" data-ritual-exit>나가기</button>
+        </div>
+        <div class="ritual-test-progress" role="progressbar" aria-label="Ritual 질문 진행" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" data-ritual-test-progress>
+          <span class="ritual-test-progress-fill" data-ritual-test-progress-fill></span>
+        </div>
+      </div>
+      <div class="ritual-question-layout">
+        <!-- 질문 진행 상태와 제목 -->
+        <div class="ritual-question-copy">
+          <p class="ritual-question-progress" data-ritual-progress></p>
+          <h2 id="ritual-question-heading" tabindex="-1" lang="en"></h2>
+          <p class="ritual-question-prompt" data-ritual-prompt></p>
+        </div>
+        <!-- 이미지와 설명을 함께 선택하는 질문 카드 -->
+        <div class="ritual-question-viewport" data-ritual-viewport>
+          <div class="ritual-question-options" role="group" aria-labelledby="ritual-question-heading" data-ritual-options></div>
+        </div>
+      </div>
+    </section>
+    <!-- Ritual 07 결과 -->
+    <section class="ritual-result" aria-labelledby="ritual-result-heading" data-ritual-result hidden>
+      <div class="ritual-result-inner">
+        <!-- Your Ritual 추천 상품 -->
+        <div class="ritual-result-summary">
+          <h2 id="ritual-result-heading" tabindex="-1" lang="en" data-ritual-reveal="right" data-ritual-reveal-order="1">Your Ritual</h2>
+          <img class="ritual-result-product" src="images/incense_3.png" alt="Hush 인센스 스틱" width="1136" height="1385" data-ritual-reveal="left">
+          <div class="ritual-result-copy" data-ritual-reveal="right" data-ritual-reveal-order="1">
+            <h3 lang="en">Hush</h3>
+            <p class="ritual-result-category" lang="en">INCENSE · WARM</p>
+            <p class="ritual-result-notes" lang="en">AMBER · BENZOIN · SMOKE</p>
+            <p class="ritual-result-description">하루의 소란을 잠재우는 고요한 향.<br>은은하게 퍼지는 향이 공간을 부드럽게 채우고,<br>바쁜 하루 끝에 차분한 여유를 건넵니다.<br>잠시 멈춰 나만의 속도로 머물 수 있도록<br>조용한 쉼의 순간을 선사합니다.</p>
+          </div>
+        </div>
+        <!-- Ritual Guide 이미지와 쉼 안내 -->
+        <section class="ritual-result-guide" aria-labelledby="ritual-guide-heading">
+          <h2 id="ritual-guide-heading" lang="en" data-ritual-reveal="up">Ritual Guide</h2>
+          <div class="ritual-guide-opening">
+            <img src="images/ritual_result_1.png" alt="커튼 너머로 보이는 고요한 저녁의 창가" loading="lazy" data-ritual-reveal="left">
+            <p data-ritual-reveal="right" data-ritual-reveal-order="1">흐린 저녁,<br class="ritual-result-pc-break"> 온전히 나를 위한 쉼의 시간을 가져보세요.</p>
+          </div>
+          <div class="ritual-guide-moments">
+            <p class="ritual-guide-moment-copy" data-ritual-reveal="left" data-ritual-reveal-order="1">은은한 빛과 향기로<br>익숙한 공간을 채우고,<br>나만의 고요를 마주하며<br>나에게 집중하는 순간.</p>
+            <img class="ritual-guide-light" src="images/ritual_result_2.png" alt="블라인드 사이로 들어온 따뜻한 빛" loading="lazy" data-ritual-reveal="right">
+            <img class="ritual-guide-shadow" src="images/ritual_result_3.png" alt="차분한 벽에 드리운 나뭇잎 그림자" loading="lazy" data-ritual-reveal="up">
+            <p class="ritual-guide-caption" lang="en" data-ritual-reveal="up" data-ritual-reveal-order="1">CALM · STILLNESS</p>
+          </div>
+          <div class="ritual-guide-practice">
+            <img src="images/ritual_result_4.png" alt="햇살이 비치는 공간에 피어오르는 인센스" loading="lazy" data-ritual-reveal="right">
+            <div data-ritual-reveal="left" data-ritual-reveal-order="1">
+              <p>은은한 조명으로 공간을 밝히고<br class="ritual-result-pc-break"> 주변을 가볍게 정돈해 보세요.</p>
+              <p>Hush를 피우고<br class="ritual-result-pc-break"> 잔잔하게 퍼지는 향을 느껴보세요.</p>
+              <p>익숙한 공간에 고요한 여유가 스며들면<br>복잡했던 생각도 조금씩 느슨해집니다.</p>
+              <p>잠시 모든 것을 내려놓고 천천히 숨을 고르며,<br>오롯이 나에게 머무는 시간을 가져보세요.</p>
+            </div>
+          </div>
+        </section>
+        <!-- A Moment Together 함께하는 상품 -->
+        <section class="ritual-result-together" aria-labelledby="ritual-together-heading">
+          <h2 id="ritual-together-heading" lang="en" data-ritual-reveal="up">A Moment Together</h2>
+          <div class="ritual-result-companions">
+            <article data-ritual-reveal="up">
+              <a href="shop.html#tea" aria-label="Mellow 차 상품 보기"><img src="images/tea_big_2.png" alt="Mellow 잎차" loading="lazy"></a>
+              <h3 lang="en">Mellow</h3>
+              <p>향이 머무는 동안<br>따뜻한 차 한 잔으로 여유를 더해보세요.</p>
+            </article>
+            <article data-ritual-reveal="up" data-ritual-reveal-order="1">
+              <a href="shop.html#incense" aria-label="Glass Incense Holder 상품 보기"><img src="images/incense_holder_2.png" alt="유리 인센스 홀더" loading="lazy"></a>
+              <h3 lang="en">Glass Incense Holder</h3>
+              <p>피어오르는 향과 함께<br>나만의 시간에 고요한 여운을 더해보세요.</p>
+            </article>
+          </div>
+        </section>
+        <!-- 결과 구매와 테스트 다시 시작 -->
+        <div class="ritual-result-ending">
+          <p data-ritual-reveal="fade">오늘의 작은 머무름이<br>오래도록 이어지기를</p>
+          <div class="ritual-result-actions" data-ritual-reveal="fade" data-ritual-reveal-order="1">
+            <a href="shop.html">추천제품 구매하기 <span aria-hidden="true">→</span></a>
+            <button type="button" data-ritual-restart>테스트 다시 하기 <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Ritual 로딩 화면은 마지막 답변을 선택할 때만 생성합니다. -->
+    <template data-ritual-loader-template>
+  <!-- Ritual 06 선택 후 원형 로딩 화면 -->
+  <div class="ritual-loader" role="status" aria-live="polite" data-ritual-loader>
+    <div class="ritual-loader-inner">
+      <p class="ritual-loader-title" lang="en">Finding Your Moment</p>
+      <!-- 원형 테두리와 함께 증가하는 진행률 -->
+      <div class="ritual-loader-emblem">
+        <svg class="ritual-loader-ring" viewBox="0 0 240 240" aria-hidden="true">
+          <circle class="ritual-loader-track" cx="120" cy="120" r="118" />
+          <circle class="ritual-loader-progress" cx="120" cy="120" r="118" pathLength="100" />
+        </svg>
+        <span class="ritual-loader-percent" data-ritual-loading-percent aria-hidden="true">0%</span>
+      </div>
+      <p class="ritual-loader-message">당신에게 어울리는 순간을 찾고 있어요.</p>
+    </div>
+  </div>
+    </template>
+  </main>
+  <!-- Footer 브랜드 및 이용 안내 -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <!-- Footer 브랜드 소개 -->
+        <div class="footer-brand">
+          <p class="footer-brand-name"><a class="footer-home" href="index.html" aria-label="머문결 메인페이지">머문결<span lang="en">Meomun Gyeol</span></a></p>
+          <p class="footer-tagline">천천히, 나에게 머무는 시간</p>
+        </div>
+        <!-- Footer 메뉴: 준비되지 않은 페이지는 실제 주소 확정 후 연결합니다. -->
+        <nav class="footer-navigation" aria-label="사이트 이용 안내">
+          <div class="footer-group">
+            <h2>CUSTOMER</h2>
+            <ul>
+              <li><a role="link" aria-disabled="true">고객센터</a></li>
+              <li><a role="link" aria-disabled="true">자주 묻는 질문</a></li>
+              <li><a role="link" aria-disabled="true">1:1 문의</a></li>
+            </ul>
+          </div>
+          <div class="footer-group">
+            <h2>POLICY</h2>
+            <ul>
+              <li><a role="link" aria-disabled="true">이용약관</a></li>
+              <li><a role="link" aria-disabled="true">개인정보처리방침</a></li>
+              <li><a role="link" aria-disabled="true">이용안내</a></li>
+            </ul>
+          </div>
+          <div class="footer-group">
+            <h2>COMPANY</h2>
+            <ul>
+              <li><a href="index.html#our-story-heading">브랜드 소개</a></li>
+              <li><a href="index.html#visit-store">매장 안내</a></li>
+              <li><a role="link" aria-disabled="true">사업자 정보 확인</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <!-- Footer 저작권 -->
+      <p class="footer-copyright">© 2026 MEOMUN GYEOL.<span> ALL RIGHTS RESERVED.</span></p>
+    </div>
+  </footer>
+  <!-- 페이지 맨 위로 이동 -->
+  <button class="scroll-top" type="button" aria-label="페이지 맨 위로 이동" aria-hidden="true" tabindex="-1" data-scroll-top data-scroll-top-visual=".ritual-hero" data-scroll-top-region=".ritual-result" data-scroll-top-hidden-when=".is-ritual-testing, .is-ritual-loading">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7" /></svg>
+  </button>
+</body>
+</html>

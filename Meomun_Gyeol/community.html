@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- Community 페이지 공통 파일 -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community | 머문결 Meomun Gyeol</title>
+  <!-- 공통 파비콘 -->
+  <link rel="icon" type="image/png" href="logo/favicon.png">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/common.css?v=header-surface-20261207">
+  <link rel="stylesheet" href="css/community.css?v=cursor-controls-20261125">
+  <script src="js/common.js?v=header-tools-disabled-20261202" defer></script>
+  <script src="js/community.js" defer></script>
+</head>
+<body id="community-top">
+  <!-- 헤더 -->
+  <header class="site-header" data-header>
+    <div class="header-inner">
+      <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button>
+      <a class="brand-logo" href="index.html" aria-label="머문결 홈">
+        <!-- 브랜드 로고: PNG 원본 -->
+        <img class="brand-logo-image" src="logo/logo_h_header.png" alt="머문결 Meomun Gyeol" width="932" height="204"></a>
+      <!-- 내비게이션 -->
+      <nav class="main-navigation" id="main-navigation" aria-label="메인 메뉴">
+        <ul class="navigation-list">
+          <li class="navigation-item">
+            <button class="navigation-link" type="button" aria-expanded="false" aria-controls="brand-submenu">BRAND</button>
+            <ul class="submenu" id="brand-submenu"><li><a href="brand.html#brand-top">Story</a></li><li><a href="brand.html#brand-visit-heading">Visit</a></li></ul>
+          </li>
+          <li class="navigation-item">
+            <button class="navigation-link" type="button" aria-expanded="false" aria-controls="shop-submenu">SHOP</button>
+            <ul class="submenu" id="shop-submenu"><li><a href="shop.html#incense">Incense</a></li><li><a href="shop.html#tea">Tea</a></li><li><a href="shop.html#coffee">Coffee</a></li></ul>
+          </li>
+          <li class="navigation-item"><a class="navigation-link" href="ritual.html">RITUAL</a></li>
+          <!-- Community 공통 메뉴 및 섹션별 서브메뉴 -->
+          <li class="navigation-item">
+            <button class="navigation-link" type="button" aria-expanded="false" aria-controls="community-submenu">COMMUNITY</button>
+            <ul class="submenu" id="community-submenu"><li><a href="community.html#notice">Notice</a></li><li><a href="community.html#experience">Experience</a></li><li><a href="community.html#moments">Moments</a></li></ul>
+          </li>
+        </ul>
+        <div class="mobile-login-cart"><a href="login.html">LOGIN</a><a href="cart.html">CART</a></div>
+      </nav>
+      <!-- 헤더 도구 -->
+      <div class="header-tools">
+        <a class="icon-button search-button" role="link" aria-disabled="true" aria-label="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></a>
+        <a class="icon-button" role="link" aria-disabled="true" aria-label="장바구니"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 6 2-3h10l2 3v15H5V6Z M5 6h14 M9 10v2a3 3 0 0 0 6 0v-2"/></svg></a>
+        <a class="icon-button" role="link" aria-disabled="true" aria-label="계정"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="2.5"/><path d="M7 18v-1a5 4 0 0 1 10 0v1"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <!-- Community 01 Hero -->
+  <main class="community-content">
+    <section class="community-hero" aria-labelledby="community-hero-heading" data-hero-typing>
+      <!-- 화면별 제공 원본 Hero 이미지 -->
+      <picture class="community-hero-visual">
+        <source media="(max-width: 600px)" srcset="images/community_mobile_hero.png" width="1122" height="1402">
+        <source media="(max-width: 1024px)" srcset="images/community_pad_hero.png" width="1448" height="1086">
+        <img class="community-hero-image" src="images/community_web_hero.png" alt="햇살이 드는 공간에서 함께 차를 마시고 책을 읽으며 각자의 시간을 보내는 사람들" width="1952" height="806" fetchpriority="high">
+      </picture>
+      <!-- Hero 소개 문구 -->
+      <h1 class="community-hero-heading" id="community-hero-heading" data-hero-title><span>서로 다른 결이</span> <span>머무는 시간</span></h1>
+    </section>
+    <!-- Community 02 Notice -->
+    <section class="community-notice" id="notice" aria-labelledby="community-notice-heading">
+      <div class="community-notice-inner">
+        <h2 class="community-section-heading" id="community-notice-heading">NOTICE</h2>
+        <!-- 공지 목록 및 고정 공지 -->
+        <table class="notice-table">
+          <caption class="community-sr-only">머문결 공지사항</caption>
+          <thead><tr><th scope="col">Title</th><th scope="col">Date</th></tr></thead>
+          <tbody>
+            <tr class="notice-pinned"><td><svg class="notice-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 3 7 7-4 1-4 5-2-2-7 7-1-1 7-7-2-2 5-4 1-4Z"/></svg><span class="community-sr-only">고정 공지: </span>온라인 스토어 이용 안내</td><td><time datetime="2026-08-27">2026-08-27</time></td></tr>
+            <tr class="notice-pinned"><td><svg class="notice-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 3 7 7-4 1-4 5-2-2-7 7-1-1 7-7-2-2 5-4 1-4Z"/></svg><span class="community-sr-only">고정 공지: </span>리추얼 체험 예약 및 이용 안내</td><td><time datetime="2026-08-27">2026-08-27</time></td></tr>
+            <tr><td>12월 오프라인 스토어 운영 안내</td><td><time datetime="2026-11-23">2026-11-23</time></td></tr>
+            <tr><td>겨울 시즌 인센스 컬렉션 출시 안내</td><td><time datetime="2026-11-10">2026-11-10</time></td></tr>
+            <tr><td>일부 상품 재입고 안내</td><td><time datetime="2026-11-02">2026-11-02</time></td></tr>
+            <tr><td>배송 및 교환·반품 안내</td><td><time datetime="2026-10-27">2026-10-27</time></td></tr>
+          </tbody>
+        </table>
+        <!-- 공지 페이지 표시: 추가 게시글이 준비되면 다음 페이지를 활성화합니다. -->
+        <nav class="notice-pagination" aria-label="공지사항 페이지">
+          <button type="button" aria-label="이전 페이지" disabled>&lt;</button>
+          <button type="button" aria-label="1페이지" aria-current="page">1</button>
+          <button type="button" aria-label="2페이지 준비 중" disabled>2</button>
+          <button type="button" aria-label="3페이지 준비 중" disabled>3</button>
+          <button type="button" aria-label="다음 페이지" disabled>&gt;</button>
+        </nav>
+        <!-- 공지 검색어 입력: 실제 검색 기능은 추후 연결합니다. -->
+        <form class="notice-search" role="search" aria-label="공지사항 검색">
+          <label class="community-sr-only" for="notice-search-type">검색 기준</label>
+          <div class="notice-search-select"><select id="notice-search-type" name="type"><option value="title">제목</option><option value="date">날짜</option></select></div>
+          <div class="notice-search-field">
+            <label class="community-sr-only" for="notice-search-query">검색어</label>
+            <input id="notice-search-query" name="query" type="text" placeholder="검색어를 입력하세요.">
+            <button type="submit" aria-label="공지사항 검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button>
+          </div>
+        </form>
+      </div>
+    </section>
+    <!-- Community 03 Experience -->
+    <section class="community-experience" id="experience" aria-labelledby="community-experience-heading">
+      <h2 class="community-section-heading" id="community-experience-heading">EXPERIENCE</h2>
+      <div class="experience-inner">
+        <!-- Full Ritual -->
+        <article class="experience-card experience-full" aria-labelledby="experience-full-heading">
+          <picture class="experience-visual" data-experience-reveal="left">
+            <img src="images/community_full.png" alt="인센스와 커피, 책이 놓인 테이블에서 차를 마시는 리추얼 체험" width="1670" height="941" loading="lazy">
+          </picture>
+          <div class="experience-info">
+            <div class="experience-copy" data-experience-reveal="left"><h3 id="experience-full-heading">Full Ritual</h3><p class="experience-duration">90 min</p><p>세 가지 감각에 머무는 시간</p></div>
+            <a class="experience-reserve" data-experience-reveal="right" role="link" aria-disabled="true" aria-label="Full Ritual 예약 준비 중">Reserve <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <div class="experience-pair">
+          <!-- Duo Ritual -->
+          <article class="experience-card experience-duo" aria-labelledby="experience-duo-heading">
+            <picture class="experience-visual" data-experience-reveal="right">
+            <img src="images/community_duo.png" alt="따뜻한 차 옆에서 인센스에 불을 붙이는 손" width="1491" height="1055" loading="lazy">
+          </picture>
+            <div class="experience-info" data-experience-reveal="left"><div class="experience-copy"><h3 id="experience-duo-heading">Duo Ritual</h3><p class="experience-duration">60 min</p><p>두 가지 감각의 조화</p></div><a class="experience-reserve" role="link" aria-disabled="true" aria-label="Duo Ritual 예약 준비 중">Reserve <span aria-hidden="true">→</span></a></div>
+          </article>
+          <!-- Single Ritual -->
+          <article class="experience-card experience-single" aria-labelledby="experience-single-heading">
+            <picture class="experience-visual" data-experience-reveal="left">
+            <img src="images/community_single.png" alt="햇살과 꽃이 머무는 창가에서 찻잔에 차를 따르는 손" width="1491" height="1055" loading="lazy">
+          </picture>
+            <div class="experience-info" data-experience-reveal="right"><div class="experience-copy"><h3 id="experience-single-heading">Single Ritual</h3><p class="experience-duration">30 min</p><p>하나의 감각에 집중하는 시간</p></div><a class="experience-reserve" role="link" aria-disabled="true" aria-label="Single Ritual 예약 준비 중">Reserve <span aria-hidden="true">→</span></a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- Community 04 Moments -->
+    <section class="community-moments" id="moments" aria-labelledby="community-moments-heading">
+      <h2 class="community-section-heading" id="community-moments-heading">MOMENTS</h2>
+      <!-- 화면별 사진 구도와 순서를 반영한 Moments 갤러리 -->
+      <ul class="moments-gallery" aria-label="머문결에 머무는 일상의 순간들">
+        <!-- 차를 따르는 순간 -->
+        <li class="moments-photo moments-photo-tea">
+          <button class="moments-trigger" type="button" aria-pressed="false" aria-labelledby="moment-1-heading" aria-describedby="moment-1-description">
+            <picture>
+              <img src="images/community_moment_1.png" alt="도자기 찻잔에 따뜻한 차를 따르는 손" width="1254" height="1254" loading="lazy">
+            </picture>
+            <!-- Moments 01 제목 및 설명 -->
+            <span class="moments-copy">
+              <span class="moments-title" id="moment-1-heading">차 한 잔의 여유</span>
+              <span class="moments-description" id="moment-1-description">따뜻한 한 모금으로 느슨해지는 하루</span>
+            </span>
+          </button>
+        </li>
+        <!-- 인센스에 불을 붙이는 순간 -->
+        <li class="moments-photo moments-photo-incense">
+          <button class="moments-trigger" type="button" aria-pressed="false" aria-labelledby="moment-2-heading" aria-describedby="moment-2-description">
+            <picture>
+              <img src="images/community_moment_2.png" alt="성냥으로 인센스에 불을 붙이는 손과 은은하게 피어오르는 연기" width="1024" height="1536" loading="lazy">
+            </picture>
+            <!-- Moments 02 제목 및 설명 -->
+            <span class="moments-copy">
+              <span class="moments-title" id="moment-2-heading">고요의 시작</span>
+              <span class="moments-description" id="moment-2-description">작은 불빛을 따라 은은하게 피어나는 향</span>
+            </span>
+          </button>
+        </li>
+        <!-- 함께 머무는 순간 -->
+        <li class="moments-photo moments-photo-gathering">
+          <button class="moments-trigger" type="button" aria-pressed="false" aria-labelledby="moment-3-heading" aria-describedby="moment-3-description">
+            <picture>
+              <img src="images/community_moment_3.png" alt="차와 간식이 놓인 테이블을 둘러싸고 함께 시간을 보내는 사람들" width="1119" height="1406" loading="lazy">
+            </picture>
+            <!-- Moments 03 제목 및 설명 -->
+            <span class="moments-copy">
+              <span class="moments-title" id="moment-3-heading">서로 다른 결</span>
+              <span class="moments-description" id="moment-3-description">각자의 일상이 자연스럽게 포개지는 순간</span>
+            </span>
+          </button>
+        </li>
+        <!-- 책과 커피가 머무는 순간 -->
+        <li class="moments-photo moments-photo-book">
+          <button class="moments-trigger" type="button" aria-pressed="false" aria-labelledby="moment-4-heading" aria-describedby="moment-4-description">
+            <picture>
+              <img src="images/community_moment_4.png" alt="햇살이 비치는 원두 병과 식물 아래 책 위로 다가가는 손" width="1024" height="1536" loading="lazy">
+            </picture>
+            <!-- Moments 04 제목 및 설명 -->
+            <span class="moments-copy">
+              <span class="moments-title" id="moment-4-heading">쉼을 위한 자리</span>
+              <span class="moments-description" id="moment-4-description">좋아하는 것들로 채워가는 일상의 한편</span>
+            </span>
+          </button>
+        </li>
+        <!-- 창가에서 쉬어가는 순간 -->
+        <li class="moments-photo moments-photo-window">
+          <button class="moments-trigger" type="button" aria-pressed="false" aria-labelledby="moment-5-heading" aria-describedby="moment-5-description">
+            <picture>
+              <img src="images/community_moment_5.png" alt="햇살이 드는 창가에 앉아 차와 인센스를 즐기는 사람" width="1123" height="1400" loading="lazy">
+            </picture>
+            <!-- Moments 05 제목 및 설명 -->
+            <span class="moments-copy">
+              <span class="moments-title" id="moment-5-heading">오롯이 나에게</span>
+              <span class="moments-description" id="moment-5-description">아무것도 서두르지 않아도 좋은 순간</span>
+            </span>
+          </button>
+        </li>
+        <!-- 커피를 내리는 순간 -->
+        <li class="moments-photo moments-photo-coffee">
+          <button class="moments-trigger" type="button" aria-pressed="false" aria-labelledby="moment-6-heading" aria-describedby="moment-6-description">
+            <picture>
+              <img src="images/community_moment_6.png" alt="검은 주전자로 드리퍼에 물을 부어 커피를 내리는 모습" width="1122" height="1402" loading="lazy">
+            </picture>
+            <!-- Moments 06 제목 및 설명 -->
+            <span class="moments-copy">
+              <span class="moments-title" id="moment-6-heading">느린 아침</span>
+              <span class="moments-description" id="moment-6-description">커피 향으로 천천히 열어가는 하루</span>
+            </span>
+          </button>
+        </li>
+        <!-- 차를 나누는 순간 -->
+        <li class="moments-photo moments-photo-sharing">
+          <button class="moments-trigger" type="button" aria-pressed="false" aria-labelledby="moment-7-heading" aria-describedby="moment-7-description">
+            <picture>
+              <img src="images/community_moment_7.png" alt="작은 테이블 앞에 함께 앉아 차를 나누는 두 사람" width="1122" height="1402" loading="lazy">
+            </picture>
+            <!-- Moments 07 제목 및 설명 -->
+            <span class="moments-copy">
+              <span class="moments-title" id="moment-7-heading">나누는 온기</span>
+              <span class="moments-description" id="moment-7-description">차 한 잔을 사이에 두고 가까워지는 마음</span>
+            </span>
+          </button>
+        </li>
+        <!-- 찻잎을 준비하는 순간 -->
+        <li class="moments-photo moments-photo-leaves">
+          <button class="moments-trigger" type="button" aria-pressed="false" aria-labelledby="moment-8-heading" aria-describedby="moment-8-description">
+            <picture>
+              <img src="images/community_moment_8.png" alt="찻잎 통에서 작은 스푼으로 찻잎을 덜어내는 손" width="1091" height="1442" loading="lazy">
+            </picture>
+            <!-- Moments 08 제목 및 설명 -->
+            <span class="moments-copy">
+              <span class="moments-title" id="moment-8-heading">나를 위한 한 잔</span>
+              <span class="moments-description" id="moment-8-description">오늘의 기분에 어울리는 차를 고르는 순간</span>
+            </span>
+          </button>
+        </li>
+        <!-- 향과 차가 어우러지는 순간 -->
+        <li class="moments-photo moments-photo-ritual">
+          <button class="moments-trigger" type="button" aria-pressed="false" aria-labelledby="moment-9-heading" aria-describedby="moment-9-description">
+            <picture>
+              <img src="images/community_moment_9.png" alt="햇살 아래 인센스와 머문결 패키지, 찻잔이 놓인 테이블" width="1122" height="1402" loading="lazy">
+            </picture>
+            <!-- Moments 09 제목 및 설명 -->
+            <span class="moments-copy">
+              <span class="moments-title" id="moment-9-heading">여운이 머무는 자리</span>
+              <span class="moments-description" id="moment-9-description">향이 잦아든 뒤에도 오래도록 남는 평온</span>
+            </span>
+          </button>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <!-- Footer 브랜드 및 이용 안내 -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <!-- Footer 브랜드 소개 -->
+        <div class="footer-brand">
+          <p class="footer-brand-name"><a class="footer-home" href="index.html" aria-label="머문결 메인페이지">머문결<span lang="en">Meomun Gyeol</span></a></p>
+          <p class="footer-tagline">천천히, 나에게 머무는 시간</p>
+        </div>
+        <!-- Footer 메뉴: 준비되지 않은 페이지는 실제 주소 확정 후 연결합니다. -->
+        <nav class="footer-navigation" aria-label="사이트 이용 안내">
+          <div class="footer-group">
+            <h2>CUSTOMER</h2>
+            <ul>
+              <li><a role="link" aria-disabled="true">고객센터</a></li>
+              <li><a role="link" aria-disabled="true">자주 묻는 질문</a></li>
+              <li><a role="link" aria-disabled="true">1:1 문의</a></li>
+            </ul>
+          </div>
+          <div class="footer-group">
+            <h2>POLICY</h2>
+            <ul>
+              <li><a role="link" aria-disabled="true">이용약관</a></li>
+              <li><a role="link" aria-disabled="true">개인정보처리방침</a></li>
+              <li><a role="link" aria-disabled="true">이용안내</a></li>
+            </ul>
+          </div>
+          <div class="footer-group">
+            <h2>COMPANY</h2>
+            <ul>
+              <li><a href="index.html#our-story-heading">브랜드 소개</a></li>
+              <li><a href="index.html#visit-store">매장 안내</a></li>
+              <li><a role="link" aria-disabled="true">사업자 정보 확인</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <!-- Footer 저작권 -->
+      <p class="footer-copyright">© 2026 MEOMUN GYEOL.<span> ALL RIGHTS RESERVED.</span></p>
+    </div>
+  </footer>
+  <!-- Hero 이후 페이지 맨 위로 이동 -->
+  <button class="scroll-top" type="button" aria-label="페이지 맨 위로 이동" aria-hidden="true" tabindex="-1" data-scroll-top data-scroll-top-visual=".community-hero">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7" /></svg>
+  </button>
+</body>
+</html>

@@ -1,0 +1,839 @@
+/* Ritual 고정 헤더 여백 */
+.ritual-content {
+  padding-top: var(--header-height);
+}
+
+/* PC Ritual 01 Hero */
+.ritual-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-brand-brown);
+  color: var(--color-brand-cream);
+}
+.ritual-hero-image {
+  display: block;
+  width: 100%;
+}
+.ritual-hero-image {
+  height: auto;
+  aspect-ratio: 1920 / 782;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* PC Hero 제목: 시안의 왼쪽 하단 위치와 마루부리 서체 */
+.ritual-hero-heading {
+  position: absolute;
+  top: 63.171355%;
+  left: 15.625%;
+  font-family: "MaruBuri", serif;
+  font-size: clamp(20px, 1.5625vw, 30px);
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: .12em;
+}
+
+/* 태블릿 Ritual 01 Hero */
+@media (max-width: 1024px) {
+  .ritual-hero-image { aspect-ratio: 1024 / 781; object-position: 92% center; }
+  .ritual-hero-heading { top: 41.613316%; font-size: clamp(20px, 2.539063vw, 26px); font-weight: 400; }
+}
+
+/* 모바일 Ritual 01 Hero */
+@media (max-width: 600px) {
+  .ritual-hero-image { aspect-ratio: 400 / 821; object-position: 83% center; }
+  .ritual-hero-heading { top: 36.540804%; left: 7.5%; font-size: clamp(18px, 5.5vw, 22px); line-height: 1.5; letter-spacing: .08em; }
+  .ritual-hero-heading span { display: block; }
+}
+
+/* PC Ritual 02 Intro */
+.ritual-intro {
+  /* PC Intro: 비대칭 바깥 여백과 사진·본문 사이 간격부터 축소 */
+  --ritual-intro-width: min(1565.4px, calc(100% - 84px));
+  --ritual-intro-gap: clamp(40px, calc(100vw - 1421.4px), 228px);
+  --ritual-intro-origin: calc((100% - var(--ritual-intro-width)) * 270 / 354.6);
+  --ritual-intro-photo-width: calc((var(--ritual-intro-width) - var(--ritual-intro-gap)) * 723 / 1337.4);
+  position: relative;
+  min-height: 56.25vw;
+  background: var(--color-brand-cream) url("../images/ritual_intro_web_bk.png?v=4bbe3986") center / 100% 100% no-repeat;
+  color: var(--color-text-primary);
+}
+.ritual-intro-visual {
+  position: absolute;
+  top: 6.770833vw;
+  left: var(--ritual-intro-origin);
+  width: var(--ritual-intro-photo-width);
+  height: auto;
+  aspect-ratio: 723 / 732;
+}
+.ritual-intro-visual img {
+  position: absolute;
+  object-fit: cover;
+  box-shadow: 0 3px 3px color-mix(in srgb, var(--color-brand-brown) 35%, transparent);
+}
+.ritual-intro-water {
+  top: 11.202186%;
+  left: 0;
+  width: 85.753804%;
+  height: auto;
+  aspect-ratio: 620 / 650;
+}
+.ritual-intro-leaf {
+  top: 0;
+  right: 0;
+  width: 41.217151%;
+  height: auto;
+  aspect-ratio: 298 / 350;
+}
+.ritual-intro-copy {
+  position: relative;
+  width: calc((var(--ritual-intro-width) - var(--ritual-intro-gap)) * 614.4 / 1337.4);
+  margin-left: calc(var(--ritual-intro-origin) + var(--ritual-intro-photo-width) + var(--ritual-intro-gap));
+  padding-top: 15.15625vw;
+  padding-bottom: 6.770833vw;
+  font-family: "MaruBuri", serif;
+  letter-spacing: .08em;
+}
+.ritual-intro-kicker {
+  display: flex;
+  align-items: center;
+  gap: 2.916667vw;
+  font-size: clamp(18px, 1.354167vw, 26px);
+  line-height: 1.5;
+}
+.ritual-intro-kicker::after {
+  content: "";
+  flex: 0 0 3.90625vw;
+  height: 1px;
+  background: var(--color-brand-sub-brown);
+}
+.ritual-intro h2 {
+  margin-top: 2.1875vw;
+  font-size: clamp(20px, 1.5625vw, 30px);
+  font-weight: 700;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+.ritual-intro-description {
+  margin-top: 2.1875vw;
+  font: clamp(14px, .9375vw, 18px)/1.8 "Pretendard", sans-serif;
+  letter-spacing: .06em;
+  word-break: keep-all;
+}
+.ritual-intro-link {
+  display: table;
+  margin-top: 3.4375vw;
+  padding: .729167vw .833333vw 0 0;
+  border-top: 1px solid var(--color-brand-sub-brown);
+  font-size: clamp(18px, 1.354167vw, 26px);
+  line-height: 1.5;
+  white-space: nowrap;
+  border-right: 0;
+  border-bottom: 0;
+  border-left: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+}
+
+/* Ritual 02 Intro 스크롤 등장: 배경과 배치는 유지하고 이동·투명도만 변경 */
+.ritual-intro.is-intro-reveal-ready { overflow: clip; }
+.ritual-intro.is-intro-reveal-ready :is(.ritual-intro-water, .ritual-intro-leaf, .ritual-intro-copy) {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(var(--intro-reveal-x, 0px), var(--intro-reveal-y, 0px), 0);
+}
+.ritual-intro.is-intro-reveal-ready .ritual-intro-water { --intro-reveal-y: 48px; --intro-reveal-delay: 0s; }
+.ritual-intro.is-intro-reveal-ready .ritual-intro-leaf { --intro-reveal-x: -40px; --intro-reveal-delay: .35s; }
+.ritual-intro.is-intro-reveal-ready .ritual-intro-copy { --intro-reveal-x: 40px; --intro-reveal-delay: .7s; }
+.ritual-intro.is-intro-reveal-ready.is-intro-revealed :is(.ritual-intro-water, .ritual-intro-leaf, .ritual-intro-copy) {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+  transition-delay: var(--intro-reveal-delay, 0s);
+}
+/* Intro 모션 감소 설정: 움직임 없이 원래 내용을 표시 */
+@media (prefers-reduced-motion: reduce) {
+  .ritual-intro.is-intro-reveal-ready :is(.ritual-intro-water, .ritual-intro-leaf, .ritual-intro-copy) { opacity: 1; visibility: visible; transform: none; transition: none; }
+}
+
+/* 테스트 시작·결과 심볼: 본문 흐름과 분리하고 공통 헤더 높이의 정중앙에 정렬 */
+.ritual-home-symbol {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--header-height) / 2);
+  left: 50%;
+  width: 80px;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: opacity 200ms ease;
+}
+.ritual-home-symbol img { width: 100%; height: auto; cursor: pointer; }
+.ritual-home-symbol:focus-visible { opacity: .7; }
+@media (hover: hover) {
+  .ritual-home-symbol:hover { opacity: .7; }
+}
+@media (max-width: 1024px) {
+  .ritual-home-symbol { width: 65px; }
+}
+@media (max-width: 600px) {
+  .ritual-home-symbol { width: 50px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ritual-home-symbol { transition: none; }
+}
+
+/* Ritual 테스트 시작 안내 */
+.ritual-welcome {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px 24px 72px;
+  overflow: hidden;
+  background: var(--color-page-background) url("../images/ritual_test_bk.png") center / cover no-repeat;
+  color: var(--color-text-primary);
+  cursor: default;
+}
+.ritual-welcome-inner {
+  width: min(100%, 520px);
+  text-align: center;
+  font-family: "MaruBuri", serif;
+  letter-spacing: .08em;
+}
+.ritual-welcome-inner::before {
+  content: "";
+  display: block;
+  width: clamp(120px, 8.4375vw, 162px);
+  height: 1px;
+  margin: 0 auto clamp(20px, 5.555556dvh, 60px);
+  background: var(--color-brand-sub-brown);
+}
+.ritual-welcome h2 {
+  font-size: clamp(28px, 4.814815dvh, 52px);
+  font-weight: 600;
+  line-height: 1.45;
+}
+.ritual-welcome p {
+  margin-top: clamp(18px, 2.407407dvh, 26px);
+  font: clamp(16px, 2.037037dvh, 22px)/1.7 "Pretendard", sans-serif;
+  letter-spacing: .08em;
+}
+
+/* 테스트 시작 버튼의 아래에서 위로 채우기 */
+.ritual-welcome-start {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4em;
+  width: 162px;
+  height: clamp(52px, 6.481481dvh, 70px);
+  margin-top: clamp(24px, 5.740741dvh, 62px);
+  padding: 0;
+  border: 1px solid var(--color-brand-brown);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-brand-brown);
+  font: 26px/1.5 "MaruBuri", serif;
+  letter-spacing: .08em;
+  cursor: pointer;
+  transition: color 350ms ease;
+}
+.ritual-welcome-start::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--color-brand-brown);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 450ms cubic-bezier(.22, .61, .36, 1);
+}
+.ritual-welcome-start:focus-visible { color: var(--color-brand-cream); }
+.ritual-welcome-start:focus-visible::before { transform: scaleY(1); }
+@media (hover: hover) {
+  .ritual-welcome-start:hover { color: var(--color-brand-cream); }
+  .ritual-welcome-start:hover::before { transform: scaleY(1); }
+}
+
+/* 웹 테스트 시작 안내의 한 줄 문구와 화면 중앙 배치 */
+@media (min-width: 1025px) {
+  .ritual-welcome { padding: 24px; }
+  .ritual-welcome-inner { width: min(100%, 760px); }
+  .ritual-welcome-inner br { display: none; }
+  .ritual-welcome p { font-size: clamp(16px, 1.851852dvh, 20px); }
+  .ritual-welcome-start { margin-top: clamp(24px, 4.62963dvh, 50px); }
+}
+
+/* 태블릿과 모바일 테스트 시작 안내 */
+@media (max-width: 1024px) {
+  .ritual-welcome { padding-bottom: 48px; }
+  .ritual-welcome h2 { font-size: clamp(28px, 4.296875vw, 44px); }
+  .ritual-welcome p { font-size: 20px; }
+}
+
+/* 패드 시안의 한 줄 문구와 작은 Start 버튼 */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .ritual-welcome { padding: 24px; }
+  .ritual-welcome-inner { width: min(100%, 760px); }
+  .ritual-welcome-inner br { display: none; }
+  .ritual-welcome-inner::before {
+    width: clamp(104px, 12.5vw, 128px);
+    margin-bottom: clamp(32px, 5.859375vw, 60px);
+  }
+  .ritual-welcome p {
+    margin-top: clamp(20px, 2.734375vw, 28px);
+    font-size: clamp(14px, 1.757813vw, 18px);
+  }
+  .ritual-welcome-start {
+    width: clamp(112px, 12.5vw, 128px);
+    height: 56px;
+    margin-top: clamp(32px, 5.859375vw, 60px);
+    font-size: 22px;
+  }
+}
+
+/* 모바일 시안의 두 줄 제목과 작은 Start 버튼 */
+@media (max-width: 600px) {
+  .ritual-welcome { padding: 24px; }
+  .ritual-welcome-inner { width: min(100%, 320px); }
+  .ritual-welcome-inner::before {
+    width: 112px;
+    margin-bottom: clamp(30px, 6.818182dvh, 60px);
+  }
+  .ritual-welcome h2 { font-size: clamp(28px, min(9vw, 6dvh), 36px); line-height: 1.45; }
+  .ritual-welcome p { margin-top: 20px; font-size: 16px; line-height: 1.7; letter-spacing: .05em; }
+  .ritual-welcome-start {
+    width: 112px;
+    height: 50px;
+    margin-top: clamp(24px, 4.545455dvh, 40px);
+    font-size: 20px;
+  }
+}
+
+/* 높이가 낮은 가로 화면의 테스트 시작 안내 */
+@media (max-height: 450px) {
+  .ritual-welcome { padding: 16px; }
+  .ritual-welcome-inner::before { margin-bottom: 20px; }
+  .ritual-welcome h2 { font-size: 28px; line-height: 1.3; }
+  .ritual-welcome p { margin-top: 14px; font-size: 14px; }
+  .ritual-welcome-start { height: 48px; margin-top: 20px; font-size: 22px; }
+}
+
+/* 테스트 시작 버튼의 모션 감소 설정 */
+@media (prefers-reduced-motion: reduce) {
+  .ritual-welcome-start,
+  .ritual-welcome-start::before { transition: none; }
+}
+
+/* Ritual 화면 전환과 PC 질문 화면 */
+.ritual-content > [hidden] { display: none !important; }
+.ritual-question {
+  min-height: max(56.25vw, calc(100svh - var(--header-height)));
+  padding: 17.03125vw 0 9.791667vw;
+  background: var(--color-page-background);
+  color: var(--color-text-primary);
+}
+.ritual-question-layout {
+  display: grid;
+  grid-template-columns: 16% minmax(0, 1fr);
+  gap: 7.068063%;
+  /* PC 질문: 기존 1528px 구성을 유지하며 양쪽 여백부터 축소 */
+  width: min(1528px, calc(100% - 80px));
+  margin-left: max(40px, calc((100% - 1570px) / 2));
+}
+.ritual-question-copy { padding-top: 5.208333vw; font-family: "MaruBuri", serif; font-weight: 400; letter-spacing: .08em; }
+/* 질문 번호의 기본 서체와 단계별 구분선 */
+.ritual-question-progress { display: flex; align-items: center; gap: 22px; font-family: "Pretendard", sans-serif; font-size: clamp(16px, 1.145833vw, 22px); font-weight: 400; line-height: 1.5; white-space: nowrap; }
+.ritual-question-progress::after { content: ""; flex: 1; height: 1px; background: var(--color-brand-sub-brown); }
+.ritual-question h2 { margin-top: 2.083333vw; font-family: "MaruBuri", serif; font-size: clamp(34px, 2.708333vw, 52px); font-weight: 400; line-height: 1.5; letter-spacing: .08em; }
+.ritual-question-prompt { margin-top: 1.5625vw; font-family: "MaruBuri", serif; font-size: clamp(17px, 1.354167vw, 26px); font-weight: 600; line-height: 1.6; letter-spacing: .08em; word-break: keep-all; }
+.ritual-question-prompt span { display: block; }
+.ritual-question-viewport { position: relative; min-width: 0; }
+.ritual-question-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4.258944%; }
+.ritual-choice { display: block; width: 100%; min-width: 0; padding: 0; border: 0; background: transparent; text-align: center; color: inherit; font-family: "Pretendard", sans-serif; font-weight: 400; letter-spacing: .06em; }
+/* Time·Weather·Mood 질문 번호는 마루부리, 선택지 문구는 프리텐다드 사용 */
+.ritual-question:not(.is-moment) .ritual-question-progress { font-family: "MaruBuri", serif; font-weight: 400; }
+.ritual-question:not(.is-moment) .ritual-choice { font-family: "Pretendard", sans-serif; font-weight: 400; }
+/* 네이버 배포 서체의 실제 SemiBold 패밀리를 사용해 합성 굵기를 방지 */
+@media (min-width: 601px) {
+  .ritual-question:not(.is-moment) .ritual-question-prompt { font-family: "MaruBuriSemiBold", "MaruBuri", serif; font-weight: 400; }
+}
+/* 질문 제목의 키보드 포커스는 유지하고 마우스·터치 진입의 기본 테두리만 제거 */
+.ritual-question h2:focus-visible { outline: 1px solid var(--color-brand-brown); outline-offset: 4px; }
+.ritual-question h2.is-pointer-focus:focus { outline: none; }
+.ritual-choice img { width: 100%; height: auto; aspect-ratio: 358 / 450; object-fit: cover; }
+
+/* Brand 04-2 기준의 이미지 블러와 갈색 오버레이 */
+.ritual-choice-image { position: relative; display: block; overflow: hidden; }
+.ritual-choice-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-brand-brown) 28%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1400ms ease;
+}
+.ritual-choice-title { display: block; margin-top: 30px; font-size: clamp(18px, 1.25vw, 24px); line-height: 1.6; }
+.ritual-choice-description { display: block; margin-top: 14px; font-size: clamp(12px, .9375vw, 18px); line-height: 1.7; word-break: keep-all; }
+/* 테스트 답변은 선택 후에도 밑줄 없이 표시 */
+.ritual-choice-title { text-decoration: none; }
+
+/* Ritual 06 Moment 분기 질문의 구분선과 답변 */
+.ritual-question.is-moment .ritual-question-progress { gap: 0; }
+.ritual-question.is-moment .ritual-choice-title { margin-top: 44px; font-size: clamp(16px, 1.041667vw, 20px); }
+
+/* Ritual 인트로와 질문 영역의 기본 마우스 커서 */
+.ritual-intro,
+.ritual-question { cursor: default; }
+
+/* Ritual 체험 시작 버튼의 손 모양 커서 */
+.ritual-intro-link,
+.ritual-choice { cursor: pointer; }
+
+/* Ritual 체험 시작 화살표 이동 */
+.ritual-intro-link > span[aria-hidden] {
+  display: inline-block;
+  transform: translateX(0);
+  transition: transform 450ms cubic-bezier(.22, .61, .36, 1);
+}
+.ritual-intro-link:focus-visible > span[aria-hidden] { transform: translateX(8px); }
+
+/* Ritual 답변 호버 시 다른 이미지의 블러 */
+@media (hover: hover) and (pointer: fine) {
+  .ritual-intro-link:hover > span[aria-hidden] { transform: translateX(8px); }
+  .ritual-choice img { transition: filter 1400ms ease; }
+  .ritual-question-options:has(.ritual-choice:hover) .ritual-choice:not(:hover) img {
+    filter: blur(2px);
+  }
+  .ritual-question-options:has(.ritual-choice:hover) .ritual-choice:not(:hover) .ritual-choice-image::after { opacity: 1; }
+}
+
+/* Ritual 화살표와 답변 호버의 모션 감소 설정 */
+@media (prefers-reduced-motion: reduce) {
+  .ritual-choice img,
+  .ritual-choice-image::after { transition: none; }
+  .ritual-intro-link > span[aria-hidden] { transition: none; transform: none; }
+}
+
+/* Ritual 테스트 전용 헤더·푸터 숨김과 페이지 스크롤 잠금 */
+html.is-ritual-testing,
+body.is-ritual-testing { overflow: hidden; overscroll-behavior: none; }
+body.is-ritual-testing { height: 100dvh; }
+.is-ritual-testing .site-header,
+.is-ritual-testing .site-footer { display: none; }
+.is-ritual-testing .ritual-content { padding-top: 0; }
+
+/* Ritual 테스트 질문을 전체 화면 정중앙에 배치 */
+.is-ritual-testing .ritual-question {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 24px 0 100px;
+  overflow: hidden;
+}
+.is-ritual-testing .ritual-question-layout {
+  flex: 0 0 auto;
+  align-items: center;
+  margin: 0;
+  transform-origin: center;
+}
+.is-ritual-testing .ritual-question-copy { padding-top: 0; }
+
+/* Ritual 테스트 하단 진행 바와 양끝의 뒤로·나가기 버튼 */
+.ritual-test-status {
+  position: absolute;
+  z-index: 1;
+  bottom: clamp(24px, 4dvh, 48px);
+  left: 50%;
+  width: min(374px, calc(22vw + 132px), calc(100% - 40px));
+  transform: translateX(-50%);
+  color: var(--color-brand-brown);
+}
+.ritual-test-status-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: clamp(6px, .520833vw, 10px);
+  font: 12px/18px "MaruBuri", serif;
+  letter-spacing: .12em;
+}
+
+/* Ritual 뒤로·나가기 버튼의 동일한 서체와 조작 스타일 */
+.ritual-test-back,
+.ritual-test-exit {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+/* Ritual 테두리가 있는 갈색 진행 막대 */
+.ritual-test-progress {
+  height: clamp(5px, .416667vw, 8px);
+  border: 1px solid var(--color-brand-sub-brown);
+  overflow: hidden;
+  background: var(--color-brand-cream);
+}
+.ritual-test-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-brand-brown);
+  opacity: .5;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 550ms cubic-bezier(.22, .61, .36, 1);
+}
+
+/* Ritual 진행 바의 모션 감소 설정 */
+@media (prefers-reduced-motion: reduce) {
+  .ritual-test-progress-fill { transition: none; }
+}
+
+/* 태블릿 Ritual 질문 화면 */
+@media (max-width: 1024px) {
+  .ritual-question { min-height: max(99.414063vw, calc(100svh - var(--header-height))); padding: 14.648438vw 0; }
+  .ritual-question-layout { display: block; width: min(830px, calc(100% - 64px)); margin-inline: auto; }
+  .ritual-question-copy { padding: 0; }
+  .ritual-question-progress { gap: 28px; font-size: 22px; }
+  .ritual-question h2 { margin-top: 26px; font-size: 44px; line-height: 1.4; }
+  .ritual-question-prompt { margin-top: 24px; font-size: 22px; }
+  .ritual-question-viewport { margin-top: 11.328125vw; }
+  .ritual-question-options { gap: 4.819277%; }
+  .ritual-choice-title { margin-top: 20px; font-size: 20px; }
+  .ritual-choice-description { margin-top: 14px; font-size: clamp(11px, 1.464844vw, 15px); letter-spacing: .03em; }
+  .ritual-question[data-step="weather"] h2 { font-size: 40px; }
+  .ritual-question.is-moment h2 { font-size: 40px; }
+  .ritual-question.is-moment .ritual-choice-title { margin-top: 28px; font-size: 20px; }
+}
+
+/* 모바일 Ritual 질문 화면과 가로 카드 탐색 */
+@media (max-width: 600px) {
+  .ritual-question { min-height: max(219.75vw, calc(100svh - var(--header-height))); padding: 32.5vw 0; }
+  /* 모바일 질문: 중앙 카드와 제목을 유지하며 탐색 영역의 좌우 여백부터 축소 */
+  .ritual-question-layout { --ritual-card-width: max(55vw, min(220px, calc(100vw - 80px))); width: 100%; margin: 0; }
+  .ritual-question-copy { width: max(51%, min(204px, calc(100% - 64px))); margin-inline: auto; }
+  .ritual-question-progress { gap: calc(28px * var(--ritual-fit, 1)); font-size: calc(18px * var(--ritual-fit, 1)); }
+  .ritual-question h2 { margin-top: calc(24px * var(--ritual-fit, 1)); font-size: calc(40px * var(--ritual-fit, 1)); line-height: 1.5; }
+  .ritual-question-prompt { margin-top: calc(22px * var(--ritual-fit, 1)); font-size: calc(18px * var(--ritual-fit, 1)); font-weight: 400; line-height: 1.7; }
+  .ritual-question-viewport { overflow-x: auto; overflow-y: hidden; margin-top: calc(20.5vw * var(--ritual-fit, 1)); padding-block: 4px; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .ritual-question[data-step="weather"] h2 { font-size: calc(34px * var(--ritual-fit, 1)); }
+  .ritual-question[data-step="weather"] .ritual-question-viewport { margin-top: calc(17.5vw * var(--ritual-fit, 1)); }
+  .ritual-question-viewport::-webkit-scrollbar { display: none; }
+  .ritual-question-options { display: flex; align-items: flex-start; gap: calc(5vw * var(--ritual-fit, 1)); width: max-content; padding-inline: calc((100vw - var(--ritual-card-width) * var(--ritual-fit, 1)) / 2); }
+  .ritual-choice { flex: 0 0 calc(var(--ritual-card-width) * var(--ritual-fit, 1)); width: calc(var(--ritual-card-width) * var(--ritual-fit, 1)); scroll-snap-align: center; }
+  .ritual-choice-image { transform: scale(.84); transition: transform 320ms ease; }
+  .ritual-choice.is-centered .ritual-choice-image { transform: none; }
+  .ritual-choice-title { margin-top: calc(10px * var(--ritual-fit, 1)); font-size: calc(16px * var(--ritual-fit, 1)); }
+  .ritual-choice-description { margin-top: calc(8px * var(--ritual-fit, 1)); font-size: calc(14px * var(--ritual-fit, 1)); }
+  .ritual-choice:not(.is-centered) .ritual-choice-title,
+  .ritual-choice:not(.is-centered) .ritual-choice-description { visibility: hidden; }
+  .ritual-question.is-moment h2 { font-size: calc(32px * var(--ritual-fit, 1)); }
+  .ritual-question.is-moment .ritual-choice-title { margin-top: calc(10px * var(--ritual-fit, 1)); font-size: calc(16px * var(--ritual-fit, 1)); }
+}
+
+/* 모바일 반복 구간 보정과 모션 감소 설정 */
+.ritual-question-viewport.is-loop-reset .ritual-choice img,
+.ritual-question-viewport.is-loop-reset .ritual-choice-image,
+.ritual-question-viewport.is-loop-reset .ritual-choice-image::after { transition: none; }
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+  .ritual-choice img,
+  .ritual-choice-image,
+  .ritual-choice-image::after { transition: none; }
+}
+
+/* Ritual 07 결과 화면과 스크롤 복원 */
+.is-ritual-result .site-footer { display: none; }
+/* 결과 화면에서만 공통 헤더를 심볼 전용으로 표시하고 활성 효과는 공통 스타일 재사용 */
+.ritual-result-home { display: none; }
+.is-ritual-result .site-header { display: block; }
+.is-ritual-result .site-header .header-inner { display: none; }
+.is-ritual-result .ritual-result-home { display: block; }
+.is-ritual-result .site-header:not(.is-scrolled) { background: transparent; }
+body.is-ritual-loading .site-header { display: none; }
+.is-ritual-result .ritual-content { padding-top: 0; }
+.ritual-result {
+  position: relative;
+  padding: 180px 0 220px;
+  background: var(--color-brand-cream) url("../images/ritual_result_web_bk.png?v=bfdb5265") center / 100% 100% no-repeat;
+  color: var(--color-text-primary);
+  cursor: default;
+}
+.ritual-result-inner { width: min(calc(100% - 80px), 818px); margin-inline: auto; }
+.ritual-result h2 { font: 700 36px/1.5 "MaruBuri", serif; letter-spacing: .08em; }
+.ritual-result h3 { font: 500 26px/1.5 "MaruBuri", serif; letter-spacing: .08em; }
+.ritual-result p { letter-spacing: .06em; word-break: keep-all; }
+.ritual-result-summary { display: grid; grid-template-columns: 48.533007% minmax(0, 1fr); grid-template-areas: "product heading" "product copy"; column-gap: 52px; row-gap: 78px; padding-top: 100px; border-top: 1px solid var(--color-brand-sub-brown); }
+.ritual-result-summary > h2 { grid-area: heading; padding-top: 58px; }
+.ritual-result-product { grid-area: product; width: 100%; height: 550px; object-fit: cover; }
+.ritual-result-copy { grid-area: copy; }
+.ritual-result-category { margin-top: 20px; font-size: 18px; }
+.ritual-result-notes { margin-top: 10px; font-size: 16px; }
+.ritual-result-description { width: 430px; max-width: calc(100% + 60px); margin-top: 30px; font-size: 20px; line-height: 1.7; }
+
+/* Ritual Guide */
+.ritual-result-guide { margin-top: 210px; padding-top: 48px; border-top: 1px solid var(--color-brand-sub-brown); }
+.ritual-result-guide > h2,
+.ritual-result-together > h2 { text-align: center; }
+.ritual-guide-opening { display: grid; grid-template-columns: 48.533007% minmax(0, 1fr); align-items: center; gap: 52px; margin-top: 70px; }
+.ritual-guide-opening img { width: 100%; aspect-ratio: 397 / 490; object-fit: cover; }
+.ritual-guide-opening p { font-size: 20px; line-height: 1.7; }
+.ritual-guide-moments { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "copy light" "shadow caption"; gap: 50px 52px; margin-top: -8px; }
+.ritual-guide-moment-copy { grid-area: copy; align-self: end; text-align: right; font-size: 20px; line-height: 1.7; }
+.ritual-guide-light { grid-area: light; width: 73%; aspect-ratio: 289 / 315; object-fit: cover; }
+.ritual-guide-shadow { grid-area: shadow; justify-self: end; width: 71%; aspect-ratio: 281 / 225; object-fit: cover; }
+.ritual-guide-caption { grid-area: caption; align-self: end; font: 20px/1.5 "MaruBuri", serif; }
+.ritual-guide-practice { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "copy image"; align-items: center; gap: 24px; margin-top: 250px; }
+.ritual-guide-practice > img { grid-area: image; width: 100%; aspect-ratio: 397 / 450; object-fit: cover; }
+.ritual-guide-practice > div { grid-area: copy; text-align: right; font-size: 18px; line-height: 1.8; }
+.ritual-guide-practice p + p { margin-top: 18px; }
+
+/* A Moment Together와 결과 하단 버튼 */
+.ritual-result-together { margin-top: 200px; padding-top: 90px; border-top: 1px solid var(--color-brand-sub-brown); }
+.ritual-result-companions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 80px; margin: 70px 20px 0; text-align: center; }
+.ritual-result-companions img { width: 100%; aspect-ratio: 350 / 424; object-fit: cover; }
+.ritual-result-companions h3 { margin-top: 30px; }
+.ritual-result-companions p { margin-top: 26px; font-size: 18px; line-height: 1.7; }
+.ritual-result-ending { margin-top: 180px; padding-top: 30px; border-top: 1px solid var(--color-brand-sub-brown); text-align: center; }
+.ritual-result-ending > p { font: 24px/1.5 "MaruBuri", serif; }
+.ritual-result-actions { display: flex; justify-content: center; gap: 30px; margin-top: 60px; }
+.ritual-result-actions a,
+.ritual-result-actions button { display: inline-flex; align-items: center; justify-content: center; gap: .4em; min-height: 58px; padding: 12px 18px; border: 0; border-radius: 999px; background: var(--color-brand-sub-brown); color: var(--color-text-light); font: 20px/1.5 "Pretendard", sans-serif; letter-spacing: .04em; cursor: pointer; }
+
+/* 결과 구매와 다시 하기 버튼의 아래에서 위로 갈색 채우기 */
+.ritual-result-actions a,
+.ritual-result-actions button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.ritual-result-actions a::before,
+.ritual-result-actions button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--color-brand-brown);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 450ms cubic-bezier(.22, .61, .36, 1);
+}
+.ritual-result-actions a:focus-visible::before,
+.ritual-result-actions button:focus-visible::before { transform: scaleY(1); }
+@media (hover: hover) {
+  .ritual-result-actions a:hover::before,
+  .ritual-result-actions button:hover::before { transform: scaleY(1); }
+}
+
+/* 결과 버튼의 모션 감소 설정 */
+@media (prefers-reduced-motion: reduce) {
+  .ritual-result-actions a::before,
+  .ritual-result-actions button::before { transition: none; }
+}
+
+/* Ritual 07 결과 스크롤 등장: 구분선과 배경을 제외한 개별 콘텐츠만 이동 */
+.ritual-result.is-result-reveal-ready { overflow: clip; }
+.ritual-result [data-ritual-reveal="left"] { --result-reveal-x: -40px; }
+.ritual-result [data-ritual-reveal="right"] { --result-reveal-x: 40px; }
+.ritual-result [data-ritual-reveal="up"] { --result-reveal-y: 48px; }
+.ritual-result [data-ritual-reveal-order="1"] { --result-reveal-delay: .35s; }
+.ritual-result.is-result-reveal-ready [data-ritual-reveal] {
+  opacity: 0;
+  transform: translate3d(var(--result-reveal-x, 0px), var(--result-reveal-y, 0px), 0);
+}
+.ritual-result.is-result-reveal-ready [data-ritual-reveal].is-result-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+  transition-delay: var(--result-reveal-delay, 0s);
+}
+/* 태블릿·모바일에서 세로로 쌓이는 결과 요소는 아래에서 위로 등장 */
+@media (max-width: 1024px) {
+  .ritual-result :is(.ritual-result-summary, .ritual-guide-opening, .ritual-guide-practice) [data-ritual-reveal] {
+    --result-reveal-x: 0px;
+    --result-reveal-y: 48px;
+  }
+}
+/* 결과 화면 모션 감소 설정: 원래 콘텐츠와 키보드 접근을 즉시 복원 */
+@media (prefers-reduced-motion: reduce) {
+  .ritual-result.is-result-reveal-ready [data-ritual-reveal] { opacity: 1; transform: none; transition: none; }
+}
+
+/* 태블릿 Ritual 07 결과 */
+@media (max-width: 1024px) {
+  /* 상단 심볼 아래의 구분선·제목·제품 간격만 화면 너비에 맞춰 축소 */
+  .ritual-result { padding: clamp(88px, 10vw, 104px) 0 150px; background-image: url("../images/ritual_result_pad_bk.png?v=5712d351"); }
+  .ritual-result-inner { width: min(538px, calc(100% - 64px)); }
+  .ritual-result h2 { font-size: 28px; }
+  .ritual-result h3 { font-size: 24px; }
+  .ritual-result-summary { display: flex; flex-direction: column; gap: 0; padding-top: clamp(36px, 5vw, 52px); text-align: center; }
+  .ritual-result-summary > h2 { padding-top: 0; }
+  .ritual-result-product { width: 61.33829%; height: auto; aspect-ratio: 330 / 400; margin: clamp(36px, 5vw, 52px) auto 0; }
+  .ritual-result-copy { margin-top: 24px; }
+  .ritual-result-copy h3 { text-transform: uppercase; }
+  .ritual-result-category { margin-top: 22px; }
+  .ritual-result-description { width: 100%; font-size: 18px; line-height: 1.72; }
+  .ritual-result-guide { margin-top: 130px; padding-top: 100px; }
+  .ritual-guide-opening { display: block; margin-top: 80px; }
+  .ritual-guide-opening img { aspect-ratio: 538 / 800; }
+  .ritual-guide-opening p { margin-top: 20px; font-size: 18px; text-align: center; }
+  .ritual-result-pc-break { display: none; }
+  .ritual-guide-moments { gap: 0 20px; margin-top: 70px; }
+  .ritual-guide-moment-copy { padding-bottom: 44px; font-size: 18px; }
+  .ritual-guide-light,
+  .ritual-guide-shadow { width: 100%; aspect-ratio: 260 / 315; }
+  .ritual-guide-caption { padding: 0 0 20px 18px; font-size: 18px; }
+  .ritual-guide-practice { display: flex; flex-direction: column; gap: 44px; margin-top: 140px; }
+  .ritual-guide-practice > img { aspect-ratio: 538 / 520; }
+  .ritual-guide-practice > div { padding-inline: 28px; text-align: left; font-size: 18px; }
+  .ritual-result-together { margin-top: 130px; padding-top: 100px; }
+  .ritual-result-companions { display: flex; flex-direction: column; gap: 80px; width: 61.33829%; margin: 80px auto 0; }
+  .ritual-result-companions img { aspect-ratio: 330 / 400; }
+  .ritual-result-companions h3 { white-space: nowrap; }
+  .ritual-result-companions p { width: 160%; margin-left: -30%; }
+  .ritual-result-ending { margin-top: 130px; }
+  .ritual-result-ending > p { font-size: 22px; line-height: 1.7; }
+  /* 패드·모바일 결과 버튼을 더 긴 구매 버튼 너비에 맞춤 */
+  .ritual-result-actions { display: grid; grid-template-columns: minmax(0, 1fr); width: max-content; max-width: 100%; margin-inline: auto; margin-top: 45px; gap: 20px; }
+  .ritual-result-actions a,
+  .ritual-result-actions button { min-height: 50px; font-size: 18px; padding: 10px 14px; }
+}
+
+/* 모바일 Ritual 07 결과 */
+@media (max-width: 600px) {
+  /* 모바일은 심볼 정렬을 유지하고 결과 상단의 세로 여백만 단계적으로 축소 */
+  .ritual-result { padding: clamp(64px, 14.666667vw, 88px) 0 130px; background-image: url("../images/ritual_result_mobile_bk.png?v=151c4b5b"); }
+  .ritual-result-inner { width: calc(100% - 40px); }
+  .ritual-result h2 { font-size: 24px; }
+  .ritual-result h3 { font-size: 20px; }
+  .ritual-result-summary { width: max(78.333333%, min(282px, calc(100% - 40px))); margin-inline: auto; padding-top: clamp(24px, 6vw, 36px); }
+  .ritual-result-product { width: 100%; margin-top: clamp(24px, 6vw, 36px); aspect-ratio: 282 / 339; }
+  .ritual-result-copy { margin-top: 22px; }
+  .ritual-result-category { font-size: 16px; }
+  .ritual-result-notes { margin-top: 12px; font-size: 14px; white-space: nowrap; }
+  .ritual-result .ritual-result-description { width: calc(100% + 40px); margin: 20px -20px 0; font-size: 14px; line-height: 1.85; letter-spacing: .02em; }
+  .ritual-result-guide,
+  .ritual-result-together { margin-top: 130px; padding-top: 0; border-top: 0; }
+  .ritual-result-guide::before,
+  .ritual-result-together::before { content: ""; display: block; width: 78.333333%; height: 1px; margin: 0 auto 80px; background: var(--color-brand-sub-brown); }
+  .ritual-guide-opening { margin-top: 64px; }
+  .ritual-guide-opening img { aspect-ratio: 360 / 530; }
+  .ritual-guide-opening p { margin: 18px 32px 0; text-align: left; font-size: 14px; line-height: 1.85; }
+  .ritual-guide-opening .ritual-result-pc-break { display: initial; }
+  .ritual-guide-moments { column-gap: 0; row-gap: 28px; margin-top: 60px; }
+  .ritual-guide-moment-copy { padding: 0 12px 12px 0; text-align: center; font-size: 13px; line-height: 1.85; }
+  .ritual-guide-light,
+  .ritual-guide-shadow { width: calc(100% + 8px); max-width: none; aspect-ratio: 188 / 250; }
+  .ritual-guide-light { justify-self: end; }
+  .ritual-guide-shadow { justify-self: start; }
+  .ritual-guide-caption { padding: 0 0 0 16px; font-size: 13px; white-space: nowrap; }
+  .ritual-guide-practice { gap: 30px; margin-top: 100px; }
+  .ritual-guide-practice > img { aspect-ratio: 360 / 400; }
+  .ritual-guide-practice > div { padding: 0 14px; text-align: center; font-size: 14px; line-height: 1.75; }
+  .ritual-result-together > h2 { font-size: 22px; white-space: nowrap; }
+  .ritual-result-companions { width: max(78.333333%, min(282px, calc(100% - 40px))); gap: 90px; margin-top: 64px; }
+  .ritual-result-companions h3 { margin-top: 22px; font-size: 22px; }
+  .ritual-result-companions p { width: calc(100% + 40px); margin: 16px -20px 0; font-size: 14px; line-height: 1.85; }
+  .ritual-result-ending { width: max(78.333333%, min(282px, calc(100% - 40px))); margin-inline: auto; padding-top: 32px; }
+  .ritual-result-ending > p { font-size: 20px; line-height: 1.6; }
+  .ritual-result-actions a,
+  .ritual-result-actions button { min-height: 44px; font-size: 14px; }
+  /* 모바일 결과 마무리 문구와 버튼 그룹 사이 간격 */
+  .ritual-result-actions { margin-top: 35px; }
+}
+
+/* 태블릿 Ritual 02 Intro */
+@media (max-width: 1024px) {
+  .ritual-intro {
+    min-height: 122.167969vw;
+    background-image: url("../images/ritual_intro_pad_bk.png?v=b606d17f");
+  }
+  .ritual-intro-visual {
+    top: 14.257813vw;
+    /* 태블릿 Intro: 오른쪽 여백부터 축소하되 본문과 사진의 겹침 방지 */
+    left: auto;
+    right: clamp(32px, calc(100vw - 925px), 99px);
+    width: min(550px, calc(100% - 64px), calc((62.304687vw - 24px) * 550 / 549));
+    height: auto;
+    aspect-ratio: 550 / 549;
+  }
+  .ritual-intro-water {
+    top: 13.661202%;
+    width: 86.545455%;
+    height: auto;
+    aspect-ratio: 476 / 474;
+  }
+  .ritual-intro-leaf { width: 40.909091%; height: auto; aspect-ratio: 225 / 248; }
+  .ritual-intro-copy {
+    width: min(704px, calc(100% - 80px));
+    margin-inline: auto;
+    padding-top: 76.5625vw;
+    padding-bottom: 14.0625vw;
+  }
+  .ritual-intro-kicker { gap: 30px; font-size: 26px; }
+  .ritual-intro-kicker::after { flex-basis: 75px; }
+  .ritual-intro h2 { margin-top: 30px; font-size: 24px; font-weight: 400; }
+  .ritual-intro-description { margin-top: 22px; font-size: 18px; }
+  .ritual-intro-link { margin-top: 58px; padding-top: 8px; padding-right: 0; font-size: 22px; }
+}
+
+/* 모바일 Ritual 02 Intro */
+@media (max-width: 600px) {
+  .ritual-intro {
+    min-height: 248.5vw;
+    background-image: url("../images/ritual_intro_mobile_bk.png?v=dac682af");
+  }
+  .ritual-intro-visual {
+    top: 35.5vw;
+    /* 모바일 Intro: 비대칭 배치를 유지하며 사진 바깥 여백부터 축소 */
+    --ritual-intro-image-width: max(80.25%, min(321px, calc(100% - 40px)));
+    left: calc((100% - var(--ritual-intro-image-width)) * 59 / 79);
+    right: auto;
+    width: var(--ritual-intro-image-width);
+    height: auto;
+    aspect-ratio: 321 / 338;
+  }
+  .ritual-intro-water { top: 17.159763%; width: 87.850467%; height: auto; aspect-ratio: 282 / 280; }
+  .ritual-intro-leaf { width: 45.482866%; height: auto; aspect-ratio: 146 / 148; }
+  .ritual-intro-copy {
+    width: max(70.5%, min(282px, calc(100% - 48px)));
+    margin-inline: auto;
+    padding-top: 137.5vw;
+    padding-bottom: 34vw;
+  }
+  .ritual-intro-kicker { align-items: flex-start; justify-content: space-between; gap: 16px; font-size: 22px; line-height: 1.65; }
+  .ritual-intro-kicker-end { display: block; }
+  .ritual-intro-kicker::after { flex-basis: 38.297872%; margin-top: 18px; }
+  .ritual-intro h2 { margin-top: 20px; font-size: 18px; line-height: 1.7; }
+  .ritual-intro-description { margin-top: 24px; font-size: 14px; line-height: 1.8; letter-spacing: .02em; }
+  .ritual-intro-link { margin-top: 50px; padding-top: 5px; padding-right: 12px; font-size: 20px; }
+}
+
+/* Ritual 시작·질문·로딩 화면에서는 공통 탑 버튼을 숨김 */
+body:is(.is-ritual-testing, .is-ritual-loading) .scroll-top { display: none; }
+/* 로딩 뒤에서 결과를 준비하는 동안에는 메인 이동 심볼을 숨김 */
+.is-ritual-loading .ritual-home-symbol { visibility: hidden; }
+
+/* 모바일 결과 본문과 진행 바의 최소 글자 크기: 질문 설명은 위의 화면 맞춤 서체 규칙 사용 */
+@media (max-width: 600px) {
+  :root body :is(.ritual-test-status-labels, .ritual-guide-moment-copy, .ritual-guide-caption) { font-size: var(--font-size-compact-min); }
+}
+
+/* 태블릿 Ritual 본문 최소 글자 크기 */
+@media (min-width: 601px) and (max-width: 1024px) {
+  :root body .ritual-test-status-labels { font-size: var(--font-size-compact-min); }
+}

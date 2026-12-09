@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- Shop 페이지 공통 파일 -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop | 머문결 Meomun Gyeol</title>
+  <!-- 공통 파비콘 -->
+  <link rel="icon" type="image/png" href="logo/favicon.png">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/common.css?v=header-surface-20261207">
+  <link rel="stylesheet" href="css/shop.css?v=explore-cursor-20261208">
+  <script src="js/common.js?v=header-tools-disabled-20261202" defer></script>
+  <script src="js/shop.js?v=carousel-autoplay-20261208" defer></script>
+</head>
+<body id="shop-top">
+  <!-- 헤더 -->
+  <header class="site-header" data-header>
+    <div class="header-inner">
+      <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button>
+      <a class="brand-logo" href="index.html" aria-label="머문결 홈">
+        <!-- 브랜드 로고: PNG 원본 -->
+        <img class="brand-logo-image" src="logo/logo_h_header.png" alt="머문결 Meomun Gyeol" width="932" height="204"></a>
+      <!-- 내비게이션 -->
+      <nav class="main-navigation" id="main-navigation" aria-label="메인 메뉴">
+        <ul class="navigation-list">
+          <li class="navigation-item">
+            <button class="navigation-link" type="button" aria-expanded="false" aria-controls="brand-submenu">BRAND</button>
+            <ul class="submenu" id="brand-submenu"><li><a href="brand.html#brand-top">Story</a></li><li><a href="brand.html#brand-visit-heading">Visit</a></li></ul>
+          </li>
+          <li class="navigation-item">
+            <button class="navigation-link" type="button" aria-expanded="false" aria-controls="shop-submenu">SHOP</button>
+            <ul class="submenu" id="shop-submenu"><li><a href="shop.html#incense">Incense</a></li><li><a href="shop.html#tea">Tea</a></li><li><a href="shop.html#coffee">Coffee</a></li></ul>
+          </li>
+          <li class="navigation-item"><a class="navigation-link" href="ritual.html">RITUAL</a></li>
+          <!-- Community 공통 메뉴 및 섹션별 서브메뉴 -->
+          <li class="navigation-item">
+            <button class="navigation-link" type="button" aria-expanded="false" aria-controls="community-submenu">COMMUNITY</button>
+            <ul class="submenu" id="community-submenu"><li><a href="community.html#notice">Notice</a></li><li><a href="community.html#experience">Experience</a></li><li><a href="community.html#moments">Moments</a></li></ul>
+          </li>
+        </ul>
+        <div class="mobile-login-cart"><a href="login.html">LOGIN</a><a href="cart.html">CART</a></div>
+      </nav>
+      <!-- 헤더 도구 -->
+      <div class="header-tools">
+        <a class="icon-button search-button" role="link" aria-disabled="true" aria-label="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></a>
+        <a class="icon-button" role="link" aria-disabled="true" aria-label="장바구니"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 6 2-3h10l2 3v15H5V6Z M5 6h14 M9 10v2a3 3 0 0 0 6 0v-2"/></svg></a>
+        <a class="icon-button" role="link" aria-disabled="true" aria-label="계정"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="2.5"/><path d="M7 18v-1a5 4 0 0 1 10 0v1"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <!-- Shop Hero -->
+  <main class="shop-content">
+    <section class="shop-hero" aria-labelledby="shop-hero-heading" data-hero-typing>
+      <img class="shop-hero-image" src="images/shop_hero.png" alt="햇살이 드는 공간에 놓인 인센스와 차, 커피" width="1715" height="917" fetchpriority="high">
+      <h1 class="shop-hero-heading" id="shop-hero-heading" data-hero-title><span>일상에 스며드는</span> <span>작은 취향</span></h1>
+    </section>
+    <!-- Shop 상품 카테고리 -->
+    <nav class="shop-categories" aria-label="Shop 상품 카테고리">
+      <a href="#shop-new-in"><span class="shop-category-wide">NEW IN</span><span class="shop-category-mobile">NEW</span></a>
+      <a href="#shop-best"><span class="shop-category-wide">BEST SELLER</span><span class="shop-category-mobile">BEST</span></a>
+      <a href="#incense">INCENSE</a>
+      <a href="#tea">TEA</a>
+      <a href="#coffee">COFFEE</a>
+    </nav>
+    <!-- Shop NEW IN -->
+    <section class="shop-products" id="shop-new-in" aria-labelledby="shop-new-in-heading" aria-roledescription="캐러셀" data-shop-carousel>
+      <div class="shop-products-header">
+        <h2 id="shop-new-in-heading">NEW IN</h2>
+        <!-- NEW IN 상단 화살표 -->
+        <div class="shop-products-controls" role="group" aria-label="NEW IN 상품 이동">
+          <button type="button" data-shop-prev aria-label="NEW IN 이전 상품" aria-controls="shop-new-in-track">&lt;</button>
+          <button type="button" data-shop-next aria-label="NEW IN 다음 상품" aria-controls="shop-new-in-track">&gt;</button>
+        </div>
+      </div>
+      <!-- NEW IN 상품 목록 -->
+      <div class="shop-products-viewport">
+        <ul class="shop-products-track" id="shop-new-in-track">
+          <li class="shop-product-card">
+            <div class="shop-product-image"><img src="images/incense_collection.png" alt="Incense Collection" loading="lazy" draggable="false"></div>
+            <h3>Incense Collection</h3>
+            <p class="shop-product-description">인센스 스틱 · 6종 · 5개입</p>
+            <p class="shop-product-price">₩29,000</p>
+          </li>
+          <li class="shop-product-card">
+            <div class="shop-product-image shop-product-image-right"><img src="images/tea_collection.png" alt="Tea Bag Collection" loading="lazy" draggable="false"></div>
+            <h3>Tea Bag Collection</h3>
+            <p class="shop-product-description">피라미드 티백 · 2g · 6개입</p>
+            <p class="shop-product-price">₩15,000</p>
+          </li>
+          <li class="shop-product-card">
+            <div class="shop-product-image"><img src="images/tea_pot.png" alt="Teaware Set" loading="lazy" draggable="false"></div>
+            <h3>Teaware Set</h3>
+            <p class="shop-product-description">티웨어 세트</p>
+            <p class="shop-product-price">₩39,000</p>
+          </li>
+          <li class="shop-product-card">
+            <div class="shop-product-image"><img src="images/coffee_light.png" alt="Light Blend Set" loading="lazy" draggable="false"></div>
+            <h3>Light Blend Set</h3>
+            <p class="shop-product-description">블렌드 원두 · 200g · 3종</p>
+            <p class="shop-product-price">₩34,000</p>
+          </li>
+          <li class="shop-product-card">
+            <div class="shop-product-image"><img src="images/coffee_deep.png" alt="Deep Blend Set" loading="lazy" draggable="false"></div>
+            <h3>Deep Blend Set</h3>
+            <p class="shop-product-description">블렌드 원두 · 200g · 3종</p>
+            <p class="shop-product-price">₩34,000</p>
+          </li>
+          <li class="shop-product-card">
+            <div class="shop-product-image"><img src="images/incense_holder_2.png" alt="Glass Incense Holder" loading="lazy" draggable="false"></div>
+            <h3>Glass Incense Holder</h3>
+            <p class="shop-product-description">인센스 홀더</p>
+            <p class="shop-product-price">₩42,000</p>
+          </li>
+          <li class="shop-product-card">
+            <div class="shop-product-image"><img src="images/incense_matches.png" alt="Matches & Holder" loading="lazy" draggable="false"></div>
+            <h3>Matches & Holder</h3>
+            <p class="shop-product-description">성냥 · 성냥 홀더</p>
+            <p class="shop-product-price">₩12,000</p>
+          </li>
+        </ul>
+      </div>
+      <p class="shop-products-status" aria-live="polite" aria-atomic="true" data-shop-status></p>
+    </section>
+    <!-- Shop BEST SELLER -->
+    <section class="shop-products" id="shop-best" aria-labelledby="shop-best-heading" aria-roledescription="캐러셀" data-shop-carousel>
+      <div class="shop-products-header">
+        <h2 id="shop-best-heading">BEST SELLER</h2>
+        <!-- BEST SELLER 상단 화살표 -->
+        <div class="shop-products-controls" role="group" aria-label="BEST SELLER 상품 이동">
+          <button type="button" data-shop-prev aria-label="BEST SELLER 이전 상품" aria-controls="shop-best-track">&lt;</button>
+          <button type="button" data-shop-next aria-label="BEST SELLER 다음 상품" aria-controls="shop-best-track">&gt;</button>
+        </div>
+      </div>
+      <!-- BEST SELLER 상품 목록 -->
+      <div class="shop-products-viewport">
+        <ul class="shop-products-track" id="shop-best-track">
+          <li class="shop-product-card">
+            <div class="shop-product-image"><img src="images/coffee_big.png" alt="Breeze" loading="lazy" draggable="false"></div>
+            <h3>Breeze</h3>
+            <p class="shop-product-description">블렌드 원두 · 500g</p>
+            <p class="shop-product-price">₩28,000</p>
+          </li>
+          <li class="shop-product-card">
+            <div class="shop-product-image"><img src="images/tea_small_2.png" alt="Woodland Tea" loading="lazy" draggable="false"></div>
+            <h3>Woodland Tea</h3>
+            <p class="shop-product-description">잎차 · 30g</p>
+            <p class="shop-product-price">₩14,000</p>
+          </li>
+          <li class="shop-product-card">
+            <div class="shop-product-image"><img src="images/coffee_3set_1.png" alt="Coffee 3 Set" loading="lazy" draggable="false"></div>
+            <h3>Coffee 3 Set</h3>
+            <p class="shop-product-description">블렌드 원두 · 200g · 3종</p>
+            <p class="shop-product-price">₩34,000</p>
+          </li>
+          <li class="shop-product-card">
+            <div class="shop-product-image"><img src="images/incense_3set.png" alt="Incense 3 Set" loading="lazy" draggable="false"></div>
+            <h3>Incense 3 Set</h3>
+            <p class="shop-product-description">인센스 스틱 · 3종 · 15개입</p>
+            <p class="shop-product-price">₩36,000</p>
+          </li>
+          <li class="shop-product-card">
+            <div class="shop-product-image"><img src="images/tea_big_1.png" alt="Rain Leaf" loading="lazy" draggable="false"></div>
+            <h3>Rain Leaf</h3>
+            <p class="shop-product-description">잎차 · 50g</p>
+            <p class="shop-product-price">₩18,000</p>
+          </li>
+          <li class="shop-product-card">
+            <div class="shop-product-image"><img src="images/incense_holder_1.png" alt="Ceramic Incense Holder" loading="lazy" draggable="false"></div>
+            <h3>Ceramic Incense Holder</h3>
+            <p class="shop-product-description">인센스 홀더</p>
+            <p class="shop-product-price">₩15,000</p>
+          </li>
+          <li class="shop-product-card">
+            <div class="shop-product-image"><img src="images/coffee_small.png" alt="Breeze" loading="lazy" draggable="false"></div>
+            <h3>Breeze</h3>
+            <p class="shop-product-description">블렌드 원두 · 200g</p>
+            <p class="shop-product-price">₩13,000</p>
+          </li>
+          <li class="shop-product-card">
+            <div class="shop-product-image"><img src="images/tea_set.png" alt="Tea Ritual Set" loading="lazy" draggable="false"></div>
+            <h3>Tea Ritual Set</h3>
+            <p class="shop-product-description">다도 세트</p>
+            <p class="shop-product-price">₩42,000</p>
+          </li>
+        </ul>
+      </div>
+      <p class="shop-products-status" aria-live="polite" aria-atomic="true" data-shop-status></p>
+    </section>
+    <!-- Shop Ritual 배너 -->
+    <section class="shop-banner" aria-labelledby="shop-banner-heading">
+      <div class="shop-banner-visual">
+        <img class="shop-banner-image" src="images/shop_banner.png" alt="따뜻한 갈색 벽 위로 드리운 나뭇잎과 그림자" width="1915" height="821" loading="lazy">
+        <!-- Ritual 배너 영상: 첫 프레임 표시 전과 재생 실패 시 기존 이미지 유지 -->
+        <video class="shop-banner-image shop-banner-video" width="1915" height="821" autoplay muted loop playsinline preload="auto" poster="images/shop_banner.png" aria-hidden="true" tabindex="-1">
+          <source src="images/shop_banner.mp4" type="video/mp4">
+        </video>
+        <!-- Ritual 배너 모바일 공통 가로 정렬 기준 -->
+        <div class="shop-banner-alignment">
+          <!-- Ritual 배너 소개 -->
+          <div class="shop-banner-copy">
+            <h2 id="shop-banner-heading">일상에 작은 틈을 내다</h2>
+            <p lang="en">Between the Moments</p>
+          </div>
+          <!-- Ritual 페이지가 준비되면 실제 주소를 연결합니다. -->
+          <a class="shop-banner-link" role="link" tabindex="0" aria-disabled="true">Explore Ritual <span class="shop-banner-arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+    <!-- Shop Incense -->
+    <section class="shop-incense shop-category" id="incense" aria-labelledby="incense-heading" data-shop-incense data-shop-category>
+      <div class="category-stage">
+        <!-- Incense 바깥 제목 -->
+        <h2 class="category-heading" id="incense-heading">Incense</h2>
+        <div class="category-layout">
+          <!-- Incense 고정 이미지 및 이미지 위 제목 -->
+          <div class="category-visual-scroll">
+            <div class="category-visual" role="img" aria-label="은은한 연기가 피어오르는 인센스와 도자기 홀더">
+              <div class="category-visual-image" aria-hidden="true">
+                <!-- Incense 영상: 기존 배경을 로딩 중 및 재생 실패 시 대체 이미지로 유지 -->
+                <video class="shop-incense-video" width="624" height="624" autoplay muted loop playsinline preload="auto" poster="images/shop_incense.png" aria-hidden="true" tabindex="-1">
+                  <source src="images/shop_incense.mp4" type="video/mp4">
+                </video>
+              </div>
+              <p class="category-visual-title" aria-hidden="true">Incense</p>
+            </div>
+          </div>
+          <!-- Incense 상품 목록 -->
+          <div class="category-products">
+            <div class="category-products-viewport">
+              <ul class="category-grid" id="incense-products">
+              <li class="shop-product-card category-item">
+                <div class="shop-product-image"><img src="images/incense_collection.png" alt="Incense Collection" loading="lazy" draggable="false"></div>
+                <h3>Incense Collection</h3>
+                <p class="shop-product-description">인센스 스틱 · 6종 · 5개입</p>
+                <p class="shop-product-price">₩29,000</p>
+              </li>
+              <li class="shop-product-card category-item">
+                <div class="shop-product-image"><img src="images/incense_holder_2.png" alt="Glass Incense Holder" loading="lazy" draggable="false"></div>
+                <h3>Glass Incense Holder</h3>
+                <p class="shop-product-description">인센스 홀더</p>
+                <p class="shop-product-price">₩42,000</p>
+              </li>
+              <li class="shop-product-card category-item">
+                <div class="shop-product-image"><img src="images/incense_holder_1.png" alt="Ceramic Incense Holder" loading="lazy" draggable="false"></div>
+                <h3>Ceramic Incense Holder</h3>
+                <p class="shop-product-description">인센스 홀더</p>
+                <p class="shop-product-price">₩15,000</p>
+              </li>
+              <li class="shop-product-card category-item">
+                <div class="shop-product-image"><img src="images/incense_3set.png" alt="Incense 3 Set" loading="lazy" draggable="false"></div>
+                <h3>Incense 3 Set</h3>
+                <p class="shop-product-description">인센스 스틱 · 3종 · 15개입</p>
+                <p class="shop-product-price">₩36,000</p>
+              </li>
+              <li class="shop-product-card category-item">
+                <div class="shop-product-image"><img src="images/incense_3.png" alt="Hush" loading="lazy" draggable="false"></div>
+                <h3>Hush</h3>
+                <p class="shop-product-description">인센스 스틱 · 15개입</p>
+                <p class="shop-product-price">₩14,000</p>
+              </li>
+              <li class="shop-product-card category-item">
+                <div class="shop-product-image"><img src="images/incense_matches.png" alt="Matches & Holder" loading="lazy" draggable="false"></div>
+                <h3>Matches & Holder</h3>
+                <p class="shop-product-description">성냥 · 성냥 홀더</p>
+                <p class="shop-product-price">₩12,000</p>
+              </li>
+              <li class="shop-product-card category-item">
+                <div class="shop-product-image"><img src="images/incense_2.png" alt="Forest Shade" loading="lazy" draggable="false"></div>
+                <h3>Forest Shade</h3>
+                <p class="shop-product-description">인센스 스틱 · 15개입</p>
+                <p class="shop-product-price">₩14,000</p>
+              </li>
+              <li class="shop-product-card category-item">
+                <div class="shop-product-image"><img src="images/incense_1.png" alt="After Rain" loading="lazy" draggable="false"></div>
+                <h3>After Rain</h3>
+                <p class="shop-product-description">인센스 스틱 · 15개입</p>
+                <p class="shop-product-price">₩14,000</p>
+              </li>
+              </ul>
+            </div>
+            <!-- Incense More -->
+            <button class="category-more" type="button" aria-controls="incense-products" aria-expanded="false" hidden>MORE</button>
+            <p class="shop-products-status" aria-live="polite" aria-atomic="true" data-category-status></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Shop Tea -->
+    <section class="shop-tea shop-category" id="tea" aria-labelledby="tea-heading" data-shop-category data-background-ratio="1.235816" data-background-start="0.49">
+      <div class="category-stage">
+        <!-- Tea 바깥 제목 -->
+        <h2 class="category-heading" id="tea-heading">Tea</h2>
+        <div class="category-layout">
+          <!-- Tea 고정 이미지 및 이미지 위 제목 -->
+          <div class="category-visual-scroll">
+            <div class="category-visual" role="img" aria-label="햇살이 비치는 책 위의 황금빛 차와 작은 꽃">
+              <div class="category-visual-image" aria-hidden="true">
+                <!-- Tea 영상: 기존 배경을 로딩 중 및 재생 실패 시 대체 이미지로 유지 -->
+                <video class="shop-tea-video" width="856" height="1060" autoplay muted loop playsinline preload="auto" poster="images/shop_tea.png" aria-hidden="true" tabindex="-1">
+                  <source src="images/shop_tea.mp4" type="video/mp4">
+                </video>
+              </div>
+              <p class="category-visual-title" aria-hidden="true">Tea</p>
+            </div>
+          </div>
+          <!-- Tea 상품 목록 -->
+          <div class="category-products">
+            <div class="category-products-viewport">
+              <ul class="category-grid" id="tea-products">
+              <li class="shop-product-card category-item">
+                <div class="shop-product-image"><img src="images/tea_box.png" alt="Tea Collection" loading="lazy" draggable="false"></div>
+                <h3>Tea Collection</h3>
+                <p class="shop-product-description">잎차 · 30g · 6종</p>
+                <p class="shop-product-price">₩49,000</p>
+              </li>
+              <li class="shop-product-card category-item">
+                <div class="shop-product-image"><img src="images/tea_big_1.png" alt="Rain Leaf" loading="lazy" draggable="false"></div>
+                <h3>Rain Leaf</h3>
+                <p class="shop-product-description">잎차 · 50g</p>
+                <p class="shop-product-price">₩18,000</p>
+              </li>
+              <li class="shop-product-card category-item">
+                <div class="shop-product-image"><img src="images/tea_3set_small.png" alt="Tea Set · Small" loading="lazy" draggable="false"></div>
+                <h3>Tea Set · Small</h3>
+                <p class="shop-product-description">잎차 · 30g · 3종</p>
+                <p class="shop-product-price">₩34,000</p>
+              </li>
+              <li class="shop-product-card category-item">
+                <div class="shop-product-image shop-product-image-right"><img src="images/tea_collection.png" alt="Tea Bag Collection" loading="lazy" draggable="false"></div>
+                <h3>Tea Bag Collection</h3>
+                <p class="shop-product-description">피라미드 티백 · 2g · 6개입</p>
+                <p class="shop-product-price">₩15,000</p>
+              </li>
+              <li class="shop-product-card category-item">
+                <div class="shop-product-image"><img src="images/tea_pot.png" alt="Teaware Set" loading="lazy" draggable="false"></div>
+                <h3>Teaware Set</h3>
+                <p class="shop-product-description">티웨어 세트</p>
+                <p class="shop-product-price">₩39,000</p>
+              </li>
+              <li class="shop-product-card category-item">
+                <div class="shop-product-image"><img src="images/tea_3set_big.png" alt="Tea Set · Large" loading="lazy" draggable="false"></div>
+                <h3>Tea Set · Large</h3>
+                <p class="shop-product-description">잎차 · 50g · 3종</p>
+                <p class="shop-product-price">₩45,000</p>
+              </li>
+              <li class="shop-product-card category-item">
+                <div class="shop-product-image"><img src="images/tea_small_2.png" alt="Woodland Tea" loading="lazy" draggable="false"></div>
+                <h3>Woodland Tea</h3>
+                <p class="shop-product-description">잎차 · 30g</p>
+                <p class="shop-product-price">₩14,000</p>
+              </li>
+              <li class="shop-product-card category-item">
+                <div class="shop-product-image"><img src="images/tea_set.png" alt="Tea Ritual Set" loading="lazy" draggable="false"></div>
+                <h3>Tea Ritual Set</h3>
+                <p class="shop-product-description">다도 세트</p>
+                <p class="shop-product-price">₩42,000</p>
+              </li>
+              </ul>
+            </div>
+            <!-- Tea More -->
+            <button class="category-more" type="button" aria-controls="tea-products" aria-expanded="false" hidden>MORE</button>
+            <p class="shop-products-status" aria-live="polite" aria-atomic="true" data-category-status></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Shop Coffee -->
+    <section class="shop-coffee shop-category" id="coffee" aria-labelledby="coffee-heading" data-shop-category data-background-ratio="1.526108" data-background-start="0.58">
+      <div class="category-stage">
+        <!-- Coffee 바깥 제목 -->
+        <h2 class="category-heading" id="coffee-heading">Coffee</h2>
+        <div class="category-layout">
+          <!-- Coffee 고정 이미지 및 이미지 위 제목 -->
+          <div class="category-visual-scroll">
+            <div class="category-visual" role="img" aria-label="커피 가루에 물을 부어 천천히 내리는 핸드드립 커피">
+              <div class="category-visual-image" aria-hidden="true">
+                <!-- Coffee 영상: 기존 배경을 로딩 중 및 재생 실패 시 대체 이미지로 유지 -->
+                <video class="shop-coffee-video" width="512" height="768" autoplay muted loop playsinline preload="auto" poster="images/shop_coffee.png" aria-hidden="true" tabindex="-1">
+                  <source src="images/shop_coffee.mp4" type="video/mp4">
+                </video>
+              </div>
+              <p class="category-visual-title" aria-hidden="true">Coffee</p>
+            </div>
+          </div>
+          <!-- Coffee 상품 목록 -->
+          <div class="category-products">
+            <div class="category-products-viewport">
+              <ul class="category-grid" id="coffee-products">
+              <li class="shop-product-card category-item">
+                <div class="shop-product-image"><img src="images/coffee_big.png" alt="Breeze" loading="lazy" draggable="false"></div>
+                <h3>Breeze</h3>
+                <p class="shop-product-description">블렌드 원두 · 500g</p>
+                <p class="shop-product-price">₩28,000</p>
+              </li>
+              <li class="shop-product-card category-item">
+                <div class="shop-product-image"><img src="images/coffee_light.png" alt="Light Blend Set" loading="lazy" draggable="false"></div>
+                <h3>Light Blend Set</h3>
+                <p class="shop-product-description">블렌드 원두 · 200g · 3종</p>
+                <p class="shop-product-price">₩34,000</p>
+              </li>
+              <li class="shop-product-card category-item">
+                <div class="shop-product-image"><img src="images/coffee_drip_box.png" alt="Drip Bag Collection" loading="lazy" draggable="false"></div>
+                <h3>Drip Bag Collection</h3>
+                <p class="shop-product-description">블렌드 원두 · 10g · 6개입</p>
+                <p class="shop-product-price">₩13,000</p>
+              </li>
+              <li class="shop-product-card category-item">
+                <div class="shop-product-image"><img src="images/coffee_small.png" alt="Breeze" loading="lazy" draggable="false"></div>
+                <h3>Breeze</h3>
+                <p class="shop-product-description">블렌드 원두 · 200g</p>
+                <p class="shop-product-price">₩13,000</p>
+              </li>
+              <li class="shop-product-card category-item">
+                <div class="shop-product-image"><img src="images/coffee_dripper.png" alt="Coffee Brewing Set" loading="lazy" draggable="false"></div>
+                <h3>Coffee Brewing Set</h3>
+                <p class="shop-product-description">커피 핸드드립 세트</p>
+                <p class="shop-product-price">₩39,000</p>
+              </li>
+              <li class="shop-product-card category-item">
+                <div class="shop-product-image"><img src="images/coffee_3set_1.png" alt="Coffee 3 Set" loading="lazy" draggable="false"></div>
+                <h3>Coffee 3 Set</h3>
+                <p class="shop-product-description">블렌드 원두 · 200g · 3종</p>
+                <p class="shop-product-price">₩34,000</p>
+              </li>
+              <li class="shop-product-card category-item">
+                <div class="shop-product-image"><img src="images/coffee_deep.png" alt="Deep Blend Set" loading="lazy" draggable="false"></div>
+                <h3>Deep Blend Set</h3>
+                <p class="shop-product-description">블렌드 원두 · 200g · 3종</p>
+                <p class="shop-product-price">₩34,000</p>
+              </li>
+              <li class="shop-product-card category-item">
+                <div class="shop-product-image"><img src="images/coffee_grinder.png" alt="Hand Grinder" loading="lazy" draggable="false"></div>
+                <h3>Hand Grinder</h3>
+                <p class="shop-product-description">커피 그라인더</p>
+                <p class="shop-product-price">₩32,000</p>
+              </li>
+              </ul>
+            </div>
+            <!-- Coffee More -->
+            <button class="category-more" type="button" aria-controls="coffee-products" aria-expanded="false" hidden>MORE</button>
+            <p class="shop-products-status" aria-live="polite" aria-atomic="true" data-category-status></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- Footer 브랜드 및 이용 안내 -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <!-- Footer 브랜드 소개 -->
+        <div class="footer-brand">
+          <p class="footer-brand-name"><a class="footer-home" href="index.html" aria-label="머문결 메인페이지">머문결<span lang="en">Meomun Gyeol</span></a></p>
+          <p class="footer-tagline">천천히, 나에게 머무는 시간</p>
+        </div>
+        <!-- Footer 메뉴: 준비되지 않은 페이지는 실제 주소 확정 후 연결합니다. -->
+        <nav class="footer-navigation" aria-label="사이트 이용 안내">
+          <div class="footer-group">
+            <h2>CUSTOMER</h2>
+            <ul>
+              <li><a role="link" aria-disabled="true">고객센터</a></li>
+              <li><a role="link" aria-disabled="true">자주 묻는 질문</a></li>
+              <li><a role="link" aria-disabled="true">1:1 문의</a></li>
+            </ul>
+          </div>
+          <div class="footer-group">
+            <h2>POLICY</h2>
+            <ul>
+              <li><a role="link" aria-disabled="true">이용약관</a></li>
+              <li><a role="link" aria-disabled="true">개인정보처리방침</a></li>
+              <li><a role="link" aria-disabled="true">이용안내</a></li>
+            </ul>
+          </div>
+          <div class="footer-group">
+            <h2>COMPANY</h2>
+            <ul>
+              <li><a href="index.html#our-story-heading">브랜드 소개</a></li>
+              <li><a href="index.html#visit-store">매장 안내</a></li>
+              <li><a role="link" aria-disabled="true">사업자 정보 확인</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <!-- Footer 저작권 -->
+      <p class="footer-copyright">© 2026 MEOMUN GYEOL.<span> ALL RIGHTS RESERVED.</span></p>
+    </div>
+  </footer>
+  <!-- 페이지 맨 위로 이동 -->
+  <button class="scroll-top" type="button" aria-label="페이지 맨 위로 이동" aria-hidden="true" tabindex="-1" data-scroll-top data-scroll-top-visual=".shop-hero">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7" /></svg>
+  </button>
+</body>
+</html>
+

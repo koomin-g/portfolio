@@ -1,0 +1,345 @@
+/* Community 고정 헤더 여백 */
+.community-content {
+  padding-top: var(--header-height);
+}
+
+/* PC Community 01 Hero */
+.community-hero {
+  position: relative;
+  background: var(--color-brand-brown);
+  color: var(--color-text-light);
+}
+
+.community-hero-visual,
+.community-hero-image {
+  display: block;
+  width: 100%;
+}
+
+.community-hero-visual { aspect-ratio: 1920 / 781; }
+.community-hero-image { height: 100%; object-fit: cover; }
+
+/* 원본 Hero 사진 위 소개 문구와 시안의 명암 */
+.community-hero::after { content: ""; position: absolute; inset: 0; background: rgb(0 0 0 / 15%); pointer-events: none; }
+.community-hero-heading {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 7.1875%;
+  transform: translateY(-50%);
+  font: 600 clamp(18px, 1.666667vw, 32px)/1.5 "MaruBuri", serif;
+  letter-spacing: .12em;
+}
+
+/* 태블릿 Community 01 Hero */
+@media (max-width: 1024px) {
+  .community-hero-visual { aspect-ratio: 1024 / 782; }
+  .community-hero-heading { top: 48.5%; left: 7.226563%; font-size: clamp(16px, 2.734375vw, 28px); line-height: 1.428571; font-weight: 500; letter-spacing: .1em; }
+  .community-hero-heading span { display: block; }
+}
+
+/* 모바일 Community 01 Hero */
+@media (max-width: 600px) {
+  .community-hero-visual { aspect-ratio: 400 / 811; }
+  .community-hero-heading { top: auto; bottom: 7.15%; left: 9.5%; transform: none; font-size: clamp(18px, 5.5vw, 33px); line-height: 1.545455; font-weight: 400; }
+}
+
+/* Community 섹션 공통 제목 및 접근성 안내 */
+.community-section-heading { font-family: "MaruBuri", serif; font-size: 36px; font-weight: 700; line-height: 50px; letter-spacing: .08em; text-align: center; }
+.community-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.community-notice, .community-experience { scroll-margin-top: calc(var(--header-height) + 24px); }
+
+/* 클릭 기능이 없는 Community 섹션 제목의 기본 커서 */
+.community-section-heading { cursor: default; }
+
+/* PC Community 02 Notice */
+.community-notice { padding: 180px 0 143px; }
+.community-notice-inner { width: min(calc(100% - 80px), 1428px); margin-inline: auto; }
+.notice-table { width: 100%; margin-top: 56px; border-collapse: collapse; table-layout: fixed; letter-spacing: .08em; }
+.notice-table th { height: 68px; padding: 0 16px; font-size: 24px; font-weight: 400; text-align: left; vertical-align: middle; }
+.notice-table th:last-child { width: 164px; }
+.notice-table tbody { border-block: 1px solid var(--color-brand-brown); }
+.notice-table td { height: 74px; padding: 18px 24px; border-bottom: 1px solid var(--color-brand-sub-brown); font-size: 20px; line-height: 1.5; vertical-align: middle; }
+.notice-table tr:last-child td { border-bottom: 0; }
+.notice-table td:last-child { padding-inline: 23px 12px; font-size: 18px; white-space: nowrap; }
+.notice-pinned { background: var(--color-brand-cream); }
+.notice-pin { display: inline-block; width: 20px; height: 20px; margin-right: 9px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.15em; }
+.notice-table tr[hidden] { display: none; }
+
+/* Notice 공지 여섯 행의 손 모양 커서 및 일반 공지 호버 배경 */
+.notice-table tbody tr, .notice-table tbody tr * { cursor: pointer !important; }
+.notice-table tbody tr:not(.notice-pinned):hover { background: var(--color-brand-cream); }
+
+/* 공지 페이지 표시 및 검색 */
+.notice-pagination { display: flex; justify-content: center; gap: 7px; margin-top: 44px; }
+.notice-pagination button { width: 24px; height: 24px; padding: 0; border: 0; background: transparent; color: var(--color-text-primary); font: inherit; font-size: 18px; }
+.notice-pagination button:disabled { cursor: default; }
+.notice-pagination button:disabled:not(:first-child):not(:last-child) { color: var(--color-brand-sub-brown); }
+/* Notice 페이지 번호의 손 모양 커서와 호버 밑줄 */
+.notice-pagination button:not(:first-child):not(:last-child), .notice-pagination button:not(:first-child):not(:last-child) * { cursor: pointer !important; }
+.notice-pagination button:not(:first-child):not(:last-child):hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+/* Notice 검색 기준의 제목 및 화살표 여백 */
+.notice-search { display: flex; justify-content: center; gap: 24px; margin-top: 88px; }
+.notice-search-select { position: relative; flex-shrink: 0; width: 100px; height: 54px; }
+.notice-search-select::after { content: ""; position: absolute; top: 50%; right: 18px; width: 7px; height: 7px; border-right: 1.5px solid var(--color-brand-brown); border-bottom: 1.5px solid var(--color-brand-brown); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+.notice-search select { display: block; width: 100%; height: 100%; padding: 0 36px 0 18px; appearance: none; -webkit-appearance: none; border: 1px solid var(--color-brand-brown); border-radius: 0; background: transparent; color: inherit; font: inherit; font-size: 18px; letter-spacing: .08em; }
+.notice-search-field { display: flex; width: 274px; height: 54px; border: 1px solid var(--color-brand-brown); }
+.notice-search input { min-width: 0; width: 100%; padding: 0 0 0 24px; border: 0; background: transparent; color: inherit; font: inherit; font-size: 18px; letter-spacing: .03em; }
+.notice-search input::placeholder { color: var(--color-brand-sub-brown); opacity: 1; }
+.notice-search-field button { display: grid; flex: 0 0 44px; place-items: center; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; }
+.notice-search-field svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; }
+
+/* Notice 검색 기준·화살표 및 돋보기 버튼의 손 모양 커서 */
+.notice-search-select, .notice-search-select select, .notice-search-select::after,
+.notice-search-field button, .notice-search-field button * { cursor: pointer !important; }
+
+/* Notice 검색어 입력 커서 및 입력 방식에 따른 포커스 표시 */
+.notice-search input { appearance: none; -webkit-appearance: none; border-radius: 0; caret-color: var(--color-text-primary); cursor: text !important; }
+.notice-search input:focus { outline: none; box-shadow: none; }
+.notice-search.is-keyboard-navigation .notice-search-field:has(input:focus-visible) { outline: 1px solid var(--color-brand-brown); outline-offset: 3px; }
+
+/* PC Community 03 Experience */
+.community-experience { padding: 110px 0 156px; }
+.experience-inner { width: min(calc(100% - 96px), 1146px); margin: 80px auto 0; }
+.experience-full { margin-inline: 24px; }
+.experience-visual, .experience-visual img { display: block; width: 100%; }
+.experience-visual { aspect-ratio: 561 / 350; }
+.experience-full .experience-visual { aspect-ratio: 1098 / 421; }
+.experience-visual img { height: 100%; object-fit: cover; }
+/* Full Ritual 원본에서 인물과 인센스 홀더가 함께 보이는 구도 */
+.experience-full .experience-visual img { object-position: center 65%; }
+.experience-info { font-size: 22px; line-height: 1.5; letter-spacing: .06em; }
+.experience-copy h3 { font-family: "MaruBuri", serif; font-size: 30px; font-weight: 700; line-height: 42px; letter-spacing: .08em; }
+.experience-duration { margin-top: 12px; margin-bottom: 6px; }
+.experience-reserve { position: relative; display: inline-flex; align-items: center; gap: 10px; overflow: visible; font-family: "MaruBuri", serif; font-size: 26px; line-height: 40px; letter-spacing: .08em; }
+/* 예약 준비 상태에서도 텍스트와 화살표에 동일한 손 모양 커서 표시 */
+.community-experience .experience-reserve, .community-experience .experience-reserve * { cursor: pointer !important; }
+.experience-full .experience-info { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-top: 42px; }
+.experience-pair { display: grid; gap: 90px; margin-top: 176px; }
+.experience-pair .experience-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 24px; }
+.experience-pair .experience-info { padding-left: 118px; }
+.experience-pair .experience-reserve { margin-top: 32px; }
+.experience-duo .experience-visual { grid-column: 2; grid-row: 1; }
+.experience-duo .experience-info { grid-column: 1; grid-row: 1; padding-right: 114px; padding-left: 0; text-align: right; }
+
+/* Experience 사진·제목·시간·설명 및 예약 문구 호버 시 해당 Reserve 밑줄 */
+.experience-card, .experience-card * { cursor: pointer !important; }
+.experience-reserve::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 1px; background: currentColor; opacity: 0; pointer-events: none; }
+.experience-card:hover .experience-reserve::after { opacity: 1; }
+
+/* Experience 사진 호버 확대 */
+.experience-visual { overflow: hidden; }
+.experience-visual img { transition: transform 400ms ease; }
+@media (hover: hover) {
+  .experience-visual:hover img { transform: scale(1.05); }
+}
+
+/* Experience 사진 확대 모션 감소 설정 */
+@media (prefers-reduced-motion: reduce) {
+  .experience-visual img { transition: none; }
+}
+
+/* Experience 스크롤 등장: Our Story와 동일한 1.5초 ease-out 및 0.5초 순차 간격 */
+.community-experience.is-experience-reveal-ready { overflow-x: clip; }
+.community-experience.is-experience-reveal-ready [data-experience-reveal] { opacity: 0; visibility: hidden; transform: translate3d(var(--experience-reveal-x, 0px), var(--experience-reveal-y, 0px), 0); }
+.community-experience [data-experience-reveal="left"] { --experience-reveal-x: -40px; }
+.community-experience [data-experience-reveal="right"] { --experience-reveal-x: 40px; }
+.experience-info[data-experience-reveal], .experience-full .experience-copy { --experience-reveal-delay: .5s; }
+.experience-full .experience-reserve { --experience-reveal-delay: 1s; }
+.community-experience.is-experience-reveal-ready [data-experience-reveal].is-experience-revealed { opacity: 1; visibility: visible; transform: translate3d(0, 0, 0); transition: opacity 1.5s ease-out, transform 1.5s ease-out; transition-delay: var(--experience-reveal-delay, 0s); }
+
+/* 태블릿에서 세로로 배치되는 Full Ritual의 아래에서 위로 등장 */
+@media (max-width: 1024px) {
+  .experience-full [data-experience-reveal] { --experience-reveal-x: 0px; --experience-reveal-y: 48px; }
+}
+
+/* 모바일 세로 카드의 아래에서 위로 등장 */
+@media (max-width: 600px) {
+  .community-experience [data-experience-reveal] { --experience-reveal-x: 0px; --experience-reveal-y: 48px; }
+}
+
+/* Experience 스크롤 등장 모션 감소 설정 */
+@media (prefers-reduced-motion: reduce) {
+  .community-experience.is-experience-reveal-ready [data-experience-reveal] { opacity: 1; visibility: visible; transform: none; transition: none; }
+}
+
+/* 태블릿 Community 02 Notice 및 03 Experience */
+@media (max-width: 1024px) {
+  .community-section-heading { font-size: 28px; line-height: 40px; }
+  .community-notice { padding: 180px 0 117px; }
+  .community-notice-inner { width: calc(100% - 120px); }
+  .notice-table { margin-top: 76px; }
+  .notice-table th { height: 56px; font-size: 22px; }
+  .notice-table th:last-child { width: 124px; }
+  .notice-table td { padding-inline: 10px; font-size: 18px; }
+  .notice-table td:last-child { padding-inline: 10px; font-size: 16px; }
+  .notice-pin { margin-right: 6px; }
+  .notice-pagination { margin-top: 40px; }
+  .notice-search { gap: 16px; margin-top: 60px; }
+  .notice-search-select { width: 88px; height: 44px; }
+  .notice-search-select::after { right: 14px; }
+  .notice-search select { padding-inline: 13px 32px; font-size: 16px; }
+  .notice-search-field { width: 261px; height: 44px; }
+  .notice-search input { font-size: 16px; }
+  .community-experience { padding: 116px 0 154px; }
+  .experience-inner { width: 72.753906%; margin-top: 90px; }
+  .experience-full { margin-inline: 0; }
+  /* 태블릿 원본 체험 사진 프레임 */
+  .experience-visual { aspect-ratio: 368 / 305; }
+  .experience-full .experience-visual { aspect-ratio: 745 / 420; }
+  .experience-info { font-size: 20px; }
+  .experience-copy h3 { font-size: 26px; line-height: 38px; font-weight: 600; }
+  .experience-duration { margin-top: 10px; margin-bottom: 6px; }
+  .experience-reserve { font-size: 24px; line-height: 36px; }
+  .experience-full .experience-info { display: block; margin-top: 42px; text-align: center; }
+  .experience-full .experience-reserve { margin-top: 32px; }
+  .experience-pair { gap: 39px; margin-top: 122px; }
+  .experience-pair .experience-card { gap: 9px; }
+  .experience-pair .experience-info { padding-left: clamp(20px, 5.175781vw, 53px); }
+  .experience-duo .experience-info { padding-left: 0; padding-right: clamp(20px, 7.8125vw, 80px); }
+  .experience-pair .experience-reserve { margin-top: 32px; }
+}
+
+/* 모바일 Community 02 Notice 및 03 Experience */
+@media (max-width: 600px) {
+  .community-section-heading { font-size: 24px; line-height: 34px; }
+  .community-notice { padding: 132px 0 93px; }
+  .community-notice-inner { width: calc(100% - 40px); }
+  .notice-table { display: block; margin-top: 84px; }
+  .notice-table thead { display: none; }
+  .notice-table tbody { display: block; }
+  .notice-table tr { display: block; min-height: 86px; padding: 20px 8px 14px; border-bottom: 1px solid var(--color-brand-sub-brown); }
+  .notice-table tr:last-child { border-bottom: 0; }
+  .notice-table td { display: block; height: auto; padding: 0; border: 0; font-size: 16px; line-height: 25px; letter-spacing: .04em; }
+  .notice-table td:last-child { margin-top: 2px; padding: 0; color: var(--color-brand-sub-brown); font-size: 14px; line-height: 24px; letter-spacing: .08em; }
+  .notice-pin { width: 16px; height: 16px; margin-right: 3px; }
+  .notice-pagination { gap: 7px; margin-top: 34px; }
+  .notice-pagination button { height: 28px; font-size: 18px; }
+  .notice-search { gap: 10px; margin-top: 44px; }
+  .notice-search-select { width: 76px; height: 34px; }
+  .notice-search-select::after { right: 12px; width: 6px; height: 6px; }
+  .notice-search select { padding-inline: 10px 28px; font-size: 14px; }
+  .notice-search-field { width: 198px; height: 34px; }
+  .notice-search input { padding-left: 13px; font-size: 14px; }
+  .notice-search-field button { flex-basis: 36px; }
+  .notice-search-field svg { width: 17px; height: 17px; }
+  .community-experience { padding: 70px 0 70px; }
+  .experience-inner { width: calc(100% - 40px); margin-top: 84px; }
+  /* 모바일 원본 체험 사진 프레임 */
+  .experience-visual, .experience-full .experience-visual { aspect-ratio: 360 / 272; }
+  .experience-full .experience-visual img { object-position: left center; }
+  .experience-info { font-size: 18px; line-height: 30px; text-align: center; }
+  .experience-copy h3 { font-size: 24px; line-height: 36px; }
+  .experience-duration { margin-top: 10px; margin-bottom: 8px; font-size: 16px; line-height: 26px; }
+  .experience-full .experience-info, .experience-pair .experience-info { margin-top: 30px; padding: 0; text-align: center; }
+  .experience-reserve { font-size: 22px; line-height: 32px; }
+  .experience-full .experience-reserve, .experience-pair .experience-reserve { margin-top: 22px; }
+  .experience-pair { gap: 44px; margin-top: 44px; }
+  .experience-pair .experience-card { display: block; }
+}
+
+/* PC Community 04 Moments */
+.community-moments { padding: 136px 0 260px; scroll-margin-top: calc(var(--header-height) + 24px); }
+.moments-gallery { position: relative; width: min(calc(100% - 80px), 1428px); aspect-ratio: 1428 / 1716; margin: 130px auto 0; }
+.moments-photo { position: absolute; left: var(--photo-left); top: var(--photo-top); width: var(--photo-width); height: var(--photo-height); }
+.moments-photo picture, .moments-photo img { display: block; width: 100%; height: 100%; }
+.moments-photo img { object-fit: cover; }
+
+/* Moments 이미지 효과: Brand Value와 동일한 블러·오버레이·전환 수치 */
+.moments-trigger { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; overflow: hidden; background: transparent; color: var(--color-text-light); font: inherit; }
+/* Moments 이미지·문구·오버레이 전체 손 모양 커서 */
+.moments-photo, .moments-trigger, .moments-trigger *, .moments-trigger picture::after { cursor: pointer !important; }
+.moments-trigger picture { position: relative; overflow: hidden; }
+.moments-trigger img { transition: filter 1400ms ease; }
+.moments-trigger picture::after { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--color-brand-brown) 28%, transparent); opacity: 0; transition: opacity 1400ms ease; }
+.moments-trigger:focus-visible { outline: 1px solid var(--color-brand-brown); outline-offset: 6px; }
+
+/* Moments 호버 시안의 선명한 제목 및 설명 */
+.moments-copy { position: absolute; top: 50%; left: 20px; right: 20px; transform: translateY(-50%); color: var(--color-brand-cream); text-align: center; opacity: 0; pointer-events: none; transition: opacity 600ms ease; }
+.moments-title { display: block; font: 400 clamp(18px, 1.354167vw, 26px)/1.461538 "MaruBuri", serif; letter-spacing: .08em; word-break: keep-all; text-wrap: balance; }
+.moments-description { display: block; margin-top: 20px; font-size: clamp(14px, .9375vw, 18px); line-height: 1.555556; letter-spacing: .06em; word-break: keep-all; text-wrap: balance; }
+
+/* 태블릿·모바일 터치로 활성화한 Moments 이미지 */
+.moments-trigger.is-active img { filter: blur(2px); }
+.moments-trigger.is-active picture::after { opacity: 1; }
+.moments-trigger.is-active .moments-copy { opacity: 1; transition-delay: 100ms; }
+
+/* PC Moments 마우스 호버 및 키보드 포커스 */
+@media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+  .moments-trigger:is(:hover, :focus-visible) img { filter: blur(2px); }
+  .moments-trigger:is(:hover, :focus-visible) picture::after { opacity: 1; }
+  .moments-trigger:is(:hover, :focus-visible) .moments-copy { opacity: 1; transition-delay: 100ms; }
+}
+
+/* 태블릿 Moments 문구 크기 및 내부 여백 */
+@media (max-width: 1024px) {
+  .moments-copy { left: 14px; right: 14px; }
+  .moments-title { font-size: 20px; line-height: 30px; }
+  .moments-description { font-size: 14px; line-height: 23px; }
+}
+
+/* 모바일 Moments 문구 크기 및 내부 여백 */
+@media (max-width: 600px) {
+  .moments-copy { left: 10px; right: 10px; }
+  .moments-title { font-size: 16px; line-height: 25px; letter-spacing: .04em; }
+  .moments-description { line-height: 22px; letter-spacing: .02em; }
+}
+
+/* Moments 이미지 효과 모션 감소 설정 */
+@media (prefers-reduced-motion: reduce) {
+  .moments-trigger img, .moments-trigger picture::after, .moments-copy { transition: none; }
+}
+
+/* PC Moments 시안의 세 열과 사진별 여백 */
+.moments-photo-tea { --photo-left: 0%; --photo-top: 0%; --photo-width: 31.372549%; --photo-height: 29.428904%; }
+.moments-photo-incense { --photo-left: 34.593838%; --photo-top: 0%; --photo-width: 30.812325%; --photo-height: 22.144522%; }
+.moments-photo-gathering { --photo-left: 68.627451%; --photo-top: 0%; --photo-width: 31.372549%; --photo-height: 35.839161%; }
+.moments-photo-book { --photo-left: 0%; --photo-top: 32.051282%; --photo-width: 31.372549%; --photo-height: 35.839161%; }
+.moments-photo-window { --photo-left: 34.593838%; --photo-top: 24.825175%; --photo-width: 30.812325%; --photo-height: 35.839161%; }
+.moments-photo-coffee { --photo-left: 68.627451%; --photo-top: 38.519814%; --photo-width: 31.372549%; --photo-height: 29.370629%; }
+.moments-photo-sharing { --photo-left: 0%; --photo-top: 70.571096%; --photo-width: 31.372549%; --photo-height: 29.428904%; }
+.moments-photo-leaves { --photo-left: 34.593838%; --photo-top: 63.344988%; --photo-width: 30.812325%; --photo-height: 28.088578%; }
+.moments-photo-ritual { --photo-left: 68.627451%; --photo-top: 70.571096%; --photo-width: 31.372549%; --photo-height: 29.428904%; }
+
+/* 태블릿 Community 04 Moments */
+@media (max-width: 1024px) {
+  .community-moments { padding: 80px 0 220px; }
+  .moments-gallery { width: calc(100% - 120px); aspect-ratio: 905 / 1180; margin-top: 109px; }
+  .moments-photo-tea { --photo-left: 0%; --photo-top: 0%; --photo-width: 33.149171%; --photo-height: 29.661017%; }
+  .moments-photo-incense { --photo-left: 35.359116%; --photo-top: 0%; --photo-width: 29.281768%; --photo-height: 25.508475%; }
+  .moments-photo-gathering { --photo-left: 66.850829%; --photo-top: 0%; --photo-width: 33.149171%; --photo-height: 35.593220%; }
+  .moments-photo-book { --photo-left: 0%; --photo-top: 31.355932%; --photo-width: 33.149171%; --photo-height: 35.593220%; }
+  .moments-photo-window { --photo-left: 35.359116%; --photo-top: 27.118644%; --photo-width: 29.281768%; --photo-height: 33.898305%; }
+  .moments-photo-coffee { --photo-left: 66.850829%; --photo-top: 37.288136%; --photo-width: 33.149171%; --photo-height: 29.661017%; }
+  .moments-photo-sharing { --photo-left: 0%; --photo-top: 68.644068%; --photo-width: 33.149171%; --photo-height: 31.355932%; }
+  .moments-photo-leaves { --photo-left: 35.359116%; --photo-top: 62.711864%; --photo-width: 29.281768%; --photo-height: 25.508475%; }
+  .moments-photo-ritual { --photo-left: 66.850829%; --photo-top: 68.644068%; --photo-width: 33.149171%; --photo-height: 31.355932%; }
+}
+
+/* 모바일 Community 04 Moments: 시안 순서의 두 열 갤러리 */
+@media (max-width: 600px) {
+  .community-moments { padding: 82px 0 139px; }
+  .moments-gallery { width: calc(100% - 40px); aspect-ratio: 360 / 1096; margin-top: 85px; }
+  .moments-photo { --photo-width: 47.777778%; }
+  .moments-photo-tea { --photo-left: 0%; --photo-top: 0%; --photo-height: 24.635036%; }
+  .moments-photo-incense { --photo-left: 52.222222%; --photo-top: 0%; --photo-height: 18.704380%; }
+  .moments-photo-gathering { --photo-left: 0%; --photo-top: 26.094891%; --photo-height: 24.635036%; }
+  .moments-photo-book { --photo-left: 52.222222%; --photo-top: 20.072993%; --photo-height: 23.083942%; }
+  .moments-photo-window { --photo-left: 0%; --photo-top: 52.098540%; --photo-height: 17.791971%; }
+  .moments-photo-coffee { --photo-left: 52.222222%; --photo-top: 44.616788%; --photo-height: 20.529197%; }
+  .moments-photo-sharing { --photo-left: 0%; --photo-top: 71.350365%; --photo-height: 18.704380%; }
+  .moments-photo-leaves { --photo-left: 52.222222%; --photo-top: 66.605839%; --photo-height: 17.609489%; }
+  .moments-photo-ritual { --photo-left: 52.222222%; --photo-top: 85.675182%; --photo-height: 14.324818%; }
+}
+
+/* 태블릿 Community 너비: 1024px 콘텐츠 크기를 유지하며 좌우 여백부터 32px까지 축소 */
+@media (min-width: 601px) and (max-width: 1024px) {
+  /* Shop과 동일하게 스크롤바 폭을 보정해 기존 1024px 실측 너비를 유지합니다. */
+  .community-notice-inner, .moments-gallery {
+    width: min(calc(904px - (100vw - 100%)), calc(100% - 64px));
+  }
+  .experience-inner {
+    width: min(calc(745px - (100vw - 100%) * .72753906), calc(100% - 64px));
+  }
+}
