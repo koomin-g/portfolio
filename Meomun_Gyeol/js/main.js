@@ -38,6 +38,14 @@
       : window.requestAnimationFrame(revealVisualFrame);
   }
 
+  // 모바일에서 프레임 콜백이 지연되어도 실제 재생 시간이 진행되면 영상을 표시합니다.
+  function confirmMobilePlayback() {
+    if (!mobile.matches || video.classList.contains("is-playing") || video.currentTime <= 0
+      || video.paused || video.error || video.readyState < 2) return;
+    cancelVisualFrame();
+    revealVisualFrame();
+  }
+
   // 첫 재생 전의 대기에는 이미지를 유지하고 반복 중 짧은 버퍼링에는 마지막 정상 프레임을 유지합니다.
   function handleVisualWaiting() {
     if (!video.classList.contains("is-playing")) showVisualFallback();
@@ -50,6 +58,11 @@
     if (video.getAttribute("src") === source) return;
     const version = ++sourceVersion;
     showVisualFallback();
+    if (mobile.matches) {
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+    }
     video.src = source;
     video.load();
     const playback = video.play();
@@ -69,6 +82,7 @@
   }
 
   video.addEventListener("playing", waitForVisualFrame);
+  video.addEventListener("timeupdate", confirmMobilePlayback);
   video.addEventListener("pause", showVisualFallback);
   video.addEventListener("error", showVisualFallback);
   video.addEventListener("emptied", showVisualFallback);
