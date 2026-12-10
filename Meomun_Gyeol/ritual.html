@@ -7,54 +7,22 @@
   <title>Ritual | 머문결 Meomun Gyeol</title>
   <!-- 공통 파비콘 -->
   <link rel="icon" type="image/png" href="logo/favicon.png">
-  <link rel="stylesheet" href="css/reset.css">
-  <link rel="stylesheet" href="css/common.css?v=header-surface-20261207">
-  <link rel="stylesheet" href="css/ritual.css?v=ritual-finite-carousel-20261209">
+  <link rel="stylesheet" href="css/reset.css?v=shared-code-20261210">
+  <link rel="stylesheet" href="css/common.css?v=shared-code-20261210">
+  <link rel="stylesheet" href="css/ritual.css?v=shared-code-20261210">
   <link rel="stylesheet" href="css/ritual-loader.css">
-  <script src="js/common.js?v=header-tools-disabled-20261202" defer></script>
+  <script src="js/common.js?v=shared-markup-20261210" defer></script>
   <script src="js/ritual-loader.js" defer></script>
-  <script src="js/ritual.js?v=ritual-finite-carousel-20261209" defer></script>
+  <script src="js/ritual.js?v=shared-code-20261210" defer></script>
 </head>
 <body id="ritual-top">
   <!-- 헤더 -->
-  <header class="site-header" data-header>
-    <div class="header-inner">
-      <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button>
-      <a class="brand-logo" href="index.html" aria-label="머문결 홈">
-        <!-- 브랜드 로고: PNG 원본 -->
-        <img class="brand-logo-image" src="logo/logo_h_header.png" alt="머문결 Meomun Gyeol" width="932" height="204"></a>
-      <!-- 내비게이션 -->
-      <nav class="main-navigation" id="main-navigation" aria-label="메인 메뉴">
-        <ul class="navigation-list">
-          <li class="navigation-item">
-            <button class="navigation-link" type="button" aria-expanded="false" aria-controls="brand-submenu">BRAND</button>
-            <ul class="submenu" id="brand-submenu"><li><a href="brand.html#brand-top">Story</a></li><li><a href="brand.html#brand-visit-heading">Visit</a></li></ul>
-          </li>
-          <li class="navigation-item">
-            <button class="navigation-link" type="button" aria-expanded="false" aria-controls="shop-submenu">SHOP</button>
-            <ul class="submenu" id="shop-submenu"><li><a href="shop.html#incense">Incense</a></li><li><a href="shop.html#tea">Tea</a></li><li><a href="shop.html#coffee">Coffee</a></li></ul>
-          </li>
-          <li class="navigation-item"><a class="navigation-link" href="ritual.html">RITUAL</a></li>
-          <!-- Community 공통 메뉴 및 섹션별 서브메뉴 -->
-          <li class="navigation-item">
-            <button class="navigation-link" type="button" aria-expanded="false" aria-controls="community-submenu">COMMUNITY</button>
-            <ul class="submenu" id="community-submenu"><li><a href="community.html#notice">Notice</a></li><li><a href="community.html#experience">Experience</a></li><li><a href="community.html#moments">Moments</a></li></ul>
-          </li>
-        </ul>
-        <div class="mobile-login-cart"><a href="login.html">LOGIN</a><a href="cart.html">CART</a></div>
-      </nav>
-      <!-- 헤더 도구 -->
-      <div class="header-tools">
-        <a class="icon-button search-button" role="link" aria-disabled="true" aria-label="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></a>
-        <a class="icon-button" role="link" aria-disabled="true" aria-label="장바구니"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 6 2-3h10l2 3v15H5V6Z M5 6h14 M9 10v2a3 3 0 0 0 6 0v-2"/></svg></a>
-        <a class="icon-button" role="link" aria-disabled="true" aria-label="계정"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="2.5"/><path d="M7 18v-1a5 4 0 0 1 10 0v1"/></svg></a>
-      </div>
-    </div>
+  <template data-common-header>
     <!-- 결과 화면 전용 심볼: 공통 헤더의 높이와 효과를 재사용 -->
     <a class="ritual-home-symbol ritual-result-home" href="index.html" aria-label="머문결 메인 페이지로 이동"><img src="logo/symbol.png" alt="" width="390" height="252"></a>
-  </header>
+  </template>
   <!-- Ritual 01 Hero -->
-  <main class="ritual-content">
+  <main class="ritual-content content-below-header">
     <section class="ritual-hero" aria-labelledby="ritual-hero-heading" data-hero-typing>
       <!-- Hero 공통 원본 이미지: 기기별 크롭은 Ritual CSS에서 관리 -->
       <img class="ritual-hero-image" src="images/ritual_hero.png" alt="햇살이 드는 창가에서 인센스와 차를 곁에 두고 책을 읽는 모습" width="1920" height="781" fetchpriority="high">
@@ -196,49 +164,8 @@
     </template>
   </main>
   <!-- Footer 브랜드 및 이용 안내 -->
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-top">
-        <!-- Footer 브랜드 소개 -->
-        <div class="footer-brand">
-          <p class="footer-brand-name"><a class="footer-home" href="index.html" aria-label="머문결 메인페이지">머문결<span lang="en">Meomun Gyeol</span></a></p>
-          <p class="footer-tagline">천천히, 나에게 머무는 시간</p>
-        </div>
-        <!-- Footer 메뉴: 준비되지 않은 페이지는 실제 주소 확정 후 연결합니다. -->
-        <nav class="footer-navigation" aria-label="사이트 이용 안내">
-          <div class="footer-group">
-            <h2>CUSTOMER</h2>
-            <ul>
-              <li><a role="link" aria-disabled="true">고객센터</a></li>
-              <li><a role="link" aria-disabled="true">자주 묻는 질문</a></li>
-              <li><a role="link" aria-disabled="true">1:1 문의</a></li>
-            </ul>
-          </div>
-          <div class="footer-group">
-            <h2>POLICY</h2>
-            <ul>
-              <li><a role="link" aria-disabled="true">이용약관</a></li>
-              <li><a role="link" aria-disabled="true">개인정보처리방침</a></li>
-              <li><a role="link" aria-disabled="true">이용안내</a></li>
-            </ul>
-          </div>
-          <div class="footer-group">
-            <h2>COMPANY</h2>
-            <ul>
-              <li><a href="index.html#our-story-heading">브랜드 소개</a></li>
-              <li><a href="index.html#visit-store">매장 안내</a></li>
-              <li><a role="link" aria-disabled="true">사업자 정보 확인</a></li>
-            </ul>
-          </div>
-        </nav>
-      </div>
-      <!-- Footer 저작권 -->
-      <p class="footer-copyright">© 2026 MEOMUN GYEOL.<span> ALL RIGHTS RESERVED.</span></p>
-    </div>
-  </footer>
+  <template data-common-footer></template>
   <!-- 페이지 맨 위로 이동 -->
-  <button class="scroll-top" type="button" aria-label="페이지 맨 위로 이동" aria-hidden="true" tabindex="-1" data-scroll-top data-scroll-top-visual=".ritual-hero" data-scroll-top-region=".ritual-result" data-scroll-top-hidden-when=".is-ritual-testing, .is-ritual-loading">
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7" /></svg>
-  </button>
+  <template data-common-scroll-top data-scroll-top-visual=".ritual-hero" data-scroll-top-region=".ritual-result" data-scroll-top-hidden-when=".is-ritual-testing, .is-ritual-loading"></template>
 </body>
 </html>

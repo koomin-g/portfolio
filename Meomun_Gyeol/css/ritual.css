@@ -1,8 +1,3 @@
-/* Ritual 고정 헤더 여백 */
-.ritual-content {
-  padding-top: var(--header-height);
-}
-
 /* PC Ritual 01 Hero */
 .ritual-hero {
   position: relative;

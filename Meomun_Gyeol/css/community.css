@@ -1,8 +1,3 @@
-/* Community 고정 헤더 여백 */
-.community-content {
-  padding-top: var(--header-height);
-}
-
 /* PC Community 01 Hero */
 .community-hero {
   position: relative;

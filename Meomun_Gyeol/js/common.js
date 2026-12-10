@@ -1,3 +1,122 @@
+// 공통 헤더·푸터·탑 버튼 HTML
+(() => {
+  // 고정 마크업을 파싱하고 페이지 슬롯의 속성과 추가 요소를 실제 DOM에 반영합니다.
+  function mountSharedMarkup(slot, marker, markup, prepare) {
+    const template = document.createElement("template");
+    template.innerHTML = markup;
+    const element = template.content.firstElementChild;
+    for (const name of slot.getAttributeNames()) {
+      if (name !== marker) element.setAttribute(name, slot.getAttribute(name));
+    }
+    element.append(slot.content);
+    prepare?.(element);
+    slot.replaceWith(element);
+  }
+
+  // 세 슬롯을 동기적으로 교체하여 아래 공통 이벤트와 후속 defer 스크립트가 바로 사용할 수 있게 합니다.
+  function mountSharedPage() {
+    const headerSlot = document.querySelector("template[data-common-header]");
+    const footerSlot = document.querySelector("template[data-common-footer]");
+    const scrollTopSlot = document.querySelector("template[data-common-scroll-top]");
+    if (headerSlot) mountSharedMarkup(headerSlot, "data-common-header", `
+    <header class="site-header" data-header>
+      <div class="header-inner">
+        <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button>
+        <a class="brand-logo" href="index.html" aria-label="머문결 홈">
+          <!-- 브랜드 로고: PNG 원본 -->
+          <img class="brand-logo-image" src="logo/logo_h_header.png" alt="머문결 Meomun Gyeol" width="932" height="204"></a>
+        <!-- 내비게이션 -->
+        <nav class="main-navigation" id="main-navigation" aria-label="메인 메뉴">
+          <ul class="navigation-list">
+            <li class="navigation-item">
+              <button class="navigation-link" type="button" aria-expanded="false" aria-controls="brand-submenu">BRAND</button>
+              <ul class="submenu" id="brand-submenu"><li><a href="brand.html#brand-top">Story</a></li><li><a href="brand.html#brand-visit-heading">Visit</a></li></ul>
+            </li>
+            <li class="navigation-item">
+              <button class="navigation-link" type="button" aria-expanded="false" aria-controls="shop-submenu">SHOP</button>
+              <ul class="submenu" id="shop-submenu"><li><a href="shop.html#incense">Incense</a></li><li><a href="shop.html#tea">Tea</a></li><li><a href="shop.html#coffee">Coffee</a></li></ul>
+            </li>
+            <li class="navigation-item"><a class="navigation-link" href="ritual.html">RITUAL</a></li>
+            <!-- Community 공통 메뉴 및 섹션별 서브메뉴 -->
+            <li class="navigation-item">
+              <button class="navigation-link" type="button" aria-expanded="false" aria-controls="community-submenu">COMMUNITY</button>
+              <ul class="submenu" id="community-submenu"><li><a href="community.html#notice">Notice</a></li><li><a href="community.html#experience">Experience</a></li><li><a href="community.html#moments">Moments</a></li></ul>
+            </li>
+          </ul>
+          <div class="mobile-login-cart"><a href="login.html">LOGIN</a><a href="cart.html">CART</a></div>
+        </nav>
+        <!-- 헤더 도구 -->
+        <div class="header-tools">
+          <a class="icon-button search-button" role="link" aria-disabled="true" aria-label="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></a>
+          <a class="icon-button" role="link" aria-disabled="true" aria-label="장바구니"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 6 2-3h10l2 3v15H5V6Z M5 6h14 M9 10v2a3 3 0 0 0 6 0v-2"/></svg></a>
+          <a class="icon-button" role="link" aria-disabled="true" aria-label="계정"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="2.5"/><path d="M7 18v-1a5 4 0 0 1 10 0v1"/></svg></a>
+        </div>
+      </div>
+    </header>
+    `);
+
+    if (footerSlot) mountSharedMarkup(footerSlot, "data-common-footer", `
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <!-- Footer 브랜드 소개 -->
+          <div class="footer-brand">
+            <p class="footer-brand-name"><a class="footer-home" href="index.html" aria-label="머문결 메인페이지">머문결<span lang="en">Meomun Gyeol</span></a></p>
+            <p class="footer-tagline">천천히, 나에게 머무는 시간</p>
+          </div>
+          <!-- Footer 메뉴: 준비되지 않은 페이지는 실제 주소 확정 후 연결합니다. -->
+          <nav class="footer-navigation" aria-label="사이트 이용 안내">
+            <div class="footer-group">
+              <h2>CUSTOMER</h2>
+              <ul>
+                <li><a role="link" aria-disabled="true">고객센터</a></li>
+                <li><a role="link" aria-disabled="true">자주 묻는 질문</a></li>
+                <li><a role="link" aria-disabled="true">1:1 문의</a></li>
+              </ul>
+            </div>
+            <div class="footer-group">
+              <h2>POLICY</h2>
+              <ul>
+                <li><a role="link" aria-disabled="true">이용약관</a></li>
+                <li><a role="link" aria-disabled="true">개인정보처리방침</a></li>
+                <li><a role="link" aria-disabled="true">이용안내</a></li>
+              </ul>
+            </div>
+            <div class="footer-group">
+              <h2>COMPANY</h2>
+              <ul>
+                <li><a href="index.html#our-story-heading">브랜드 소개</a></li>
+                <li><a href="index.html#visit-store">매장 안내</a></li>
+                <li><a role="link" aria-disabled="true">사업자 정보 확인</a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+        <!-- Footer 저작권 -->
+        <p class="footer-copyright">© 2026 MEOMUN GYEOL.<span> ALL RIGHTS RESERVED.</span></p>
+      </div>
+    </footer>
+    `, keepLocalFooterLinks);
+
+    if (scrollTopSlot) mountSharedMarkup(scrollTopSlot, "data-common-scroll-top", `
+    <button class="scroll-top" type="button" aria-label="페이지 맨 위로 이동" aria-hidden="true" tabindex="-1" data-scroll-top>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7" /></svg>
+    </button>
+    `);
+  }
+
+  // 메인에서는 푸터의 두 섹션 링크를 원래의 현재 문서 링크로 유지합니다.
+  function keepLocalFooterLinks(footer) {
+    if (!footer.hasAttribute("data-local-footer-links")) return;
+    footer.removeAttribute("data-local-footer-links");
+    footer.querySelectorAll('a[href^="index.html#"]').forEach((link) => {
+      link.setAttribute("href", link.getAttribute("href").slice("index.html".length));
+    });
+  }
+
+  mountSharedPage();
+})();
+
 // 공통 헤더 스크롤 스타일
 (() => {
   const header = document.querySelector("[data-header]");
@@ -62,7 +181,6 @@
     groups.forEach((item) => setSubmenu(item, open));
     const tabletOpen = open && tablet.matches;
     dim.classList.toggle("is-visible", tabletOpen);
-    document.documentElement.classList.toggle("is-tablet-menu-open", tabletOpen);
     document.documentElement.classList.toggle("is-compact-menu-open", open && compact.matches);
     setBackgroundInert(open && compact.matches);
     if (!open && wasOpen && (navigation.contains(document.activeElement) || document.activeElement === toggle)) {
@@ -120,8 +238,13 @@
     } else setDesktopOpen(false);
   }
 
-  // 브레이크포인트가 바뀌면 이전 화면의 메뉴 상태를 초기화합니다.
+  // 태블릿과 축소 메뉴 기준이 함께 바뀌어도 같은 구간에서는 한 번만 초기화합니다.
+  let wasCompact = compact.matches;
+  let wasTablet = tablet.matches;
   function resetNavigation() {
+    if (wasCompact === compact.matches && wasTablet === tablet.matches) return;
+    wasCompact = compact.matches;
+    wasTablet = tablet.matches;
     header.classList.remove("is-desktop-open");
     setMenuOpen(false);
   }
@@ -166,6 +289,40 @@
   compact.addEventListener("change", resetNavigation);
   tablet.addEventListener("change", resetNavigation);
 })();
+
+// 공통 스크롤 등장
+// 대상이 12% 보이면 등장시키고 화면을 완전히 벗어나면 다시 준비합니다.
+function initializeScrollReveal(section, readyClass, revealedClass, targetSelector) {
+  if (!section || !("IntersectionObserver" in window)) return;
+  const targets = targetSelector ? section.querySelectorAll(targetSelector) : [section];
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const threshold = .12;
+  let observer;
+
+  // 진입 기준을 넘거나 화면을 완전히 벗어난 대상의 상태를 갱신합니다.
+  function updateReveal(entries) {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting && entry.intersectionRatio >= threshold) {
+        entry.target.classList.add(revealedClass);
+      } else if (!entry.isIntersecting) {
+        entry.target.classList.remove(revealedClass);
+      }
+    });
+  }
+
+  // 모션 설정에 맞춰 관찰을 초기화하고 모션 감소 시 내용을 바로 표시합니다.
+  function configureReveal() {
+    observer?.disconnect();
+    targets.forEach((target) => target.classList.remove(revealedClass));
+    section.classList.toggle(readyClass, !reducedMotion.matches);
+    if (reducedMotion.matches) return;
+    observer = new IntersectionObserver(updateReveal, { threshold: [0, threshold] });
+    targets.forEach((target) => observer.observe(target));
+  }
+
+  reducedMotion.addEventListener("change", configureReveal);
+  configureReveal();
+}
 
 // Hero 제목 타이핑 및 하단 설명 등장
 (() => {

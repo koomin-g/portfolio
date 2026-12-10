@@ -589,36 +589,7 @@
 })();
 
 // Ritual 02 Intro 스크롤 등장
-(() => {
-  const section = document.querySelector(".ritual-intro");
-  if (!section || !("IntersectionObserver" in window)) return;
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let observer;
-
-  // Intro 진입 시 순차 등장을 시작하고 완전히 벗어나면 다시 준비합니다.
-  function revealRitualIntro(entries) {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting && entry.intersectionRatio >= .12) {
-        section.classList.add("is-intro-revealed");
-      } else if (!entry.isIntersecting) {
-        section.classList.remove("is-intro-revealed");
-      }
-    });
-  }
-
-  // 모션 감소 설정에 맞춰 관찰을 시작하거나 원래 내용을 즉시 표시합니다.
-  function configureRitualIntroReveal() {
-    observer?.disconnect();
-    section.classList.remove("is-intro-revealed");
-    section.classList.toggle("is-intro-reveal-ready", !reducedMotion.matches);
-    if (reducedMotion.matches) return;
-    observer = new IntersectionObserver(revealRitualIntro, { threshold: [0, .12] });
-    observer.observe(section);
-  }
-
-  reducedMotion.addEventListener("change", configureRitualIntroReveal);
-  configureRitualIntroReveal();
-})();
+initializeScrollReveal(document.querySelector(".ritual-intro"), "is-intro-reveal-ready", "is-intro-revealed");
 
 // Ritual 07 결과의 구간별 스크롤 등장
 (() => {

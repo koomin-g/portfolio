@@ -60,7 +60,13 @@ body {
   --header-height: 80px;
   background: var(--color-page-background);
   color: var(--color-text-primary);
+  font-family: "Pretendard", "MaruBuri", sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
 }
+
+/* 고정 헤더 아래에서 시작하는 페이지의 공통 여백 */
+.content-below-header { padding-top: var(--header-height); }
 
 .site-header {
   --header-surface: color-mix(in srgb, var(--color-brand-cream) 90%, transparent);
@@ -298,8 +304,6 @@ a:focus-visible, button:focus-visible { outline: 1px solid var(--color-brand-bro
   .navigation-item:has(> .navigation-link[href="ritual.html"]) { padding-top: clamp(16px, 2dvh, 24px); padding-bottom: clamp(16px, 2dvh, 24px); }
   .tablet-menu-dim { display: block; position: fixed; z-index: 99; inset: var(--header-height) 0 0 50%; background: rgb(0 0 0 / 15%); opacity: 0; visibility: hidden; pointer-events: none; touch-action: none; transition: opacity 220ms ease, visibility 220ms ease; }
   .tablet-menu-dim.is-visible { opacity: 1; visibility: visible; pointer-events: auto; }
-  html.is-tablet-menu-open { overflow: hidden; }
-  html.is-tablet-menu-open body { overflow: hidden; }
 }
 
 /* 태블릿·모바일 메뉴가 열려 있는 동안 배경 스크롤 잠금 */

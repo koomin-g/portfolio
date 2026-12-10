@@ -24,37 +24,7 @@
 })();
 
 // Community 03 Experience 스크롤 등장
-(() => {
-  const section = document.querySelector('.community-experience');
-  if (!section || !('IntersectionObserver' in window)) return;
-  const targets = [...section.querySelectorAll('[data-experience-reveal]')];
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let observer;
-
-  // 각 이미지와 문구가 화면에 진입하면 순차 등장하고 완전히 벗어나면 재등장을 준비합니다.
-  function revealExperience(entries) {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting && entry.intersectionRatio >= .12) {
-        entry.target.classList.add('is-experience-revealed');
-      } else if (!entry.isIntersecting) {
-        entry.target.classList.remove('is-experience-revealed');
-      }
-    });
-  }
-
-  // 기존 Main·Ritual과 같은 진입 기준을 사용하고 모션 감소 설정에서는 즉시 표시합니다.
-  function configureExperienceReveal() {
-    observer?.disconnect();
-    targets.forEach((target) => target.classList.remove('is-experience-revealed'));
-    section.classList.toggle('is-experience-reveal-ready', !reducedMotion.matches);
-    if (reducedMotion.matches) return;
-    observer = new IntersectionObserver(revealExperience, { threshold: [0, .12] });
-    targets.forEach((target) => observer.observe(target));
-  }
-
-  reducedMotion.addEventListener('change', configureExperienceReveal);
-  configureExperienceReveal();
-})();
+initializeScrollReveal(document.querySelector(".community-experience"), "is-experience-reveal-ready", "is-experience-revealed", "[data-experience-reveal]");
 
 // Community 04 Moments 터치 활성화
 (() => {

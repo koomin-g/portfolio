@@ -1,8 +1,5 @@
-/* Brand 페이지 고정 헤더 여백 */
-.brand-content {
-  padding-top: var(--header-height);
-  cursor: default;
-}
+/* Brand 페이지 콘텐츠 커서 */
+.brand-content { cursor: default; }
 
 /* Brand 제목과 본문은 기본 커서 유지 */
 .brand-content :is(h1, h2, h3, p), .brand-value-copy { cursor: default; }

@@ -1,6 +1,3 @@
-/* Shop 고정 헤더 여백 */
-.shop-content { padding-top: var(--header-height); }
-
 /* PC Shop Hero */
 .shop-hero {
   position: relative;

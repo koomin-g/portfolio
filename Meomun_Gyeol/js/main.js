@@ -671,36 +671,7 @@
   measureCards();
 })();
 // Our Story 스크롤 등장
-(() => {
-  const section = document.querySelector(".our-story");
-  if (!section || !("IntersectionObserver" in window)) return;
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let observer;
-
-  // 섹션 진입 시 네 요소를 함께 시작하고, 완전히 벗어나면 재등장을 준비합니다.
-  function revealOurStory(entries) {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting && entry.intersectionRatio >= .12) {
-        section.classList.add("is-story-revealed");
-      } else if (!entry.isIntersecting) {
-        section.classList.remove("is-story-revealed");
-      }
-    });
-  }
-
-  // 모션 설정에 따라 관찰을 시작하거나 애니메이션 없이 모든 내용을 표시합니다.
-  function configureOurStoryReveal() {
-    observer?.disconnect();
-    section.classList.remove("is-story-revealed");
-    section.classList.toggle("is-story-reveal-ready", !reducedMotion.matches);
-    if (reducedMotion.matches) return;
-    observer = new IntersectionObserver(revealOurStory, { threshold: [0, .12] });
-    observer.observe(section);
-  }
-
-  reducedMotion.addEventListener("change", configureOurStoryReveal);
-  configureOurStoryReveal();
-})();
+initializeScrollReveal(document.querySelector(".our-story"), "is-story-reveal-ready", "is-story-revealed");
 
 // Find Your Moment 시간대 선택
 (() => {
