@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abyssion | 어비션</title>
+  <link rel="stylesheet" href="./css/reset.css">
+  <link rel="stylesheet" href="./css/common.css">
+  <script src="./js/common.js" defer></script>
+</head>
+<body>
+  <!-- Header: PC 내비게이션 및 개별 드롭다운 -->
+  <header id="site-header" class="site-header">
+    <div class="header-inner">
+      <a class="header-logo" href="./index.html" aria-label="Abyssion 메인페이지 최상단">
+        <img class="header-logo-symbol" src="./logo/Abyssion_symbol.svg" alt="" width="520" height="340">
+        <img class="header-logo-wordmark" src="./logo/Abyssion_metallic_glow_logo.svg" alt="Abyssion" width="480" height="130">
+      </a>
+      <nav class="header-nav" aria-label="주 메뉴">
+        <ul class="header-menu" role="list">
+          <li class="header-menu-item">
+            <button id="explore-trigger" class="header-menu-link" type="button" aria-expanded="false" aria-controls="explore-submenu">EXPLORE</button>
+            <ul id="explore-submenu" class="header-submenu" role="list" aria-labelledby="explore-trigger" inert>
+              <li><a class="header-submenu-link" href="#about">About</a></li>
+              <li><a class="header-submenu-link" href="#exhibition">Exhibition</a></li>
+              <li><a class="header-submenu-link" href="#vr-experience">VR Experience</a></li>
+              <li><a class="header-submenu-link" href="#floor-guide">Floor Guide</a></li>
+            </ul>
+          </li>
+          <li class="header-menu-item">
+            <button class="header-menu-link" type="button" aria-disabled="true">ARCHIVE</button>
+          </li>
+          <li class="header-menu-item">
+            <button id="reservation-trigger" class="header-menu-link" type="button" aria-expanded="false" aria-controls="reservation-submenu">RESERVATION</button>
+            <ul id="reservation-submenu" class="header-submenu" role="list" aria-labelledby="reservation-trigger" inert>
+              <li><button class="header-submenu-link" type="button" aria-disabled="true">VR Booking</button></li>
+              <li><button class="header-submenu-link" type="button" aria-disabled="true">Bar Booking</button></li>
+            </ul>
+          </li>
+          <li class="header-menu-item">
+            <button id="information-trigger" class="header-menu-link" type="button" aria-expanded="false" aria-controls="information-submenu">INFORMATION</button>
+            <ul id="information-submenu" class="header-submenu" role="list" aria-labelledby="information-trigger" inert>
+              <li><button class="header-submenu-link" type="button" aria-disabled="true">Notice</button></li>
+              <li><button class="header-submenu-link" type="button" aria-disabled="true">News &amp; Events</button></li>
+              <li><button class="header-submenu-link" type="button" aria-disabled="true">FAQ</button></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main: 섹션별 콘텐츠 및 상세 스타일은 후속 단계에서 구현 -->
+  <main id="main-content" class="site-main">
+    <!-- Main Visual -->
+    <section id="main-visual" class="section main-visual"></section>
+
+    <!-- About -->
+    <section id="about" class="section about"></section>
+
+    <!-- Exhibition -->
+    <section id="exhibition" class="section exhibition"></section>
+
+    <!-- VR Experience -->
+    <section id="vr-experience" class="section vr-experience"></section>
+
+    <!-- Deep Archive: 메인페이지 섹션이며 서브페이지 연결은 보류 -->
+    <section id="deep-archive" class="section deep-archive"></section>
+
+    <!-- Reservation -->
+    <section id="reservation" class="section reservation"></section>
+
+    <!-- Floor Guide -->
+    <section id="floor-guide" class="section floor-guide"></section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="site-footer" class="site-footer">
+    <!-- 배경 이미지: 원본 비율을 유지하며 콘텐츠와 분리 -->
+    <div class="footer-background" aria-hidden="true">
+      <img src="./images/footer_bk.png" alt="" width="1672" height="941">
+    </div>
+
+    <div class="footer-inner">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="footer-logo" href="./index.html" aria-label="Abyssion 메인페이지">
+            <img class="footer-logo-symbol" src="./logo/Abyssion_symbol.svg" alt="" width="520" height="340">
+            <img class="footer-logo-wordmark" src="./logo/Abyssion_metallic_glow_logo.svg" alt="Abyssion" width="480" height="130">
+          </a>
+          <p class="footer-tagline">심해와 우주가 만나는 또 하나의 차원</p>
+        </div>
+
+        <section class="footer-column" aria-labelledby="footer-contact-title">
+          <h2 id="footer-contact-title" class="footer-heading">VISIT &amp; CONTACT</h2>
+          <ul class="footer-list" role="list">
+            <li>부산광역시 영도구</li>
+            <li>대표전화 · 이메일</li>
+            <li><button class="footer-link" type="button" aria-disabled="true">오시는 길</button></li>
+          </ul>
+        </section>
+
+        <section class="footer-column" aria-labelledby="footer-hours-title">
+          <h2 id="footer-hours-title" class="footer-heading">OPENING HOURS</h2>
+          <ul class="footer-list" role="list">
+            <li>전시 · VR 10:00–20:00</li>
+            <li>카페 10:00–21:00</li>
+            <li>바 18:00–24:00</li>
+            <li>매주 월요일 휴관</li>
+          </ul>
+        </section>
+
+        <nav class="footer-column" aria-labelledby="footer-links-title">
+          <h2 id="footer-links-title" class="footer-heading">QUICK LINKS</h2>
+          <ul class="footer-list" role="list">
+            <li><a class="footer-link" href="#exhibition">관람 안내</a></li>
+            <li><a class="footer-link" href="#reservation">예약 안내</a></li>
+            <li><button class="footer-link" type="button" aria-disabled="true">FAQ</button></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">© 2026 Abyssion. All rights reserved.</p>
+        <ul class="footer-policies" role="list" aria-label="정책 안내">
+          <li><button class="footer-link" type="button" aria-disabled="true">개인정보처리방침</button></li>
+          <li><button class="footer-link" type="button" aria-disabled="true">이용약관</button></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOP Button: 실제 Main Visual 영역을 벗어나면 표시 -->
+  <button id="top-button" class="top-button" type="button" aria-label="페이지 맨 위로 이동" aria-hidden="true" tabindex="-1" inert hidden>
+    <svg class="top-button-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M4 11 12 3 20 11M12 3v19"></path>
+    </svg>
+  </button>
+</body>
+</html>

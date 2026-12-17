@@ -1,0 +1,448 @@
+/* 공통 디자인 토큰 */
+:root {
+  --color-primary: #6C9FBE;
+  --color-secondary: #0A1B2E;
+  --color-silver: #D9DFE5;
+  --color-background: #061321;
+  --color-text-main: #E8F0F7;
+  --color-text-sub: #9BAFC2;
+
+  --font-body: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-logo: "Limelight", Georgia, serif;
+
+  --section-gap: 250px;
+  --footer-gap: 180px; /* 임시: 푸터 구현 시 최종 시안과 비교 */
+  --header-height: 100px;
+  --header-transition: 300ms;
+  --header-dropdown-height: 240px;
+}
+
+/* 폰트 파일 및 로딩 방식 확정 후 필요한 굵기만 연결한다.
+   현재는 설치된 폰트 또는 fallback을 사용한다. 로고는 기존 에셋을 사용한다. */
+
+/* 기본 페이지: 콘텐츠 최대 너비 및 좌우 여백은 섹션별로 지정 */
+body {
+  width: 100%;
+  background-color: var(--color-background);
+  color: var(--color-text-main);
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+}
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  width: 100%;
+  height: var(--header-height);
+  cursor: default;
+}
+
+/* 열린 패널 전체가 헤더의 실제 포인터 영역에 포함된다. */
+.site-header.is-menu-open {
+  height: calc(var(--header-height) + var(--header-dropdown-height));
+}
+
+/* 단일 배경 레이어로 헤더/드롭다운 경계의 중첩·blur 이음매를 없앤다.
+   콘텐츠에는 opacity를 적용하지 않는다. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--header-height);
+  z-index: -1;
+  pointer-events: none;
+  background-color: transparent;
+  transition: height var(--header-transition),
+    background-color var(--header-transition),
+    backdrop-filter var(--header-transition),
+    -webkit-backdrop-filter var(--header-transition);
+}
+
+.site-header.is-scrolled::before,
+.site-header.is-menu-open::before {
+  background-color: color-mix(in srgb, var(--color-secondary) 80%, transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.site-header.is-menu-open::before {
+  height: calc(var(--header-height) + var(--header-dropdown-height));
+}
+
+/* 1920px 시안: 헤더 전용 좌우 80px, 메뉴 중심 약 932/1163/1428px. */
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+  padding-inline: 4.166667%;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 3px;
+}
+
+.header-logo-symbol {
+  display: block;
+  width: 76px;
+}
+
+.header-logo-wordmark {
+  display: block;
+  width: 220px;
+}
+
+.header-nav {
+  width: 58.125%;
+  min-width: 0;
+}
+
+.header-menu {
+  display: grid;
+  grid-template-columns: 230fr 232fr 298fr 263fr;
+}
+
+.header-menu-item {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  height: var(--header-height);
+}
+
+.header-menu-item:last-child {
+  justify-content: flex-end;
+}
+
+.header-menu-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: var(--color-text-main);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--header-transition);
+}
+
+.header-menu-link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 23px;
+  left: 0;
+  height: 1px;
+  background-color: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--header-transition);
+}
+
+.header-menu-link:hover,
+.header-menu-link:focus-visible,
+.header-menu-link[aria-expanded="true"],
+.header-submenu-link:hover,
+.header-submenu-link:focus-visible,
+.header-submenu-link[aria-current] {
+  color: var(--color-primary);
+}
+
+.header-menu-link:hover::after,
+.header-menu-link:focus-visible::after,
+.header-menu-link[aria-expanded="true"]::after {
+  transform: scaleX(1);
+}
+
+.header-submenu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: max-content;
+  min-width: 100%;
+  padding: 28px 16px 30px;
+  transform: translateX(-50%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--header-transition),
+    visibility var(--header-transition);
+}
+
+.header-menu-item:last-child .header-submenu {
+  right: 0;
+  left: auto;
+  min-width: 0;
+  transform: none;
+}
+
+.header-menu-item.is-open .header-submenu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.header-submenu li + li {
+  margin-top: 7px;
+}
+
+.header-submenu-link {
+  display: block;
+  width: 100%;
+  color: var(--color-text-sub);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--header-transition);
+}
+
+.header-menu-link[aria-disabled="true"],
+.header-submenu-link[aria-disabled="true"] {
+  cursor: default;
+}
+
+/* gap 한 곳에서 섹션 간격을 관리하여 margin 중첩을 피한다. */
+.site-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  width: 100%;
+}
+
+.section {
+  min-width: 0;
+  scroll-margin-top: var(--header-height);
+}
+
+.site-footer {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  margin-top: var(--footer-gap);
+  color: var(--color-text-sub);
+}
+
+/* 푸터 전용 배경: 비율 유지·중앙 크롭, 추가 오버레이와 필터 없음. */
+.footer-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.footer-background img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* 1920px 시안의 푸터 전용 여백: 구분선 162px, 콘텐츠 186px. */
+.footer-inner {
+  margin-inline: 8.4375%;
+  padding-top: 100px;
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: 462fr 405fr 408fr 273fr;
+  padding: 0 24px 44px;
+}
+
+.footer-brand,
+.footer-column {
+  min-width: 0;
+}
+
+.footer-brand {
+  margin-top: -10px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  width: max-content;
+}
+
+.footer-logo-symbol {
+  display: block;
+  width: 76px;
+}
+
+.footer-logo-wordmark {
+  display: block;
+  width: 210px;
+}
+
+.footer-tagline {
+  margin-top: 22px;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.footer-heading {
+  margin-bottom: 10px;
+  color: var(--color-text-main);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 27px;
+  letter-spacing: 0;
+}
+
+.footer-list {
+  font-size: 16px;
+  line-height: 31px;
+  letter-spacing: 0;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 18px 24px 23px;
+  border-top: 1px solid color-mix(in srgb, var(--color-text-sub) 20%, transparent);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.footer-copyright {
+  margin-top: 12px;
+}
+
+.footer-policies {
+  display: flex;
+  gap: 84px;
+  margin-right: 24px;
+  letter-spacing: 0;
+}
+
+.footer-link {
+  display: inline-block;
+  text-align: left;
+}
+
+.footer-link[href]:hover,
+.footer-link[href]:focus-visible {
+  color: var(--color-primary);
+}
+
+.footer-link[aria-disabled="true"] {
+  cursor: default;
+}
+
+/* 필요한 요소에 선택적으로 적용하며 개별 시안의 지정값을 우선한다. */
+.section-title-en {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+}
+
+.section-title-ko {
+  font-family: var(--font-body);
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+}
+
+.section-description {
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  line-height: 1.7;
+}
+
+.text-body {
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+}
+
+.header-menu-link,
+.header-submenu-link {
+  letter-spacing: 0.02em;
+  line-height: 1.8;
+}
+
+.header-menu-link {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.header-submenu-link {
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.text-sub {
+  color: var(--color-text-sub);
+}
+
+/* TOP: 시안의 원형·화살표. 하단 36px는 잘린 시안에서 확정할 수 없는 임시값. */
+.top-button {
+  --top-button-transition: 300ms;
+  position: fixed;
+  right: 60px;
+  bottom: 36px;
+  z-index: 50; /* 헤더(100) 및 추후 전체 화면 VR UI보다 아래 */
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-text-sub);
+  border-radius: 50%;
+  color: var(--color-silver);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--top-button-transition),
+    visibility 0s linear var(--top-button-transition);
+}
+
+.top-button[hidden] {
+  display: none;
+}
+
+.top-button.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+.top-button:hover,
+.top-button:focus-visible,
+.top-button:active {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-secondary);
+}
+
+.top-button-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
