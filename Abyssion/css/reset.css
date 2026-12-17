@@ -1,0 +1,95 @@
+/* 기본 박스 모델과 여백 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 제목은 상위 요소의 글자 크기와 굵기를 상속한다. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/* 문단·리스트의 여백은 위 공통 규칙에서 초기화한다.
+   목록 의미가 필요한 ul/ol은 HTML에서 role="list"를 지정한다(Safari 대응). */
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 네이티브 폼 동작과 체크박스·라디오 등의 기본 외형은 유지한다. */
+button,
+input,
+select,
+textarea,
+optgroup {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  letter-spacing: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+}
+
+fieldset {
+  min-inline-size: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* 미디어의 원래 비율을 유지한다. */
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+audio,
+iframe,
+embed,
+object {
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+iframe {
+  border: 0;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* outline, :focus, :focus-visible을 덮어쓰지 않아 기본 포커스 표시를 유지한다. */
