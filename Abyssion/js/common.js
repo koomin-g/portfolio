@@ -23,7 +23,7 @@
   updateMotion();
   reducedMotion.addEventListener("change", updateMotion);
 
-  const closeMenu = () => {
+  const closeMenu = (keepPanelOpen = false) => {
     cancelClose();
     if (!activeItem) return;
     // 접힌 목록 안의 포커스는 대응하는 대메뉴로 복귀한다.
@@ -35,15 +35,15 @@
     activeItem.querySelector("[aria-expanded]").setAttribute("aria-expanded", "false");
     activeItem.querySelector(".header-submenu").inert = true;
     activeItem = null;
-    header.classList.remove("is-menu-open");
+    if (!keepPanelOpen) header.classList.remove("is-menu-open");
   };
 
   const openMenu = (item) => {
     cancelClose();
-    if (activeItem === item) return;
-    closeMenu();
     const trigger = item.querySelector("[aria-expanded]");
-    if (!trigger) return;
+    // ARCHIVE에는 서브메뉴를 만들지 않고 기존 패널·목록을 그대로 유지한다.
+    if (!trigger || activeItem === item) return;
+    closeMenu(true);
     activeItem = item;
     item.classList.add("is-open");
     trigger.setAttribute("aria-expanded", "true");
