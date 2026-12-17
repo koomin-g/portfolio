@@ -9,7 +9,7 @@
   <script src="./js/common.js" defer></script>
 </head>
 <body>
-  <!-- Header: PC 내비게이션 및 개별 드롭다운 -->
+  <!-- Header: PC 내비게이션 및 전체 펼침형 공통 드롭다운 -->
   <header id="site-header" class="site-header">
     <div class="header-inner">
       <a class="header-logo" href="./index.html" aria-label="Abyssion 메인페이지 최상단">
@@ -19,33 +19,39 @@
       <nav class="header-nav" aria-label="주 메뉴">
         <ul class="header-menu" role="list">
           <li class="header-menu-item">
-            <button id="explore-trigger" class="header-menu-link" type="button" aria-expanded="false" aria-controls="explore-submenu">EXPLORE</button>
-            <ul id="explore-submenu" class="header-submenu" role="list" aria-labelledby="explore-trigger" inert>
-              <li><a class="header-submenu-link" href="#about">About</a></li>
-              <li><a class="header-submenu-link" href="#exhibition">Exhibition</a></li>
-              <li><a class="header-submenu-link" href="#vr-experience">VR Experience</a></li>
-              <li><a class="header-submenu-link" href="#floor-guide">Floor Guide</a></li>
-            </ul>
+            <button id="explore-trigger" class="header-menu-link" type="button" aria-expanded="false" aria-controls="gnb-dropdown">EXPLORE</button>
           </li>
           <li class="header-menu-item">
             <button class="header-menu-link" type="button" aria-disabled="true">ARCHIVE</button>
           </li>
           <li class="header-menu-item">
-            <button id="reservation-trigger" class="header-menu-link" type="button" aria-expanded="false" aria-controls="reservation-submenu">RESERVATION</button>
-            <ul id="reservation-submenu" class="header-submenu" role="list" aria-labelledby="reservation-trigger" inert>
+            <button id="reservation-trigger" class="header-menu-link" type="button" aria-expanded="false" aria-controls="gnb-dropdown">RESERVATION</button>
+          </li>
+          <li class="header-menu-item">
+            <button id="information-trigger" class="header-menu-link" type="button" aria-expanded="false" aria-controls="gnb-dropdown">INFORMATION</button>
+          </li>
+        </ul>
+
+        <!-- 모든 그룹은 하나의 패널에서 동시에 표시된다. 두 번째 열은 비워 둔다. -->
+        <div id="gnb-dropdown" class="header-dropdown" aria-hidden="true" inert>
+          <div class="header-dropdown-groups">
+            <ul id="explore-submenu" class="header-submenu header-submenu--explore" role="list" aria-labelledby="explore-trigger">
+              <li><a class="header-submenu-link" href="#about">About</a></li>
+              <li><a class="header-submenu-link" href="#exhibition">Exhibition</a></li>
+              <li><a class="header-submenu-link" href="#vr-experience">VR Experience</a></li>
+              <li><a class="header-submenu-link" href="#floor-guide">Floor Guide</a></li>
+            </ul>
+            <ul id="reservation-submenu" class="header-submenu header-submenu--reservation" role="list" aria-labelledby="reservation-trigger">
               <li><button class="header-submenu-link" type="button" aria-disabled="true">VR Booking</button></li>
               <li><button class="header-submenu-link" type="button" aria-disabled="true">Bar Booking</button></li>
             </ul>
-          </li>
-          <li class="header-menu-item">
-            <button id="information-trigger" class="header-menu-link" type="button" aria-expanded="false" aria-controls="information-submenu">INFORMATION</button>
-            <ul id="information-submenu" class="header-submenu" role="list" aria-labelledby="information-trigger" inert>
+            <ul id="information-submenu" class="header-submenu header-submenu--information" role="list" aria-labelledby="information-trigger">
               <li><button class="header-submenu-link" type="button" aria-disabled="true">Notice</button></li>
               <li><button class="header-submenu-link" type="button" aria-disabled="true">News &amp; Events</button></li>
               <li><button class="header-submenu-link" type="button" aria-disabled="true">FAQ</button></li>
             </ul>
-          </li>
-        </ul>
+          </div>
+        </div>
       </nav>
     </div>
   </header>

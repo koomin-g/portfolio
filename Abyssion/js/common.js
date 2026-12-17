@@ -1,13 +1,18 @@
 "use strict";
 
-// 헤더: 스크롤 상태 및 키보드·포인터 드롭다운
+// 헤더: 스크롤 상태 및 하나의 전체 펼침형 드롭다운
 (() => {
   const header = document.querySelector(".site-header");
-  if (!header) return;
+  const dropdown = header?.querySelector("#gnb-dropdown");
+  if (!header || !dropdown) return;
 
   const items = [...header.querySelectorAll(".header-menu-item")];
+  const triggers = [...header.querySelectorAll(".header-menu-link[aria-controls]")];
+  const groups = new Map([...dropdown.querySelectorAll(".header-submenu")]
+    .map((group) => [group.getAttribute("aria-labelledby"), group]));
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let activeItem = null;
+  let isOpen = false;
+  let lastTrigger = null;
   let closeTimer = null;
   let pointerInside = false;
 
@@ -23,45 +28,49 @@
   updateMotion();
   reducedMotion.addEventListener("change", updateMotion);
 
-  const closeMenu = (keepPanelOpen = false) => {
+  const closeMenu = () => {
     cancelClose();
-    if (!activeItem) return;
-    // 접힌 목록 안의 포커스는 대응하는 대메뉴로 복귀한다.
-    const trigger = activeItem.querySelector("[aria-expanded]");
-    if (activeItem.querySelector(".header-submenu").contains(document.activeElement)) {
-      trigger.focus();
+    if (!isOpen) return;
+    if (dropdown.contains(document.activeElement)) {
+      lastTrigger?.focus({ preventScroll: true });
     }
-    activeItem.classList.remove("is-open");
-    activeItem.querySelector("[aria-expanded]").setAttribute("aria-expanded", "false");
-    activeItem.querySelector(".header-submenu").inert = true;
-    activeItem = null;
-    if (!keepPanelOpen) header.classList.remove("is-menu-open");
+    isOpen = false;
+    dropdown.inert = true;
+    dropdown.setAttribute("aria-hidden", "true");
+    triggers.forEach((trigger) => trigger.setAttribute("aria-expanded", "false"));
+    header.classList.remove("is-menu-open");
   };
 
-  const openMenu = (item) => {
+  const openMenu = (trigger) => {
     cancelClose();
-    const trigger = item.querySelector("[aria-expanded]");
-    // ARCHIVE에는 서브메뉴를 만들지 않고 기존 패널·목록을 그대로 유지한다.
-    if (!trigger || activeItem === item) return;
-    closeMenu(true);
-    activeItem = item;
-    item.classList.add("is-open");
-    trigger.setAttribute("aria-expanded", "true");
-    item.querySelector(".header-submenu").inert = false;
+    // ARCHIVE는 닫힌 패널을 열지 않고, 열린 패널에는 영향을 주지 않는다.
+    if (!trigger.hasAttribute("aria-controls")) return;
+    lastTrigger = trigger;
+    if (isOpen) return;
+    isOpen = true;
+    dropdown.inert = false;
+    dropdown.setAttribute("aria-hidden", "false");
+    triggers.forEach((control) => control.setAttribute("aria-expanded", "true"));
     header.classList.add("is-menu-open");
   };
 
   items.forEach((item) => {
     const trigger = item.querySelector(".header-menu-link");
-    item.addEventListener("pointerenter", () => openMenu(item));
-    trigger.addEventListener("focus", () => openMenu(item));
-    trigger.addEventListener("click", () => openMenu(item));
-    item.addEventListener("keydown", (event) => {
-      if (event.key !== "ArrowDown" || !trigger.hasAttribute("aria-expanded")) return;
+    item.addEventListener("pointerenter", () => openMenu(trigger));
+    trigger.addEventListener("focus", () => openMenu(trigger));
+    trigger.addEventListener("click", () => openMenu(trigger));
+    trigger.addEventListener("keydown", (event) => {
+      const group = groups.get(trigger.id);
+      if (event.key !== "ArrowDown" || !group) return;
       event.preventDefault();
-      openMenu(item);
-      item.querySelector(".header-submenu-link").focus();
+      openMenu(trigger);
+      group.querySelector(".header-submenu-link").focus();
     });
+  });
+
+  dropdown.addEventListener("focusin", (event) => {
+    const group = event.target.closest(".header-submenu");
+    if (group) lastTrigger = triggers.find((trigger) => trigger.id === group.getAttribute("aria-labelledby"));
   });
 
   // 개별 메뉴 대신 헤더 본체와 전체 너비 패널을 하나의 유지 영역으로 처리한다.
@@ -78,14 +87,13 @@
   header.addEventListener("focusout", (event) => {
     // 패널 빈 공간 클릭으로 포커스가 해제되어도 포인터가 내부에 있으면 유지한다.
     if (!event.relatedTarget && pointerInside) return;
-    if (activeItem && !header.contains(event.relatedTarget)) closeMenu();
+    if (isOpen && !header.contains(event.relatedTarget)) closeMenu();
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape" || !activeItem) return;
+    if (event.key !== "Escape" || !isOpen) return;
     event.preventDefault();
-    const trigger = activeItem.querySelector("[aria-expanded]");
-    trigger.focus();
+    lastTrigger?.focus({ preventScroll: true });
     closeMenu();
   });
 
@@ -115,7 +123,7 @@
   sectionLinks.forEach((link) => {
     link.addEventListener("click", () => {
       // 접힌 목록 안에 포커스를 남기지 않는다.
-      activeItem?.querySelector("[aria-expanded]").focus();
+      lastTrigger?.focus({ preventScroll: true });
       closeMenu();
     });
   });

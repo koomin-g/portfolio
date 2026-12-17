@@ -34,6 +34,9 @@ body {
 }
 
 .site-header {
+  --header-side-space: 4.166667%;
+  --header-nav-width: 58.125%;
+  --header-menu-columns: 230fr 232fr 298fr 263fr;
   position: fixed;
   inset: 0 0 auto;
   z-index: 100;
@@ -80,7 +83,7 @@ body {
   align-items: center;
   justify-content: space-between;
   height: var(--header-height);
-  padding-inline: 4.166667%;
+  padding-inline: var(--header-side-space);
 }
 
 .header-logo {
@@ -101,13 +104,13 @@ body {
 }
 
 .header-nav {
-  width: 58.125%;
+  width: var(--header-nav-width);
   min-width: 0;
 }
 
 .header-menu {
   display: grid;
-  grid-template-columns: 230fr 232fr 298fr 263fr;
+  grid-template-columns: var(--header-menu-columns);
 }
 
 .header-menu-item {
@@ -146,28 +149,23 @@ body {
 }
 
 .header-menu-link:hover,
-.header-menu-link:focus-visible,
-.header-menu-link[aria-expanded="true"],
-.header-submenu-link:hover,
-.header-submenu-link:focus-visible,
-.header-submenu-link[aria-current] {
+.header-submenu-link:hover {
   color: var(--color-primary);
 }
 
-.header-menu-link:hover::after,
-.header-menu-link:focus-visible::after,
-.header-menu-link[aria-expanded="true"]::after {
+.header-menu-link:hover::after {
   transform: scaleX(1);
 }
 
-.header-submenu {
+.header-dropdown {
   position: absolute;
-  top: 100%;
-  left: 50%;
-  width: max-content;
-  min-width: 100%;
-  padding: 28px 16px 30px;
-  transform: translateX(-50%);
+  top: var(--header-height);
+  right: 0;
+  left: 0;
+  display: flex;
+  justify-content: flex-end;
+  height: var(--header-dropdown-height);
+  padding-inline: var(--header-side-space);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -175,17 +173,37 @@ body {
     visibility var(--header-transition);
 }
 
-.header-menu-item:last-child .header-submenu {
-  right: 0;
-  left: auto;
-  min-width: 0;
-  transform: none;
-}
-
-.header-menu-item.is-open .header-submenu {
+.site-header.is-menu-open .header-dropdown {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+}
+
+.header-dropdown-groups {
+  display: grid;
+  grid-template-columns: var(--header-menu-columns);
+  align-items: start;
+  width: var(--header-nav-width);
+}
+
+.header-submenu {
+  width: max-content;
+  min-width: 100%;
+  padding: 28px 16px 30px;
+}
+
+.header-submenu--explore {
+  grid-column: 1;
+}
+
+.header-submenu--reservation {
+  grid-column: 3;
+}
+
+.header-submenu--information {
+  grid-column: 4;
+  justify-self: end;
+  min-width: 0;
 }
 
 .header-submenu li + li {
@@ -194,17 +212,13 @@ body {
 
 .header-submenu-link {
   display: block;
-  width: 100%;
+  width: max-content;
+  max-width: 100%;
   color: var(--color-text-sub);
   text-align: left;
   white-space: nowrap;
   cursor: pointer;
   transition: color var(--header-transition);
-}
-
-.header-menu-link[aria-disabled="true"],
-.header-submenu-link[aria-disabled="true"] {
-  cursor: default;
 }
 
 /* gap 한 곳에서 섹션 간격을 관리하여 margin 중첩을 피한다. */
