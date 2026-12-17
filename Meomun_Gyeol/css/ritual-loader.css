@@ -8,7 +8,7 @@ body.is-ritual-loading { overflow: hidden; }
   display: grid;
   place-items: center;
   padding: 24px;
-  background: var(--color-page-background) url("../images/ritual_test_bk.png") center / cover no-repeat;
+  background: var(--color-page-background) url("../images/ritual_start_web_bk.png") center / cover no-repeat;
   color: var(--color-text-primary);
   cursor: default;
   animation: ritual-loader-out 550ms ease 2850ms forwards;
@@ -68,6 +68,7 @@ body.is-ritual-loading { overflow: hidden; }
 
 /* 태블릿 로딩 화면 */
 @media (max-width: 1024px) {
+  .ritual-loader { background-image: url("../images/ritual_start_pad_bk.png"); }
   .ritual-loader-title { font-size: 24px; }
   .ritual-loader-emblem { width: 210px; margin-top: 44px; }
   .ritual-loader-percent { font-size: 30px; }
@@ -76,6 +77,7 @@ body.is-ritual-loading { overflow: hidden; }
 
 /* 모바일 로딩 화면 */
 @media (max-width: 600px) {
+  .ritual-loader { background-image: url("../images/ritual_start_mobile_bk.png"); }
   .ritual-loader-title { font-size: clamp(18px, 5vw, 22px); }
   .ritual-loader-emblem { width: 180px; margin-top: 36px; }
   .ritual-loader-percent { font-size: 28px; }

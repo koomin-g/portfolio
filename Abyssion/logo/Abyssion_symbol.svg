@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" width="520" height="340">
+<defs>
+<linearGradient id="left" x1="0" y1="0" x2="0.15" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fffdf6"/><stop offset=".43" stop-color="#738299"/><stop offset=".62" stop-color="#35445d"/><stop offset="1" stop-color="#f5f4ef"/></linearGradient>
+<linearGradient id="right" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8f5eb"/><stop offset=".68" stop-color="#f8f5eb"/><stop offset=".84" stop-color="#7d899b"/><stop offset="1" stop-color="#f5f4ef"/></linearGradient>
+<linearGradient id="back" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#29384f"/><stop offset=".5" stop-color="#52617a"/><stop offset="1" stop-color="#8190a5"/></linearGradient>
+<linearGradient id="front" x1="0" y1="0" x2="1" y2=".25"><stop stop-color="#73839b"/><stop offset=".25" stop-color="#f3f3ef"/><stop offset=".56" stop-color="#788aa4"/><stop offset=".8" stop-color="#d9dfe5"/><stop offset="1" stop-color="#63738d"/></linearGradient>
+</defs>
+<!-- Rear orbit, interrupted by the letterform -->
+<path d="M24 211 C-2 194 54 161 116 143 L119 150 C57 170 11 198 30 211 Z M397 108 C471 110 511 130 495 156 C491 164 483 173 474 181 L468 177 C482 164 492 150 490 142 C486 127 450 117 397 115 Z" fill="url(#back)"/>
+<!-- Two halves of the O -->
+<path d="M260 23 C180 23 115 87 115 167 C115 247 180 311 260 311 C216 311 176 246 176 167 C176 88 216 23 260 23 Z" fill="url(#left)"/>
+<path d="M260 23 C340 23 405 87 405 167 C405 247 340 311 260 311 C304 311 340 246 340 167 C340 88 304 23 260 23 Z" fill="url(#right)"/>
+<!-- Continuous foreground wave -->
+<path d="M24 207 C45 226 103 183 158 182 C222 180 259 229 326 226 C397 224 455 195 490 158 C464 200 400 240 326 243 C255 246 215 199 158 199 C101 199 46 238 24 218 C18 213 18 209 24 207 Z" fill="url(#front)"/>
+</svg>

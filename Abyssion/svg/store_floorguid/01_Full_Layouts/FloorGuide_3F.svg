@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="900" viewBox="0 0 1520 900">
+<g id="Panel_Background"><rect x="0" y="0" width="1520" height="900" rx="32" fill="#0A1B2E"/></g>
+<g id="Heading"><text x="760" y="61" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="26" font-weight="500" fill="#9CAFC0" text-anchor="middle" letter-spacing="6">FLOOR GUIDE</text><text x="760" y="112" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="42" font-weight="700" fill="#D9DFE5" text-anchor="middle" letter-spacing="0">심연의 공간을 탐험하다</text></g>
+<g id="Image_Placeholder"><rect x="32" y="185" width="856" height="482" rx="12" fill="#142638" stroke="#31485A" stroke-width="1"/></g>
+<g id="Space_Description"><text x="32" y="721" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="25" font-weight="500" fill="#9CAFC0" text-anchor="start" letter-spacing="0">3F — EXHIBITION</text><text x="32" y="777" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="36" font-weight="700" fill="#D9DFE5" text-anchor="start" letter-spacing="0">몰입형 미디어아트 전시</text><text x="32" y="831" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="28" font-weight="400" fill="#9CAFC0" text-anchor="start" letter-spacing="0">심해와 우주가 만나는 감각적 공간</text></g>
+<g id="Floor_Selector"><g id="Floor_b1_default" transform="translate(942 595)">
+ <defs><linearGradient id="Floor_b1_default_fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#152D41"/><stop offset="1" stop-color="#102437"/></linearGradient></defs>
+ 
+ <g id="Floor_b1_default_Plate">
+ <path id="Floor_b1_default_Thickness" d="M18 92 L214 164 L410 92 L410 104 L214 176 L18 104 Z" fill="#10273A" stroke="#39566B" stroke-width="2" stroke-linejoin="round"/>
+ <path id="Floor_b1_default_Top" d="M18 92 L214 20 L410 92 L214 164 Z" fill="url(#Floor_b1_default_fill)" stroke="#54768C" stroke-width="2" stroke-linejoin="round"/>
+ </g>
+ <g id="Floor_b1_default_Label"><text x="464" y="105" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="34" font-weight="700" fill="#9CAFC0" text-anchor="middle" letter-spacing="0">B1</text></g>
+ </g><g id="Floor_1F_default" transform="translate(942 465)">
+ <defs><linearGradient id="Floor_1F_default_fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#152D41"/><stop offset="1" stop-color="#102437"/></linearGradient></defs>
+ 
+ <g id="Floor_1F_default_Plate">
+ <path id="Floor_1F_default_Thickness" d="M18 92 L214 164 L410 92 L410 104 L214 176 L18 104 Z" fill="#10273A" stroke="#39566B" stroke-width="2" stroke-linejoin="round"/>
+ <path id="Floor_1F_default_Top" d="M18 92 L214 20 L410 92 L214 164 Z" fill="url(#Floor_1F_default_fill)" stroke="#54768C" stroke-width="2" stroke-linejoin="round"/>
+ </g>
+ <g id="Floor_1F_default_Label"><text x="464" y="105" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="34" font-weight="700" fill="#9CAFC0" text-anchor="middle" letter-spacing="0">1F</text></g>
+ </g><g id="Floor_2F_default" transform="translate(942 335)">
+ <defs><linearGradient id="Floor_2F_default_fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#152D41"/><stop offset="1" stop-color="#102437"/></linearGradient></defs>
+ 
+ <g id="Floor_2F_default_Plate">
+ <path id="Floor_2F_default_Thickness" d="M18 92 L214 164 L410 92 L410 104 L214 176 L18 104 Z" fill="#10273A" stroke="#39566B" stroke-width="2" stroke-linejoin="round"/>
+ <path id="Floor_2F_default_Top" d="M18 92 L214 20 L410 92 L214 164 Z" fill="url(#Floor_2F_default_fill)" stroke="#54768C" stroke-width="2" stroke-linejoin="round"/>
+ </g>
+ <g id="Floor_2F_default_Label"><text x="464" y="105" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="34" font-weight="700" fill="#9CAFC0" text-anchor="middle" letter-spacing="0">2F</text></g>
+ </g><g id="Floor_3F_selected" transform="translate(942 205)">
+ <defs><linearGradient id="Floor_3F_selected_fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6493AB"/><stop offset="1" stop-color="#406C84"/></linearGradient></defs>
+ <g id="Floor_3F_selected_Glow"><path d="M18 92 L214 20 L410 92 L214 164 Z" fill="none" stroke="#77BFE8" stroke-width="22" stroke-opacity="0.025" stroke-linejoin="round"/><path d="M18 92 L214 20 L410 92 L214 164 Z" fill="none" stroke="#77BFE8" stroke-width="16" stroke-opacity="0.04" stroke-linejoin="round"/><path d="M18 92 L214 20 L410 92 L214 164 Z" fill="none" stroke="#77BFE8" stroke-width="10" stroke-opacity="0.065" stroke-linejoin="round"/><path d="M18 92 L214 20 L410 92 L214 164 Z" fill="none" stroke="#77BFE8" stroke-width="6" stroke-opacity="0.12" stroke-linejoin="round"/></g>
+ <g id="Floor_3F_selected_Plate">
+ <path id="Floor_3F_selected_Thickness" d="M18 92 L214 164 L410 92 L410 104 L214 176 L18 104 Z" fill="#10273A" stroke="#83AEC1" stroke-width="2" stroke-linejoin="round"/>
+ <path id="Floor_3F_selected_Top" d="M18 92 L214 20 L410 92 L214 164 Z" fill="url(#Floor_3F_selected_fill)" stroke="#C2E3F1" stroke-width="2.6" stroke-linejoin="round"/>
+ </g>
+ <g id="Floor_3F_selected_Label"><text x="464" y="105" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="34" font-weight="700" fill="#EAF3F8" text-anchor="middle" letter-spacing="0">3F</text></g>
+ </g></g>
+</svg>

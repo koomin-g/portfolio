@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="586" viewBox="0 0 520 586">
+<g id="Floor_b1_selected" transform="translate(0 390)">
+ <defs><linearGradient id="Floor_b1_selected_fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6493AB"/><stop offset="1" stop-color="#406C84"/></linearGradient></defs>
+ <g id="Floor_b1_selected_Glow"><path d="M18 92 L214 20 L410 92 L214 164 Z" fill="none" stroke="#77BFE8" stroke-width="22" stroke-opacity="0.025" stroke-linejoin="round"/><path d="M18 92 L214 20 L410 92 L214 164 Z" fill="none" stroke="#77BFE8" stroke-width="16" stroke-opacity="0.04" stroke-linejoin="round"/><path d="M18 92 L214 20 L410 92 L214 164 Z" fill="none" stroke="#77BFE8" stroke-width="10" stroke-opacity="0.065" stroke-linejoin="round"/><path d="M18 92 L214 20 L410 92 L214 164 Z" fill="none" stroke="#77BFE8" stroke-width="6" stroke-opacity="0.12" stroke-linejoin="round"/></g>
+ <g id="Floor_b1_selected_Plate">
+ <path id="Floor_b1_selected_Thickness" d="M18 92 L214 164 L410 92 L410 104 L214 176 L18 104 Z" fill="#10273A" stroke="#83AEC1" stroke-width="2" stroke-linejoin="round"/>
+ <path id="Floor_b1_selected_Top" d="M18 92 L214 20 L410 92 L214 164 Z" fill="url(#Floor_b1_selected_fill)" stroke="#C2E3F1" stroke-width="2.6" stroke-linejoin="round"/>
+ </g>
+ <g id="Floor_b1_selected_Label"><text x="464" y="105" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="34" font-weight="700" fill="#EAF3F8" text-anchor="middle" letter-spacing="0">B1</text></g>
+ </g><g id="Floor_1F_default" transform="translate(0 260)">
+ <defs><linearGradient id="Floor_1F_default_fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#152D41"/><stop offset="1" stop-color="#102437"/></linearGradient></defs>
+ 
+ <g id="Floor_1F_default_Plate">
+ <path id="Floor_1F_default_Thickness" d="M18 92 L214 164 L410 92 L410 104 L214 176 L18 104 Z" fill="#10273A" stroke="#39566B" stroke-width="2" stroke-linejoin="round"/>
+ <path id="Floor_1F_default_Top" d="M18 92 L214 20 L410 92 L214 164 Z" fill="url(#Floor_1F_default_fill)" stroke="#54768C" stroke-width="2" stroke-linejoin="round"/>
+ </g>
+ <g id="Floor_1F_default_Label"><text x="464" y="105" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="34" font-weight="700" fill="#9CAFC0" text-anchor="middle" letter-spacing="0">1F</text></g>
+ </g><g id="Floor_2F_default" transform="translate(0 130)">
+ <defs><linearGradient id="Floor_2F_default_fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#152D41"/><stop offset="1" stop-color="#102437"/></linearGradient></defs>
+ 
+ <g id="Floor_2F_default_Plate">
+ <path id="Floor_2F_default_Thickness" d="M18 92 L214 164 L410 92 L410 104 L214 176 L18 104 Z" fill="#10273A" stroke="#39566B" stroke-width="2" stroke-linejoin="round"/>
+ <path id="Floor_2F_default_Top" d="M18 92 L214 20 L410 92 L214 164 Z" fill="url(#Floor_2F_default_fill)" stroke="#54768C" stroke-width="2" stroke-linejoin="round"/>
+ </g>
+ <g id="Floor_2F_default_Label"><text x="464" y="105" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="34" font-weight="700" fill="#9CAFC0" text-anchor="middle" letter-spacing="0">2F</text></g>
+ </g><g id="Floor_3F_default" transform="translate(0 0)">
+ <defs><linearGradient id="Floor_3F_default_fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#152D41"/><stop offset="1" stop-color="#102437"/></linearGradient></defs>
+ 
+ <g id="Floor_3F_default_Plate">
+ <path id="Floor_3F_default_Thickness" d="M18 92 L214 164 L410 92 L410 104 L214 176 L18 104 Z" fill="#10273A" stroke="#39566B" stroke-width="2" stroke-linejoin="round"/>
+ <path id="Floor_3F_default_Top" d="M18 92 L214 20 L410 92 L214 164 Z" fill="url(#Floor_3F_default_fill)" stroke="#54768C" stroke-width="2" stroke-linejoin="round"/>
+ </g>
+ <g id="Floor_3F_default_Label"><text x="464" y="105" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="34" font-weight="700" fill="#9CAFC0" text-anchor="middle" letter-spacing="0">3F</text></g>
+ </g>
+</svg>

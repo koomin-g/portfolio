@@ -189,7 +189,7 @@
   place-items: center;
   padding: 24px 24px 72px;
   overflow: hidden;
-  background: var(--color-page-background) url("../images/ritual_test_bk.png") center / cover no-repeat;
+  background: var(--color-page-background) url("../images/ritual_start_web_bk.png") center / cover no-repeat;
   color: var(--color-text-primary);
   cursor: default;
 }
@@ -268,7 +268,7 @@
 
 /* 태블릿과 모바일 테스트 시작 안내 */
 @media (max-width: 1024px) {
-  .ritual-welcome { padding-bottom: 48px; }
+  .ritual-welcome { padding-bottom: 48px; background-image: url("../images/ritual_start_pad_bk.png"); }
   .ritual-welcome h2 { font-size: clamp(28px, 4.296875vw, 44px); }
   .ritual-welcome p { font-size: 20px; }
 }
@@ -296,7 +296,7 @@
 
 /* 모바일 시안의 두 줄 제목과 작은 Start 버튼 */
 @media (max-width: 600px) {
-  .ritual-welcome { padding: 24px; }
+  .ritual-welcome { padding: 24px; background-image: url("../images/ritual_start_mobile_bk.png"); }
   .ritual-welcome-inner { width: min(100%, 320px); }
   .ritual-welcome-inner::before {
     width: 112px;
