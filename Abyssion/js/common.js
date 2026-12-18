@@ -16,6 +16,30 @@
   let closeTimer = null;
   let pointerInside = false;
 
+  // 대메뉴의 고유 글자 너비를 같은 컬럼의 공통 Grid 트랙으로 공유한다.
+  // x 좌표 대신 콘텐츠 너비만 전달하므로 창 크기·폰트 변경에도 정렬 기준이 같다.
+  const columnPairs = items.map((item) => {
+    const trigger = item.querySelector(".header-menu-link");
+    return { item, trigger, group: groups.get(trigger.id), width: null };
+  }).filter((pair) => pair.group);
+  const updateColumnWidths = () => {
+    columnPairs.forEach((pair) => {
+      const width = pair.trigger.getBoundingClientRect().width;
+      if (pair.width === width) return;
+      pair.width = width;
+      const value = `${width}px`;
+      pair.item.style.setProperty("--header-label-width", value);
+      pair.group.style.setProperty("--header-label-width", value);
+    });
+  };
+  updateColumnWidths();
+  if ("ResizeObserver" in window) {
+    const columnObserver = new window.ResizeObserver(updateColumnWidths);
+    columnPairs.forEach((pair) => columnObserver.observe(pair.trigger));
+  }
+  window.addEventListener("resize", updateColumnWidths);
+  document.fonts?.ready.then(updateColumnWidths);
+
   const cancelClose = () => {
     window.clearTimeout(closeTimer);
     closeTimer = null;

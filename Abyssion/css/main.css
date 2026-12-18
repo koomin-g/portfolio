@@ -1,0 +1,1157 @@
+/* 02. Main Visual: PC 시안 기준. 공통 기능과 이후 섹션은 별도 관리한다. */
+.main-visual {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* 영상/가장자리 그라데이션은 콘텐츠와 분리된 같은 배경 영역을 사용한다. */
+.main-visual-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--color-secondary);
+  pointer-events: none;
+}
+
+.main-visual-media > .main-visual-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-secondary);
+  object-fit: cover;
+  object-position: center;
+}
+
+.main-visual-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, var(--color-background), transparent 200px),
+    linear-gradient(to top, var(--color-background), transparent 200px);
+}
+
+.main-visual-content {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  padding-top: 27.777778vh; /* 1080px 뷰포트에서 카피 상단 300px */
+  text-align: center;
+}
+
+.main-visual-eyebrow,
+.main-visual-tagline {
+  color: var(--color-text-sub);
+  font-family: var(--font-body);
+  font-size: 16px; /* 시안의 영문 보조 카피 */
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0.5em;
+  text-indent: 0.5em;
+}
+
+.main-visual-brand {
+  display: grid;
+  place-items: center;
+  width: 660px;
+  max-width: 100%;
+  aspect-ratio: 1998 / 787;
+}
+
+.main-visual-wave-frame,
+.main-visual-wave-front,
+.main-visual-title {
+  grid-area: 1 / 1;
+}
+
+.main-visual-wave-frame {
+  position: relative;
+  width: 100%;
+  transform: translateX(-20px);
+  pointer-events: none;
+}
+
+.main-visual-wave {
+  display: block;
+  width: 100%;
+}
+
+/* PNG 질감을 경로 방향으로 이동시킨다. 후경→로고→전경 순서를 유지한다. */
+.main-visual-wave-texture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.main-visual-wave-front {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1998 / 787;
+  transform: translateX(-20px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 애니메이션 준비 후 원본 PNG는 질감/알파 소스로만 사용하고 직접 표시하지 않는다. */
+.main-visual-wave-frame.is-texture-ready .main-visual-wave { opacity: 0; }
+.main-visual-wave-path { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .main-visual-wave-texture, .main-visual-wave-front { display: none; }
+  .main-visual-wave-frame.is-texture-ready .main-visual-wave { opacity: 1; }
+}
+
+.main-visual-title {
+  position: relative;
+  z-index: 1;
+  width: 500px;
+  max-width: 100%;
+  line-height: 0;
+}
+
+.main-visual-title img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 03. About: 소개문과 전체 너비 이미지/텍스트 레이어를 분리한다. */
+.about {
+  --about-edge-fade: 200px;
+  width: 100%;
+}
+
+.about-intro {
+  text-align: center;
+}
+
+.about-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  color: var(--color-text-sub);
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+}
+
+.about-label::before,
+.about-label::after {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background-color: currentColor;
+}
+
+.about-heading {
+  margin-top: 80px;
+}
+
+.about-description {
+  margin-top: 54px;
+}
+
+.about-story-track {
+  --about-scroll-distance: 1200px;
+  --about-scene-height: var(--immersive-height);
+  margin-top: 200px;
+}
+
+/* JS가 준비된 경우에만 sticky 감상 거리를 확보한다. */
+.about-story-track.is-enhanced {
+  height: calc(var(--about-scene-height) + var(--about-scroll-distance));
+}
+
+.about-story {
+  --about-image-duration: 400ms;
+  --about-text-duration: 125ms;
+  --about-text-delay: 125ms;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  width: 100%;
+  height: var(--immersive-height);
+}
+
+.is-enhanced > .about-story {
+  position: sticky;
+  /* 두 장면 모두 고정 헤더 아래에서 시작한다. 원본 비율과 구도는 유지한다. */
+  top: var(--header-height);
+}
+
+.about-story-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.about-story-media img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.about-story-image--dimension {
+  opacity: 0;
+  transition: opacity var(--about-image-duration) ease-in-out;
+}
+
+.about-story.is-dimension .about-story-image--dimension {
+  opacity: 1;
+}
+
+/* 시안의 어두운 이미지와 상하단 연결: 원본에 필터를 적용하지 않는다. */
+.about-story-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, var(--color-background), transparent var(--about-edge-fade)),
+    linear-gradient(to top, var(--color-background), transparent var(--about-edge-fade)),
+    linear-gradient(to right, var(--color-background), transparent 65%),
+    color-mix(in srgb, var(--color-background) 50%, transparent);
+}
+
+.about-story-content {
+  grid-area: 1 / 1;
+  justify-self: start;
+  min-width: 0;
+  margin-left: 16.875%; /* About 전용: 1920px 시안에서 324px */
+  padding-block: 40px;
+  opacity: 1;
+  transition: opacity var(--about-text-duration) ease-in-out var(--about-text-delay);
+}
+
+.about-story-content--dimension {
+  opacity: 0;
+  transition-delay: 0ms;
+}
+
+.about-story.is-dimension .about-story-content {
+  opacity: 0;
+  transition-delay: 0ms;
+}
+
+.about-story.is-dimension .about-story-content--dimension {
+  opacity: 1;
+  transition-delay: var(--about-text-delay);
+}
+
+.about-story-name {
+  margin-top: 16px;
+  color: var(--color-text-sub);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+}
+
+.about-story-name::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 1px;
+  margin-top: 28px;
+  background-color: currentColor;
+}
+
+.about-story-title {
+  margin-top: 24px;
+  font-size: 48px;
+}
+
+.about-story-description {
+  margin-top: 24px;
+}
+
+/* 04. Exhibition: 카드3개 → 같은 영역에서 전체 너비 확대 */
+.exhibition {
+  --exhibition-transition: 300ms;
+  width: 100%;
+}
+
+.exhibition-intro {
+  text-align: center;
+}
+
+.exhibition-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  color: var(--color-text-sub);
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+}
+
+.exhibition-label::before,
+.exhibition-label::after {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background-color: currentColor;
+}
+
+.exhibition-heading { margin-top: 80px; }
+.exhibition-description { margin-top: 54px; }
+
+.exhibition-track {
+  --exhibition-scroll-distance: 300px;
+  height: calc(var(--immersive-height) + var(--exhibition-scroll-distance));
+  margin-top: 200px;
+}
+
+.exhibition-gallery {
+  position: sticky;
+  top: var(--header-height);
+  isolation: isolate;
+  width: 100%;
+  height: var(--immersive-height);
+  scroll-margin-top: var(--header-height);
+}
+
+.exhibition-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  height: 100%;
+  transition: opacity var(--exhibition-transition);
+}
+
+.exhibition-gallery.is-expanded .exhibition-cards { opacity: 0; }
+
+/* 시안의 중앙 카드에서 주 관람객 두 명이 보이는 원본 이미지 범위 */
+.exhibition-card:nth-child(2) .exhibition-image { object-position: 68% center; }
+
+.exhibition-card {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.exhibition-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.exhibition-card::before,
+.exhibition-expanded::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, var(--color-background), transparent 44%),
+    linear-gradient(to top, var(--color-background), transparent 200px);
+}
+
+.exhibition-card-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: color-mix(in srgb, var(--color-background) 30%, transparent);
+  opacity: 0;
+  transition: opacity var(--exhibition-transition);
+}
+
+.exhibition-card:hover .exhibition-card-shade,
+.exhibition-card:has(.exhibition-open:focus-visible) .exhibition-card-shade { opacity: 1; }
+
+.exhibition-caption {
+  padding: clamp(24px, 5vh, 54px) 9.375%; /* 640px 카드에서 좌우60px */
+  pointer-events: none;
+}
+
+.exhibition-number {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: var(--color-text-sub);
+  font-size: 18px;
+  line-height: 27px;
+}
+
+.exhibition-number::after {
+  content: "";
+  width: 98px;
+  height: 1px;
+  background-color: currentColor;
+}
+
+.exhibition-name {
+  margin-top: 20px;
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+}
+
+.exhibition-subtitle {
+  margin-top: 24px;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.exhibition-summary { margin-top: 24px; }
+
+.exhibition-open {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.exhibition-open:focus-visible { outline-offset: -4px; }
+
+.exhibition-plus,
+.exhibition-close {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-text-sub);
+  border-radius: 50%;
+  color: var(--color-silver);
+  background-color: color-mix(in srgb, var(--color-silver) 10%, transparent);
+}
+
+.exhibition-plus {
+  position: absolute;
+  left: calc(50% - 40px);
+  bottom: clamp(24px, 5.555556vh, 60px);
+  width: 80px;
+  height: 80px;
+  opacity: 0;
+  transition: opacity var(--exhibition-transition);
+}
+
+.exhibition-plus::before,
+.exhibition-plus::after,
+.exhibition-close span::before,
+.exhibition-close span::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 24px;
+  height: 1px;
+  background-color: currentColor;
+}
+
+.exhibition-plus::after { transform: rotate(90deg); }
+.exhibition-card:hover .exhibition-plus,
+.exhibition-card:has(.exhibition-open:focus-visible) .exhibition-plus { opacity: 1; }
+
+.exhibition-expanded {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--exhibition-transition), visibility 0s linear var(--exhibition-transition);
+}
+
+.exhibition-gallery.is-expanded .exhibition-expanded {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+.exhibition-expanded::before {
+  background:
+    linear-gradient(to bottom, var(--color-background), transparent 120px),
+    linear-gradient(to top, var(--color-background), transparent 200px),
+    linear-gradient(to right, color-mix(in srgb, var(--color-background) 85%, transparent), transparent 65%);
+}
+
+.exhibition-expanded-caption {
+  margin-left: 7.8125%; /* 확대 시안150px */
+  width: max-content;
+  max-width: 80%;
+}
+
+.exhibition-expanded .exhibition-name {
+  margin-top: 36px;
+  font-size: 64px;
+}
+
+.exhibition-expanded .exhibition-subtitle { margin-top: 28px; }
+.exhibition-expanded .exhibition-summary { margin-top: 28px; }
+
+.exhibition-detail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 220px;
+  height: 56px;
+  margin-top: 72px;
+  padding-inline: 28px 20px;
+  border: 1px solid var(--color-text-sub);
+  font-size: 18px;
+  cursor: default;
+}
+
+.exhibition-close {
+  position: absolute;
+  top: 32px;
+  right: 5.729167%;
+  width: 64px;
+  height: 64px;
+  cursor: pointer;
+}
+
+.exhibition-close span { display: grid; place-items: center; }
+.exhibition-close span::before { width: 20px; transform: rotate(45deg); }
+.exhibition-close span::after { width: 20px; transform: rotate(-45deg); }
+
+/* 05-1. VR Experience: 소개문은 일반 흐름, 이미지에만 300px Sticky. */
+.vr-experience {
+  --vr-transition: 300ms;
+  --vr-scroll-distance: 300px;
+  --vr-image-align: 30%;
+  width: 100%;
+}
+
+.vr-intro { text-align: center; }
+.vr-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  color: var(--color-text-sub);
+}
+.vr-label::before,
+.vr-label::after {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background-color: currentColor;
+}
+.vr-heading { margin-top: 80px; }
+.vr-description { margin-top: 54px; }
+.vr-track {
+  height: calc(var(--immersive-height) + var(--vr-scroll-distance));
+  margin-top: 320px; /* 04-1의 소개문 하단→이미지 시작 간격 */
+}
+.vr-stage {
+  position: sticky;
+  top: var(--header-height);
+  isolation: isolate;
+  width: 100%;
+  height: var(--immersive-height);
+  overflow: clip; /* SVG 포커스가 이미지 내부를 스크롤시키지 않도록 한다. */
+  cursor: default;
+}
+/* 전체 너비 우선. 원본 비율의 이미지와 SVG를 함께 배치하고
+   초과 높이의30%를 위에서 잘라 고래 머리와 아래쪽 피사체를 함께 보호한다. */
+.vr-scene {
+  position: absolute;
+  top: var(--vr-image-align);
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1670 / 942;
+  transform: translateY(calc(-1 * var(--vr-image-align)));
+}
+/* 시안의 상하단 연결. 중앙부에는 색상·밝기 오버레이를 추가하지 않는다. */
+.vr-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, var(--color-background), transparent 200px),
+    linear-gradient(to top, var(--color-background), transparent 200px);
+  pointer-events: none;
+}
+.vr-background,
+.vr-targets {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.vr-background {
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+.vr-targets { pointer-events: none; }
+.vr-creature {
+  fill: transparent;
+  stroke: var(--color-primary);
+  stroke-width: 12px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: url("#vr-soft-glow");
+  opacity: 0;
+  cursor: pointer;
+  pointer-events: none;
+  transition: opacity var(--vr-transition);
+}
+.vr-creature > path,
+.vr-creature > use { pointer-events: fill; }
+.vr-creature[data-experience="jellyfish"] { stroke: #A9A1E5; }
+.vr-creature.is-highlighted { opacity: 0.5; }
+/* SVG는 :focus-visible이 아닌 포인터 포커스에도 UA outline을 그린다.
+   VR 대상4개에만 사각 표시를 제거하고 키보드는 아래 Soft Glow를 유지한다. */
+.vr-targets .vr-creature:focus {
+  outline: none;
+  border: 0;
+  box-shadow: none;
+}
+.vr-targets .vr-creature:focus:not(:focus-visible) { outline: none; }
+.vr-creature.is-highlighted:focus-visible { opacity: 0.75; }
+.vr-guide {
+  position: absolute;
+  right: 24px;
+  bottom: 105px;
+  left: 24px;
+  z-index: 1;
+  color: var(--color-text-main);
+  font-size: 20px;
+  line-height: 1.5;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* 05-2. VR 공통 모달/체험 UI. 기존 VR 메인의 스타일은 유지한다. */
+html.is-vr-active { overflow: hidden; }
+html.is-vr-active,
+html.is-vr-restoring { overflow-anchor: none; }
+html.is-vr-active body { padding-right: var(--vr-scrollbar-space, 0px); }
+.vr-player {
+  --vr-player-fade: 400ms;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--color-background);
+  color: var(--color-silver);
+  opacity: 0;
+  transition: opacity var(--vr-player-fade) ease-in-out;
+}
+.vr-player::backdrop { background: transparent; }
+.vr-player.is-visible { opacity: 1; }
+.vr-player-viewport,
+.vr-whale-scene { position: absolute; inset: 0; overflow: hidden; }
+.vr-whale-scene[hidden] { display: none; }
+.vr-whale-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100vw, calc(100vh * 1670 / 941));
+  aspect-ratio: 1670 / 941;
+  transform: translate(-50%, -50%) scale(var(--vr-whale-zoom, 1));
+}
+.vr-whale-background {
+  position: absolute;
+  inset: calc(-1 * var(--vr-background-overscan, 18px));
+  width: calc(100% + 2 * var(--vr-background-overscan, 18px));
+  height: calc(100% + 2 * var(--vr-background-overscan, 18px));
+  max-width: none;
+  object-fit: cover;
+}
+.vr-whale-anchor {
+  position: absolute;
+  left: 10.15%;
+  top: 16.8%;
+  width: 82.25%;
+  aspect-ratio: 1908 / 824;
+}
+.vr-whale-image {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* 지느러미 뿌리/몸통 중심을 기준으로 정렬한다. 각 PNG의 원근감은 그대로 유지한다. */
+.vr-whale-image--middle { left: 2%; top: 1%; opacity: 0; }
+.vr-whale-image--front { left: 13.7%; top: 8.8%; width: 90%; opacity: 0; }
+.vr-whale-mesh {
+  position: absolute;
+  display: none;
+  max-width: none;
+  pointer-events: none;
+}
+.vr-whale-anchor.is-mesh-active .vr-whale-image { opacity: 0; }
+.vr-whale-anchor.is-mesh-active .vr-whale-mesh { display: block; }
+.vr-player[open] .vr-whale-background,
+.vr-player[open] .vr-whale-image,
+.vr-player[open] .vr-whale-mesh { will-change: transform; }
+.vr-player-heading {
+  position: absolute;
+  top: clamp(32px, 5.925926vh, 64px);
+  left: 6.666667%;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 20px;
+  letter-spacing: 0;
+}
+.vr-player-logo { display: block; width: 150px; }
+.vr-player-divider { width: 24px; height: 1px; background: currentColor; }
+.vr-player-controls {
+  position: absolute;
+  top: clamp(32px, 5.925926vh, 64px);
+  right: 5.416667%;
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  min-height: 41px;
+}
+.vr-player-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  letter-spacing: 0;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.vr-player-control[aria-disabled="true"] { cursor: default; }
+.vr-player-control svg {
+  width: 26px;
+  height: 26px;
+  overflow: visible;
+}
+.vr-player-mute svg { width: 32px; height: 32px; }
+.vr-player svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.vr-player-guides { opacity: 1; transition: opacity var(--vr-player-fade); pointer-events: none; }
+.vr-player.is-interacting .vr-player-guides { opacity: 0; }
+.vr-player-look-guide {
+  position: absolute;
+  bottom: 110px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: 20px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.vr-player-look-guide > svg { width: 120px; height: 70px; margin-bottom: 20px; }
+.vr-player-help {
+  position: absolute;
+  right: 5.416667%;
+  bottom: 80px;
+  display: grid;
+  align-content: space-between;
+  width: 232px;
+  height: 174px;
+  padding: 20px;
+  border: 2px solid color-mix(in srgb, var(--color-silver) 30%, transparent);
+  border-radius: 20px;
+  background: rgb(8 23 37 / 65%); /* vr_ui.svg의 패널 배경 */
+  font-size: 18px;
+  letter-spacing: 0;
+}
+.vr-player-help p { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+.vr-player-help svg { width: 48px; height: 30px; }
+.vr-player-help kbd {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 27px;
+  margin-inline: 3px;
+  border: 2px solid currentColor;
+  border-radius: 5px;
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+/* VR 소개 영상: 비율을 유지하며 viewport를 채우고 가장자리 UI에만 음영을 더한다. */
+.vr-intro-scene {
+  --vr-intro-top-shade: 160px;
+  --vr-intro-bottom-shade: 180px;
+  --vr-intro-shade-color: color-mix(in srgb, var(--color-background) 65%, transparent);
+  position: absolute;
+  inset: 0;
+}
+.vr-intro-scene::before,
+.vr-intro-scene::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.vr-intro-scene::before {
+  top: 0;
+  height: var(--vr-intro-top-shade);
+  background: linear-gradient(to bottom, var(--vr-intro-shade-color), transparent);
+}
+.vr-intro-scene::after {
+  bottom: 0;
+  height: var(--vr-intro-bottom-shade);
+  background: linear-gradient(to bottom, transparent, var(--vr-intro-shade-color));
+}
+.vr-player.is-intro .vr-player-heading,
+.vr-player.is-intro .vr-player-controls,
+.vr-intro-scene .vr-intro-playbar,
+.vr-intro-scene .vr-intro-status { z-index: 2; }
+.vr-intro-scene[hidden],
+.vr-intro-video[hidden],
+.vr-intro-status[hidden] { display: none; }
+.vr-intro-fallback,
+.vr-intro-video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.vr-intro-status {
+  position: absolute;
+  top: 50%;
+  right: 24px;
+  left: 24px;
+  transform: translateY(-50%);
+  color: var(--color-text-sub);
+  font-size: 22px;
+  text-align: center;
+}
+.vr-intro-playbar { position: absolute; bottom: 72px; left: 50%; transform: translateX(-50%); }
+.vr-intro-play svg { width: 26px; height: 26px; }
+.vr-intro-play[aria-disabled="true"] { opacity: 0.5; }
+.vr-intro-pause-icon,
+.vr-player-control .vr-player-exit-x { display: none; }
+.vr-intro-play[aria-pressed="true"] .vr-intro-play-icon { display: none; }
+.vr-intro-play[aria-pressed="true"] .vr-intro-pause-icon { display: block; }
+.vr-player.is-intro .vr-player-guides,
+.vr-player.is-intro .vr-player-exit > svg:not(.vr-player-exit-x),
+.vr-player.is-intro .vr-player-exit > span { display: none; }
+.vr-player.is-intro .vr-player-exit-x { display: block; }
+.vr-player.is-intro .vr-player-exit { justify-content: center; width: 32px; height: 32px; }
+/* 06. Deep Archive: 비대칭 메인 + 300px Sticky + 카드 위치별 공통 패널 */
+.deep-archive {
+  --archive-scroll-distance: 300px;
+  --archive-scene-lift: 40px;
+  /* 안내를 30px 내린 후 이미지 아래로 나온 18px만 섹션 높이에 포함한다. */
+  padding-bottom: 18px;
+}
+.archive-track { height: calc(var(--immersive-height) + var(--archive-scroll-distance)); }
+.archive-stage {
+  position: sticky;
+  top: var(--header-height);
+  isolation: isolate;
+  width: 100%;
+  height: var(--immersive-height);
+  overflow: visible;
+}
+.archive-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* 배경 image/카드 polygon/clipPath를 같은 SVG에서 함께 보정한다. */
+  transform: translateY(calc(-1 * var(--archive-scene-lift)));
+  /* 안내만 이미지 밖으로 허용하고 배경/선택 영역의 기존 상단 잘림 범위는 보존한다. */
+  clip-path: inset(var(--archive-scene-lift) 0 0);
+}
+/* 카드 좌표/스케일은 유지하고, 중앙 cover 크롭으로 잘리는 원본 하단 웨이브만 연결한다. */
+.archive-stage::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: var(--archive-scene-lift);
+  left: 0;
+  z-index: 1;
+  height: 120px;
+  background: linear-gradient(to bottom, transparent,
+      color-mix(in srgb, var(--color-background) 8%, transparent) 40%,
+      color-mix(in srgb, var(--color-background) 8%, transparent) 75%, transparent),
+    url("../images/archive.png") center bottom / 100% auto no-repeat;
+  mask-image: linear-gradient(to bottom, transparent, #000 40%, #000 75%, transparent);
+  pointer-events: none;
+}
+.archive-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--color-background), transparent 200px),
+    linear-gradient(to top, var(--color-background) 40px, transparent 100px);
+}
+.archive-target {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 1.2px;
+  cursor: pointer;
+  pointer-events: fill;
+  transition: stroke 300ms, filter 300ms;
+}
+.archive-target:hover,
+.archive-target:focus-visible {
+  stroke: rgb(117 200 255 / 65%);
+  filter: drop-shadow(0 0 6px #75c8ff) drop-shadow(0 0 10px #7064c9);
+}
+.archive-target:focus { outline: none; }
+.archive-copy {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 5.208333%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.archive-label {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: var(--color-text-sub);
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.2;
+}
+.archive-label::after { content: ""; width: 130px; height: 1px; background: currentColor; }
+#archive-title { margin-top: 36px; font-size: 48px; font-weight: 700; line-height: 1.5; }
+.archive-description { margin-top: 32px; }
+.archive-description p + p { margin-top: 24px; }
+.archive-guidance {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  z-index: 3;
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
+  transform: translateY(30px);
+}
+.archive-prompt {
+  margin: 0;
+  color: var(--color-silver);
+  opacity: 0.8;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.archive-disclaimer {
+  margin: 0;
+  color: var(--color-text-sub);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.archive-status { position: absolute; bottom: 12px; width: 100%; text-align: center; }
+
+/* 네이티브 모달의 배경 비활성화. 창 전체를 중앙 팝업으로 쓰지 않는다. */
+html.is-archive-active { overflow: hidden; }
+html.is-archive-active body { padding-right: var(--archive-scrollbar-space, 0px); }
+html.is-archive-restoring { scroll-behavior: auto; }
+.archive-dialog {
+  --archive-duration: 400ms;
+  --archive-fade-out: 150ms;
+  --archive-fade-in: 250ms;
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: calc(100% - var(--archive-scrollbar-space, 0px));
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: clip;
+  color: var(--color-text-main);
+  background: transparent;
+}
+.archive-dialog::backdrop {
+  background: rgb(0 0 0 / 0%);
+  transition: background-color var(--archive-duration);
+}
+.archive-dialog.is-visible::backdrop { background: rgb(0 0 0 / 60%); }
+.archive-panel-position {
+  position: absolute;
+  left: var(--archive-panel-left, 0px);
+  top: var(--archive-panel-top, var(--header-height));
+  width: 580px;
+  height: 840px;
+  transform: scale(var(--archive-panel-scale, 1));
+  transform-origin: top left;
+  opacity: 1;
+  transition: opacity var(--archive-fade-in) ease-in-out, top var(--archive-duration) ease-in-out,
+    transform var(--archive-duration) ease-in-out;
+}
+.archive-panel-position.is-switching-out {
+  opacity: 0;
+  transition-duration: var(--archive-fade-out), var(--archive-duration), var(--archive-duration);
+}
+.archive-panel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  opacity: 0;
+  transform: translate(var(--archive-origin-x, 0px), var(--archive-origin-y, 0px)) scale(0.65);
+  transform-origin: center;
+  transition: opacity var(--archive-duration), transform var(--archive-duration);
+  filter: drop-shadow(0 0 7px rgb(117 200 255 / 55%));
+}
+.archive-dialog.is-visible .archive-panel { opacity: 1; transform: none; }
+.archive-panel-background,
+.archive-panel-ui,
+.archive-panel-ui > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.archive-panel-background { object-fit: cover; border-radius: 16px; }
+/* 배경 위/투명 UI 아래: 상단 원본 빛은 보존하고 정보 영역부터 점차 어둡게 연결한다. */
+.archive-panel-shade {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(to bottom,
+    color-mix(in srgb, var(--color-secondary) 0%, transparent) 40%,
+    color-mix(in srgb, var(--color-secondary) 55%, transparent) 48%,
+    color-mix(in srgb, var(--color-secondary) 80%, transparent) 60%,
+    color-mix(in srgb, var(--color-secondary) 94%, transparent) 82%,
+    color-mix(in srgb, var(--color-secondary) 98%, transparent) 92%);
+}
+.archive-panel-ui { pointer-events: none; }
+.archive-creature-image { position: absolute; top: 40px; left: 40px; width: 500px; height: 340px; object-fit: contain; }
+#archive-creature-name { position: absolute; top: 396px; left: 40px; font-size: 36px; font-weight: 600; line-height: 54px; }
+.archive-creature-en { position: absolute; top: 452px; left: 40px; font-family: var(--font-display); font-size: 20px; line-height: 30px; color: var(--color-text-sub); }
+.archive-facts { position: absolute; top: 500px; left: 40px; width: 500px; font-size: 18px; line-height: 24px; letter-spacing: 0; }
+.archive-facts > div { display: grid; grid-template-columns: 150px 1fr; align-items: center; min-height: 62px; }
+.archive-facts dt { color: var(--color-text-sub); }
+.archive-facts dd { margin: 0; }
+.archive-page { position: absolute; top: 776px; left: 240px; width: 100px; text-align: center; font-size: 18px; line-height: 28px; letter-spacing: 0; }
+.archive-close,.archive-prev,.archive-next { position: absolute; width: 44px; height: 44px; cursor: pointer; border-radius: 4px; }
+.archive-close { top: 16px; left: 518px; }
+.archive-prev { top: 768px; left: 183px; }
+.archive-next { top: 768px; left: 352px; }
+.archive-close:focus:not(:focus-visible),.archive-prev:focus:not(:focus-visible),.archive-next:focus:not(:focus-visible) { outline: none; }
+.archive-close:focus-visible,.archive-prev:focus-visible,.archive-next:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+
+/* 07. Reservation: 일반 흐름 / 1520:460 티켓 / 분리 장식만 모션 */
+.reservation { position: relative; isolation: isolate; }
+.reservation-background { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.reservation-background > img { width: 100%; height: 100%; object-fit: cover; }
+.reservation-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, var(--color-background), transparent 160px),
+    linear-gradient(to top, var(--color-background), transparent 160px);
+}
+.reservation-content { padding-top: 100px; padding-bottom: 260px; }
+.reservation-heading { text-align: center; }
+.reservation-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  color: var(--color-text-sub);
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.2;
+}
+.reservation-label::before,.reservation-label::after { content: ""; width: 30px; height: 1px; background: currentColor; }
+#reservation-title { margin-top: 60px; font-size: 36px; font-weight: 700; line-height: 1.5; }
+.reservation-description { margin-top: 24px; color: var(--color-text-sub); font-size: 22px; line-height: 1.7; }
+.reservation-ticket { position: relative; width: 79.166667%; aspect-ratio: 1520 / 460; margin: 80px auto 0; }
+.reservation-ticket-art { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
+.reservation-brand {
+  position: absolute;
+  top: 47%;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 50%;
+  transform: translateY(-50%);
+}
+.reservation-brand-symbol { display: block; width: 100px; height: auto; }
+.reservation-brand-logo { display: block; width: 59.210526%; height: auto; margin-top: 20px; }
+.reservation-journey { margin-top: 24px; text-align: center; font-size: 22px; font-weight: 500; color: var(--color-text-sub); }
+.reservation-choice {
+  position: absolute;
+  left: 55.921053%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 29.934211%;
+  height: 26.086957%;
+  cursor: pointer;
+  text-align: left;
+}
+.reservation-choice--vr { top: 19.565217%; }
+.reservation-choice--bar { top: 56.521739%; }
+.reservation-choice-copy { display: flex; flex-direction: column; gap: 12px; }
+.reservation-choice-label { color: var(--color-text-sub); font-size: 18px; line-height: 1.5; letter-spacing: 0; white-space: nowrap; }
+.reservation-choice-title { color: var(--color-text-main); font-size: 40px; font-weight: 600; line-height: 1.5; white-space: nowrap; transition: color 300ms; }
+.reservation-choice-arrow {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 17.582418%;
+  aspect-ratio: 1;
+  border: 1.5px solid var(--color-silver);
+  border-radius: 50%;
+  color: var(--color-silver);
+  background: transparent;
+  transition: color 300ms, background-color 300ms;
+}
+.reservation-choice-arrow > svg { display: block; width: 45%; height: 45%; }
+.reservation-choice:hover .reservation-choice-title,.reservation-choice:focus-visible .reservation-choice-title { color: var(--color-primary); }
+.reservation-choice:hover .reservation-choice-arrow,.reservation-choice:focus-visible .reservation-choice-arrow { color: var(--color-secondary); background: var(--color-silver); }
+.reservation-choice:focus:not(:focus-visible) { outline: none; }
+.reservation-choice:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 8px; border-radius: 4px; }
+.reservation-motion { transform-box: view-box; transform-origin: center; animation-play-state: var(--reservation-motion-state, paused) !important; }
+.reservation.is-motion-active { --reservation-motion-state: running; }
+.reservation-motion--particles { animation: reservation-pulse 8s ease-in-out infinite; }
+.reservation-motion--bubble-01 { --bubble-x: 4px; --bubble-y: 10px; animation: reservation-bubble 9.5s ease-in-out infinite; }
+.reservation-motion--bubble-02 { --bubble-x: -5px; --bubble-y: -8px; animation: reservation-bubble 12s ease-in-out -3s infinite; }
+.reservation-motion--bubble-03 { --bubble-x: 3px; --bubble-y: -7px; animation: reservation-bubble 10.5s ease-in-out -5s infinite; }
+.reservation-motion--bubble-04 { --bubble-x: -4px; --bubble-y: 11px; animation: reservation-bubble 14s ease-in-out -8s infinite; }
+.reservation-motion--light-point-01 { animation: reservation-pulse 6s ease-in-out -2s infinite; }
+.reservation-motion--light-point-02 { animation: reservation-pulse 8s ease-in-out -5s infinite; }
+.reservation-motion--light-point-03 { animation: reservation-pulse 10s ease-in-out -1s infinite; }
+.reservation-motion--edge-glow-01,
+.reservation-motion--edge-glow-02,
+.reservation-motion--edge-glow-03 { opacity: 1; }
+.reservation.is-motion-reduced .reservation-motion { animation: none; }
+.reservation.is-motion-reduced .reservation-choice-title,.reservation.is-motion-reduced .reservation-choice-arrow { transition-duration: 0ms; }
+@keyframes reservation-bubble {
+  0%,100% { transform: translate(calc(-1 * var(--bubble-x)), 0); opacity: .86; }
+  25% { transform: translate(0, calc(-1 * var(--bubble-y))); opacity: 1; }
+  50% { transform: translate(var(--bubble-x), 0); opacity: .9; }
+  75% { transform: translate(0, var(--bubble-y)); opacity: .95; }
+}
+@keyframes reservation-pulse { 0%,100% { opacity: .55; } 50% { opacity: .95; } }

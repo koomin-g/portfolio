@@ -1,0 +1,294 @@
+{
+  "environment": {
+    "viewport": [
+      1920,
+      1080
+    ],
+    "dpr": 1,
+    "transport": "loopback HTTP; Range supported; Cache-Control:no-store; no artificial throttle",
+    "sampleWindowMs": 7000,
+    "runsPerMode": 3,
+    "offMode": "Only wave JS replaced by empty diagnostic response; image requests/layout/other scripts unchanged",
+    "excluded": "1280x720 pilot runs excluded from primary comparison"
+  },
+  "summary": {
+    "on": {
+      "firstFrameMs": 3361.1,
+      "curveMs": 2295.9,
+      "dclMs": 3207.2,
+      "longTaskTotalMs": 2961,
+      "videoResourceDurationMs": 3249.1,
+      "decodeP50Ms": 49.9,
+      "decodeP95Ms": 133.1
+    },
+    "off": {
+      "firstFrameMs": 1004.3,
+      "curveMs": 0,
+      "dclMs": 924.3,
+      "longTaskTotalMs": 718,
+      "videoResourceDurationMs": 1025,
+      "decodeP50Ms": 34.2,
+      "decodeP95Ms": 116.5
+    }
+  },
+  "runs": [
+    {
+      "mode": "on",
+      "run": 1,
+      "firstFrameMs": 3306.8,
+      "moduleMs": 2205.9,
+      "curveMs": 2197.6,
+      "dclMs": 3207.2,
+      "loadMs": 3302.8,
+      "fcpMs": 260,
+      "paint": {
+        "count": 90,
+        "mean": 2.4989,
+        "p50": 2.3,
+        "p95": 4.1,
+        "max": 6.2
+      },
+      "longTask": {
+        "count": 3,
+        "total": 2961,
+        "max": 2221
+      },
+      "raf": {
+        "maxPending": 1,
+        "maxInterval": 2316.7,
+        "p95Interval": 16.8
+      },
+      "decode": {
+        "p50": 33.6,
+        "p95": 116.4
+      },
+      "video": {
+        "totalFrames": 95,
+        "dropped": 0
+      },
+      "network": {
+        "start": 246.2,
+        "responseStart": 315.3,
+        "end": 3380,
+        "duration": 3133.8
+      },
+      "waveResourceMs": 71.7
+    },
+    {
+      "mode": "off",
+      "run": 2,
+      "firstFrameMs": 1046.1,
+      "moduleMs": 0,
+      "curveMs": 0,
+      "dclMs": 977.6,
+      "loadMs": 1043.3,
+      "fcpMs": 200,
+      "paint": {
+        "count": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "longTask": {
+        "count": 2,
+        "total": 718,
+        "max": 663
+      },
+      "raf": {
+        "maxPending": 0,
+        "maxInterval": 699.9,
+        "p95Interval": 16.9
+      },
+      "decode": {
+        "p50": 50.2,
+        "p95": 133.2
+      },
+      "video": {
+        "totalFrames": 149,
+        "dropped": 0
+      },
+      "network": {
+        "start": 269.6,
+        "responseStart": 367.5,
+        "end": 1294.6,
+        "duration": 1025
+      },
+      "waveResourceMs": 39.8
+    },
+    {
+      "mode": "off",
+      "run": 4,
+      "firstFrameMs": 960.2,
+      "moduleMs": 0,
+      "curveMs": 0,
+      "dclMs": 859.2,
+      "loadMs": 957.2,
+      "fcpMs": 144,
+      "paint": {
+        "count": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "longTask": {
+        "count": 1,
+        "total": 695,
+        "max": 695
+      },
+      "raf": {
+        "maxPending": 0,
+        "maxInterval": 750.1,
+        "p95Interval": 16.8
+      },
+      "decode": {
+        "p50": 34.2,
+        "p95": 116.4
+      },
+      "video": {
+        "totalFrames": 150,
+        "dropped": 0
+      },
+      "network": {
+        "start": 128.1,
+        "responseStart": 303.6,
+        "end": 1104.4,
+        "duration": 976.3
+      },
+      "waveResourceMs": 36.8
+    },
+    {
+      "mode": "on",
+      "run": 3,
+      "firstFrameMs": 3361.1,
+      "moduleMs": 2296.4,
+      "curveMs": 2295.9,
+      "dclMs": 3195.3,
+      "loadMs": 3279,
+      "fcpMs": 328,
+      "paint": {
+        "count": 89,
+        "mean": 2.9191,
+        "p50": 2.6,
+        "p95": 4.7,
+        "max": 11.5
+      },
+      "longTask": {
+        "count": 2,
+        "total": 2943,
+        "max": 2296
+      },
+      "raf": {
+        "maxPending": 1,
+        "maxInterval": 2233.4,
+        "p95Interval": 16.9
+      },
+      "decode": {
+        "p50": 50.3,
+        "p95": 133.1
+      },
+      "video": {
+        "totalFrames": 93,
+        "dropped": 0
+      },
+      "network": {
+        "start": 188.6,
+        "responseStart": 2504.7,
+        "end": 3437.7,
+        "duration": 3249.1
+      },
+      "waveResourceMs": 432.6
+    },
+    {
+      "mode": "off",
+      "run": 5,
+      "firstFrameMs": 1004.3,
+      "moduleMs": 0,
+      "curveMs": 0,
+      "dclMs": 924.3,
+      "loadMs": 1010.4,
+      "fcpMs": 172,
+      "paint": {
+        "count": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "longTask": {
+        "count": 1,
+        "total": 751,
+        "max": 751
+      },
+      "raf": {
+        "maxPending": 0,
+        "maxInterval": 816.7,
+        "p95Interval": 16.9
+      },
+      "decode": {
+        "p50": 33.9,
+        "p95": 116.5
+      },
+      "video": {
+        "totalFrames": 147,
+        "dropped": 0
+      },
+      "network": {
+        "start": 95.3,
+        "responseStart": 235.6,
+        "end": 1183.1,
+        "duration": 1087.8
+      },
+      "waveResourceMs": 69.9
+    },
+    {
+      "mode": "on",
+      "run": 4,
+      "firstFrameMs": 3373.5,
+      "moduleMs": 2423.6,
+      "curveMs": 2423,
+      "dclMs": 3273.2,
+      "loadMs": 3326,
+      "fcpMs": 2644,
+      "paint": {
+        "count": 86,
+        "mean": 2.8023,
+        "p50": 2.5,
+        "p95": 5,
+        "max": 5.7
+      },
+      "longTask": {
+        "count": 2,
+        "total": 3107,
+        "max": 2443
+      },
+      "raf": {
+        "maxPending": 1,
+        "maxInterval": 2483.4,
+        "p95Interval": 16.8
+      },
+      "decode": {
+        "p50": 49.9,
+        "p95": 133.1
+      },
+      "video": {
+        "totalFrames": 92,
+        "dropped": 0
+      },
+      "network": {
+        "start": 114.7,
+        "responseStart": 2570.4,
+        "end": 3475.4,
+        "duration": 3360.7
+      },
+      "waveResourceMs": 122.1
+    }
+  ],
+  "sourceSHA256": {
+    "index.html": "87d32ae4d5b143d0b4f3a454acbe3027a557070a72928f333b883b6444fce97a",
+    "css/main.css": "486fd5e8b56f5c033b9dc148de07b53c853b0113aee8fda3bbaa886b672ffd89",
+    "js/main-visual.js": "d66909cd7b08745174ab2cf47cdaa08122104950bf2f7402b84580956e57f6cb",
+    "js/main.js": "1ec61c197527aca96c0aca3b78251f6a21f758b90adaa5a15b68a598a91f2bbb"
+  }
+}

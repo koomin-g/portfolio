@@ -1,0 +1,920 @@
+{
+  "environment": {
+    "viewport": [
+      1920,
+      1080
+    ],
+    "dpr": 1,
+    "sampleWindowMs": 7000,
+    "network": "loopback HTTP with Range, no-store, no artificial bandwidth/CPU throttle",
+    "protocol": "raf-sampler-v1; visible browser; same probe for both variants",
+    "selection": "before1/2/3 and after1/2/3 only; other runs are diagnostics",
+    "limitation": "RAF intervals intermittently near 1000ms; first-frame callback and dropped frames affected by the browser environment"
+  },
+  "summary": {
+    "before": {
+      "firstFrameMs": 4080.7,
+      "moduleMs": 2202.5,
+      "geometrySetupMs": 2199.2000000001863,
+      "loadeddataMs": 3138.7000000001863,
+      "paintMeanMs": 3.081818182106045,
+      "paintP95Ms": 4.7999999998137355,
+      "pathQueries": [
+        6400,
+        6400,
+        6400
+      ],
+      "droppedFrames": [
+        0,
+        22,
+        21
+      ],
+      "paintCounts": [
+        11,
+        7,
+        6
+      ],
+      "longTaskTotalMs": 2862
+    },
+    "after": {
+      "firstFrameMs": 1933.9,
+      "moduleMs": 4.5,
+      "geometrySetupMs": 0.7000000001862645,
+      "loadeddataMs": 973.3999999994412,
+      "paintMeanMs": 3.2555555555348596,
+      "paintP95Ms": 4.7999999998137355,
+      "pathQueries": [
+        0,
+        0,
+        0
+      ],
+      "droppedFrames": [
+        0,
+        21,
+        21
+      ],
+      "paintCounts": [
+        28,
+        9,
+        9
+      ],
+      "longTaskTotalMs": 678
+    }
+  },
+  "runs": [
+    {
+      "protocol": "raf-sampler-v1",
+      "rafIntervalMs": {
+        "count": 23,
+        "mean": 283.3434782608696,
+        "p50": 16.700000000000017,
+        "p95": 1000.1999999999998,
+        "max": 2300
+      },
+      "mode": "before",
+      "run": "1",
+      "viewport": [
+        1920,
+        1080,
+        1
+      ],
+      "windowMs": 7001.600000000559,
+      "firstFrameMs": 3411.6,
+      "moduleMs": 2255.899999999441,
+      "setupMs": 2255.7999999998137,
+      "pathQueries": 6400,
+      "wavePaintMs": {
+        "count": 11,
+        "mean": 3.081818182106045,
+        "p50": 2.6000000005587935,
+        "p95": 4.7999999998137355,
+        "max": 6.6000000005587935
+      },
+      "maxPendingWaveRAF": 1,
+      "longTasks": {
+        "count": 2,
+        "total": 2937,
+        "max": 2256
+      },
+      "domContentLoadedMs": 3188.399999999441,
+      "events": {
+        "loadedmetadata": 3248.899999999441,
+        "loadeddata": 3284.5999999996275,
+        "playing": 3433.899999999441
+      },
+      "video": {
+        "time": 3.606441,
+        "totalFrames": 91,
+        "droppedFrames": 0,
+        "ready": 4
+      },
+      "decodeProcessingMs": {
+        "count": 8,
+        "mean": 14.5125,
+        "p50": 4.1000000000000005,
+        "p95": 27.3,
+        "max": 28.1
+      },
+      "resources": [
+        {
+          "name": "main.mp4",
+          "start": 111.19999999925494,
+          "responseStart": 2470.0999999996275,
+          "end": 3367,
+          "duration": 3255.800000000745,
+          "bytes": 23935046
+        }
+      ],
+      "hidden": false
+    },
+    {
+      "protocol": "raf-sampler-v1",
+      "rafIntervalMs": {
+        "count": 66,
+        "mean": 105.3060606060606,
+        "p50": 16.699999999999818,
+        "p95": 700.2,
+        "max": 1016.8999999999996
+      },
+      "mode": "after",
+      "run": "1",
+      "viewport": [
+        1920,
+        1080,
+        1
+      ],
+      "windowMs": 7000.5999999996275,
+      "firstFrameMs": 1607.2,
+      "moduleMs": 0.900000000372529,
+      "setupMs": 0.7000000001862645,
+      "pathQueries": 0,
+      "wavePaintMs": {
+        "count": 28,
+        "mean": 2.9928571428837523,
+        "p50": 2.5,
+        "p95": 5.3999999994412065,
+        "max": 7.2999999998137355
+      },
+      "maxPendingWaveRAF": 1,
+      "longTasks": {
+        "count": 1,
+        "total": 678,
+        "max": 678
+      },
+      "domContentLoadedMs": 873.0999999996275,
+      "events": {
+        "loadedmetadata": 954.0999999996275,
+        "loadeddata": 973.3999999994412,
+        "playing": 1653.8999999994412
+      },
+      "video": {
+        "time": 5.368225,
+        "totalFrames": 133,
+        "droppedFrames": 0,
+        "ready": 4
+      },
+      "decodeProcessingMs": {
+        "count": 25,
+        "mean": 42.61600000000001,
+        "p50": 16,
+        "p95": 116.3,
+        "max": 146.2
+      },
+      "resources": [
+        {
+          "name": "main-wave-data.js",
+          "start": 34.89999999944121,
+          "responseStart": 62.39999999944121,
+          "end": 71.59999999962747,
+          "duration": 36.700000000186265,
+          "bytes": 196689
+        },
+        {
+          "name": "main.mp4",
+          "start": 120.5,
+          "responseStart": 759.7000000001863,
+          "end": 1086.2999999998137,
+          "duration": 965.7999999998137,
+          "bytes": 23935046
+        }
+      ],
+      "hidden": false
+    },
+    {
+      "protocol": "raf-sampler-v1",
+      "rafIntervalMs": {
+        "count": 8,
+        "mean": 875.0374999999999,
+        "p50": 1000,
+        "p95": 1000.1999999999998,
+        "max": 2283.4
+      },
+      "mode": "before",
+      "run": "2",
+      "viewport": [
+        1920,
+        1080,
+        1
+      ],
+      "windowMs": 7004,
+      "firstFrameMs": 4080.7,
+      "moduleMs": 2189.7999999998137,
+      "setupMs": 2184.4000000003725,
+      "pathQueries": 6400,
+      "wavePaintMs": {
+        "count": 7,
+        "mean": 3.6428571425910508,
+        "p50": 3.099999999627471,
+        "p95": 5.199999999254942,
+        "max": 7
+      },
+      "maxPendingWaveRAF": 1,
+      "longTasks": {
+        "count": 2,
+        "total": 2823,
+        "max": 2197
+      },
+      "domContentLoadedMs": 3054.5999999996275,
+      "events": {
+        "loadedmetadata": 3101,
+        "loadeddata": 3120.9000000003725,
+        "playing": 4100.5999999996275
+      },
+      "video": {
+        "time": 2.951259,
+        "totalFrames": 75,
+        "droppedFrames": 22,
+        "ready": 4
+      },
+      "decodeProcessingMs": {
+        "count": 4,
+        "mean": 103.5,
+        "p50": 132.1,
+        "p95": 132.89999999999998,
+        "max": 133.6
+      },
+      "resources": [
+        {
+          "name": "main.mp4",
+          "start": 154.79999999981374,
+          "responseStart": 323.79999999981374,
+          "end": 3199.7999999998137,
+          "duration": 3045,
+          "bytes": 23935046
+        }
+      ],
+      "hidden": false
+    },
+    {
+      "protocol": "raf-sampler-v1",
+      "rafIntervalMs": {
+        "count": 10,
+        "mean": 695.02,
+        "p50": 999.9999999999995,
+        "p95": 1016.6000000000004,
+        "max": 1016.8000000000002
+      },
+      "mode": "after",
+      "run": "2",
+      "viewport": [
+        1920,
+        1080,
+        1
+      ],
+      "windowMs": 7007.100000000559,
+      "firstFrameMs": 2060.9,
+      "moduleMs": 4.5,
+      "setupMs": 0.6999999992549419,
+      "pathQueries": 0,
+      "wavePaintMs": {
+        "count": 9,
+        "mean": 4.100000000144872,
+        "p50": 4.3999999994412065,
+        "p95": 4.7999999998137355,
+        "max": 6.7999999998137355
+      },
+      "maxPendingWaveRAF": 1,
+      "longTasks": {
+        "count": 1,
+        "total": 773,
+        "max": 773
+      },
+      "domContentLoadedMs": 1004.3000000007451,
+      "events": {
+        "loadedmetadata": 1084.9000000003725,
+        "loadeddata": 1102.2000000001863,
+        "playing": 2099.9000000003725
+      },
+      "video": {
+        "time": 4.94746,
+        "totalFrames": 123,
+        "droppedFrames": 21,
+        "ready": 4
+      },
+      "decodeProcessingMs": {
+        "count": 6,
+        "mean": 79.88333333333334,
+        "p50": 82.8,
+        "p95": 83.6,
+        "max": 133
+      },
+      "resources": [
+        {
+          "name": "main-wave-data.js",
+          "start": 47.5,
+          "responseStart": 129,
+          "end": 149.80000000074506,
+          "duration": 102.30000000074506,
+          "bytes": 196689
+        },
+        {
+          "name": "main.mp4",
+          "start": 122.80000000074506,
+          "responseStart": 310.20000000018626,
+          "end": 1188.6000000005588,
+          "duration": 1065.7999999998137,
+          "bytes": 23935046
+        }
+      ],
+      "hidden": false
+    },
+    {
+      "protocol": "raf-sampler-v1",
+      "rafIntervalMs": {
+        "count": 7,
+        "mean": 854.7714285714285,
+        "p50": 999.8999999999996,
+        "p95": 1000.1000000000004,
+        "max": 2283.4
+      },
+      "mode": "before",
+      "run": "3",
+      "viewport": [
+        1920,
+        1080,
+        1
+      ],
+      "windowMs": 7001.899999999441,
+      "firstFrameMs": 4101.7,
+      "moduleMs": 2202.5,
+      "setupMs": 2199.2000000001863,
+      "pathQueries": 6400,
+      "wavePaintMs": {
+        "count": 6,
+        "mean": 2.433333333271245,
+        "p50": 2.699999999254942,
+        "p95": 2.900000000372529,
+        "max": 3
+      },
+      "maxPendingWaveRAF": 1,
+      "longTasks": {
+        "count": 2,
+        "total": 2862,
+        "max": 2202
+      },
+      "domContentLoadedMs": 3091.2999999998137,
+      "events": {
+        "loadedmetadata": 3122.5,
+        "loadeddata": 3138.7000000001863,
+        "playing": 4133.399999999441
+      },
+      "video": {
+        "time": 2.903258,
+        "totalFrames": 74,
+        "droppedFrames": 21,
+        "ready": 4
+      },
+      "decodeProcessingMs": {
+        "count": 3,
+        "mean": 60.13333333333335,
+        "p50": 82.60000000000001,
+        "p95": 82.60000000000001,
+        "max": 82.9
+      },
+      "resources": [
+        {
+          "name": "main.mp4",
+          "start": 120.70000000018626,
+          "responseStart": 242.09999999962747,
+          "end": 3206,
+          "duration": 3085.2999999998137,
+          "bytes": 23935046
+        }
+      ],
+      "hidden": false
+    },
+    {
+      "protocol": "raf-sampler-v1",
+      "rafIntervalMs": {
+        "count": 9,
+        "mean": 761.1444444444445,
+        "p50": 1000,
+        "p95": 1016.6999999999998,
+        "max": 1016.8000000000002
+      },
+      "mode": "after",
+      "run": "3",
+      "viewport": [
+        1920,
+        1080,
+        1
+      ],
+      "windowMs": 7002.399999999441,
+      "firstFrameMs": 1933.9,
+      "moduleMs": 10.299999999813735,
+      "setupMs": 5.099999999627471,
+      "pathQueries": 0,
+      "wavePaintMs": {
+        "count": 9,
+        "mean": 3.2555555555348596,
+        "p50": 3.2000000001862645,
+        "p95": 4.3999999994412065,
+        "max": 4.7999999998137355
+      },
+      "maxPendingWaveRAF": 1,
+      "longTasks": {
+        "count": 1,
+        "total": 662,
+        "max": 662
+      },
+      "domContentLoadedMs": 882.4000000003725,
+      "events": {
+        "loadedmetadata": 942.3000000007451,
+        "loadeddata": 969.7000000001863,
+        "playing": 1975.4000000003725
+      },
+      "video": {
+        "time": 5.072576,
+        "totalFrames": 126,
+        "droppedFrames": 21,
+        "ready": 4
+      },
+      "decodeProcessingMs": {
+        "count": 6,
+        "mean": 106.46666666666665,
+        "p50": 132.1,
+        "p95": 133,
+        "max": 133.1
+      },
+      "resources": [
+        {
+          "name": "main-wave-data.js",
+          "start": 51.5,
+          "responseStart": 79.90000000037253,
+          "end": 86.6000000005588,
+          "duration": 35.10000000055879,
+          "bytes": 196689
+        },
+        {
+          "name": "main.mp4",
+          "start": 131.20000000018626,
+          "responseStart": 479.90000000037253,
+          "end": 1030,
+          "duration": 898.7999999998137,
+          "bytes": 23935046
+        }
+      ],
+      "hidden": false
+    }
+  ],
+  "diagnosticRuns": [
+    {
+      "mode": "before",
+      "run": "1",
+      "viewport": [
+        1920,
+        1080,
+        1
+      ],
+      "windowMs": 7001.200000000186,
+      "firstFrameMs": 3308.6,
+      "moduleMs": 2201.9000000003725,
+      "setupMs": 2198.0999999996275,
+      "pathQueries": 6400,
+      "wavePaintMs": {
+        "count": 12,
+        "mean": 2.6166666663872697,
+        "p50": 2.199999999254942,
+        "p95": 3.699999999254942,
+        "max": 4
+      },
+      "maxPendingWaveRAF": 1,
+      "longTasks": {
+        "count": 2,
+        "total": 2875,
+        "max": 2215
+      },
+      "domContentLoadedMs": 3056.0999999996275,
+      "events": {
+        "loadedmetadata": 3093.7000000001863,
+        "loadeddata": 3111.5999999996275,
+        "playing": 3338.5999999996275
+      },
+      "video": {
+        "time": 3.680655,
+        "totalFrames": 92,
+        "droppedFrames": 0,
+        "ready": 4
+      },
+      "decodeProcessingMs": {
+        "count": 8,
+        "mean": 8.8,
+        "p50": 5.2,
+        "p95": 15.9,
+        "max": 17.5
+      },
+      "resources": [
+        {
+          "name": "main.mp4",
+          "start": 114.79999999981374,
+          "responseStart": 189,
+          "end": 3184.9000000003725,
+          "duration": 3070.100000000559,
+          "bytes": 23935046
+        }
+      ],
+      "hidden": false
+    },
+    {
+      "mode": "after",
+      "run": "1",
+      "viewport": [
+        1920,
+        1080,
+        1
+      ],
+      "windowMs": 7014.200000000186,
+      "firstFrameMs": 1562.4,
+      "moduleMs": 8.200000000186265,
+      "setupMs": 1.400000000372529,
+      "pathQueries": 0,
+      "wavePaintMs": {
+        "count": 15,
+        "mean": 3.8066666666418314,
+        "p50": 3,
+        "p95": 5.7999999998137355,
+        "max": 11.600000000558794
+      },
+      "maxPendingWaveRAF": 1,
+      "longTasks": {
+        "count": 1,
+        "total": 710,
+        "max": 710
+      },
+      "domContentLoadedMs": 918.5,
+      "events": {
+        "loadedmetadata": 986,
+        "loadeddata": 1010.5,
+        "playing": 1610.9000000003725
+      },
+      "video": {
+        "time": 5.434362,
+        "totalFrames": 135,
+        "droppedFrames": 0,
+        "ready": 4
+      },
+      "decodeProcessingMs": {
+        "count": 11,
+        "mean": 26.227272727272727,
+        "p50": 20,
+        "p95": 49.8,
+        "max": 50
+      },
+      "resources": [
+        {
+          "name": "main-wave-data.js",
+          "start": 37.60000000055879,
+          "responseStart": 85.90000000037253,
+          "end": 100,
+          "duration": 62.39999999944121,
+          "bytes": 196689
+        },
+        {
+          "name": "main.mp4",
+          "start": 96.40000000037253,
+          "responseStart": 359.5,
+          "end": 1141,
+          "duration": 1044.5999999996275,
+          "bytes": 23935046
+        }
+      ],
+      "hidden": false
+    },
+    {
+      "mode": "before",
+      "run": "2",
+      "viewport": [
+        1920,
+        1080,
+        1
+      ],
+      "windowMs": 7001.4000000003725,
+      "firstFrameMs": 3242,
+      "moduleMs": 2154.5,
+      "setupMs": 2150.7999999998137,
+      "pathQueries": 6400,
+      "wavePaintMs": {
+        "count": 13,
+        "mean": 2.6153846153846154,
+        "p50": 2.2000000001862645,
+        "p95": 3.800000000745058,
+        "max": 4.7999999998137355
+      },
+      "maxPendingWaveRAF": 1,
+      "longTasks": {
+        "count": 2,
+        "total": 2823,
+        "max": 2175
+      },
+      "domContentLoadedMs": 3004.4000000003725,
+      "events": {
+        "loadedmetadata": 3041.4000000003725,
+        "loadeddata": 3060.0999999996275,
+        "playing": 3257.7999999998137
+      },
+      "video": {
+        "time": 3.798137,
+        "totalFrames": 96,
+        "droppedFrames": 0,
+        "ready": 4
+      },
+      "decodeProcessingMs": {
+        "count": 8,
+        "mean": 12.425,
+        "p50": 14.200000000000001,
+        "p95": 15.6,
+        "max": 33.2
+      },
+      "resources": [
+        {
+          "name": "main.mp4",
+          "start": 113.59999999962747,
+          "responseStart": 242.70000000018626,
+          "end": 3139.4000000003725,
+          "duration": 3025.800000000745,
+          "bytes": 23935046
+        }
+      ],
+      "hidden": false
+    },
+    {
+      "mode": "before",
+      "run": "3",
+      "viewport": [
+        1920,
+        1080,
+        1
+      ],
+      "windowMs": 7001.199999999255,
+      "firstFrameMs": 3295.1,
+      "moduleMs": 2285.4000000003725,
+      "setupMs": 2281.9000000003725,
+      "pathQueries": 6400,
+      "wavePaintMs": {
+        "count": 14,
+        "mean": 2.8214285715616176,
+        "p50": 1.900000000372529,
+        "p95": 4.5,
+        "max": 5.900000000372529
+      },
+      "maxPendingWaveRAF": 1,
+      "longTasks": {
+        "count": 2,
+        "total": 2969,
+        "max": 2294
+      },
+      "domContentLoadedMs": 3165.2000000001863,
+      "events": {
+        "loadedmetadata": 3262.399999999441,
+        "loadeddata": 3286.2000000001863,
+        "playing": 3326.399999999441
+      },
+      "video": {
+        "time": 3.708341,
+        "totalFrames": 93,
+        "droppedFrames": 0,
+        "ready": 4
+      },
+      "decodeProcessingMs": {
+        "count": 11,
+        "mean": 40.21818181818182,
+        "p50": 18.599999999999998,
+        "p95": 83.2,
+        "max": 114.4
+      },
+      "resources": [
+        {
+          "name": "main.mp4",
+          "start": 100.5,
+          "responseStart": 333,
+          "end": 3575.7000000001863,
+          "duration": 3475.2000000001863,
+          "bytes": 23935046
+        }
+      ],
+      "hidden": false
+    },
+    {
+      "mode": "after",
+      "run": "2",
+      "viewport": [
+        1920,
+        1080,
+        1
+      ],
+      "windowMs": 7011,
+      "firstFrameMs": 1842.8,
+      "moduleMs": 1.099999999627471,
+      "setupMs": 1,
+      "pathQueries": 0,
+      "wavePaintMs": {
+        "count": 13,
+        "mean": 4.09230769217874,
+        "p50": 3.7999999998137355,
+        "p95": 5.7999999998137355,
+        "max": 10.099999999627471
+      },
+      "maxPendingWaveRAF": 1,
+      "longTasks": {
+        "count": 1,
+        "total": 644,
+        "max": 644
+      },
+      "domContentLoadedMs": 808.2999999998137,
+      "events": {
+        "loadedmetadata": 925.1000000005588,
+        "loadeddata": 946.6000000005588,
+        "playing": 1891
+      },
+      "video": {
+        "time": 5.174382,
+        "totalFrames": 128,
+        "droppedFrames": 0,
+        "ready": 4
+      },
+      "decodeProcessingMs": {
+        "count": 9,
+        "mean": 21.811111111111114,
+        "p50": 17.7,
+        "p95": 21.8,
+        "max": 115.8
+      },
+      "resources": [
+        {
+          "name": "main-wave-data.js",
+          "start": 50,
+          "responseStart": 80.79999999981374,
+          "end": 93.1000000005588,
+          "duration": 43.10000000055879,
+          "bytes": 196689
+        },
+        {
+          "name": "main.mp4",
+          "start": 121,
+          "responseStart": 249.29999999981374,
+          "end": 1200.2999999998137,
+          "duration": 1079.2999999998137,
+          "bytes": 23935046
+        }
+      ],
+      "hidden": false
+    },
+    {
+      "mode": "before",
+      "run": "4",
+      "viewport": [
+        1920,
+        1080,
+        1
+      ],
+      "windowMs": 7000.5,
+      "firstFrameMs": 3476.6,
+      "moduleMs": 2339.2999999998137,
+      "setupMs": 2336.0999999996275,
+      "pathQueries": 6400,
+      "wavePaintMs": {
+        "count": 13,
+        "mean": 2.961538461466821,
+        "p50": 2.5,
+        "p95": 4.2000000001862645,
+        "max": 5.7000000001862645
+      },
+      "maxPendingWaveRAF": 1,
+      "longTasks": {
+        "count": 2,
+        "total": 2988,
+        "max": 2339
+      },
+      "domContentLoadedMs": 3217.899999999441,
+      "events": {
+        "loadedmetadata": 3261.5999999996275,
+        "loadeddata": 3284.199999999255,
+        "playing": 3497.7999999998137
+      },
+      "video": {
+        "time": 3.538197,
+        "totalFrames": 89,
+        "droppedFrames": 0,
+        "ready": 4
+      },
+      "decodeProcessingMs": {
+        "count": 8,
+        "mean": 22.725,
+        "p50": 15.4,
+        "p95": 33.300000000000004,
+        "max": 49.9
+      },
+      "resources": [
+        {
+          "name": "main.mp4",
+          "start": 111.3999999994412,
+          "responseStart": 271.79999999981374,
+          "end": 3445.0999999996275,
+          "duration": 3333.7000000001863,
+          "bytes": 23935046
+        }
+      ],
+      "hidden": false
+    },
+    {
+      "protocol": "raf-sampler-v1",
+      "rafIntervalMs": {
+        "count": 23,
+        "mean": 281.89130434782606,
+        "p50": 16.799999999999727,
+        "p95": 1000.1999999999998,
+        "max": 1016.6999999999998
+      },
+      "mode": "after",
+      "run": "4",
+      "viewport": [
+        1920,
+        1080,
+        1
+      ],
+      "windowMs": 7004.600000000559,
+      "firstFrameMs": 1864.9,
+      "moduleMs": 1,
+      "setupMs": 0.8999999994412065,
+      "pathQueries": 0,
+      "wavePaintMs": {
+        "count": 13,
+        "mean": 3.369230769216441,
+        "p50": 3.1000000005587935,
+        "p95": 4.7999999998137355,
+        "max": 5
+      },
+      "maxPendingWaveRAF": 1,
+      "longTasks": {
+        "count": 1,
+        "total": 638,
+        "max": 638
+      },
+      "domContentLoadedMs": 805.5999999996275,
+      "events": {
+        "loadedmetadata": 883.5999999996275,
+        "loadeddata": 900.6999999992549,
+        "playing": 1918.2999999998137
+      },
+      "video": {
+        "time": 5.140455,
+        "totalFrames": 128,
+        "droppedFrames": 9,
+        "ready": 4
+      },
+      "decodeProcessingMs": {
+        "count": 11,
+        "mean": 69.64545454545454,
+        "p50": 82.8,
+        "p95": 116.1,
+        "max": 116.1
+      },
+      "resources": [
+        {
+          "name": "main-wave-data.js",
+          "start": 47.39999999944121,
+          "responseStart": 90.69999999925494,
+          "end": 105,
+          "duration": 57.60000000055879,
+          "bytes": 196689
+        },
+        {
+          "name": "main.mp4",
+          "start": 118,
+          "responseStart": 296.5,
+          "end": 999.6999999992549,
+          "duration": 881.6999999992549,
+          "bytes": 23935046
+        }
+      ],
+      "hidden": false
+    }
+  ],
+  "sourceSHA256": {
+    "index.html": "16d5281fcf66ce81c5af9c9d74bb3cb454c061b5ff4f9410a5fbf3cd270cc880",
+    "css/main.css": "486fd5e8b56f5c033b9dc148de07b53c853b0113aee8fda3bbaa886b672ffd89",
+    "js/main-visual.js": "db39fa876351b476215c2213f51c55e97fdb0eb611f507b7bea8695e17290cc1",
+    "js/main-wave-data.js": "4563f1720b908188b3eb351f346a3313666b24fc6566e5fda90f973f9726ca7d",
+    "js/main.js": "1ec61c197527aca96c0aca3b78251f6a21f758b90adaa5a15b68a598a91f2bbb"
+  }
+}

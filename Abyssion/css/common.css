@@ -13,7 +13,8 @@
 
   --section-gap: 250px;
   --footer-gap: 180px; /* 임시: 푸터 구현 시 최종 시안과 비교 */
-  --header-height: 100px;
+  --header-height: 80px;
+  --immersive-height: calc(100vh - var(--header-height));
   --header-transition: 300ms;
   --header-dropdown-height: 240px;
 }
@@ -113,19 +114,28 @@ body {
   grid-template-columns: var(--header-menu-columns);
 }
 
+.header-menu-item,
+.header-submenu {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--header-label-width, max-content) minmax(0, 1fr);
+  justify-content: center;
+}
+
 .header-menu-item {
   position: relative;
-  display: flex;
-  justify-content: center;
   min-width: 0;
   height: var(--header-height);
 }
 
-.header-menu-item:last-child {
-  justify-content: flex-end;
+.header-menu-item:last-child,
+.header-submenu--information {
+  grid-template-columns: minmax(0, 1fr) var(--header-label-width, max-content);
+  justify-content: end;
 }
 
 .header-menu-link {
+  grid-column: 2;
+  width: max-content;
   position: relative;
   display: flex;
   align-items: center;
@@ -187,9 +197,15 @@ body {
 }
 
 .header-submenu {
+  width: 100%;
+  min-width: 0;
+  padding: 28px 0 30px;
+}
+
+.header-submenu > li {
+  grid-column: 2;
   width: max-content;
-  min-width: 100%;
-  padding: 28px 16px 30px;
+  min-width: 0;
 }
 
 .header-submenu--explore {
@@ -202,8 +218,6 @@ body {
 
 .header-submenu--information {
   grid-column: 4;
-  justify-self: end;
-  min-width: 0;
 }
 
 .header-submenu li + li {

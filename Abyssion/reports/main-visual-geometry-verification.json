@@ -1,0 +1,38 @@
+{
+  "viewport": [
+    1920,
+    1080,
+    1
+  ],
+  "samples": 2048,
+  "maxCoordinateDelta": 0,
+  "frontIdentical": true,
+  "selfDelta": 1,
+  "pixels": [
+    {
+      "phase": 0,
+      "changedChannels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "phase": 0.125,
+      "changedChannels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "phase": 0.375,
+      "changedChannels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "phase": 0.75,
+      "changedChannels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "phase": 0.999,
+      "changedChannels": 0,
+      "maxChannelDelta": 0
+    }
+  ]
+}
