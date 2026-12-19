@@ -16,7 +16,8 @@
   pointer-events: none;
 }
 
-.main-visual-media > .main-visual-video {
+.main-visual-video,
+.main-visual-fallback {
   position: absolute;
   inset: 0;
   display: block;
@@ -25,6 +26,17 @@
   background-color: var(--color-secondary);
   object-fit: cover;
   object-position: center;
+}
+
+.main-visual-media.has-video-frame .main-visual-fallback {
+  opacity: 0;
+  transition: opacity 300ms ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main-visual-media.has-video-frame .main-visual-fallback {
+    transition: none;
+  }
 }
 
 .main-visual-media::after {
@@ -621,12 +633,11 @@
   pointer-events: none;
   transition: opacity var(--vr-transition);
 }
-.vr-creature > path,
-.vr-creature > use { pointer-events: fill; }
+.vr-creature > path { pointer-events: fill; }
 .vr-creature[data-experience="jellyfish"] { stroke: #A9A1E5; }
 .vr-creature.is-highlighted { opacity: 0.5; }
 /* SVG는 :focus-visible이 아닌 포인터 포커스에도 UA outline을 그린다.
-   VR 대상4개에만 사각 표시를 제거하고 키보드는 아래 Soft Glow를 유지한다. */
+   VR 대상 3개에만 사각 표시를 제거하고 키보드는 아래 Soft Glow를 유지한다. */
 .vr-targets .vr-creature:focus {
   outline: none;
   border: 0;
@@ -671,54 +682,33 @@ html.is-vr-active body { padding-right: var(--vr-scrollbar-space, 0px); }
 }
 .vr-player::backdrop { background: transparent; }
 .vr-player.is-visible { opacity: 1; }
+.vr-player-viewport:fullscreen {
+  opacity: inherit;
+  background: var(--color-background);
+}
 .vr-player-viewport,
-.vr-whale-scene { position: absolute; inset: 0; overflow: hidden; }
-.vr-whale-scene[hidden] { display: none; }
-.vr-whale-frame {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: max(100vw, calc(100vh * 1670 / 941));
-  aspect-ratio: 1670 / 941;
-  transform: translate(-50%, -50%) scale(var(--vr-whale-zoom, 1));
-}
-.vr-whale-background {
-  position: absolute;
-  inset: calc(-1 * var(--vr-background-overscan, 18px));
-  width: calc(100% + 2 * var(--vr-background-overscan, 18px));
-  height: calc(100% + 2 * var(--vr-background-overscan, 18px));
-  max-width: none;
-  object-fit: cover;
-}
-.vr-whale-anchor {
-  position: absolute;
-  left: 10.15%;
-  top: 16.8%;
-  width: 82.25%;
-  aspect-ratio: 1908 / 824;
-}
-.vr-whale-image {
-  position: absolute;
-  left: 0;
-  top: 0;
-  display: block;
+.vr-view-scene { position: absolute; inset: 0; overflow: hidden; }
+.vr-view-scene[hidden] { display: none; }
+.vr-view-video {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(1.03);
+  transition: transform 180ms ease-out;
 }
-/* 지느러미 뿌리/몸통 중심을 기준으로 정렬한다. 각 PNG의 원근감은 그대로 유지한다. */
-.vr-whale-image--middle { left: 2%; top: 1%; opacity: 0; }
-.vr-whale-image--front { left: 13.7%; top: 8.8%; width: 90%; opacity: 0; }
-.vr-whale-mesh {
+.vr-view-video.is-ready { visibility: visible; }
+.vr-view-scene::after {
+  --shade: color-mix(in srgb, var(--color-background) 65%, transparent);
+  content: "";
   position: absolute;
-  display: none;
-  max-width: none;
+  inset: 0;
+  background: linear-gradient(to bottom, var(--shade), transparent 160px),
+    linear-gradient(to top, var(--shade), transparent 180px);
   pointer-events: none;
 }
-.vr-whale-anchor.is-mesh-active .vr-whale-image { opacity: 0; }
-.vr-whale-anchor.is-mesh-active .vr-whale-mesh { display: block; }
-.vr-player[open] .vr-whale-background,
-.vr-player[open] .vr-whale-image,
-.vr-player[open] .vr-whale-mesh { will-change: transform; }
 .vr-player-heading {
   position: absolute;
   top: clamp(32px, 5.925926vh, 64px);
@@ -757,23 +747,23 @@ html.is-vr-active body { padding-right: var(--vr-scrollbar-space, 0px); }
 }
 .vr-player-mute svg { width: 32px; height: 32px; }
 .vr-player svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.vr-player-guides { opacity: 1; transition: opacity var(--vr-player-fade); pointer-events: none; }
-.vr-player.is-interacting .vr-player-guides { opacity: 0; }
+.vr-player-guides { pointer-events: none; }
 .vr-player-look-guide {
   position: absolute;
-  bottom: 110px;
+  bottom: 78px;
   left: 50%;
   transform: translateX(-50%);
   text-align: center;
   font-size: 20px;
+  line-height: 30px;
   letter-spacing: 0;
   white-space: nowrap;
 }
-.vr-player-look-guide > svg { width: 120px; height: 70px; margin-bottom: 20px; }
+.vr-player-look-guide > svg { display: block; width: 120px; height: 70px; margin: 0 auto 12px; }
 .vr-player-help {
   position: absolute;
-  right: 5.416667%;
-  bottom: 80px;
+  right: 2.5%;
+  bottom: 52px;
   display: grid;
   align-content: space-between;
   width: 232px;
@@ -785,7 +775,7 @@ html.is-vr-active body { padding-right: var(--vr-scrollbar-space, 0px); }
   font-size: 18px;
   letter-spacing: 0;
 }
-.vr-player-help p { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+.vr-player-help p { display: flex; align-items: center; gap: 11px; white-space: nowrap; }
 .vr-player-help svg { width: 48px; height: 30px; }
 .vr-player-help kbd {
   display: grid;
@@ -848,15 +838,13 @@ html.is-vr-active body { padding-right: var(--vr-scrollbar-space, 0px); }
 .vr-intro-playbar { position: absolute; bottom: 72px; left: 50%; transform: translateX(-50%); }
 .vr-intro-play svg { width: 26px; height: 26px; }
 .vr-intro-play[aria-disabled="true"] { opacity: 0.5; }
-.vr-intro-pause-icon,
-.vr-player-control .vr-player-exit-x { display: none; }
+.vr-intro-pause-icon { display: none; }
 .vr-intro-play[aria-pressed="true"] .vr-intro-play-icon { display: none; }
 .vr-intro-play[aria-pressed="true"] .vr-intro-pause-icon { display: block; }
-.vr-player.is-intro .vr-player-guides,
-.vr-player.is-intro .vr-player-exit > svg:not(.vr-player-exit-x),
-.vr-player.is-intro .vr-player-exit > span { display: none; }
-.vr-player.is-intro .vr-player-exit-x { display: block; }
-.vr-player.is-intro .vr-player-exit { justify-content: center; width: 32px; height: 32px; }
+.vr-player.is-intro .vr-player-help { z-index: 2; }
+.vr-player:not(.is-intro) .vr-intro-tip,
+.vr-player.is-intro .vr-view-tip,
+.vr-player.is-intro .vr-player-look-guide { display: none; }
 /* 06. Deep Archive: 비대칭 메인 + 300px Sticky + 카드 위치별 공통 패널 */
 .deep-archive {
   --archive-scroll-distance: 300px;
@@ -1155,3 +1143,124 @@ html.is-archive-restoring { scroll-behavior: auto; }
   75% { transform: translate(0, var(--bubble-y)); opacity: .95; }
 }
 @keyframes reservation-pulse { 0%,100% { opacity: .55; } 50% { opacity: .95; } }
+
+/* 08. Floor Guide — 1520px 배치 SVG의 이미지와 선택 스택 좌표를 비율로 적용한다. */
+.floor-guide {
+  padding: 120px 0 144px;
+  background:
+    linear-gradient(to bottom, var(--color-background), transparent 200px),
+    linear-gradient(to top, var(--color-background), transparent 200px),
+    url("../images/store_bk.png") center / cover no-repeat;
+}
+
+.floor-heading {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.floor-label {
+  color: var(--color-text-sub);
+  font: 400 22px/1.7 var(--font-display);
+  letter-spacing: .05em;
+}
+
+.floor-layout {
+  display: grid;
+  grid-template-columns: 856fr 520fr;
+  column-gap: calc(54 / 1430 * 100%);
+  margin-inline: calc(232 / 1920 * 100%) calc(258 / 1920 * 100%);
+  align-items: start;
+}
+
+.floor-scenes {
+  display: grid;
+  min-width: 0;
+}
+
+.floor-scene {
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 350ms ease-in-out;
+}
+
+.floor-scene[aria-hidden="false"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.floor-scene img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #31485a;
+}
+
+.floor-scene figcaption { margin-top: 32px; }
+.floor-scene h3 { margin: 12px 0 8px; }
+.floor-scene .section-description { color: var(--color-text-sub); }
+
+.floor-selector {
+  position: relative;
+  aspect-ratio: 520 / 586;
+  margin-top: calc(20 / 520 * 100%);
+  isolation: isolate;
+}
+
+.floor-defs { position: absolute; }
+
+/* 130px 피치. Tab 순서는 위에서 아래로, 그리기는 아래층부터. */
+.floor-choice {
+  position: absolute;
+  inset: calc(var(--level) * 130 / 586 * 100%) 0 auto;
+  width: 100%;
+  z-index: calc(4 - var(--level));
+  color: var(--color-text-sub);
+  pointer-events: none;
+}
+
+.floor-choice:nth-of-type(1) { --level: 0; }
+.floor-choice:nth-of-type(2) { --level: 1; }
+.floor-choice:nth-of-type(3) { --level: 2; }
+.floor-choice:nth-of-type(4) { --level: 3; }
+.floor-choice svg { display: block; width: 100%; }
+
+/* 기본 SVG의 임시 번호만 잘라낸다. */
+.floor-choice image { clip-path: inset(0 18% 0 0); }
+.floor-choice text {
+  font: 700 34px var(--font-body);
+  letter-spacing: 0;
+  fill: currentColor;
+}
+
+.floor-choice use[href="#floor-controls"] {
+  pointer-events: visiblePainted;
+  cursor: pointer;
+}
+
+.floor-choice .floor-selected,
+.floor-choice[aria-pressed="true"] .floor-default,
+.floor-choice[aria-pressed="true"] .floor-sweep { visibility: hidden; }
+.floor-choice[aria-pressed="true"] .floor-selected { visibility: visible; }
+.floor-choice:is(:hover, :focus-visible, [aria-pressed="true"]) { color: var(--color-text-main); }
+.floor-choice[aria-pressed="false"]:is(:hover, :focus-visible) image {
+  filter: drop-shadow(0 0 5px rgb(119 191 232 / 55%));
+}
+
+.floor-sweep { transform: skewX(-12deg); }
+
+.floor-choice:hover .floor-sweep {
+  animation: floor-sweep 800ms ease-in-out;
+}
+
+@keyframes floor-sweep {
+  to { transform: translateX(610px) skewX(-12deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floor-scene { transition: none; }
+  .floor-choice:hover .floor-sweep { animation: none; }
+}

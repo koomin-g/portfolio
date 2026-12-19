@@ -1,0 +1,218 @@
+{
+  "environment": "Headless Chrome 1920x1080 DPR 1, local HTTP no-store, Range, before = Git HEAD a575c8e, after = fallback, 1550 ms sampling window. Milliseconds from navigation except wave (duration of original wave IIFE), frame = expectedDisplayTime, data = loadeddata.",
+  "summary": {
+    "before": {
+      "data": 695.05,
+      "frame": 683.55,
+      "wave": 3
+    },
+    "after": {
+      "data": 705.85,
+      "frame": 702.25,
+      "wave": 2.9,
+      "fadeStart": 791.9,
+      "fadeEnd": 1108.55
+    }
+  },
+  "rows": [
+    {
+      "mode": "before",
+      "wave": 1.6000000000931323,
+      "data": 1328.8,
+      "frame": 1318.3,
+      "callback": 1322.4,
+      "playing": 1339.8,
+      "opacity": null,
+      "ready": 4,
+      "waveReady": true,
+      "dropped": 1
+    },
+    {
+      "mode": "after",
+      "wave": 0.8999999999068677,
+      "data": 716.5,
+      "frame": 715.6,
+      "callback": 727.1,
+      "playing": 729.9,
+      "fadeStart": 811,
+      "fadeEnd": 1127.5,
+      "opacity": "0",
+      "decoded": 1916,
+      "ready": 4,
+      "waveReady": true,
+      "dropped": 0
+    },
+    {
+      "mode": "after",
+      "wave": 22.299999999813735,
+      "frame": 679.9,
+      "callback": 687.1,
+      "data": 696.2,
+      "playing": 697.3,
+      "fadeStart": 754.4,
+      "fadeEnd": 1073.5,
+      "opacity": "0",
+      "decoded": 1916,
+      "ready": 4,
+      "waveReady": true,
+      "dropped": 0
+    },
+    {
+      "mode": "before",
+      "wave": 4.399999999906868,
+      "frame": 664.3,
+      "callback": 670,
+      "data": 685.6,
+      "playing": 689.1,
+      "opacity": null,
+      "ready": 4,
+      "waveReady": true,
+      "dropped": 0
+    },
+    {
+      "mode": "before",
+      "wave": 20.899999999906868,
+      "frame": 702.8,
+      "callback": 689.8,
+      "data": 704.5,
+      "playing": 706.2,
+      "opacity": null,
+      "ready": 4,
+      "waveReady": true,
+      "dropped": 0
+    },
+    {
+      "mode": "after",
+      "wave": 22,
+      "data": 713.1,
+      "frame": 707,
+      "callback": 722.2,
+      "playing": 725,
+      "fadeStart": 789.3,
+      "fadeEnd": 1106,
+      "opacity": "0",
+      "decoded": 1916,
+      "ready": 4,
+      "waveReady": true,
+      "dropped": 0
+    },
+    {
+      "mode": "after",
+      "wave": 0.5,
+      "data": 705,
+      "frame": 704.7,
+      "callback": 712.4,
+      "playing": 714.8,
+      "fadeStart": 796.2,
+      "fadeEnd": 1112.9,
+      "opacity": "0",
+      "decoded": 1916,
+      "ready": 4,
+      "waveReady": true,
+      "dropped": 0
+    },
+    {
+      "mode": "before",
+      "wave": 0.6000000000931323,
+      "data": 663.8,
+      "frame": 662.9,
+      "callback": 661.8,
+      "playing": 673.6,
+      "opacity": null,
+      "ready": 4,
+      "waveReady": true,
+      "dropped": 0
+    },
+    {
+      "mode": "before",
+      "wave": 4.5,
+      "frame": 803.2,
+      "callback": 819.2,
+      "data": 829.5,
+      "playing": 830.9,
+      "opacity": null,
+      "ready": 4,
+      "waveReady": true,
+      "dropped": 0
+    },
+    {
+      "mode": "after",
+      "wave": 4.899999999906868,
+      "data": 669.2,
+      "frame": 668.9,
+      "callback": 677.3,
+      "playing": 714.5,
+      "fadeStart": 794.5,
+      "fadeEnd": 1111.1,
+      "opacity": "0",
+      "decoded": 1916,
+      "ready": 4,
+      "waveReady": true,
+      "dropped": 0
+    },
+    {
+      "mode": "after",
+      "wave": 0.5,
+      "data": 706.7,
+      "frame": 699.8,
+      "callback": 716.2,
+      "playing": 720.1,
+      "fadeStart": 783.2,
+      "fadeEnd": 1083.3,
+      "opacity": "0",
+      "decoded": 1916,
+      "ready": 4,
+      "waveReady": true,
+      "dropped": 0
+    },
+    {
+      "mode": "before",
+      "wave": 0.5,
+      "frame": 662.9,
+      "callback": 667.3,
+      "data": 684.2,
+      "playing": 694.9,
+      "opacity": null,
+      "ready": 4,
+      "waveReady": true,
+      "dropped": 0
+    }
+  ],
+  "delay": {
+    "serverDelayMs": 2200,
+    "frame": 2384.4,
+    "fadeStart": 2453,
+    "fadeEnd": 2769.6,
+    "droppedAt3650ms": 2
+  },
+  "color": {
+    "metrics": [
+      "Y",
+      "Y standard deviation",
+      "HSV S",
+      "B-R",
+      "(R+B)/2-G"
+    ],
+    "original": [
+      58.511,
+      50.2226,
+      0.8999,
+      85.6903,
+      -3.8906
+    ],
+    "corrected": [
+      58.0592,
+      49.459,
+      0.9044,
+      86.5313,
+      -3.6109
+    ],
+    "video": [
+      57.9914,
+      49.7554,
+      0.9061,
+      86.5374,
+      -3.5646
+    ]
+  }
+}

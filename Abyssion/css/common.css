@@ -35,9 +35,8 @@ body {
 }
 
 .site-header {
-  --header-side-space: 4.166667%;
-  --header-nav-width: 58.125%;
-  --header-menu-columns: 230fr 232fr 298fr 263fr;
+  --header-side-space: calc(100vw * 80 / 1920) calc(100vw * 130 / 1920);
+  --header-menu-gap: 100px;
   position: fixed;
   inset: 0 0 auto;
   z-index: 100;
@@ -78,7 +77,6 @@ body {
   height: calc(var(--header-height) + var(--header-dropdown-height));
 }
 
-/* 1920px 시안: 헤더 전용 좌우 80px, 메뉴 중심 약 932/1163/1428px. */
 .header-inner {
   display: flex;
   align-items: center;
@@ -104,37 +102,19 @@ body {
   width: 220px;
 }
 
-.header-nav {
-  width: var(--header-nav-width);
-  min-width: 0;
-}
-
-.header-menu {
+.header-menu,
+.header-dropdown-groups {
   display: grid;
-  grid-template-columns: var(--header-menu-columns);
-}
-
-.header-menu-item,
-.header-submenu {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--header-label-width, max-content) minmax(0, 1fr);
-  justify-content: center;
+  grid-template-columns: var(--header-menu-columns, repeat(4, max-content));
+  column-gap: var(--header-menu-gap);
 }
 
 .header-menu-item {
-  position: relative;
-  min-width: 0;
+  display: grid;
   height: var(--header-height);
 }
 
-.header-menu-item:last-child,
-.header-submenu--information {
-  grid-template-columns: minmax(0, 1fr) var(--header-label-width, max-content);
-  justify-content: end;
-}
-
 .header-menu-link {
-  grid-column: 2;
   width: max-content;
   position: relative;
   display: flex;
@@ -190,22 +170,14 @@ body {
 }
 
 .header-dropdown-groups {
-  display: grid;
-  grid-template-columns: var(--header-menu-columns);
   align-items: start;
-  width: var(--header-nav-width);
 }
 
 .header-submenu {
-  width: 100%;
-  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   padding: 28px 0 30px;
-}
-
-.header-submenu > li {
-  grid-column: 2;
-  width: max-content;
-  min-width: 0;
 }
 
 .header-submenu--explore {
@@ -227,9 +199,8 @@ body {
 .header-submenu-link {
   display: block;
   width: max-content;
-  max-width: 100%;
   color: var(--color-text-sub);
-  text-align: left;
+  text-align: center;
   white-space: nowrap;
   cursor: pointer;
   transition: color var(--header-transition);
@@ -256,13 +227,21 @@ body {
   color: var(--color-text-sub);
 }
 
-/* 푸터 전용 배경: 비율 유지·중앙 크롭, 추가 오버레이와 필터 없음. */
+/* 푸터 배경 이미지 상단만 페이지 배경색과 연결한다. */
 .footer-background {
   position: absolute;
   inset: 0;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
+}
+
+.footer-background::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 90px;
+  background: linear-gradient(to bottom, var(--color-background), transparent);
 }
 
 .footer-background img {
@@ -409,13 +388,13 @@ body {
 
 .header-menu-link {
   font-family: var(--font-display);
-  font-size: 28px;
+  font-size: 22px;
   font-weight: 600;
 }
 
 .header-submenu-link {
   font-family: var(--font-body);
-  font-size: 22px;
+  font-size: 18px;
   font-weight: 500;
 }
 
@@ -428,7 +407,7 @@ body {
   --top-button-transition: 300ms;
   position: fixed;
   right: 60px;
-  bottom: 36px;
+  bottom: max(36px, var(--floor-guide-bottom-inset, 0px));
   z-index: 50; /* 헤더(100) 및 추후 전체 화면 VR UI보다 아래 */
   display: grid;
   place-items: center;

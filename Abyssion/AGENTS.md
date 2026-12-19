@@ -5,9 +5,29 @@
 - 프로젝트명: Abyssion (어비션)
 - 심해와 우주를 테마로 한 몰입형 복합문화공간 웹사이트
 - 부산 영도의 폐산업시설을 재해석한 공간
-- 현재 제작 범위: 메인페이지 전체 및 VR 체험 3종
+- 현재 제작 범위: 메인페이지 전체, VR 개별 체험 2종과 소개 영상 1종
 - 메인페이지의 Deep Archive 섹션은 정상적으로 구현한다.
 - ARCHIVE 서브페이지 제작 및 연결은 보류한다.
+
+## 최신 결정 사항 (2026-12-19)
+
+아래 기준이 이전 단계의 범위와 구현 지침보다 우선한다. 이전 기록은 당시 구현 이력으로 보존한다.
+
+### VR Experience
+
+- 고래 체험, 해파리 체험, 사람 클릭 소개 영상만 유지한다. 물고기 떼 및 심해 생태계 개별 체험은 최종 제외하며 후속 VR 작업에서 관련 호버·클릭·키보드 진입 영역을 제거한다.
+- 고래 이미지 기반 방식은 보류한다. 후속 단계에서 vr_02.mp4로 Video Scrubbing을 테스트한다. 영상은 오른쪽 사선 → 정면 → 왼쪽 사선 순이다. 마우스 X 좌표를 currentTime에 역매핑해 왼쪽은 영상 끝, 중앙은 실제 정면 프레임, 오른쪽은 영상 시작에 대응시킨다. 부드럽게 보간하고 포인터가 멈추면 해당 프레임을 유지한다.
+- vr_03.mp4는 해파리 체험 후보로, 실제 영상 확인 후 연결 여부를 결정한다.
+- 사람 클릭 소개 영상 vr_04.mp4의 전체 화면, 상하단 그라데이션, 자동 반복을 유지한다. 루프 경계의 끊김은 추후 영상 자체를 보정해 교체한다.
+
+### Floor Guide
+
+- Overview 다음에는 B1을 우선 노출하는 방향으로 진행한다. 기존 시안과 SVG 에셋을 기준으로 PC 좌우 3:7, 높이 약 880px를 우선 검토한다. 수치는 아직 확정하지 않았다.
+
+### Deep Archive
+
+- ARCHIVE 서브페이지 제작 및 연결은 보류한다. 최종 사이트에 다음 문구를 반드시 한 번 포함한다. 서브페이지 제작 시 그 페이지에만, 미제작 시 메인 Deep Archive 하단에 표기한다.
+- “생물 정보는 대표 종을 기준으로 하며, 이미지는 전시 콘셉트에 맞춰 재해석되었습니다.”
 
 ## 2. 작업 경로 및 파일 관리
 
@@ -35,7 +55,7 @@
 - css/main.css: 메인페이지 섹션별 스타일 및 애니메이션
 - js/common.js: 헤더, 공통 메뉴, TOP 버튼 등 공통 기능
 - js/main.js: 메인페이지 섹션별 인터랙션 및 애니메이션
-- js/main-visual.js: Main Visual 웨이브 전용 초기화. defer/high 우선순위로 common.js·VR 보조 스크립트·main.js보다 먼저 연결하며 영상/window.load 완료를 기다리지 않는다. 링 PNG는 preload/high 우선순위로 로딩한다. 배경 영상은 HTML autoplay/muted/loop/playsinline/preload=auto로 독립 재생하고, 로딩 전에는 Secondary 색상만 표시한다. 배경 PNG/poster/Fallback/Fade/영상 로딩 클래스·이벤트는 사용하지 않는다.
+- js/main-visual.js: Main Visual 웨이브 초기화와 독립적인 배경 전환을 관리한다. defer/high 우선순위로 common.js·VR 보조 스크립트·main.js보다 먼저 연결하며 웨이브는 영상/window.load 완료를 기다리지 않는다. 링 PNG는 preload/high 우선순위로 로딩한다.
 - js/main-wave-data.js: main-visual.js 앞에 defer로 연결하는 사전 계산 좌표/법선/전경 판정 데이터. 2048개 표본과 기존 double 정밀도를 유지하며 페이지 실행·새로고침·resize에서 SVG 경로를 다시 계산하지 않는다. tools/build-main-wave-data.cjs는 경로 변경 시에만 실행하는 전처리 도구이며 웹 런타임에는 연결하지 않는다.
 
 VR 체험에 필요한 전용 파일은 추후 해당 영역 구현 시 별도로 구성한다.
@@ -81,9 +101,8 @@ VR 체험에 필요한 전용 파일은 추후 해당 영역 구현 시 별도�
 
 ### 메인 비주얼
 
-- 메인 비주얼 배경은 images/main.mp4만 사용한다. autoplay/muted/loop/playsinline/preload="auto", controls 없이 cover/center로 표시한다.
-- 로딩 전에는 Secondary #0A1B2E만 표시하며 기존 상하단200px 그라데이션을 유지한다. 배경PNG/poster/Fallback/Fade 및 영상 로딩 상태 클래스·이벤트는 추가하지 않는다.
-- 기존 main.png 파일은 보존하되 웹 코드에서 연결하지 않는다. 로고·링·텍스트와 배경 영상은 독립 레이어를 유지한다.
+- 2026-12-19 변경. images/main.mp4는 autoplay/muted/loop/playsinline/preload="auto", controls 없이 유지한다. 원본 main.png를 색상 보정한 images/main_fallback.png를 저우선순위로 로드한다. 두 원본은 보존한다.
+- PNG와 영상은 같은 cover/center 영역 및 상하단 200px 그라데이션을 공유한다. 재생과 프레임을 확인한 뒤 PNG를 300ms로 숨긴다. reduced motion에서는 즉시 전환하며 지연·재생 실패 시 PNG를 유지한다. 로고·링·텍스트는 독립 레이어를 유지한다.
 
 ## 6. 기본 디자인 시스템
 
@@ -142,8 +161,8 @@ css/common.css의 :root에서 다음 변수를 관리한다.
 | 섹션 한글 제목 | Pretendard | 36px | Bold 700 | 0.05em | 1.5 |
 | 섹션 설명 | Pretendard | 22px | Regular 400 | 0.05em | 1.7 |
 | 기본 본문 | Pretendard | 18px | Regular 400 | 0.05em | 1.5 |
-| 헤더 대메뉴 | Cormorant Garamond | 28px | SemiBold 600 | 0.02em | 1.8 |
-| 헤더 서브메뉴 | Pretendard | 22px | Medium 500 | 0.02em | 1.8 |
+| 헤더 대메뉴 | Cormorant Garamond | 22px | SemiBold 600 | 0.02em | 1.8 |
+| 헤더 서브메뉴 | Pretendard | 18px | Medium 500 | 0.02em | 1.8 |
 
 - css/common.css에서 공통 폰트 패밀리와 타이포그래피 스타일을 관리한다.
 - 공통 폰트 패밀리는 CSS 변수로 선언한다.
@@ -245,9 +264,9 @@ INFORMATION
 - 패널의 열림/닫힘 상태는 하나로 관리한다. 모든 그룹은 동시에 나타나고 사라지며 순차·개별 등장 효과를 적용하지 않는다. 기본 Fade 및 배경 전환은 300ms, reduced motion에서는 0ms다.
 - 대메뉴 기본 색상은 Text Main, 서브메뉴 기본 색상은 Text Sub다. 현재 호버한 메뉴만 Primary 색상과 대메뉴 중앙 확장 하단 라인을 표시한다. ARCHIVE도 동일하다. aria-expanded나 aria-current만으로 호버 스타일을 유지하지 않으며 키보드 기본 포커스 표시는 유지한다.
 - 모든 대메뉴와 서브메뉴 항목은 pointer 커서다. ARCHIVE 및 미제작 서브메뉴에도 동일하게 적용하되 실제 연결 보류 상태는 유지한다. 배경·메뉴 사이 빈 공간·클릭할 수 없는 영역은 default 커서를 사용한다.
-- EXPLORE와 About, RESERVATION과 VR Booking, INFORMATION과 Notice의 왼쪽 시작점을 일치시킨다. 각 그룹의 모든 서브메뉴도 같은 왼쪽 기준으로 정렬하며 ARCHIVE 열은 콘텐츠 없이 비운다.
-- 대메뉴와 공통 패널은 같은 헤더 전용 열 비율·너비·좌우 여백을 사용한다. 각 컬럼 내부도 동일한 CSS Grid 트랙을 공유하고, 실제 대메뉴의 고유 글자 너비를 --header-label-width로 전달하여 기존 대메뉴의 중앙/우측 배치를 유지한다. 개별 margin·transform 또는 고정 x 좌표로 위치를 보정하지 않는다.
-- 헤더 글자 너비 변화는 ResizeObserver·창 resize·폰트 로딩 완료 시 반영한다. PC 브라우저 너비가 달라져도 대메뉴와 서브메뉴의 왼쪽 기준을 유지한다. 로고·서체·대메뉴 위치·메뉴 간격·서브메뉴의 세로 패딩28/30px 및 항목 간격7px·드롭다운 상태와 이벤트는 유지한다.
+- EXPLORE·RESERVATION·INFORMATION의 가로 중심축에 해당 서브메뉴 그룹과 각 항목의 텍스트를 가운데 정렬한다. ARCHIVE 열은 비운다.
+- PC 헤더는 메인 메뉴 22px, 서브 메뉴 18px, 본체 높이 80px을 사용한다. 메인 메뉴 버튼 간격은 100px로 고정하고 오른쪽에 정렬한다. 드롭다운은 ARCHIVE 빈 열을 포함해 대메뉴 실측 너비를 --header-menu-columns로 전달받고 동일한 열 간격을 적용한다.
+- 헤더 글자 너비 변화는 ResizeObserver·창 resize·폰트 로딩 완료 시 반영한다. PC 브라우저 너비가 달라져도 대메뉴와 서브메뉴의 공통 중심축을 유지한다. 로고·서체·대메뉴 위치·메뉴 간격·서브메뉴의 세로 패딩28/30px 및 항목 간격7px·드롭다운 상태와 이벤트는 유지한다.
 - 대메뉴와 전체 너비 드롭다운 패널을 하나의 연속된 인터랙션 영역으로 처리한다. 서브메뉴 텍스트뿐 아니라 배경·내부 여백·메뉴 사이 빈 공간에서도 열린 상태를 유지한다. 개별 텍스트나 메뉴 항목의 pointerleave/mouseleave로 닫지 않는다.
 - 헤더·드롭다운 전체 영역에서 포인터가 벗어날 때만 150ms 닫힘 지연을 적용하며, 재진입하면 닫힘을 취소한다. 빈 배경 영역의 커서는 default로 유지한다.
 - 대메뉴를 이동해도 3개 그룹 구성·배치·패널 높이(240px, 헤더 본체 포함 320px)는 동일하다. 호버 스타일만 변경하며 전체 패널을 다시 열거나 등장 애니메이션을 재실행하지 않는다.
@@ -257,7 +276,7 @@ INFORMATION
 - 3개 트리거는 공통 gnb-dropdown을 aria-controls로 참조하며 aria-expanded는 공통 열림 상태에 맞춘다. 숨긴 패널 전체를 inert·aria-hidden·visibility·pointer-events none으로 처리하여 클릭·포커스·포인터를 가로채지 않게 한다. 패널 내부 빈 공간 클릭으로 포커스가 해제되어도 포인터가 내부에 있으면 유지한다.
 - ARCHIVE에는 개별 서브메뉴와 실제 링크를 만들지 않는다. EXPLORE만 해당 섹션 앵커로 연결하며 고정 헤더 높이를 반영한다. 예약·정보 미제작 항목은 aria-disabled 버튼으로 표시하고 임의 링크를 만들지 않는다.
 - aria-current는 URL 해시와 동기화한다. 푸터 앵커·해시 직접 진입·뒤로/앞으로 이동에서도 해당 EXPLORE 목적지만 표시하며, 해당 링크가 없는 해시와 로고 최상단 이동 시에는 해제한다. 실제 스크롤 위치에 따른 별도의 자동 메뉴 활성화 효과는 추가하지 않는다.
-- 시안에서 추정한 헤더 전용 좌우 여백은 1920px에서 80px이며, 메뉴 중심은 약 932·1163·1428·1735px다. 다른 섹션의 공통 여백으로 사용하지 않는다. 실제 브라우저 비교 및 폰트 로딩 후 세부 수치는 재확인이 필요하다.
+- PC 헤더 본체와 드롭다운의 좌우 여백은 뷰포트 너비 1920px에서 왼쪽 80px, 오른쪽 130px이며 화면 너비에 비례해 조정한다.
 
 ### Footer 구현 기준
 
@@ -280,7 +299,7 @@ INFORMATION
 - 300ms Fade를 사용한다. 숨길 때 pointer-events none·tabindex -1·inert·aria-hidden을 즉시 적용하고 visibility는 Fade 종료 후 숨긴다. 버튼에 포커스가 있으면 헤더 로고로 스크롤 없이 복귀한다.
 - 네이티브 버튼의 Enter·Space 및 aria-label을 지원하고 클릭 시 scrollTo({ top: 0, behavior: 'smooth' })를 사용한다. 연속 클릭 시 별도 애니메이션 루프를 중첩하지 않는다.
 - prefers-reduced-motion에서는 Fade 0ms·즉시 상단 이동을 적용한다. 스크롤 처리는 requestAnimationFrame으로 통합하며 ResizeObserver·resize·load·pageshow로 실제 영역 변화와 복원 위치를 반영한다.
-- 실제 Main Visual 미구현 상태에서 표시·호버·Fade·상단 이동을 확인하기 위해 더미 콘텐츠·섹션 높이·강제 표시 상태를 추가하지 않는다. 실제 구현 후 표시 상태와 Footer 충돌을 재검증하며 충돌 시 임의로 배치를 변경하지 않고 보고한다.
+- TOP 버튼은 fixed를 유지하며 버튼 하단이 Floor Guide 하단에 닿으면 그 경계에서 멈춘다. 화면 하단 여백은 36px과 뷰포트 하단에서 Floor Guide 하단까지의 거리 중 큰 값으로 정한다. 푸터 앞 180px은 비워 두며 높이를 하드코딩하지 않는다. Floor Guide와 body의 크기 변화도 ResizeObserver로 감지한다.
 
 ## 8. 애니메이션 및 인터랙션 기본 방향
 

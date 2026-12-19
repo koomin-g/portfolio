@@ -160,7 +160,6 @@
   const entries = {
     whale: () => requestExperience("whale"),
     jellyfish: () => requestExperience("jellyfish"),
-    ecosystem: () => requestExperience("ecosystem"),
     "intro-video": () => section.dispatchEvent(new CustomEvent("vr:intro-request", {
       bubbles: true,
       detail: { content: "intro-video" },
@@ -194,12 +193,11 @@
   });
 })();
 
-// 05-2. VR 공통 수명주기와 고래 전용 모션. 후속 체험은 experiences에 등록한다.
+// 05-2. VR 공통 수명주기와 영상 재생. 후속 체험은 experiences에 등록한다.
 (() => {
   const player = document.querySelector("#vr-player");
   const section = document.querySelector("#vr-experience");
   if (!player || !section) return;
-  const viewport = player.querySelector(".vr-player-viewport");
   const exitButton = player.querySelector(".vr-player-exit");
   const fullscreenButton = player.querySelector(".vr-player-fullscreen");
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -213,116 +211,78 @@
   let ownsFullscreen = false;
   let suppressFullscreenClose = false;
 
-  // 실제 각도 순서: 측면02_2 → 중간02_3 → 정면02_4. 모션 수치는 독립 조절한다.
-  const whaleMotion = {
-    angleTransition: 0.18, // 인접 각도 사이180ms. 정지 상태에서는 한 장만 유지한다.
-    angleHysteresis: 0.025,
-    backgroundRangeX: 12,
-    backgroundRangeY: 8,
-    backgroundLerp: 0.10,
-    backgroundPadding: 6,
-    bobAmplitude: 5,
-    bobPeriod: 5.5,
+  const viewport = player.querySelector(".vr-player-viewport");
+  const bindPlaybackKey = (toggle, options) => {
+    player.addEventListener("keydown", (event) => {
+      if (event.code !== "Space" && event.key !== " ") return;
+      // 포커스된 컨트롤의 기본 클릭과 페이지 스크롤을 함께 막는다.
+      event.preventDefault();
+      if (!event.repeat) toggle();
+    }, options);
   };
-
-  const startWhale = (scene) => {
-    const frame = scene.querySelector(".vr-whale-frame");
-    const background = scene.querySelector(".vr-whale-background");
-    const anchor = scene.querySelector(".vr-whale-anchor");
-    const images = [...scene.querySelectorAll(".vr-whale-image")];
+  const startView = (scene) => {
+    const video = scene.querySelector(".vr-view-video");
+    const mute = player.querySelector(".vr-player-mute");
+    const originalTitle = mute.title;
     const events = new AbortController();
     const options = { signal: events.signal };
-    let animationFrame = null;
-    let lastTime = null;
-    let elapsed = 0;
-    let targetX = 0;
-    let targetY = 0;
-    let backgroundX = 0;
-    let backgroundY = 0;
-    let targetAngle = 0;
-    let angle = 0;
-    let zoom = 1;
-    let targetZoom = 1;
-    const paintAngle = () => {
-      // 빠른0→2 이동도 중간 각도를 통과하며 인접한 두 장만 표시한다.
-      images.forEach((image, index) => {
-        image.style.opacity = String(Math.max(0, 1 - Math.abs(angle - index)));
-      });
-    };
-    const draw = (time) => {
-      animationFrame = null;
-      const delta = lastTime === null ? 0 : Math.min((time - lastTime) / 1000, 0.064);
-      lastTime = time;
-      elapsed += delta;
-      if (motion.matches) angle = targetAngle;
-      else {
-        const distance = targetAngle - angle;
-        angle += Math.sign(distance) * Math.min(Math.abs(distance), delta / whaleMotion.angleTransition);
-      }
-      paintAngle();
-      const backgroundBlend = 1 - Math.pow(1 - whaleMotion.backgroundLerp, delta * 60);
-      backgroundX += (-targetX * whaleMotion.backgroundRangeX - backgroundX) * backgroundBlend;
-      backgroundY += (-targetY * whaleMotion.backgroundRangeY - backgroundY) * backgroundBlend;
-      zoom += (targetZoom - zoom) * (1 - Math.exp(-delta / 0.9));
-      background.style.transform = 'translate3d(' + backgroundX + 'px,' + backgroundY + 'px,0)';
-      const bob = motion.matches ? 0 : Math.sin(elapsed * Math.PI * 2 / whaleMotion.bobPeriod) * whaleMotion.bobAmplitude / zoom;
-      anchor.style.transform = 'translate3d(0,' + bob + 'px,0)';
-      frame.style.setProperty("--vr-whale-zoom", zoom);
-      if (!motion.matches && !document.hidden) animationFrame = window.requestAnimationFrame(draw);
-    };
-    const updateMotion = () => {
-      window.cancelAnimationFrame(animationFrame);
-      animationFrame = null;
-      lastTime = null;
-      if (motion.matches) {
-        backgroundX = backgroundY = 0;
-        zoom = targetZoom = 1;
-        background.style.removeProperty("transform");
-        anchor.style.removeProperty("style");
-        frame.style.removeProperty("--vr-whale-zoom");
-        angle = targetAngle;
-        paintAngle();
-      } else if (!document.hidden) animationFrame = window.requestAnimationFrame(draw);
-    };
-    viewport.addEventListener("pointermove", (event) => {
-      if (state !== "active" || event.pointerType === "touch") return;
-      const bounds = viewport.getBoundingClientRect();
-      const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
-      const h = whaleMotion.angleHysteresis;
-      // 구간 경계의 미세한 포인터 떨림으로 각도가 반복 전환되지 않도록 완충한다.
-      if (targetAngle === 0 && x > 1 / 3 + h) targetAngle = x > 2 / 3 + h ? 2 : 1;
-      else if (targetAngle === 1 && x < 1 / 3 - h) targetAngle = 0;
-      else if (targetAngle === 1 && x > 2 / 3 + h) targetAngle = 2;
-      else if (targetAngle === 2 && x < 2 / 3 - h) targetAngle = x < 1 / 3 - h ? 0 : 1;
-      targetX = motion.matches ? 0 : x * 2 - 1;
-      // 세로 입력은 배경 시점에만 사용하고 고래 각도에는 반영하지 않는다.
-      targetY = motion.matches ? 0 : Math.max(-1, Math.min(1, (event.clientY - bounds.top) / bounds.height * 2 - 1));
-      if (event.movementX || event.movementY) player.classList.add("is-interacting");
-      if (motion.matches) { angle = targetAngle; paintAngle(); }
+    bindPlaybackKey(() => {
+      if (video.paused) video.play().catch(() => { /* 재생이 거부되면 일시정지를 유지한다. */ });
+      else video.pause();
     }, options);
-    viewport.addEventListener("pointerleave", () => {
-      targetX = targetY = targetAngle = 0;
-      if (motion.matches) { angle = 0; paintAngle(); }
-    }, options);
+    let zoom = 1.03;
+    let frame = null;
+    const renderView = () => {
+      frame = null;
+      video.style.transform = `scale(${zoom})`;
+    };
+    const scheduleView = () => {
+      if (frame === null) frame = requestAnimationFrame(renderView);
+    };
     viewport.addEventListener("wheel", (event) => {
+      if (event.ctrlKey) return;
       event.preventDefault();
-      if (state !== "active" || motion.matches) return;
-      targetZoom = Math.max(1, Math.min(1.08, targetZoom - event.deltaY * 0.0004));
-      player.classList.add("is-interacting");
+      const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 800 : 1);
+      zoom = Math.max(1.03, Math.min(1.16, zoom - delta * 0.0003));
+      scheduleView();
     }, { ...options, passive: false });
-    document.addEventListener("visibilitychange", updateMotion, options);
-    motion.addEventListener("change", updateMotion, options);
-    frame.style.setProperty("--vr-background-overscan", (Math.max(whaleMotion.backgroundRangeX, whaleMotion.backgroundRangeY) + whaleMotion.backgroundPadding) + 'px');
-    paintAngle();
-    updateMotion();
-    player.addEventListener("close", () => {
-      anchor.removeAttribute("style");
-      images.forEach(image => image.removeAttribute("style"));
-    }, { once: true });
+
+    // 최초 재생 때만 표시하고 반복 경계에서는 같은 영상 레이어를 유지한다.
+    video.addEventListener("playing", () => {
+      video.classList.add("is-ready");
+    }, { ...options, once: true });
+    video.addEventListener("error", closeExperience, options);
+
+    const syncMute = () => {
+      mute.setAttribute("aria-pressed", String(video.muted));
+      mute.querySelector("span").textContent = video.muted ? "음소거 해제" : "음소거";
+    };
+    mute.title = "";
+    mute.setAttribute("aria-disabled", "false");
+    mute.addEventListener("click", () => {
+      video.muted = !video.muted;
+      syncMute();
+    }, options);
+    syncMute();
+    video.src = video.dataset.src;
+    video.load();
     return () => {
       events.abort();
-      window.cancelAnimationFrame(animationFrame);
-      // 종료 Fade 동안 마지막 각도를 유지하고 native close에서 스타일을 정리한다.
+      cancelAnimationFrame(frame);
+      video.pause();
+      // 종료 페이드가 끝날 때까지 마지막 화면을 유지한다.
+      player.addEventListener("close", () => {
+        video.classList.remove("is-ready");
+        video.style.removeProperty("transform");
+        // 소스를 해제하고 load()로 재생 위치와 버퍼를 초기화한다.
+        video.removeAttribute("src");
+        video.load();
+        video.muted = true;
+        mute.title = originalTitle;
+        mute.setAttribute("aria-disabled", "true");
+        mute.removeAttribute("aria-pressed");
+        mute.querySelector("span").textContent = "음소거";
+      }, { once: true });
     };
   };
 
@@ -379,11 +339,13 @@
         } else fail();
       }
     };
-    playButton.addEventListener("click", () => {
+    const togglePlayback = () => {
       if (!available() || stopped) return;
       if (video.paused) play();
       else video.pause();
-    }, options);
+    };
+    playButton.addEventListener("click", togglePlayback, options);
+    bindPlaybackKey(togglePlayback, options);
     muteButton.addEventListener("click", () => {
       if (available() && !stopped) video.muted = !video.muted;
     }, options);
@@ -428,20 +390,18 @@
   };
 
   const experiences = {
-    whale: { title: "고래와의 유영", scene: player.querySelector('[data-vr-scene="whale"]'), start: startWhale },
+    whale: { title: "고래와의 유영", scene: player.querySelector('[data-vr-scene="whale"]'), start: startView },
+    jellyfish: { title: "해파리의 군무", scene: player.querySelector('[data-vr-scene="jellyfish"]'), start: startView },
     intro: { title: "VR 소개 영상", scene: player.querySelector('[data-vr-scene="intro"]'), start: startIntro, trigger: '[data-content="intro-video"]' },
   };
   const updateMotion = () => player.style.setProperty("--vr-player-fade", motion.matches ? "0ms" : "400ms");
   updateMotion();
   motion.addEventListener("change", updateMotion);
   const finishClose = async () => {
-    player.classList.remove("is-visible", "is-interacting");
+    player.classList.remove("is-visible");
     if (player.open) player.close();
     player.classList.remove("is-intro");
-    exitButton.removeAttribute("aria-label");
     player.querySelectorAll("[data-vr-scene]").forEach(scene => { scene.hidden = true; });
-    player.querySelectorAll(".vr-whale-frame, .vr-whale-background, .vr-whale-image")
-      .forEach(layer => layer.removeAttribute("style"));
     document.documentElement.classList.add("is-vr-restoring");
     document.documentElement.classList.remove("is-vr-active");
     document.documentElement.style.removeProperty("--vr-scrollbar-space");
@@ -492,9 +452,7 @@
     experience.scene.hidden = false;
     document.documentElement.style.setProperty("--vr-scrollbar-space", `${window.innerWidth - document.documentElement.clientWidth}px`);
     document.documentElement.classList.add("is-vr-active");
-    player.classList.remove("is-interacting");
     player.classList.toggle("is-intro", name === "intro");
-    if (name === "intro") exitButton.setAttribute("aria-label", "소개 영상 닫기");
     player.showModal();
     stopExperience = experience.start(experience.scene);
     state = "opening";
@@ -511,7 +469,9 @@
   exitButton.addEventListener("click", closeExperience);
   player.addEventListener("cancel", (event) => { event.preventDefault(); closeExperience(); });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && state === "loading") closeExperience();
+    if (event.key !== "Escape" || state === "idle") return;
+    event.preventDefault();
+    closeExperience();
   });
   const updateFullscreen = () => {
     const fullscreen = Boolean(document.fullscreenElement);
@@ -532,7 +492,7 @@
         suppressFullscreenClose = true;
         await document.exitFullscreen();
       } else {
-        await document.documentElement.requestFullscreen();
+        await viewport.requestFullscreen();
         ownsFullscreen = true;
       }
     } catch {
@@ -942,4 +902,33 @@
     });
   });
   update();
+})();
+
+// 08. Floor Guide — 이미지 준비 중에는 이전 장면을 유지한다.
+(() => {
+  const guide = document.querySelector("#floor-guide");
+  if (!guide) return;
+  const buttons = guide.querySelectorAll(".floor-choice");
+  const scenes = guide.querySelectorAll(".floor-scene");
+  let selected = null;
+
+  buttons.forEach(button => {
+    button.addEventListener("click", async () => {
+      if (selected === button) return;
+      selected = button;
+      const scene = document.getElementById(button.getAttribute("aria-controls"));
+      const image = scene.querySelector("img");
+      try {
+        await image.decode();
+      } catch {
+        if (!image.naturalWidth) {
+          if (selected === button) selected = null;
+          return;
+        }
+      }
+      if (selected !== button) return;
+      buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+      scenes.forEach(item => item.setAttribute("aria-hidden", String(item !== scene)));
+    });
+  });
 })();

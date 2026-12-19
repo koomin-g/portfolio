@@ -119,3 +119,38 @@
   image.addEventListener("load", initialize, { once: true });
   if (image.complete) initialize();
 })();
+
+// 배경 전환은 웨이브 초기화와 별도로 처리한다.
+(() => {
+  const video = document.querySelector(".main-visual-video");
+  if (!video) return;
+
+  const media = video.parentElement;
+  let frameId;
+  const showFallback = () => {
+    if (frameId !== undefined) video.cancelVideoFrameCallback(frameId);
+    frameId = undefined;
+    media.classList.remove("has-video-frame");
+  };
+  const reveal = () => {
+    frameId = undefined;
+    if (!video.error && !video.paused && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+      media.classList.add("has-video-frame");
+    }
+  };
+  const onPlaying = () => {
+    if (frameId !== undefined || media.classList.contains("has-video-frame")) return;
+    if (video.requestVideoFrameCallback) {
+      frameId = video.requestVideoFrameCallback(reveal);
+    } else {
+      requestAnimationFrame(() => requestAnimationFrame(reveal));
+    }
+  };
+
+  video.addEventListener("playing", onPlaying);
+  for (const event of ["error", "emptied", "pause", "waiting"]) {
+    video.addEventListener(event, showFallback);
+  }
+  video.querySelector("source")?.addEventListener("error", showFallback);
+  if (!video.paused && video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) onPlaying();
+})();

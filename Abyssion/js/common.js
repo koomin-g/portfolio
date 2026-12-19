@@ -16,26 +16,16 @@
   let closeTimer = null;
   let pointerInside = false;
 
-  // 대메뉴의 고유 글자 너비를 같은 컬럼의 공통 Grid 트랙으로 공유한다.
-  // x 좌표 대신 콘텐츠 너비만 전달하므로 창 크기·폰트 변경에도 정렬 기준이 같다.
-  const columnPairs = items.map((item) => {
-    const trigger = item.querySelector(".header-menu-link");
-    return { item, trigger, group: groups.get(trigger.id), width: null };
-  }).filter((pair) => pair.group);
+  // ARCHIVE의 빈 열까지 포함해 드롭다운에 대메뉴의 실제 너비를 공유한다.
+  const labels = items.map((item) => item.querySelector(".header-menu-link"));
   const updateColumnWidths = () => {
-    columnPairs.forEach((pair) => {
-      const width = pair.trigger.getBoundingClientRect().width;
-      if (pair.width === width) return;
-      pair.width = width;
-      const value = `${width}px`;
-      pair.item.style.setProperty("--header-label-width", value);
-      pair.group.style.setProperty("--header-label-width", value);
-    });
+    const columns = labels.map((label) => label.getBoundingClientRect().width + "px").join(" ");
+    dropdown.style.setProperty("--header-menu-columns", columns);
   };
   updateColumnWidths();
   if ("ResizeObserver" in window) {
     const columnObserver = new window.ResizeObserver(updateColumnWidths);
-    columnPairs.forEach((pair) => columnObserver.observe(pair.trigger));
+    labels.forEach((label) => columnObserver.observe(label));
   }
   window.addEventListener("resize", updateColumnWidths);
   document.fonts?.ready.then(updateColumnWidths);
@@ -167,6 +157,7 @@
 (() => {
   const button = document.querySelector(".top-button");
   const mainVisual = document.querySelector("#main-visual");
+  const floorGuide = document.querySelector("#floor-guide");
   if (!button || !mainVisual) return;
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -187,16 +178,22 @@
     button.setAttribute("aria-hidden", String(!visible));
   };
 
-  const updateVisibility = () => {
+  const updateButton = () => {
     pendingFrame = null;
     const bounds = mainVisual.getBoundingClientRect();
+    // 버튼 하단을 Floor Guide 끝에서 100px 아래에 멈춘다.
+    if (floorGuide) {
+      const stopY = floorGuide.getBoundingClientRect().bottom + 100;
+      const inset = document.documentElement.clientHeight - stopY;
+      button.style.setProperty("--floor-guide-bottom-inset", Math.max(0, inset) + "px");
+    }
     // 미구현(높이 0) 상태에서 임의 스크롤 기준으로 버튼을 노출하지 않는다.
     setVisible(bounds.height > 0 && window.scrollY > 0 && bounds.bottom <= 0);
   };
 
   const scheduleUpdate = () => {
     if (pendingFrame === null) {
-      pendingFrame = window.requestAnimationFrame(updateVisibility);
+      pendingFrame = window.requestAnimationFrame(updateButton);
     }
   };
 
@@ -206,7 +203,7 @@
   updateMotion();
   reducedMotion.addEventListener("change", updateMotion);
 
-  updateVisibility();
+  updateButton();
   button.hidden = false;
   window.addEventListener("scroll", scheduleUpdate, { passive: true });
   window.addEventListener("resize", scheduleUpdate);
@@ -215,6 +212,8 @@
   if ("ResizeObserver" in window) {
     const observer = new window.ResizeObserver(scheduleUpdate);
     observer.observe(mainVisual);
+    if (floorGuide) observer.observe(floorGuide);
+    observer.observe(document.body);
   }
 
   button.addEventListener("click", () => {

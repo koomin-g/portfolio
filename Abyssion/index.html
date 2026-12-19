@@ -11,7 +11,6 @@
   <script src="./js/main-wave-data.js" defer fetchpriority="high"></script>
   <script src="./js/main-visual.js" defer fetchpriority="high"></script>
   <script src="./js/common.js" defer></script>
-  <script src="./js/vr-whale-mesh.js" defer></script>
   <script src="./js/main.js" defer></script>
 </head>
 <body>
@@ -71,6 +70,8 @@
         <video class="main-visual-video" autoplay muted loop playsinline preload="auto" tabindex="-1">
           <source src="./images/main.mp4" type="video/mp4">
         </video>
+        <img class="main-visual-fallback" src="./images/main_fallback.png" alt=""
+          width="1916" height="1080" decoding="async" fetchpriority="low">
       </div>
       <div class="main-visual-content">
         <p class="main-visual-eyebrow" lang="en">IMMERSIVE EXHIBITION</p>
@@ -216,60 +217,25 @@
       <div class="vr-track">
         <div class="vr-stage">
           <div class="vr-scene">
-          <img class="vr-background" src="./images/vr_01.png" alt="" width="1670" height="942">
-          <svg class="vr-targets" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1670 942" preserveAspectRatio="xMidYMid meet" aria-label="VR 콘텐츠 선택">
+          <img class="vr-background" src="./images/vr_01.png" alt="" width="1670" height="941">
+          <svg class="vr-targets" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1670 941" preserveAspectRatio="xMidYMid slice" aria-label="VR 콘텐츠 선택">
             <defs>
               <!-- 흐린 결과만 출력한다. 선명한 SourceGraphic을 합성하지 않는다. -->
               <filter id="vr-soft-glow" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
                 <feGaussianBlur stdDeviation="10"/>
               </filter>
-              <path id="vr-fish-shape" d="M-25 0 Q-12-13 12-4 L24-10 20 0 26 9 12 4 Q-12 12-25 0Z"/>
             </defs>
             <g class="vr-creature" data-content="intro-video" role="button" tabindex="0" aria-label="VR 소개 영상" aria-describedby="vr-guide">
-              <path d="M140 942 Q162 884 166 808 Q148 747 171 689 Q168 650 211 592 Q202 545 223 479 Q233 419 286 378 Q327 343 379 349 Q410 342 440 361 Q466 352 483 377 L508 365 Q522 355 536 368 Q586 411 620 446 Q634 460 624 478 L579 513 Q583 540 594 558 L587 576 Q583 584 575 587 Q585 598 582 608 Q578 626 557 640 Q540 667 516 682 Q503 710 514 739 Q522 765 560 802 Q590 850 619 942Z"/>
+              <path d="M140 941 Q173 878 170 812 Q179 752 221 710 Q252 682 273 634 Q241 622 225 582 L214 629 Q190 587 225 539 C247 420 283 393 372 356 Q419 341 440 374 Q458 376 470 388 L497 368 Q510 359 525 366 Q583 393 620 460 Q629 477 580 507 L578 512 Q597 520 591 538 Q604 542 598 557 Q621 592 591 601 L553 614 Q532 620 529 651 L508 718 Q496 751 504 772 L540 792 L551 819 L619 941Z"/>
             </g>
             <g class="vr-creature" data-experience="whale" role="button" tabindex="0" aria-label="01. 고래와의 유영" aria-describedby="vr-guide">
-              <path d="M619 502 Q624 450 694 414 Q813 352 920 278 Q853 238 767 254 Q751 253 774 237 Q856 182 1046 207 Q1140 190 1250 153 Q1366 100 1519 105 Q1579 103 1591 117 Q1613 117 1598 146 Q1565 210 1479 259 Q1410 308 1321 350 Q1311 440 1263 500 Q1230 530 1210 558 Q1197 568 1197 552 Q1221 503 1238 415 Q1136 522 938 555 Q911 562 933 541 Q1045 463 1101 404 Q995 453 883 455 Q782 453 699 454 Q646 468 619 502Z"/>
+              <path d="M346 308 C383 263 482 257 559 303 C570 286 649 293 682 321 Q610 281 593 329 Q602 379 662 395 L676 392 Q701 408 735 395 L717 385 Q728 381 762 392 Q802 390 856 354 C1072 236 1270 152 1485 108 Q1561 89 1576 114 Q1628 124 1555 191 L1535 200 Q1530 222 1464 256 C1391 307 1374 364 1282 424 Q1264 515 1157 599 L1050 658 Q1064 639 1100 600 L1131 554 L1177 490 Q1102 528 1011 540 L924 601 Q852 642 797 664 L765 670 Q660 719 635 694 Q632 687 671 671 L730 640 Q784 610 838 555 Q713 534 622 458 Q614 439 598 423 Q557 345 501 321 Q401 287 346 308Z"/>
             </g>
             <g class="vr-creature" data-experience="jellyfish" role="button" tabindex="0" aria-label="02. 해파리의 군무" aria-describedby="vr-guide">
-              <path d="M1498 531 C1480 497 1539 424 1610 430 Q1660 427 1690 464 L1690 535 Q1652 567 1608 552 Q1550 564 1498 544Z M1594 550 Q1607 610 1517 662 Q1480 684 1462 714 Q1472 677 1507 650 Q1583 598 1577 553 M1635 550 Q1653 630 1588 688 Q1552 721 1519 743 Q1564 694 1580 670 Q1632 604 1619 553"/>
-              <path d="M1390 711 C1380 685 1424 641 1482 627 C1542 610 1602 645 1625 687 Q1640 717 1614 731 Q1587 747 1556 731 Q1515 753 1484 735 Q1433 744 1394 727Z M1493 741 Q1490 793 1411 829 Q1351 854 1334 908 Q1343 848 1393 817 Q1452 776 1463 739 M1551 739 Q1560 806 1483 853 Q1434 886 1402 937 Q1410 891 1450 853 Q1521 793 1527 741"/>
-              <path d="M1247 618 C1241 600 1263 586 1284 593 Q1309 597 1320 616 Q1326 636 1306 631 Q1284 622 1263 631 Q1247 638 1247 618Z M1282 631 Q1297 669 1263 699 Q1235 724 1217 753 Q1224 716 1246 691 Q1272 663 1269 632"/>
-              <path d="M742 690 C731 678 763 656 784 666 Q813 671 824 694 Q830 713 806 704 Q781 695 755 704 Q740 705 742 690Z M780 704 Q786 749 741 774 Q704 797 666 814 Q697 786 719 766 Q758 741 766 703"/>
-            </g>
-            <!-- 물고기 사이 물 영역은 클릭되지 않도록 개체별 윤곽을 사용한다. -->
-            <g class="vr-creature" data-experience="ecosystem" role="button" tabindex="0" aria-label="03. 심해 생태계" aria-describedby="vr-guide">
-              <use href="#vr-fish-shape" transform="translate(131 12) rotate(205) scale(1.3 .9)"/>
-              <use href="#vr-fish-shape" transform="translate(220 25) rotate(205) scale(1.3 .9)"/>
-              <use href="#vr-fish-shape" transform="translate(294 41) rotate(205) scale(1.2 .8)"/>
-              <use href="#vr-fish-shape" transform="translate(119 70) rotate(205) scale(1.25 .9)"/>
-              <use href="#vr-fish-shape" transform="translate(191 85) rotate(205) scale(1.3 .9)"/>
-              <use href="#vr-fish-shape" transform="translate(263 104) rotate(205) scale(1.3 .9)"/>
-              <use href="#vr-fish-shape" transform="translate(342 80) rotate(205) scale(1.3 .9)"/>
-              <use href="#vr-fish-shape" transform="translate(380 107) rotate(205) scale(1.3 .9)"/>
-              <use href="#vr-fish-shape" transform="translate(189 136) rotate(205) scale(1.2 .8)"/>
-              <use href="#vr-fish-shape" transform="translate(261 143) rotate(205) scale(1.4 1)"/>
-              <use href="#vr-fish-shape" transform="translate(286 173) rotate(205) scale(1.2 .8)"/>
-              <use href="#vr-fish-shape" transform="translate(253 198) rotate(205) scale(1.2 .8)"/>
-              <use href="#vr-fish-shape" transform="translate(324 217) rotate(205) scale(1.3 .9)"/>
-              <use href="#vr-fish-shape" transform="translate(400 204) rotate(205) scale(1.4 1)"/>
-              <use href="#vr-fish-shape" transform="translate(447 152) rotate(205) scale(1.2 .8)"/>
-              <use href="#vr-fish-shape" transform="translate(497 236) rotate(200) scale(1.3 .9)"/>
-              <use href="#vr-fish-shape" transform="translate(512 278) rotate(200) scale(1 .7)"/>
-              <use href="#vr-fish-shape" transform="translate(602 310) rotate(200) scale(1 .7)"/>
-              <use href="#vr-fish-shape" transform="translate(1398 455) rotate(-15) scale(1.6 1.2)"/>
-              <use href="#vr-fish-shape" transform="translate(1176 548) rotate(-10)"/>
-              <use href="#vr-fish-shape" transform="translate(730 605) scale(1.4 1)"/>
-              <use href="#vr-fish-shape" transform="translate(909 684) scale(.9 .7)"/>
-              <use href="#vr-fish-shape" transform="translate(704 728) scale(.8 .6)"/>
-              <use href="#vr-fish-shape" transform="translate(945 766) scale(.8 .6)"/>
-              <use href="#vr-fish-shape" transform="translate(1162 720) scale(1.3 1)"/>
-              <use href="#vr-fish-shape" transform="translate(1231 783) rotate(-10) scale(1.1 .8)"/>
-              <use href="#vr-fish-shape" transform="translate(818 823) scale(1.3 .9)"/>
-              <use href="#vr-fish-shape" transform="translate(1057 838) scale(1.4 1)"/>
-              <use href="#vr-fish-shape" transform="translate(814 865) scale(1.4 1)"/>
-              <use href="#vr-fish-shape" transform="translate(942 872) scale(1.1 .8)"/>
-              <use href="#vr-fish-shape" transform="translate(790 887) scale(1.2 .8)"/>
+              <path d="M1497 530 C1488 480 1590 397 1670 439 L1670 540 Q1619 547 1580 554 Q1500 558 1497 530Z M1587 550 Q1591 574 1531 624 L1551 628 Q1613 586 1615 547Z M1625 545 Q1641 594 1584 642 L1598 653 Q1657 596 1645 544Z"/>
+              <path d="M1387 707 C1410 630 1518 592 1590 651 C1637 690 1644 743 1586 740 Q1542 733 1510 739 Q1468 724 1428 736 Q1385 732 1387 707Z M1495 733 C1492 798 1377 818 1330 906 C1399 839 1496 813 1534 736Z M1540 736 Q1498 847 1458 872 Q1514 852 1558 736Z M1452 730 Q1421 756 1346 782 Q1418 765 1475 730Z"/>
+              <path d="M1246 621 C1251 583 1306 576 1321 614 Q1328 632 1299 629 L1267 629 Q1244 633 1246 621Z M1282 628 Q1284 673 1220 732 Q1302 674 1296 628Z M1275 628 Q1270 651 1239 666 Q1274 657 1280 628Z"/>
+              <path d="M744 695 C761 663 803 658 823 690 Q837 719 795 709 L767 703 Q740 706 744 695Z M776 704 Q761 742 717 759 Q763 748 785 706Z M786 707 Q771 760 690 805 Q777 767 797 709Z"/>
             </g>
           </svg>
           </div>
@@ -371,7 +337,126 @@
     </section>
 
     <!-- Floor Guide -->
-    <section id="floor-guide" class="section floor-guide"></section>
+    <section id="floor-guide" class="section floor-guide" aria-labelledby="floor-guide-title">
+      <header class="floor-heading">
+        <p class="floor-label" lang="en">FLOOR GUIDE</p>
+        <h2 id="floor-guide-title" class="section-title-ko">심연의 공간을 탐험하다</h2>
+      </header>
+      <div class="floor-layout">
+        <div class="floor-scenes" aria-live="polite" aria-atomic="true">
+          <figure class="floor-scene" id="floor-overview" aria-hidden="false">
+            <img src="./images/store_01.png" alt="어비션 건물 외관" decoding="async" fetchpriority="low">
+            <figcaption>
+              <p class="floor-label" lang="en">ABYSSION — OVERVIEW</p>
+              <h3 class="section-title-ko">심해와 우주가 만나는 공간</h3>
+              <p class="section-description">층별 공간을 선택하여 어비션을 탐험해 보세요.</p>
+            </figcaption>
+          </figure>
+          <figure class="floor-scene" id="floor-B1" aria-hidden="true">
+            <img src="./images/store_02_bar.png" alt="지하 1층 바" decoding="async" fetchpriority="low">
+            <figcaption>
+              <p class="floor-label" lang="en">B1 — BAR</p>
+              <h3 class="section-title-ko">심연에 머무르는 시간</h3>
+              <p class="section-description">깊은 심해의 빛과 함께 여정의 여운을 즐기는 공간</p>
+            </figcaption>
+          </figure>
+          <figure class="floor-scene" id="floor-1F" aria-hidden="true">
+            <img src="./images/store_03_cafe.png" alt="1층 카페 및 로비" decoding="async" fetchpriority="low">
+            <figcaption>
+              <p class="floor-label" lang="en">1F — CAFE & LOBBY</p>
+              <h3 class="section-title-ko">푸른 여정 속 잠시의 쉼</h3>
+              <p class="section-description">잔잔한 바다의 풍경과 함께 여유를 즐기는 공간</p>
+            </figcaption>
+          </figure>
+          <figure class="floor-scene" id="floor-2F" aria-hidden="true">
+            <img src="./images/store_04_vr.png" alt="2층 VR 체험 공간" decoding="async" fetchpriority="low">
+            <figcaption>
+              <p class="floor-label" lang="en">2F — VR EXPERIENCE</p>
+              <h3 class="section-title-ko">더 깊은 심연으로</h3>
+              <p class="section-description">미디어아트와 VR을 통해 심해의 세계를 탐험하는 공간</p>
+            </figcaption>
+          </figure>
+          <figure class="floor-scene" id="floor-3F" aria-hidden="true">
+            <img src="./images/store_05_ex.png" alt="3층 전시 공간" decoding="async" fetchpriority="low">
+            <figcaption>
+              <p class="floor-label" lang="en">3F — EXHIBITION</p>
+              <h3 class="section-title-ko">심연과 우주가 만나는 순간</h3>
+              <p class="section-description">빛과 물결이 만들어내는 몰입형 미디어아트 공간</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="floor-selector" role="group" aria-label="층별 공간 선택">
+          <svg class="floor-defs" width="0" height="0" aria-hidden="true">
+            <defs>
+              <clipPath id="floor-surface"><path d="M18 92 214 20 410 92 214 164Z"/></clipPath>
+              <!-- 네 selected.svg의 공통 판 경로와 그라데이션. 발광 그룹은 제외한다. -->
+              <linearGradient id="floor-selected-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#6493AB"/>
+                <stop offset="1" stop-color="#406C84"/>
+              </linearGradient>
+              <g id="floor-selected-plate" stroke-width="2" stroke-linejoin="round">
+                <path d="M18 92 214 164 410 92V104L214 176 18 104Z" fill="#355F77" stroke="#83AEC1"/>
+                <path d="M18 92 214 20 410 92 214 164Z" fill="url(#floor-selected-fill)" stroke="#C2E3F1"/>
+              </g>
+              <linearGradient id="floor-light">
+                <stop stop-color="#bcf0ff" stop-opacity="0"/>
+                <stop offset=".5" stop-color="#bcf0ff" stop-opacity=".34"/>
+                <stop offset="1" stop-color="#bcf0ff" stop-opacity="0"/>
+              </linearGradient>
+              <g id="floor-controls">
+                <path d="M18 92 214 20 410 92V104L214 176 18 104Z" fill="transparent"/>
+                <rect x="429" y="62" width="70" height="60" fill="transparent"/>
+              </g>
+            </defs>
+          </svg>
+          <button type="button" class="floor-choice" aria-label="3층 전시 공간" aria-controls="floor-3F" aria-pressed="false">
+            <svg viewBox="0 0 520 196" aria-hidden="true">
+              <image class="floor-default" href="./svg/store_floorguid/02_Individual_Floors/Floor_3F_default.svg" width="520" height="196"/>
+              <use class="floor-selected" href="#floor-selected-plate"/>
+              <g clip-path="url(#floor-surface)">
+                <rect class="floor-sweep" x="-150" width="150" height="196" fill="url(#floor-light)"/>
+              </g>
+              <use href="#floor-controls"/>
+              <text x="464" y="105" text-anchor="middle">3F</text>
+            </svg>
+          </button>
+          <button type="button" class="floor-choice" aria-label="2층 VR 체험 공간" aria-controls="floor-2F" aria-pressed="false">
+            <svg viewBox="0 0 520 196" aria-hidden="true">
+              <image class="floor-default" href="./svg/store_floorguid/02_Individual_Floors/Floor_2F_default.svg" width="520" height="196"/>
+              <use class="floor-selected" href="#floor-selected-plate"/>
+              <g clip-path="url(#floor-surface)">
+                <rect class="floor-sweep" x="-150" width="150" height="196" fill="url(#floor-light)"/>
+              </g>
+              <use href="#floor-controls"/>
+              <text x="464" y="105" text-anchor="middle">2F</text>
+            </svg>
+          </button>
+          <button type="button" class="floor-choice" aria-label="1층 카페 및 로비" aria-controls="floor-1F" aria-pressed="false">
+            <svg viewBox="0 0 520 196" aria-hidden="true">
+              <image class="floor-default" href="./svg/store_floorguid/02_Individual_Floors/Floor_1F_default.svg" width="520" height="196"/>
+              <use class="floor-selected" href="#floor-selected-plate"/>
+              <g clip-path="url(#floor-surface)">
+                <rect class="floor-sweep" x="-150" width="150" height="196" fill="url(#floor-light)"/>
+              </g>
+              <use href="#floor-controls"/>
+              <text x="464" y="105" text-anchor="middle">1F</text>
+            </svg>
+          </button>
+          <button type="button" class="floor-choice" aria-label="지하 1층 바" aria-controls="floor-B1" aria-pressed="false">
+            <svg viewBox="0 0 520 196" aria-hidden="true">
+              <image class="floor-default" href="./svg/store_floorguid/02_Individual_Floors/Floor_B1_default.svg" width="520" height="196"/>
+              <use class="floor-selected" href="#floor-selected-plate"/>
+              <g clip-path="url(#floor-surface)">
+                <rect class="floor-sweep" x="-150" width="150" height="196" fill="url(#floor-light)"/>
+              </g>
+              <use href="#floor-controls"/>
+              <text x="464" y="105" text-anchor="middle">B1</text>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
@@ -439,20 +524,16 @@
   <!-- 05-2. VR 공통 체험: 네이티브 모달의 최상위 레이어. 일반 페이지와 분리한다. -->
   <dialog id="vr-player" class="vr-player" aria-labelledby="vr-player-title">
     <div class="vr-player-viewport">
-      <div class="vr-whale-scene" data-vr-scene="whale" hidden>
-        <div class="vr-whale-frame">
-          <img class="vr-whale-background" src="./images/vr_02_1.png" alt="" width="1670" height="941">
-          <div class="vr-whale-anchor">
-            <img class="vr-whale-image" src="./images/vr_02_2.png" alt="심해에서 천천히 유영하는 고래" width="1908" height="824">
-            <img class="vr-whale-image vr-whale-image--middle" src="./images/vr_02_3.png" alt="" aria-hidden="true" width="1908" height="824">
-            <img class="vr-whale-image vr-whale-image--front" src="./images/vr_02_4.png" alt="" aria-hidden="true" width="1909" height="824">
-          </div>
-        </div>
+      <div class="vr-view-scene" data-vr-scene="whale" hidden>
+        <video class="vr-view-video" data-src="./images/vr_02.mp4" autoplay loop preload="none" playsinline muted aria-label="고래와의 유영"></video>
+      </div>
+      <div class="vr-view-scene" data-vr-scene="jellyfish" hidden>
+        <video class="vr-view-video" data-src="./images/vr_03.mp4" autoplay loop preload="none" playsinline muted aria-label="해파리의 군무"></video>
       </div>
       <!-- 소개 영상은 사람을 선택할 때만 data-src를 실제 src로 연결한다. -->
       <div class="vr-intro-scene" data-vr-scene="intro" hidden>
         <img class="vr-intro-fallback" src="./images/vr_04.png" alt="" aria-hidden="true">
-        <video id="vr-intro-video" class="vr-intro-video" data-src="./images/vr_04.mp4" poster="./images/vr_04.png" preload="none" loop playsinline aria-label="VR 소개 영상" hidden></video>
+        <video id="vr-intro-video" class="vr-intro-video" data-src="./images/vr_04.mp4" poster="./images/vr_04.png" preload="none" loop playsinline muted aria-label="VR 소개 영상" hidden></video>
         <p class="vr-intro-status" role="status" aria-live="polite" hidden></p>
         <div class="vr-intro-playbar">
           <button class="vr-player-control vr-intro-play" type="button" aria-controls="vr-intro-video" aria-pressed="false" aria-disabled="true">
@@ -481,7 +562,6 @@
         </button>
         <button class="vr-player-control vr-player-exit" type="button" autofocus>
           <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 5h22v25H2z M13 17h22m-6-6 6 6-6 6"/></svg>
-          <svg class="vr-player-exit-x" viewBox="0 0 26 26" aria-hidden="true"><path d="m6 6 14 14M20 6 6 20"/></svg>
           <span>VR 종료</span>
         </button>
       </div>
@@ -491,8 +571,10 @@
           <p>마우스로 시선을 움직여 주변을 둘러보세요.</p>
         </div>
         <div class="vr-player-help">
-          <p><svg viewBox="0 0 48 36" aria-hidden="true"><rect x="15" y="3" width="18" height="30" rx="9"/><path d="M24 3v12 M3 18h6m-6 0 3-3m-3 3 3 3 M39 18h6m0 0-3-3m3 3-3 3"/></svg><span>시점 둘러보기</span></p>
-          <p><svg viewBox="0 0 48 36" aria-hidden="true"><rect x="15" y="3" width="18" height="30" rx="9"/><path d="M24 8v12m-3-9 3-3 3 3m-6 6 3 3 3-3"/></svg><span>확대 / 축소</span></p>
+          <p class="vr-intro-tip"><svg viewBox="0 0 48 30" aria-hidden="true"><path d="M9 5 22 15 9 25Z M30 6v18m7-18v18"/></svg><span>재생 / 일시정지</span></p>
+          <p class="vr-intro-tip"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M8 12h7L25 4v28L15 24H8z M31 10q12 8 0 16 M36 5q19 13 0 26"/></svg><span>음소거 / 해제</span></p>
+          <p class="vr-view-tip"><svg viewBox="0 3 48 30" aria-hidden="true"><rect x="15" y="3" width="18" height="30" rx="9"/><path d="M24 3v12 M3 18h6m-6 0 3-3m-3 3 3 3 M39 18h6m0 0-3-3m3 3-3 3"/></svg><span>시점 둘러보기</span></p>
+          <p class="vr-view-tip"><svg viewBox="0 3 48 30" aria-hidden="true"><rect x="15" y="3" width="18" height="30" rx="9"/><path d="M24 8v12m-3-9 3-3 3 3m-6 6 3 3 3-3"/></svg><span>확대 / 축소</span></p>
           <p><kbd>ESC</kbd><span>VR 종료</span></p>
         </div>
       </div>
