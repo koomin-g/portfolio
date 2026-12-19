@@ -2,6 +2,14 @@
 
 최종 업데이트: 2026-12-19
 
+## 웨이브 최적화 테스트 파일 이동 (2026-12-19)
+
+- 루트의 .main-wave-baseline.html, .main-wave-baseline.js, .wave-opt-server.cjs, .wave-opt-probe.js, .wave-opt-pilot.json, .wave-opt-finalize.cjs, .wave-opt-docs.cjs를 tools/wave-optimization/으로 이동했다. 아래 과거 기록의 루트 경로는 당시 위치다. 삭제한 파일은 없다.
+- 비교 HTML은 새 위치에서 프로젝트 에셋과 같은 폴더의 비교 JS를 참조한다. 서버와 집계 도구는 HTML을 읽을 때 원래 루트 기준 URL로 복원한다. 복원한 HTML이 이동 전과 일치함을 확인했다. 세 CJS는 실행 디렉터리에 관계없이 프로젝트 루트의 소스·문서·보고서를 참조한다.
+- 루트에서 node tools/wave-optimization/.wave-opt-server.cjs 또는 도구 폴더에서 node .wave-opt-server.cjs로 실행한다. 두 위치에서 before/after, 계측 및 검증 스크립트, 검증 HTML, CSS, 경로 데이터, 링 PNG 등 10개 GET 응답을 각각 확인했다. PNG 응답은 원본과 바이트 단위로 일치했다. JS·CJS 구문 검사 통과.
+- 현재 index.html의 상대 경로 53건이 모두 존재한다. 비교 HTML의 45건 중 이전에 외부 백업한 vr_02_1.png~vr_02_4.png만 기존과 같이 부재한다. 과거 계측 저장·집계 코드는 배열을 기대하지만 현재 reports/main-visual-optimization-runs.json은 집계 객체다. 기존 결과를 보존하기 위해 POST 및 보고서 재생성은 실행하지 않았다.
+- images/Abyssion_silver_wave.png는 현재 preload 및 img로 로드한다. 사전 계산한 SVG 경로를 따라 PNG를 캔버스에 그리며 질감·마스크 및 정지 표시에 사용한다. 미사용 파일이 아니므로 외부 백업·삭제 없이 유지했다. 웹 코드·에셋·보고서·전처리 도구는 변경하지 않았다.
+
 ## 메인 비주얼 대체 이미지 파일명 변경
 
 - 색상 보정된 대체 이미지의 현재 경로는 images/main.png다. 아래 정리 기록에서 삭제한 동명의 원본은 외부 백업에 보존되어 있다. 파일명과 HTML 참조 경로만 변경했고 변경 전후 SHA-256이 일치한다.

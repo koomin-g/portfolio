@@ -39,6 +39,9 @@
 - 파일명과 폴더명을 임의로 변경하지 않는다.
 - Git Commit 및 Push는 사용자 요청 없이 실행하지 않는다.
 
+- 웨이브 최적화 당시의 비교·계측 파일 7개는 tools/wave-optimization/에 보관한다. 웹사이트에서 연결하지 않는다. 경로 전처리 도구는 tools/build-main-wave-data.cjs에 유지한다.
+- images/Abyssion_silver_wave.png는 현재 index.html에서 미리 로드하고 js/main-visual.js에서 캔버스 질감과 알파 마스크로 사용하는 필수 파일이다. SVG 경로 데이터와 함께 유지한다. 동작 줄이기 설정에서는 이 PNG를 정적 링으로 표시한다.
+
 ## 3. 개발 환경
 
 - HTML5, CSS3, Vanilla JavaScript 기반으로 구현한다.

@@ -1,3 +1,6 @@
+const paths = require('node:path');
+process.chdir(paths.resolve(__dirname, '../..'));
+
 const fs=require('fs'),crypto=require('crypto');const results=JSON.parse(fs.readFileSync('reports/main-visual-optimization-runs.json','utf8'));results.sourceSHA256=Object.fromEntries(['index.html','css/main.css','js/main-visual.js','js/main-wave-data.js','js/main.js'].map(f=>[f,crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex')]));fs.writeFileSync('reports/main-visual-optimization-runs.json',JSON.stringify(results,null,2));
 const report=`# Main Visual 성능 분석 및 경로 데이터 최적화
 
