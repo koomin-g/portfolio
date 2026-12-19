@@ -2,6 +2,17 @@
 
 최종 업데이트: 2026-12-19
 
+## 메인 비주얼 대체 이미지 파일명 변경
+
+- 색상 보정된 대체 이미지의 현재 경로는 images/main.png다. 아래 정리 기록에서 삭제한 동명의 원본은 외부 백업에 보존되어 있다. 파일명과 HTML 참조 경로만 변경했고 변경 전후 SHA-256이 일치한다.
+
+## 미사용 PNG 외부 백업 및 정리 (2026-12-19)
+
+- 저장소 외부 사용자 홈의 Abyssion-backups/20261219-213544에 PNG 13개와 .main-wave-baseline.html을 복사했다. SHA-256 일치를 확인하고 manifest.csv를 백업 폴더에 저장했다.
+- images/main.png, vr_02.png, vr_02_1.png~vr_02_8.png, vr_03.png, vr_03_1.png, vr_03_2.png를 삭제했다. 작업 폴더에서 총 20,292,161바이트를 줄였다. main.png 원본은 외부 백업에 보존했다.
+- .wave-opt-server.cjs와 .wave-opt-finalize.cjs가 .main-wave-baseline.html을 직접 읽으므로 HTML은 저장소에 유지했다. 과거 화면 재현 시 vr_02_1.png~vr_02_4.png를 백업에서 복원해야 한다.
+- 당시 대체 이미지(현재 main.png), vr_01.png, vr_04.png 및 MP4 4개를 유지했다. 현재 사이트 실행 코드는 변경하지 않았다.
+
 ## TOP 버튼 정지 위치 조정
 
 - js/common.js에서 버튼 하단의 정지 기준을 Floor Guide 하단보다 100px 아래로 옮겼다. 기존 180px 여백 중 푸터 위에 80px이 남는다. 일반 스크롤 시 우측 60px·하단 36px 고정과 기존 디자인은 유지했다.
@@ -88,7 +99,7 @@
 
 ## Main Visual — 배경 대체 이미지 재적용 (2026-12-19)
 
-- 이번 요청이 과거 PNG 제거 지침에 우선한다. main.png와 main.mp4 원본을 보존하고 브라우저 색상 행렬로 보정한 images/main_fallback.png(1916×1080, 2,326,829바이트)를 별도 저장했다. index.html에서 영상 다음 저우선순위·비동기 디코딩으로 연결했다. css/main.css에서 두 레이어의 cover/center 및 상하단 200px 그라데이션을 공유한다.
+- 이번 요청이 과거 PNG 제거 지침에 우선한다. main.png와 main.mp4 원본을 보존하고 브라우저 색상 행렬로 보정한 대체 이미지(현재 images/main.png, 1916×1080, 2,326,829바이트)를 별도 저장했다. index.html에서 영상 다음 저우선순위·비동기 디코딩으로 연결했다. css/main.css에서 두 레이어의 cover/center 및 상하단 200px 그라데이션을 공유한다.
 - js/main-visual.js의 기존 8초 웨이브 뒤에 독립적인 배경 전환 처리를 추가했다. playing 및 영상 프레임 콜백 이후 300ms 동안 PNG를 숨긴다. 콜백 미지원 시 playing 후 두 번의 rAF로 대체한다. 일시정지·버퍼링·오류 시 이미지 복귀. 로고와 웨이브 코드는 유지했다.
 - [원본](reports/background-original.png) · [보정](reports/background-corrected.png) · [영상 첫 프레임](reports/background-video.png). 960×540 center cover 분석에서 평균 밝기 58.51→58.06(영상 57.99), 명암 표준편차 50.22→49.46(49.76), HSV 채도 89.99→90.44%(90.61%). 블루·퍼플 성분 지표와 [전후 측정 원자료](reports/main-visual-fallback.json)를 별도 보존했다.
 - Headless Chrome 1920×1080 DPR 1 로컬 HTTP no-store, 기존 커밋과 적용본 각 6회 교차 측정. 중앙값 loadeddata 695.05→705.85ms, 첫 예상 표시 683.55→702.25ms, 웨이브 초기화 3.0→2.9ms. PNG 전환 시작 791.9ms, 완료 1108.55ms. 표시 예상 시각은 PNG가 완전히 사라진 시각과 구분한다. 일반 적용본 6회 각 1.55초 드롭 0. 이전 전경 측정과 조건이 다르며 네트워크에서 추가 전송 비용은 남는다.

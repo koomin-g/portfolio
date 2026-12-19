@@ -101,7 +101,7 @@ VR 체험에 필요한 전용 파일은 추후 해당 영역 구현 시 별도�
 
 ### 메인 비주얼
 
-- 2026-12-19 변경. images/main.mp4는 autoplay/muted/loop/playsinline/preload="auto", controls 없이 유지한다. 원본 main.png를 색상 보정한 images/main_fallback.png를 저우선순위로 로드한다. 두 원본은 보존한다.
+- 2026-12-19 변경. images/main.mp4는 autoplay/muted/loop/playsinline/preload="auto", controls 없이 유지한다. 원본 main.png를 색상 보정한 images/main.png를 저우선순위로 로드한다. 두 원본은 보존한다.
 - PNG와 영상은 같은 cover/center 영역 및 상하단 200px 그라데이션을 공유한다. 재생과 프레임을 확인한 뒤 PNG를 300ms로 숨긴다. reduced motion에서는 즉시 전환하며 지연·재생 실패 시 PNG를 유지한다. 로고·링·텍스트는 독립 레이어를 유지한다.
 
 ## 6. 기본 디자인 시스템
