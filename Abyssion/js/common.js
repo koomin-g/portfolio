@@ -306,3 +306,108 @@
     window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "instant" : "smooth" });
   });
 })();
+
+// Footer 구분선에서 Floor Guide 상단까지 하나의 버블 레이어로 연결한다.
+(() => {
+  const footer = document.querySelector(".site-footer");
+  const layer = footer?.querySelector(".footer-bubbles");
+  const guide = document.querySelector("#floor-guide");
+  if (!layer || !guide) return;
+  const divider = footer.querySelector(".footer-bottom");
+  const mobile = matchMedia("(max-width: 600px)");
+  const tablet = matchMedia("(max-width: 1024px)");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let visible = false;
+  let nearby = false;
+  let device;
+  let request;
+  let localSources;
+
+  // 로컬 파일 미리보기에서는 브라우저가 file:// SVG fetch를 허용하지 않는다.
+  const readSource = async (name, signal) => {
+    if (location.protocol === "file:") {
+      localSources ??= new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "./js/footer-bubbles-data.js";
+        script.onload = () => resolve(window.footerBubbleSources);
+        script.onerror = reject;
+        document.head.append(script);
+      });
+      return (await localSources)[name];
+    }
+    const response = await fetch(`./svg/abyssion_bubble_stream_${name}.svg`, { signal });
+    if (!response.ok) throw new Error(response.statusText);
+    return response.text();
+  };
+
+  const fit = () => {
+    const box = footer.getBoundingClientRect();
+    const top = guide.getBoundingClientRect().top;
+    const bottom = divider.getBoundingClientRect().top;
+    const height = bottom - top;
+    const footerHeight = bottom - box.top;
+    if (footerHeight <= 0 || height <= 0) return;
+    layer.style.top = top - box.top + "px";
+    layer.style.height = height + "px";
+    // 이동 거리와 같은 비율로 주기와 음수 지연을 늘려 속도와 초기 분포를 유지한다.
+    layer.style.setProperty("--rise-scale", height / footerHeight);
+    const svg = layer.firstElementChild;
+    // 뷰포트의 세로 범위만 조정해 X와 Y의 배율을 동일하게 유지한다.
+    if (svg && box.width) {
+      const view = svg.viewBox.baseVal;
+      view.height = height * view.width / box.width;
+    }
+  };
+
+  const sync = async () => {
+    const running = visible && !document.hidden && !reduced.matches;
+    layer.classList.toggle("is-running", running);
+    const next = mobile.matches ? "mobile" : tablet.matches ? "tablet" : "pc";
+    if (device === next) return;
+    request?.abort();
+    layer.replaceChildren();
+    device = null;
+    if (!nearby && !visible) return;
+
+    device = next;
+    request = new AbortController();
+    const { signal } = request;
+    try {
+      const source = await readSource(device, signal);
+      if (signal.aborted) return;
+      const svg = new DOMParser().parseFromString(source, "image/svg+xml").documentElement;
+      const originalHeight = svg.viewBox.baseVal.height;
+      svg.querySelectorAll('g[id^="bubble-"]').forEach(bubble => {
+        const { e: x, f: y } = bubble.transform.baseVal.getItem(0).matrix;
+        const duration = 12 + x % 8;
+        bubble.style.setProperty("--origin-y", y + "px");
+        bubble.style.setProperty("--strength", bubble.getAttribute("opacity"));
+        bubble.style.setProperty("--duration", duration + "s");
+        bubble.style.setProperty("--delay", (y / originalHeight - 1) * duration + "s");
+      });
+      layer.replaceChildren(svg);
+      fit();
+    } catch (error) {
+      if (signal.aborted) return;
+      device = null;
+      console.warn("Footer 버블 SVG를 불러오지 못했습니다.", error);
+    }
+  };
+
+  const resize = new ResizeObserver(fit);
+  resize.observe(guide);
+  resize.observe(footer);
+  resize.observe(divider);
+  fit();
+  // 진입 전에 정지된 첫 화면을 준비하고 실제 교차 시점에만 재생한다.
+  new IntersectionObserver(([entry]) => {
+    nearby = entry.isIntersecting;
+    sync();
+  }, { rootMargin: "900px 0px" }).observe(layer);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  }).observe(layer);
+  for (const query of [mobile, tablet, reduced]) query.addEventListener("change", sync);
+  document.addEventListener("visibilitychange", sync);
+})();

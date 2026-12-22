@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Abyssion | 어비션</title>
   <link rel="stylesheet" href="./css/reset.css">
+  <link rel="stylesheet" href="./css/fonts.css">
   <link rel="stylesheet" href="./css/common.css">
   <link rel="stylesheet" href="./css/main.css">
   <link rel="stylesheet" href="./css/tablet.css" media="(min-width: 601px) and (max-width: 1024px)">
@@ -116,7 +117,11 @@
         <div class="about-story">
           <div class="about-story-media" aria-hidden="true">
             <img class="about-story-image about-story-image--origin" src="./images/about_01.png" alt="" width="1620" height="971">
-            <img class="about-story-image about-story-image--dimension" src="./images/about_02.png" alt="" width="1620" height="971">
+            <div class="about-story-image about-story-image--dimension">
+              <img src="./images/about_02.png" alt="" width="1620" height="971">
+              <video class="about-dimension-video" data-src="./images/about_02.mp4" poster="./images/about_02.png"
+                autoplay muted loop playsinline preload="none"></video>
+            </div>
           </div>
           <article class="about-story-content" aria-labelledby="about-story-title">
             <p class="about-story-number text-body text-sub">01</p>
@@ -158,6 +163,7 @@
           <div class="exhibition-cards">
             <article class="exhibition-card">
               <img class="exhibition-image" src="./images/exhibition_01.png" alt="" width="1672" height="941">
+              <video class="exhibition-image exhibition-video" data-src="./images/exhibition_01.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
               <div class="exhibition-card-shade" aria-hidden="true"></div>
               <div class="exhibition-caption">
                 <p class="exhibition-number">01</p>
@@ -165,12 +171,13 @@
                 <p class="exhibition-subtitle">심연으로의 잠수</p>
                 <p class="exhibition-summary section-description text-sub">거대한 스크린 위로 펼쳐지는<br>깊고 신비로운 심해의 세계를 마주하세요.</p>
               </div>
-              <button class="exhibition-open" type="button" aria-label="Into the Abyss 확대" aria-expanded="false" aria-controls="exhibition-expanded">
+              <button class="exhibition-open" type="button" aria-label="Into the Abyss 영상 보기" aria-haspopup="dialog" aria-controls="exhibition-expanded">
                 <span class="exhibition-plus" aria-hidden="true"></span>
               </button>
             </article>
             <article class="exhibition-card">
               <img class="exhibition-image" src="./images/exhibition_02.png" alt="" width="1670" height="941">
+              <video class="exhibition-image exhibition-video" data-src="./images/exhibition_02.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
               <div class="exhibition-card-shade" aria-hidden="true"></div>
               <div class="exhibition-caption">
                 <p class="exhibition-number">02</p>
@@ -178,12 +185,13 @@
                 <p class="exhibition-subtitle">빛의 흐름</p>
                 <p class="exhibition-summary section-description text-sub">유기적으로 흐르는 빛의 공간 속,<br>감각을 일깨우는 새로운 순간을 경험하세요.</p>
               </div>
-              <button class="exhibition-open" type="button" aria-label="Flow of Light 확대" aria-expanded="false" aria-controls="exhibition-expanded">
+              <button class="exhibition-open" type="button" aria-label="Flow of Light 영상 보기" aria-haspopup="dialog" aria-controls="exhibition-expanded">
                 <span class="exhibition-plus" aria-hidden="true"></span>
               </button>
             </article>
             <article class="exhibition-card">
               <img class="exhibition-image" src="./images/exhibition_03.png" alt="" width="1672" height="941">
+              <video class="exhibition-image exhibition-video" data-src="./images/exhibition_03.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
               <div class="exhibition-card-shade" aria-hidden="true"></div>
               <div class="exhibition-caption">
                 <p class="exhibition-number">03</p>
@@ -191,7 +199,7 @@
                 <p class="exhibition-subtitle">차원 너머</p>
                 <p class="exhibition-summary section-description text-sub">빛과 공간의 경계가 사라지는 순간,<br>현실을 넘어 또 하나의 세계를 마주하세요.</p>
               </div>
-              <button class="exhibition-open" type="button" aria-label="Beyond the Dimension 확대" aria-expanded="false" aria-controls="exhibition-expanded">
+              <button class="exhibition-open" type="button" aria-label="Beyond the Dimension 영상 보기" aria-haspopup="dialog" aria-controls="exhibition-expanded">
                 <span class="exhibition-plus" aria-hidden="true"></span>
               </button>
             </article>
@@ -205,17 +213,12 @@
             <button type="button" class="exhibition-next" aria-label="다음 전시"></button>
             <button type="button" class="exhibition-playback" aria-label="자동 재생 일시 정지"></button>
           </div>
-          <div id="exhibition-expanded" class="exhibition-expanded" role="region" aria-labelledby="exhibition-expanded-name" aria-hidden="true" inert>
-            <img class="exhibition-image" alt="" width="1672" height="941">
-            <div class="exhibition-expanded-caption">
-              <p class="exhibition-number"></p>
-              <h3 id="exhibition-expanded-name" class="exhibition-name" lang="en"></h3>
-              <p class="exhibition-subtitle"></p>
-              <p class="exhibition-summary section-description text-sub"></p>
-              <button class="exhibition-detail" type="button" aria-disabled="true">전시 상세보기 <span aria-hidden="true">→</span></button>
+          <dialog id="exhibition-expanded" class="exhibition-expanded">
+            <div class="exhibition-screen">
+              <img class="exhibition-poster" alt="">
+              <button class="exhibition-close" type="button" aria-label="전시 영상 닫기" autofocus><span aria-hidden="true"></span></button>
             </div>
-            <button class="exhibition-close" type="button" aria-label="전시 확대 닫기"><span aria-hidden="true"></span></button>
-          </div>
+          </dialog>
         </div>
       </div>
     </section>
@@ -291,24 +294,20 @@
       <div class="archive-track">
         <div class="archive-stage">
           <svg class="archive-scene" viewBox="0 0 1671 941" preserveAspectRatio="xMidYMid slice" aria-label="심해 생물 홀로그램 카드">
-            <defs>
-              <!-- 앞쪽 카드 면을 제외한다. 그룹에서 필터 결과까지 잘라 발광 번짐과 hit 영역을 함께 제한한다. -->
-              <clipPath id="archive-behind-squid" clipPathUnits="userSpaceOnUse">
-                <path clip-rule="evenodd" d="M0 0H1671V941H0Z M892 160L1386 248V516L892 437Z"/>
-              </clipPath>
-              <clipPath id="archive-behind-jelly" clipPathUnits="userSpaceOnUse">
-                <path clip-rule="evenodd" d="M0 0H1671V941H0Z M1328 366L1625 280V615L1328 660Z"/>
-              </clipPath>
-            </defs>
-            <image href="./images/archive.png" width="1671" height="941" aria-hidden="true"/>
-            <!-- 원본 앞뒤 순서: 아귀 → 오징어 → 해파리. 겹친 면에서는 앞 카드만 선택된다. -->
-            <g clip-path="url(#archive-behind-jelly)">
-              <g clip-path="url(#archive-behind-squid)">
-                <polygon class="archive-target" data-creature="0" points="573,319 1020,418 1020,710 573,676" role="button" tabindex="0" aria-label="심해아귀 상세 정보" aria-haspopup="dialog"/>
-              </g>
-              <polygon class="archive-target" data-creature="1" points="892,160 1386,248 1386,516 892,437" role="button" tabindex="0" aria-label="대왕오징어 상세 정보" aria-haspopup="dialog"/>
+            <image width="1671" height="941" aria-hidden="true"/>
+            <!-- 뒤에서 앞으로 그리며 투명 여백은 클릭 영역에서 제외한다. -->
+            <g class="archive-card">
+              <image data-src="./images/archive_p_01.webp" x="500" y="319" width="595.968" height="397.312" aria-hidden="true"/>
+              <polygon class="archive-target" data-creature="0" points="570,335 1028,426 1028,693 570,655" role="button" tabindex="0" aria-label="심해아귀 상세 정보" aria-haspopup="dialog"/>
             </g>
-            <polygon class="archive-target" data-creature="2" points="1328,366 1625,280 1625,615 1328,660" role="button" tabindex="0" aria-label="발광해파리 상세 정보" aria-haspopup="dialog"/>
+            <g class="archive-card">
+              <image data-src="./images/archive_p_02.webp" x="822" y="160" width="636.12" height="357.2" aria-hidden="true"/>
+              <polygon class="archive-target" data-creature="1" points="888,174 1392,260 1392,503 888,456" role="button" tabindex="0" aria-label="대왕오징어 상세 정보" aria-haspopup="dialog"/>
+            </g>
+            <g class="archive-card">
+              <image data-src="./images/archive_p_03.webp" x="1234" y="283" width="442.512" height="401.184" aria-hidden="true"/>
+              <polygon class="archive-target" data-creature="2" points="1285,384 1633,302 1633,613 1285,636" role="button" tabindex="0" aria-label="발광해파리 상세 정보" aria-haspopup="dialog"/>
+            </g>
           </svg>
           <div class="archive-copy">
             <p class="archive-label" lang="en">Deep Archive</p>
@@ -358,7 +357,7 @@
             <defs><clipPath id="pad-Ticket_Clip"><path d="M32 2 H608 Q638 2 638 32 V418 A22 22 0 0 0 638 462 V848 Q638 878 608 878 H32 Q2 878 2 848 V462 A22 22 0 0 0 2 418 V32 Q2 2 32 2Z"/></clipPath><clipPath id="pad-Frame_Clip"><rect width="640" height="880"/></clipPath><linearGradient id="pad-Base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18374d"/><stop offset="1" stop-color="#081a2c"/></linearGradient></defs>
 <rect id="Transparent_Frame" width="640" height="880" fill="#061320" fill-opacity="0"/>
 <path d="M32 2 H608 Q638 2 638 32 V418 A22 22 0 0 0 638 462 V848 Q638 878 608 878 H32 Q2 878 2 848 V462 A22 22 0 0 0 2 418 V32 Q2 2 32 2Z" fill="url(#pad-Base)" stroke="#7696AD" stroke-width="2" id="pad-outline"/>
-            <g clip-path="url(#pad-Ticket_Clip)">
+            <g id="reservation-portrait-motion" clip-path="url(#pad-Ticket_Clip)">
               <use href="#reservation-Ticket_Particles" transform="scale(.4210526 1.9130435)"/>
               <g transform="translate(0 74) scale(.82)">
                 <use href="#reservation-Ticket_Wave_Main"/>
@@ -374,6 +373,15 @@
             </g>
             <use href="#reservation-Ticket_Edge_Glows"/>
             <g id="pad-controls"><path d="M28 440 H612" stroke="#7696AD" stroke-width="2" stroke-dasharray="6 8"/><path d="M110 600 H530" stroke="#7696AD" opacity=".45"/><g class="pad-arrow-vr" transform="translate(-9 10)"><circle cx="510" cy="535" r="23" stroke="#D9DFE5" stroke-width="2" fill="none"/><path d="M500 535 H520 M513 528 L520 535 L513 542" stroke="#D9DFE5" stroke-width="2" fill="none"/></g><g class="pad-arrow-bar" transform="translate(-9 23)"><circle cx="510" cy="665" r="23" stroke="#D9DFE5" stroke-width="2" fill="none"/><path d="M500 665 H520 M513 658 L520 665 L513 672" stroke="#D9DFE5" stroke-width="2" fill="none"/></g><rect x="110.0" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="114.9" y="754" width="5" height="68" fill="#9DB1C4" opacity=".8"/><rect x="119.8" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="124.7" y="754" width="3" height="68" fill="#9DB1C4" opacity=".8"/><rect x="129.6" y="754" width="6" height="68" fill="#9DB1C4" opacity=".8"/><rect x="134.5" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="139.4" y="754" width="4" height="68" fill="#9DB1C4" opacity=".8"/><rect x="144.3" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="149.2" y="754" width="5" height="68" fill="#9DB1C4" opacity=".8"/><rect x="154.1" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="159.0" y="754" width="3" height="68" fill="#9DB1C4" opacity=".8"/><rect x="163.9" y="754" width="6" height="68" fill="#9DB1C4" opacity=".8"/><rect x="168.8" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="173.7" y="754" width="4" height="68" fill="#9DB1C4" opacity=".8"/><rect x="178.60000000000002" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="183.5" y="754" width="5" height="68" fill="#9DB1C4" opacity=".8"/><rect x="188.4" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="193.3" y="754" width="3" height="68" fill="#9DB1C4" opacity=".8"/><rect x="198.2" y="754" width="6" height="68" fill="#9DB1C4" opacity=".8"/><rect x="203.10000000000002" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="208.0" y="754" width="4" height="68" fill="#9DB1C4" opacity=".8"/><rect x="212.9" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="217.8" y="754" width="5" height="68" fill="#9DB1C4" opacity=".8"/><rect x="222.7" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="227.60000000000002" y="754" width="3" height="68" fill="#9DB1C4" opacity=".8"/><rect x="232.5" y="754" width="6" height="68" fill="#9DB1C4" opacity=".8"/><rect x="237.4" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="242.3" y="754" width="4" height="68" fill="#9DB1C4" opacity=".8"/><rect x="247.20000000000002" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="252.10000000000002" y="754" width="5" height="68" fill="#9DB1C4" opacity=".8"/><rect x="257.0" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="261.9" y="754" width="3" height="68" fill="#9DB1C4" opacity=".8"/><rect x="266.8" y="754" width="6" height="68" fill="#9DB1C4" opacity=".8"/><rect x="271.70000000000005" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="276.6" y="754" width="4" height="68" fill="#9DB1C4" opacity=".8"/><rect x="281.5" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="286.4" y="754" width="5" height="68" fill="#9DB1C4" opacity=".8"/><rect x="291.3" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="296.20000000000005" y="754" width="3" height="68" fill="#9DB1C4" opacity=".8"/><rect x="301.1" y="754" width="6" height="68" fill="#9DB1C4" opacity=".8"/><rect x="306.0" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="310.9" y="754" width="4" height="68" fill="#9DB1C4" opacity=".8"/><rect x="315.8" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="320.70000000000005" y="754" width="5" height="68" fill="#9DB1C4" opacity=".8"/><rect x="325.6" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="330.5" y="754" width="3" height="68" fill="#9DB1C4" opacity=".8"/><rect x="335.4" y="754" width="6" height="68" fill="#9DB1C4" opacity=".8"/><rect x="340.3" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="345.20000000000005" y="754" width="4" height="68" fill="#9DB1C4" opacity=".8"/><rect x="350.1" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="355.0" y="754" width="5" height="68" fill="#9DB1C4" opacity=".8"/><rect x="359.9" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="364.8" y="754" width="3" height="68" fill="#9DB1C4" opacity=".8"/><rect x="369.70000000000005" y="754" width="6" height="68" fill="#9DB1C4" opacity=".8"/><rect x="374.6" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="379.5" y="754" width="4" height="68" fill="#9DB1C4" opacity=".8"/><rect x="384.40000000000003" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="389.3" y="754" width="5" height="68" fill="#9DB1C4" opacity=".8"/><rect x="394.20000000000005" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="399.1" y="754" width="3" height="68" fill="#9DB1C4" opacity=".8"/><rect x="404.0" y="754" width="6" height="68" fill="#9DB1C4" opacity=".8"/><rect x="408.90000000000003" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="413.8" y="754" width="4" height="68" fill="#9DB1C4" opacity=".8"/><rect x="418.70000000000005" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="423.6" y="754" width="5" height="68" fill="#9DB1C4" opacity=".8"/><rect x="428.5" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="433.40000000000003" y="754" width="3" height="68" fill="#9DB1C4" opacity=".8"/><rect x="438.3" y="754" width="6" height="68" fill="#9DB1C4" opacity=".8"/><rect x="443.20000000000005" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="448.1" y="754" width="4" height="68" fill="#9DB1C4" opacity=".8"/><rect x="453.0" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="457.90000000000003" y="754" width="5" height="68" fill="#9DB1C4" opacity=".8"/><rect x="462.8" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="467.70000000000005" y="754" width="3" height="68" fill="#9DB1C4" opacity=".8"/><rect x="472.6" y="754" width="6" height="68" fill="#9DB1C4" opacity=".8"/><rect x="477.5" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="482.40000000000003" y="754" width="4" height="68" fill="#9DB1C4" opacity=".8"/><rect x="487.3" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="492.20000000000005" y="754" width="5" height="68" fill="#9DB1C4" opacity=".8"/><rect x="497.1" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="502.0" y="754" width="3" height="68" fill="#9DB1C4" opacity=".8"/><rect x="506.90000000000003" y="754" width="6" height="68" fill="#9DB1C4" opacity=".8"/><rect x="511.8" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/><rect x="516.7" y="754" width="4" height="68" fill="#9DB1C4" opacity=".8"/><rect x="521.6" y="754" width="2" height="68" fill="#9DB1C4" opacity=".8"/></g></svg>
+          <!-- svg/abyssion_mobile_ticket.svg 원본 좌표. 동일한 세로형 장식은 공유하고 Editable_Labels는 HTML로 표시한다. -->
+          <svg class="reservation-mobile-art" width="0" height="0" viewBox="0 0 400 550" aria-hidden="true" focusable="false">
+            <g transform="scale(0.625)">
+              <path id="mobile-outline" d="M32 2 H608 Q638 2 638 32 V418 A22 22 0 0 0 638 462 V848 Q638 878 608 878 H32 Q2 878 2 848 V462 A22 22 0 0 0 2 418 V32 Q2 2 32 2Z" fill="url(#pad-Base)" stroke="#7696AD" stroke-width="2"/>
+              <use href="#reservation-portrait-motion"/>
+              <use href="#reservation-Ticket_Edge_Glows"/>
+              <use href="#pad-controls"/>
+            </g>
+          </svg>
           <div class="reservation-brand">
             <img class="reservation-brand-symbol" src="./logo/Abyssion_symbol.svg" alt="" width="520" height="340">
             <img class="reservation-brand-logo" src="./logo/Abyssion_metallic_glow_logo.svg" alt="Abyssion" width="480" height="130">
@@ -528,6 +536,7 @@
     <div class="footer-background" aria-hidden="true">
       <img src="./images/footer_bk.png" alt="" width="1672" height="941">
     </div>
+    <div class="footer-bubbles" aria-hidden="true"></div>
 
     <div class="footer-inner">
       <div class="footer-main">

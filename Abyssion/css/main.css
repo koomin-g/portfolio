@@ -212,7 +212,8 @@
   pointer-events: none;
 }
 
-.about-story-media img {
+.about-story-media img,
+.about-dimension-video {
   position: absolute;
   inset: 0;
   display: block;
@@ -223,8 +224,23 @@
 }
 
 .about-story-image--dimension {
+  position: absolute;
+  inset: 0;
+  object-position: center top;
   opacity: 0;
   transition: opacity var(--about-image-duration) ease-in-out;
+}
+
+.about-story-image--dimension > :is(img, video) {
+  object-position: inherit;
+}
+
+.about-dimension-video {
+  opacity: 0;
+}
+
+.about-dimension-video.is-playing {
+  opacity: 1;
 }
 
 .about-story.is-dimension .about-story-image--dimension {
@@ -351,7 +367,12 @@
   transition: opacity var(--exhibition-transition);
 }
 
-.exhibition-gallery.is-expanded .exhibition-cards { opacity: 0; }
+.exhibition-card .exhibition-video {
+  opacity: 0;
+  transition: opacity var(--exhibition-transition);
+}
+
+.exhibition-card.is-playing .exhibition-video { opacity: 1; }
 
 /* 시안의 중앙 카드에서 주 관람객 두 명이 보이는 원본 이미지 범위 */
 .exhibition-card:nth-child(2) .exhibition-image { object-position: 68% center; }
@@ -374,8 +395,7 @@
   object-position: center;
 }
 
-.exhibition-card::before,
-.exhibition-expanded::before {
+.exhibition-card::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -391,12 +411,10 @@
   inset: 0;
   z-index: -1;
   background-color: color-mix(in srgb, var(--color-background) 30%, transparent);
-  opacity: 0;
   transition: opacity var(--exhibition-transition);
 }
 
-.exhibition-card:hover .exhibition-card-shade,
-.exhibition-card:has(.exhibition-open:focus-visible) .exhibition-card-shade { opacity: 1; }
+.exhibition-card.is-playing .exhibition-card-shade { opacity: 0; }
 
 .exhibition-caption {
   padding: clamp(24px, 5vh, 54px) 9.375%; /* 640px 카드에서 좌우60px */
@@ -482,59 +500,69 @@
 .exhibition-card:hover .exhibition-plus,
 .exhibition-card:has(.exhibition-open:focus-visible) .exhibition-plus { opacity: 1; }
 
+html.is-exhibition-active {
+  overflow: hidden;
+}
+
 .exhibition-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--color-background);
+  color: var(--color-text-main);
+}
+
+.exhibition-expanded::backdrop {
+  background: var(--color-background);
+}
+
+.exhibition-expanded,
+.exhibition-expanded::backdrop {
+  opacity: 0;
+  transition: opacity 400ms ease-in-out;
+}
+
+.exhibition-expanded.is-visible,
+.exhibition-expanded.is-visible::backdrop { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .exhibition-expanded,
+  .exhibition-expanded::backdrop { transition: none; }
+}
+
+.exhibition-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--color-background);
+}
+
+.exhibition-screen .exhibition-video,
+.exhibition-poster {
   position: absolute;
   inset: 0;
-  z-index: 1;
-  isolation: isolate;
-  display: grid;
-  align-items: center;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity var(--exhibition-transition), visibility 0s linear var(--exhibition-transition);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
 }
 
-.exhibition-gallery.is-expanded .exhibition-expanded {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transition-delay: 0s;
+/* 좁은 PC 화면에서도 오른쪽 빛의 구체와 관람객을 함께 보여 준다. */
+.exhibition-expanded[aria-labelledby="exhibition-name-03"] :is(.exhibition-video, .exhibition-poster) {
+  object-position: 90% center;
 }
 
-.exhibition-expanded::before {
-  background:
-    linear-gradient(to bottom, var(--color-background), transparent 120px),
-    linear-gradient(to top, var(--color-background), transparent 200px),
-    linear-gradient(to right, color-mix(in srgb, var(--color-background) 85%, transparent), transparent 65%);
-}
-
-.exhibition-expanded-caption {
-  margin-left: 7.8125%; /* 확대 시안150px */
-  width: max-content;
-  max-width: 80%;
-}
-
-.exhibition-expanded .exhibition-name {
-  margin-top: 36px;
-  font-size: 64px;
-}
-
-.exhibition-expanded .exhibition-subtitle { margin-top: 28px; }
-.exhibition-expanded .exhibition-summary { margin-top: 28px; }
-
-.exhibition-detail {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 220px;
-  height: 56px;
-  margin-top: 72px;
-  padding-inline: 28px 20px;
-  border: 1px solid var(--color-text-sub);
-  font-size: 18px;
-  cursor: default;
-}
+.exhibition-screen .exhibition-video { opacity: 0; }
+.exhibition-screen.is-ready .exhibition-video { opacity: 1; }
 
 .exhibition-close {
   position: absolute;
@@ -866,7 +894,7 @@ html.is-vr-active body { padding-right: var(--vr-scrollbar-space, 0px); }
   inset: 0;
   width: 100%;
   height: 100%;
-  /* 배경 image/카드 polygon/clipPath를 같은 SVG에서 함께 보정한다. */
+  /* 배경, 패널 이미지와 선택 영역을 같은 SVG에서 함께 보정한다. */
   transform: translateY(calc(-1 * var(--archive-scene-lift)));
   /* 안내만 이미지 밖으로 허용하고 배경/선택 영역의 기존 상단 잘림 범위는 보존한다. */
   clip-path: inset(var(--archive-scene-lift) 0 0);
@@ -883,7 +911,7 @@ html.is-vr-active body { padding-right: var(--vr-scrollbar-space, 0px); }
   background: linear-gradient(to bottom, transparent,
       color-mix(in srgb, var(--color-background) 8%, transparent) 40%,
       color-mix(in srgb, var(--color-background) 8%, transparent) 75%, transparent),
-    url("../images/archive.png") center bottom / 100% auto no-repeat;
+    url("../images/archive_bk.webp") center bottom / 100% auto no-repeat;
   mask-image: linear-gradient(to bottom, transparent, #000 40%, #000 75%, transparent);
   pointer-events: none;
 }
@@ -896,6 +924,41 @@ html.is-vr-active body { padding-right: var(--vr-scrollbar-space, 0px); }
   background: linear-gradient(to bottom, var(--color-background), transparent 200px),
     linear-gradient(to top, var(--color-background) 40px, transparent 100px);
 }
+@media (min-width: 1025px) {
+  /* 세로로 긴 PC 창에서도 배경과 세 패널의 가로 범위를 함께 보존한다. */
+  .archive-stage {
+    --archive-inset: max(0px, (100% - 100vw * 941 / 1671) / 2);
+  }
+  .archive-scene,
+  .archive-stage::after { inset-block: var(--archive-inset); }
+  .archive-scene { height: calc(100% - 2 * var(--archive-inset)); }
+  .archive-stage::before { bottom: calc(var(--archive-scene-lift) + var(--archive-inset)); }
+}
+
+.archive-card image { pointer-events: none; }
+
+@media (min-width: 1025px) and (prefers-reduced-motion: no-preference) {
+  .archive-card:has([data-creature="1"]) { --entry: translateY(-80px); --delay: 0ms; }
+  .archive-card:has([data-creature="0"]) { --entry: translateX(-120px); --delay: 300ms; }
+  .archive-card:has([data-creature="2"]) { --entry: translateX(120px); --delay: 600ms; }
+
+  .archive-scene.is-waiting .archive-card {
+    opacity: 0;
+    transform: var(--entry);
+  }
+  .archive-scene.is-waiting .archive-target { pointer-events: none; }
+
+  .archive-scene.is-entering .archive-card {
+    animation: archive-enter 850ms cubic-bezier(0.22, 1, 0.36, 1) var(--delay) backwards;
+  }
+  .archive-scene.is-entering .archive-target { pointer-events: visibleFill; }
+}
+
+@keyframes archive-enter {
+  from { visibility: hidden; opacity: 0; transform: var(--entry); }
+  to { visibility: visible; opacity: 1; transform: translate(0, 0); }
+}
+
 .archive-target {
   fill: transparent;
   stroke: transparent;
@@ -910,6 +973,24 @@ html.is-vr-active body { padding-right: var(--vr-scrollbar-space, 0px); }
   filter: drop-shadow(0 0 6px #75c8ff) drop-shadow(0 0 10px #7064c9);
 }
 .archive-target:focus { outline: none; }
+
+@media (min-width: 1025px) {
+  /* 그룹은 등장 모션, polygon은 입력, 이미지는 알파 외곽 발광을 담당한다. */
+  .archive-card .archive-target:hover {
+    stroke: transparent;
+    filter: none;
+  }
+  .archive-card:has(> .archive-target:hover) > image {
+    filter: brightness(1.18)
+      drop-shadow(0 0 6px rgb(117 200 255 / 90%))
+      drop-shadow(0 0 14px rgb(112 100 201 / 80%));
+  }
+}
+
+@media (min-width: 1025px) and (prefers-reduced-motion: no-preference) {
+  .archive-card > image { transition: filter 300ms ease; }
+}
+
 .archive-copy {
   position: absolute;
   z-index: 3;

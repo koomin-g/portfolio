@@ -252,6 +252,43 @@ body {
   object-position: center;
 }
 
+/* Floor Guide 배경 위로 올라오는 버블보다 사진과 조작부를 앞에 둔다. */
+.floor-guide .floor-layout {
+  position: relative;
+  z-index: 1;
+}
+
+.footer-bubbles {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.footer-bubbles svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.footer-bubbles g[id^="bubble-"] {
+  animation: footer-rise calc(var(--duration) * var(--rise-scale)) linear
+    calc(var(--delay) * var(--rise-scale)) infinite paused;
+}
+
+.footer-bubbles.is-running g[id^="bubble-"] {
+  animation-play-state: running;
+}
+
+/* 원본 transform의 회전과 X 좌표를 유지하고 세로 이동만 더한다. */
+@keyframes footer-rise {
+  from { translate: 0 calc(100% - var(--origin-y)); opacity: 0; }
+  6% { opacity: var(--strength); }
+  55% { opacity: calc(var(--strength) * .8); }
+  to { translate: 0 calc(0px - var(--origin-y)); opacity: 0; }
+}
+
 /* 1920px 시안의 푸터 전용 여백: 구분선 162px, 콘텐츠 186px. */
 .footer-inner {
   margin-inline: 8.4375%;

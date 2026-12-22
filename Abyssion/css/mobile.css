@@ -686,3 +686,131 @@ html.is-mobile-menu-open body {
 .archive-prev::before,
 .archive-next::before { content: ""; width: 12px; height: 12px; border: solid currentColor; border-width: 0 0 1.5px 1.5px; transform: rotate(45deg); }
 .archive-next::before { transform: rotate(225deg); }
+
+/* 10-7. Reservation — 400px 시안, 세로 티켓 340 × 467.5 */
+.reservation-content { padding: 60px 30px 80px; }
+.reservation-background > img { object-position: calc(15% - max(0px, 50vw - 200px)) center; }
+.reservation-label { gap: 10px; font-size: 20px; }
+.reservation-label::before,
+.reservation-label::after { width: 20px; }
+#reservation-title { margin-top: 30px; font-size: 24px; font-weight: 400; }
+.reservation-description { margin-top: 27px; font-size: 16px; font-weight: 300; letter-spacing: .05em; word-break: keep-all; }
+
+.reservation-ticket {
+  width: 100%;
+  aspect-ratio: 400 / 550;
+  margin-top: var(--intro-image-gap);
+  container-type: inline-size;
+}
+.reservation-ticket-art { opacity: 0; }
+.reservation-mobile-art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.reservation-brand { top: 8.1%; width: 100%; transform: none; }
+.reservation-brand-symbol { width: 18.82%; }
+.reservation-brand-logo { width: 63%; margin-top: 1cqw; }
+.reservation-journey { margin-top: .3cqw; font-size: 4.12cqw; font-weight: 400; line-height: 1.5; }
+
+.reservation-choice {
+  left: 17.1875%;
+  width: 67%;
+  height: 14.772727%;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.reservation-choice--vr { top: 53.409091%; }
+.reservation-choice--bar { top: 68.181818%; }
+.reservation-choice-copy { gap: .9cqw; }
+.reservation-choice-label { font-size: 4.12cqw; }
+.reservation-choice-title { font-size: 5.294cqw; font-weight: 400; }
+.reservation-choice-arrow { display: none; }
+.reservation-choice:focus-visible { outline-offset: 1px; }
+
+/* 터치 후 남는 :hover는 무시하고 실제 마우스와 키보드만 강조한다. */
+.reservation-ticket .reservation-choice .reservation-choice-title { color: var(--color-text-main); }
+.reservation-ticket .reservation-choice:is(.is-mouse-over, :focus-visible) .reservation-choice-title { color: var(--color-primary); }
+.pad-arrow-vr,
+.pad-arrow-bar { transform: translateY(22px); }
+.reservation-ticket:has(.reservation-choice--vr:is(.is-mouse-over, :focus-visible)) .reservation-mobile-art {
+  --vr-fill: var(--color-silver);
+  --vr-stroke: var(--color-secondary);
+}
+.reservation-ticket:has(.reservation-choice--bar:is(.is-mouse-over, :focus-visible)) .reservation-mobile-art {
+  --bar-fill: var(--color-silver);
+  --bar-stroke: var(--color-secondary);
+}
+.pad-arrow-vr circle { fill: var(--vr-fill, transparent); }
+.pad-arrow-vr path { stroke: var(--vr-stroke, var(--color-silver)); }
+.pad-arrow-bar circle { fill: var(--bar-fill, transparent); }
+.pad-arrow-bar path { stroke: var(--bar-stroke, var(--color-silver)); }
+.reservation:not(.is-motion-reduced) #pad-controls circle,
+.reservation:not(.is-motion-reduced) #pad-controls g path { transition: fill 300ms, stroke 300ms; }
+
+/* 10-8. Floor Guide — 제목 아래 80px 안에 층 선택 탭을 배치한다. */
+.floor-guide {
+  padding-block: 60px 130px;
+  background-position: 56% center;
+}
+.floor-heading { margin-bottom: calc(var(--intro-image-gap) - 60px); }
+.floor-heading .floor-label { font-size: 18px; }
+#floor-guide-title { margin-top: 6px; font-size: 22px; font-weight: 400; }
+.floor-layout {
+  grid-template-columns: 100%;
+  gap: 16px 0;
+  margin-inline: 30px;
+}
+.floor-selector {
+  grid-row: 1;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(max-content, 1.75fr) repeat(4, 1fr);
+  margin: 0;
+  aspect-ratio: auto;
+  box-shadow: inset 0 -2px rgb(155 175 194 / 18%);
+}
+.floor-choice {
+  position: relative;
+  inset: auto;
+  display: grid;
+  place-items: center;
+  height: 44px;
+  padding-top: 6px;
+  min-width: 0;
+  background: transparent;
+  font-size: clamp(14px, 4vw, 16px);
+  font-weight: 400;
+  letter-spacing: .05em;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.floor-choice[aria-controls="floor-overview"] { justify-items: start; }
+.floor-choice svg { display: none; }
+.floor-choice[data-floor]::before { content: attr(data-floor); }
+.floor-choice[aria-pressed="false"]:hover { color: var(--color-text-sub); }
+.floor-choice[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: currentColor;
+}
+.floor-choice[aria-controls="floor-overview"]::after { width: 20cqw; }
+.floor-choice:focus-visible { outline-offset: -2px; }
+
+.floor-scene img {
+  aspect-ratio: 34 / 25;
+  object-position: center;
+  border: 0;
+  border-radius: 5px;
+}
+#floor-overview img { object-position: 34% center; }
+.floor-scene figcaption { margin-top: 24px; }
+.floor-scene .floor-label { font-size: 16px; }
+.floor-scene h3 { margin-block: 8px; font-size: 20px; font-weight: 400; }
+.floor-scene .section-description {
+  font-size: 16px;
+  font-weight: 300;
+  letter-spacing: .025em;
+  word-break: keep-all;
+}
