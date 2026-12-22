@@ -1,0 +1,1143 @@
+"use strict";
+
+// 03. About: sticky 50%에서 시간 기반 전환. 강제 스크롤·이미지 이동 없음.
+(() => {
+  const track = document.querySelector("#about .about-story-track");
+  const scene = track?.querySelector(".about-story");
+  if (!scene) return;
+  const origin = scene.querySelector(".about-story-content");
+  const dimension = scene.querySelector(".about-story-content--dimension");
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const mobile = window.matchMedia("(max-width: 600px)");
+  const clamp = (value) => Math.min(1, Math.max(0, value));
+  let frame = null;
+  let activeDimension = false;
+  let transitioning = false;
+  let transitionTimer = null;
+
+  const setScene = (nextDimension) => {
+    activeDimension = nextDimension;
+    scene.classList.toggle("is-dimension", nextDimension);
+    origin.setAttribute("aria-hidden", String(nextDimension));
+    origin.inert = nextDimension;
+    dimension.setAttribute("aria-hidden", String(!nextDimension));
+    dimension.inert = !nextDimension;
+    if (motion.matches) return;
+    // 진행 중에는 역전하지 않고 끝까지 완료한 후 최신 위치를 다시 판정한다.
+    transitioning = true;
+    transitionTimer = window.setTimeout(() => {
+      transitioning = false;
+      transitionTimer = null;
+      schedule();
+    }, 400);
+  };
+
+  const update = () => {
+    frame = null;
+    const sceneHeight = scene.getBoundingClientRect().height;
+    track.style.setProperty("--about-scene-height", `${sceneHeight}px`);
+    if (mobile.matches) {
+      track.style.setProperty("--about-scroll-distance", `${Math.min(720, Math.max(360, sceneHeight))}px`);
+    } else {
+      track.style.removeProperty("--about-scroll-distance");
+    }
+    const distance = parseFloat(getComputedStyle(track).getPropertyValue("--about-scroll-distance"));
+    const stickyTop = parseFloat(getComputedStyle(scene).top);
+    const progress = clamp((stickyTop - track.getBoundingClientRect().top) / distance);
+    // 하향50%, 상향48%: 경계 부근24px의 작은 왕복 스크롤은 무시한다.
+    const nextDimension = activeDimension ? progress >= 0.48 : progress >= 0.5;
+    if (!transitioning && activeDimension !== nextDimension) setScene(nextDimension);
+  };
+  const schedule = () => {
+    if (frame === null) frame = requestAnimationFrame(update);
+  };
+
+  const updateMotion = () => {
+    scene.style.setProperty("--about-image-duration", motion.matches ? "0ms" : "400ms");
+    scene.style.setProperty("--about-text-duration", motion.matches ? "0ms" : "125ms");
+    scene.style.setProperty("--about-text-delay", motion.matches ? "0ms" : "125ms");
+    if (motion.matches) {
+      window.clearTimeout(transitionTimer);
+      transitionTimer = null;
+      transitioning = false;
+    }
+    schedule();
+  };
+
+  track.classList.add("is-enhanced");
+  updateMotion();
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  window.addEventListener("load", schedule);
+  window.addEventListener("pageshow", schedule);
+  motion.addEventListener("change", updateMotion);
+})();
+
+// 04. Exhibition: 섹션 내부 확대. 다른 섹션의 스크롤·포커스는 가두지 않는다.
+(() => {
+  const section = document.querySelector("#exhibition");
+  const gallery = section?.querySelector(".exhibition-gallery");
+  if (!gallery) return;
+  const cards = gallery.querySelector(".exhibition-cards");
+  const buttons = [...gallery.querySelectorAll(".exhibition-open")];
+  const expanded = gallery.querySelector(".exhibition-expanded");
+  const close = expanded.querySelector(".exhibition-close");
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let selected = null;
+  let requestId = 0;
+
+  const updateMotion = () => section.style.setProperty("--exhibition-transition", motion.matches ? "0ms" : "300ms");
+  updateMotion();
+  motion.addEventListener("change", updateMotion);
+
+  const closeExhibition = () => {
+    if (!selected) return;
+    requestId += 1;
+    cards.inert = false;
+    cards.removeAttribute("aria-hidden");
+    selected.setAttribute("aria-expanded", "false");
+    selected.focus({ preventScroll: true });
+    expanded.inert = true;
+    expanded.setAttribute("aria-hidden", "true");
+    gallery.classList.remove("is-expanded");
+    selected = null;
+  };
+
+  const tablet = window.matchMedia(document.querySelector('link[href="./css/tablet.css"]').media);
+  const slides = [...cards.children];
+  const controls = gallery.querySelector(".exhibition-controls");
+  const bars = controls.querySelectorAll(".exhibition-bars span");
+  const page = controls.querySelector("output");
+  const playback = controls.querySelector(".exhibition-playback");
+  const formatPage = value => String(value).padStart(2, "0");
+  let index = 0;
+  let start = null;
+  let visible = false;
+  let paused = false;
+  let timer;
+  const pointers = new Set();
+
+  // 모든 전환과 조작 종료는 같은 타이머를 다시 예약한다.
+  const scheduleSlide = () => {
+    clearTimeout(timer);
+    if (!tablet.matches || !visible || document.hidden || paused || pointers.size) return;
+    timer = setTimeout(() => showSlide(1), 3000);
+  };
+
+  const showSlide = (step) => {
+    if (!tablet.matches) return;
+    index = (index + step + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      slide.inert = i !== index;
+      bars[i].classList.toggle("is-current", i === index);
+    });
+    page.value = formatPage(index + 1) + " / " + formatPage(slides.length);
+    scheduleSlide();
+  };
+
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    scheduleSlide();
+  }, { rootMargin: "-80px 0px 0px" });
+
+  const syncGallery = () => {
+    start = null;
+    pointers.clear();
+    visible = false;
+    clearTimeout(timer);
+    observer.disconnect();
+    controls.hidden = !tablet.matches;
+    if (tablet.matches) {
+      closeExhibition();
+      showSlide(0);
+      observer.observe(gallery);
+    } else {
+      slides.forEach(slide => { slide.inert = false; });
+    }
+  };
+  syncGallery();
+  tablet.addEventListener("change", syncGallery);
+  controls.firstElementChild.addEventListener("click", () => showSlide(-1));
+  controls.querySelector(".exhibition-next").addEventListener("click", () => showSlide(1));
+  playback.addEventListener("click", () => {
+    paused = !paused;
+    playback.classList.toggle("is-paused", paused);
+    playback.setAttribute("aria-label", paused ? "자동 재생 시작" : "자동 재생 일시 정지");
+    scheduleSlide();
+  });
+  document.addEventListener("visibilitychange", scheduleSlide);
+  gallery.addEventListener("pointerdown", event => {
+    if (!tablet.matches) return;
+    pointers.add(event.pointerId);
+    clearTimeout(timer);
+  });
+  const endInteraction = event => {
+    if (pointers.delete(event.pointerId)) scheduleSlide();
+  };
+  window.addEventListener("pointerup", endInteraction);
+  window.addEventListener("pointercancel", endInteraction);
+
+  cards.addEventListener("pointerdown", event => {
+    if (!tablet.matches || event.pointerType === "mouse") return;
+    start = event.isPrimary ? event : null;
+    if (start) cards.setPointerCapture(event.pointerId);
+  });
+  cards.addEventListener("pointercancel", () => { start = null; });
+  cards.addEventListener("pointerup", event => {
+    if (start?.pointerId !== event.pointerId) return;
+    const dx = event.clientX - start.clientX;
+    const dy = event.clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      showSlide(dx < 0 ? 1 : -1);
+    }
+  });
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", async () => {
+      if (tablet.matches || selected) return;
+      const currentRequest = ++requestId;
+      const card = button.closest(".exhibition-card");
+      const image = expanded.querySelector(".exhibition-image");
+      const source = card.querySelector(".exhibition-image");
+      image.src = source.getAttribute("src");
+      image.setAttribute("width", source.getAttribute("width"));
+      image.setAttribute("height", source.getAttribute("height"));
+      // 로딩이 끝난 이미지로 전환하여 첫 클릭 시 빈 화면이 나타나지 않게 한다.
+      selected = button;
+      try { await image.decode(); } catch {
+        if (currentRequest === requestId) selected = null;
+        return;
+      }
+      if (currentRequest !== requestId) return;
+      for (const selector of [".exhibition-number", ".exhibition-name", ".exhibition-subtitle", ".exhibition-summary"]) {
+        expanded.querySelector(selector).replaceChildren(...[...card.querySelector(selector).childNodes].map(node => node.cloneNode(true)));
+      }
+      button.setAttribute("aria-expanded", "true");
+      expanded.inert = false;
+      expanded.setAttribute("aria-hidden", "false");
+      gallery.classList.add("is-expanded");
+      close.focus({ preventScroll: true });
+      cards.inert = true;
+      cards.setAttribute("aria-hidden", "true");
+      // Sticky의 현재 감상 위치를 유지한다. 확대/복귀로 페이지를 이동하지 않는다.
+    });
+  });
+  close.addEventListener("click", closeExhibition);
+  section.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && selected) {
+      event.preventDefault();
+      closeExhibition();
+    }
+  });
+})();
+
+// 05-1. VR 메인: 소개 영상과 세 개별 체험의 선택 요청만 제공한다.
+(() => {
+  const section = document.querySelector("#vr-experience");
+  const targets = [...section?.querySelectorAll(".vr-creature") ?? []];
+  if (!targets.length) return;
+  const tablet = window.matchMedia(document.querySelector('link[href="./css/tablet.css"]').media);
+  const artwork = section.querySelector(".vr-targets");
+  const padPaths = section.querySelector("#vr-tablet-paths").content;
+  const desktopViewBox = artwork.getAttribute("viewBox");
+  const desktopPaths = targets.map(target => [...target.children].map(path => path.cloneNode(true)));
+  const syncTargets = () => {
+    artwork.setAttribute("viewBox", tablet.matches ? "0 0 1086 1448" : desktopViewBox);
+    targets.forEach((target, index) => {
+      const key = target.dataset.content ? "data-content" : "data-experience";
+      const source = tablet.matches
+        ? padPaths.querySelector(`[${key}="${target.getAttribute(key)}"]`).children
+        : desktopPaths[index];
+      target.replaceChildren(...[...source].map(path => path.cloneNode(true)));
+      target.classList.remove("is-highlighted");
+    });
+  };
+  if (tablet.matches) syncTargets();
+  tablet.addEventListener("change", syncTargets);
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let pointed = null;
+  let focused = null;
+
+  const updateHighlight = () => {
+    const active = pointed ?? (focused?.matches(":focus-visible") ? focused : null);
+    targets.forEach((target) => target.classList.toggle("is-highlighted", target === active));
+  };
+  const updateMotion = () => section.style.setProperty("--vr-transition", motion.matches ? "0ms" : "300ms");
+  updateMotion();
+  motion.addEventListener("change", updateMotion);
+
+  // 후속 단계는 이 이벤트의 detail.experience로 화면을 분기한다.
+  // URL·스크롤·레이아웃 및 포커스를 변경하지 않는다.
+  const requestExperience = (experience) => {
+    section.dispatchEvent(new CustomEvent("vr:request", { bubbles: true, detail: { experience } }));
+  };
+  const entries = {
+    whale: () => requestExperience("whale"),
+    jellyfish: () => requestExperience("jellyfish"),
+    "intro-video": () => section.dispatchEvent(new CustomEvent("vr:intro-request", {
+      bubbles: true,
+      detail: { content: "intro-video" },
+    })),
+  };
+
+  targets.forEach((target) => {
+    target.addEventListener("pointerenter", () => {
+      pointed = target;
+      updateHighlight();
+    });
+    target.addEventListener("pointerleave", () => {
+      pointed = null;
+      updateHighlight();
+    });
+    target.addEventListener("focus", () => {
+      focused = target.matches(":focus-visible") ? target : null;
+      updateHighlight();
+    });
+    target.addEventListener("blur", () => {
+      focused = null;
+      updateHighlight();
+    });
+    const requestContent = () => entries[target.dataset.content ?? target.dataset.experience]?.();
+    target.addEventListener("click", requestContent);
+    target.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      if (!event.repeat) requestContent();
+    });
+  });
+})();
+
+// 05-2. VR 공통 수명주기와 영상 재생. 후속 체험은 experiences에 등록한다.
+(() => {
+  const player = document.querySelector("#vr-player");
+  const section = document.querySelector("#vr-experience");
+  if (!player || !section) return;
+  const exitButton = player.querySelector(".vr-player-exit");
+  const fullscreenButton = player.querySelector(".vr-player-fullscreen");
+  const tablet = window.matchMedia(document.querySelector('link[href="./css/tablet.css"]').media);
+  const tabletGuide = player.querySelector(".vr-tablet-guide");
+  const defaultTabletGuide = tabletGuide.textContent;
+  const syncTabletGuide = () => { tabletGuide.hidden = !tablet.matches; };
+  syncTabletGuide();
+  tablet.addEventListener("change", syncTabletGuide);
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let state = "idle";
+  let generation = 0;
+  let transitionTimer = null;
+  let openingFrame = null;
+  let stopExperience = null;
+  let returnFocus = null;
+  let savedScroll = null;
+  let ownsFullscreen = false;
+  let suppressFullscreenClose = false;
+
+  const viewport = player.querySelector(".vr-player-viewport");
+  const bindPlaybackKey = (toggle, options) => {
+    player.addEventListener("keydown", (event) => {
+      if (event.code !== "Space" && event.key !== " ") return;
+      // 포커스된 컨트롤의 기본 클릭과 페이지 스크롤을 함께 막는다.
+      event.preventDefault();
+      if (!event.repeat) toggle();
+    }, options);
+  };
+  const startView = (scene) => {
+    const video = scene.querySelector(".vr-view-video");
+    const mute = player.querySelector(".vr-player-mute");
+    const originalTitle = mute.title;
+    const events = new AbortController();
+    const options = { signal: events.signal };
+    const playbar = scene.querySelector(".vr-tablet-playbar");
+    const playButton = playbar.querySelector("button");
+    let zoom = 1.03;
+    let frame = null;
+    const syncPlayback = () => {
+      playButton.setAttribute("aria-pressed", String(!video.paused));
+      playButton.querySelector("span").textContent = video.paused ? "재생" : "일시정지";
+    };
+    const togglePlayback = () => {
+      if (video.paused) video.play().catch(() => { /* 재생이 거부되면 일시정지를 유지한다. */ });
+      else video.pause();
+    };
+    const syncTabletPlayback = () => {
+      playbar.hidden = !tablet.matches;
+      if (tablet.matches) {
+        zoom = 1.03;
+        video.style.removeProperty("transform");
+      }
+    };
+    syncTabletPlayback();
+    tablet.addEventListener("change", syncTabletPlayback, options);
+    playButton.addEventListener("click", togglePlayback, options);
+    video.addEventListener("play", syncPlayback, options);
+    video.addEventListener("pause", syncPlayback, options);
+    bindPlaybackKey(togglePlayback, options);
+    const renderView = () => {
+      frame = null;
+      if (tablet.matches) video.style.removeProperty("transform");
+      else video.style.transform = `scale(${zoom})`;
+    };
+    const scheduleView = () => {
+      if (frame === null) frame = requestAnimationFrame(renderView);
+    };
+    viewport.addEventListener("wheel", (event) => {
+      if (tablet.matches || event.ctrlKey) return;
+      event.preventDefault();
+      const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 800 : 1);
+      zoom = Math.max(1.03, Math.min(1.16, zoom - delta * 0.0003));
+      scheduleView();
+    }, { ...options, passive: false });
+
+    // 최초 재생 때만 표시하고 반복 경계에서는 같은 영상 레이어를 유지한다.
+    video.addEventListener("playing", () => {
+      video.classList.add("is-ready");
+    }, { ...options, once: true });
+    video.addEventListener("error", closeExperience, options);
+
+    const syncMute = () => {
+      mute.setAttribute("aria-pressed", String(video.muted));
+      mute.querySelector("span").textContent = video.muted ? "음소거 해제" : "음소거";
+    };
+    mute.title = "";
+    mute.setAttribute("aria-disabled", "false");
+    mute.addEventListener("click", () => {
+      video.muted = !video.muted;
+      syncMute();
+    }, options);
+    syncMute();
+    video.src = video.dataset.src;
+    video.load();
+    if (tablet.matches) video.play().catch(syncPlayback);
+    return () => {
+      events.abort();
+      cancelAnimationFrame(frame);
+      video.pause();
+      playbar.hidden = true;
+      // 종료 페이드가 끝날 때까지 마지막 화면을 유지한다.
+      player.addEventListener("close", () => {
+        video.classList.remove("is-ready");
+        video.style.removeProperty("transform");
+        // 소스를 해제하고 load()로 재생 위치와 버퍼를 초기화한다.
+        video.removeAttribute("src");
+        video.load();
+        video.muted = true;
+        mute.title = originalTitle;
+        mute.setAttribute("aria-disabled", "true");
+        mute.removeAttribute("aria-pressed");
+        mute.querySelector("span").textContent = "음소거";
+      }, { once: true });
+    };
+  };
+
+  // VR 소개 영상: 에셋 경로는 HTML의 video[data-src] 한 곳에서 지정한다.
+  const startIntro = (scene) => {
+    const video = scene.querySelector(".vr-intro-video");
+    const status = scene.querySelector(".vr-intro-status");
+    const playButton = scene.querySelector(".vr-intro-play");
+    const muteButton = player.querySelector(".vr-player-mute");
+    const source = video.dataset.src?.trim() ?? "";
+    const events = new AbortController();
+    const options = { signal: events.signal };
+    let stopped = false;
+    let failed = false;
+    const previousMute = {
+      disabled: muteButton.getAttribute("aria-disabled"),
+      pressed: muteButton.getAttribute("aria-pressed"),
+      title: muteButton.getAttribute("title"),
+      text: muteButton.querySelector("span").textContent,
+    };
+    const setStatus = (message) => {
+      status.textContent = message;
+      status.hidden = !message;
+    };
+    const available = () => Boolean(source) && !failed && !video.error;
+    const showFallback = () => { video.hidden = true; };
+    const fail = () => {
+      failed = true;
+      video.pause();
+      showFallback();
+      setStatus("영상을 재생할 수 없습니다.");
+      syncControls();
+    };
+    const syncControls = () => {
+      const playing = !video.paused;
+      playButton.setAttribute("aria-disabled", String(!available()));
+      playButton.setAttribute("aria-pressed", String(playing));
+      playButton.querySelector("span").textContent = playing ? "일시정지" : "재생";
+      muteButton.setAttribute("aria-disabled", String(!available()));
+      muteButton.setAttribute("aria-pressed", String(video.muted));
+      muteButton.querySelector("span").textContent = video.muted ? "음소거 해제" : "음소거";
+      muteButton.title = available() ? "" : source ? "영상을 불러올 수 없습니다." : "영상 준비 중";
+    };
+    const play = async () => {
+      if (stopped || !available()) return;
+      try {
+        await video.play();
+      } catch (error) {
+        if (stopped) return;
+        if (error.name === "NotAllowedError") {
+          showFallback();
+          setStatus("재생 버튼을 눌러 영상을 시작해 주세요.");
+          syncControls();
+        } else fail();
+      }
+    };
+    const togglePlayback = () => {
+      if (!available() || stopped) return;
+      if (video.paused) play();
+      else video.pause();
+    };
+    playButton.addEventListener("click", togglePlayback, options);
+    bindPlaybackKey(togglePlayback, options);
+    muteButton.addEventListener("click", () => {
+      if (available() && !stopped) video.muted = !video.muted;
+    }, options);
+    for (const name of ["play", "pause", "volumechange"]) {
+      video.addEventListener(name, syncControls, options);
+    }
+    video.addEventListener("playing", () => { video.hidden = false; setStatus(""); syncControls(); }, options);
+    video.addEventListener("waiting", () => { showFallback(); setStatus("영상을 불러오는 중입니다."); }, options);
+    video.addEventListener("error", fail, options);
+    player.addEventListener("close", () => {
+      // Fade가 끝난 뒤 디코더/네트워크를 해제한다. 다음 진입은 항상0초부터 시작한다.
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+      video.hidden = true;
+      for (const [attribute, value] of [["aria-disabled", previousMute.disabled], ["aria-pressed", previousMute.pressed], ["title", previousMute.title]]) {
+        if (value === null) muteButton.removeAttribute(attribute);
+        else muteButton.setAttribute(attribute, value);
+      }
+      muteButton.querySelector("span").textContent = previousMute.text;
+    }, { once: true });
+    video.loop = true;
+    if (tablet.matches) video.muted = true;
+    showFallback();
+    if (source) {
+      video.src = source;
+      video.load();
+      setStatus("영상을 불러오는 중입니다.");
+      syncControls();
+      play();
+    } else {
+      fail();
+      syncControls();
+    }
+    return () => {
+      stopped = true;
+      events.abort();
+      // 종료 시작에 재생/음성을 멈추고 위치를 초기화한다. Fade 동안 대체 이미지를 유지한다.
+      video.pause();
+      showFallback();
+      video.currentTime = 0;
+    };
+  };
+
+  const experiences = {
+    whale: { title: "고래와의 유영", scene: player.querySelector('[data-vr-scene="whale"]'), start: startView },
+    jellyfish: { title: "해파리의 군무", scene: player.querySelector('[data-vr-scene="jellyfish"]'), start: startView },
+    intro: { title: "VR 소개 영상", scene: player.querySelector('[data-vr-scene="intro"]'), start: startIntro, trigger: '[data-content="intro-video"]' },
+  };
+  const updateMotion = () => player.style.setProperty("--vr-player-fade", motion.matches ? "0ms" : "400ms");
+  updateMotion();
+  motion.addEventListener("change", updateMotion);
+  const finishClose = async () => {
+    player.classList.remove("is-visible");
+    if (player.open) player.close();
+    player.classList.remove("is-intro");
+    player.querySelectorAll("[data-vr-scene]").forEach(scene => { scene.hidden = true; });
+    document.documentElement.classList.add("is-vr-restoring");
+    document.documentElement.classList.remove("is-vr-active");
+    document.documentElement.style.removeProperty("--vr-scrollbar-space");
+    if (savedScroll) window.scrollTo({ ...savedScroll, behavior: "instant" });
+    returnFocus?.focus({ preventScroll: true });
+    // 크기 변경 후 기존 섹션의 예약된 rAF/레이아웃 갱신까지 끝난 위치를 복원한다.
+    await new Promise(resolve => window.requestAnimationFrame(() => window.requestAnimationFrame(resolve)));
+    if (savedScroll) window.scrollTo({ ...savedScroll, behavior: "instant" });
+    document.documentElement.classList.remove("is-vr-restoring");
+    savedScroll = null;
+    returnFocus = null;
+    state = "idle";
+  };
+  const closeExperience = () => {
+    if (state === "idle" || state === "closing") return;
+    generation += 1;
+    window.cancelAnimationFrame(openingFrame);
+    window.clearTimeout(transitionTimer);
+    if (!player.open) { state = "idle"; return; }
+    state = "closing";
+    stopExperience?.();
+    stopExperience = null;
+    player.classList.remove("is-visible");
+    transitionTimer = window.setTimeout(async () => {
+      if (ownsFullscreen && document.fullscreenElement) {
+        ownsFullscreen = false;
+        try { await document.exitFullscreen(); } catch { /* 브라우저가 이미 해제했으면 복귀를 계속한다. */ }
+      }
+      finishClose();
+    }, motion.matches ? 0 : 400);
+  };
+  const openExperience = async (name) => {
+    const experience = experiences[name];
+    if (!experience || state !== "idle") return;
+    state = "loading";
+    const request = ++generation;
+    const trigger = section.querySelector(experience.trigger ?? `[data-experience="${name}"]`);
+    try {
+      await Promise.all([...experience.scene.querySelectorAll("img")].map(image => image.decode()));
+    } catch {
+      if (request === generation) state = "idle";
+      return;
+    }
+    if (request !== generation) return;
+    returnFocus = trigger;
+    savedScroll = { left: window.scrollX, top: window.scrollY };
+    player.querySelector("#vr-player-title").textContent = experience.title;
+    tabletGuide.textContent = name === "whale" || name === "jellyfish"
+      ? "화면을 좌우로 밀어 주변을 둘러보세요."
+      : defaultTabletGuide;
+    experience.scene.hidden = false;
+    document.documentElement.style.setProperty("--vr-scrollbar-space", `${window.innerWidth - document.documentElement.clientWidth}px`);
+    document.documentElement.classList.add("is-vr-active");
+    player.classList.toggle("is-intro", name === "intro");
+    player.showModal();
+    stopExperience = experience.start(experience.scene);
+    state = "opening";
+    // 닫힌 모달의 opacity0을 먼저 확정해 첫 진입도400ms로 페이드한다.
+    player.getBoundingClientRect();
+    openingFrame = window.requestAnimationFrame(() => {
+      openingFrame = null;
+      player.classList.add("is-visible");
+      transitionTimer = window.setTimeout(() => { state = "active"; }, motion.matches ? 0 : 400);
+    });
+  };
+  section.addEventListener("vr:request", (event) => openExperience(event.detail?.experience));
+  section.addEventListener("vr:intro-request", () => openExperience("intro"));
+  exitButton.addEventListener("click", closeExperience);
+  player.addEventListener("cancel", (event) => { event.preventDefault(); closeExperience(); });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || state === "idle") return;
+    event.preventDefault();
+    closeExperience();
+  });
+  const updateFullscreen = () => {
+    const fullscreen = Boolean(document.fullscreenElement);
+    fullscreenButton.setAttribute("aria-pressed", String(fullscreen));
+    fullscreenButton.setAttribute("aria-label", fullscreen ? "전체화면 해제" : "전체화면");
+    fullscreenButton.querySelector("span").textContent = fullscreen ? "전체화면 해제" : "전체화면";
+    if (!fullscreen) {
+      if (ownsFullscreen && !suppressFullscreenClose && state !== "closing") closeExperience();
+      ownsFullscreen = false;
+      suppressFullscreenClose = false;
+    }
+  };
+  if (!document.fullscreenEnabled) fullscreenButton.setAttribute("aria-disabled", "true");
+  fullscreenButton.addEventListener("click", async () => {
+    if (!document.fullscreenEnabled || state === "closing") return;
+    try {
+      if (document.fullscreenElement) {
+        suppressFullscreenClose = true;
+        await document.exitFullscreen();
+      } else {
+        await viewport.requestFullscreen();
+        ownsFullscreen = true;
+      }
+    } catch {
+      suppressFullscreenClose = false;
+      fullscreenButton.title = "이 브라우저에서는 전체화면 전환을 사용할 수 없습니다.";
+    }
+  });
+  document.addEventListener("fullscreenchange", updateFullscreen);
+  updateFullscreen();
+})();
+
+// 06. Deep Archive: 원본 좌표 카드와 하나의 데이터 기반 상세 패널.
+(() => {
+  const section = document.querySelector("#deep-archive");
+  const dialog = document.querySelector("#archive-dialog");
+  if (!section || !dialog) return;
+  const targets = [...section.querySelectorAll(".archive-target")];
+  const tablet = window.matchMedia(document.querySelector('link[href="./css/tablet.css"]').media);
+  const scene = section.querySelector(".archive-scene");
+  const artwork = scene.querySelector("image");
+  const desktopPoints = targets.map(target => target.getAttribute("points"));
+  // archive_pad.png의 카드 외곽을 기준으로 앞 카드에 가려진 부분은 제외한다.
+  const tabletPoints = [
+    "42,480 374,563 374,650 516,676 516,926 42,895",
+    "374,293 862,403 862,492 781,521 781,695 374,650",
+    "781,521 1068,445 1068,827 781,879",
+  ];
+  const syncScene = () => {
+    const pad = tablet.matches;
+    const [width, height] = pad ? [1086, 1449] : [1671, 941];
+    scene.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    artwork.setAttribute("width", width);
+    artwork.setAttribute("height", height);
+    artwork.setAttribute("href", pad ? "./images/archive_pad.png" : "./images/archive.png");
+    const points = pad ? tabletPoints : desktopPoints;
+    targets.forEach(target => target.setAttribute("points", points[target.dataset.creature]));
+  };
+  if (tablet.matches) syncScene();
+  tablet.addEventListener("change", syncScene);
+  const panelPosition = dialog.querySelector(".archive-panel-position");
+  const panel = dialog.querySelector(".archive-panel");
+  const closeButton = dialog.querySelector(".archive-close");
+  const status = section.querySelector(".archive-status");
+  const root = document.documentElement;
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const creatures = [
+    { name: "심해아귀", english: "Deep-sea Anglerfish", image: "./images/archive_panel_01.png", center: 0.404,
+      depth: "100 – 4,500 m", size: "최대 약 20 cm", diet: "주로 갑각류", feature: "머리의 발광 돌기를 이용한 먹이 유인" },
+    { name: "대왕오징어", english: "Giant Squid", image: "./images/archive_panel_02.png", center: 0.596,
+      depth: "약 300 – 1,000 m", size: "최대 약 13 m", diet: "심해 어류, 오징어류", feature: "거대한 눈과 긴 촉수를 이용한 사냥" },
+    { name: "발광해파리", english: "Bioluminescent Jellyfish", image: "./images/archive_panel_03.png", center: 0.792,
+      depth: "약 500 – 5,000 m", size: "몸체 지름 최대 약 15 cm", diet: "플랑크톤, 소형 갑각류", feature: "생물 발광을 이용한 포식자 교란" },
+  ];
+  let state = "idle";
+  let desired = 0;
+  let displayed = 0;
+  let savedScroll = null;
+  let returnFocus = null;
+  let assets = null;
+  let timer = null;
+  let contentTimer = null;
+  let generation = 0;
+
+  const duration = () => motion.matches ? 0 : (tablet.matches ? 500 : 400);
+  const updateMotion = () => {
+    dialog.style.setProperty("--archive-duration", `${duration()}ms`);
+    dialog.style.setProperty("--archive-fade-out", motion.matches ? "0ms" : "150ms");
+    dialog.style.setProperty("--archive-fade-in", motion.matches ? "0ms" : "250ms");
+    section.querySelectorAll(".archive-target").forEach(target => {
+      target.style.transitionDuration = motion.matches ? "0ms" : "300ms";
+    });
+  };
+  updateMotion();
+  motion.addEventListener("change", updateMotion);
+  tablet.addEventListener("change", updateMotion);
+
+  const prepare = () => {
+    if (assets) return assets;
+    assets = Promise.all([
+      // 패널 장식은 HTML 인라인 SVG다. file://에서 차단되는 fetch를 사용하지 않는다.
+      ...creatures.map(async creature => { const image = new Image(); image.src = creature.image; await image.decode(); }),
+      dialog.querySelector(".archive-panel-background").decode(),
+    ]).catch(error => { assets = null; throw error; });
+    return assets;
+  };
+
+  const render = () => {
+    const creature = creatures[desired];
+    displayed = desired;
+    panel.dataset.creature = displayed;
+    dialog.querySelector(".archive-creature-image").src = creature.image;
+    dialog.querySelector("#archive-creature-name").textContent = creature.name;
+    dialog.querySelector(".archive-creature-en").textContent = creature.english;
+    for (const key of ["depth", "size", "diet", "feature"]) dialog.querySelector(`[data-fact="${key}"]`).textContent = creature[key];
+    dialog.querySelector(".archive-page").textContent = `0${desired + 1} / 03`;
+  };
+  const layout = () => {
+    if (!dialog.open) return;
+    const header = tablet.matches ? 0 : parseFloat(getComputedStyle(root).getPropertyValue("--header-height"));
+    const width = dialog.getBoundingClientRect().width;
+    const scale = Math.min(1, (window.innerHeight - header - 32) / 840, (width - 32) / 580);
+    const center = tablet.matches ? 0.5 : creatures[displayed].center;
+    const left = Math.max(16, Math.min(width - 16 - 580 * scale, width * center - 290 * scale));
+    dialog.style.setProperty("--archive-panel-scale", scale);
+    dialog.style.setProperty("--archive-panel-left", `${left}px`);
+    dialog.style.setProperty("--archive-panel-top", `${header + (window.innerHeight - header - 840 * scale) / 2}px`);
+  };
+  const setOrigin = () => {
+    const target = targets.find(node => Number(node.dataset.creature) === displayed).getBoundingClientRect();
+    const bounds = panelPosition.getBoundingClientRect();
+    const scale = bounds.width / 580;
+    panel.style.setProperty("--archive-origin-x", `${(target.left + target.width / 2 - bounds.left - bounds.width / 2) / scale}px`);
+    panel.style.setProperty("--archive-origin-y", `${(target.top + target.height / 2 - bounds.top - bounds.height / 2) / scale}px`);
+  };
+  const open = async (target) => {
+    if (state !== "idle") return;
+    state = "loading";
+    const request = ++generation;
+    target.setAttribute("aria-busy", "true");
+    status.hidden = true;
+    try { await prepare(); } catch {
+      if (request === generation) {
+        state = "idle";
+        status.textContent = "상세 정보를 불러오지 못했습니다. 다시 선택해 주세요.";
+        status.hidden = false;
+      }
+      target.removeAttribute("aria-busy");
+      return;
+    }
+    target.removeAttribute("aria-busy");
+    if (request !== generation) return;
+    desired = Number(target.dataset.creature);
+    returnFocus = target;
+    savedScroll = { left: window.scrollX, top: window.scrollY };
+    const scrollbar = window.innerWidth - root.clientWidth;
+    root.style.setProperty("--archive-scrollbar-space", `${scrollbar}px`);
+    dialog.style.setProperty("--archive-scrollbar-space", `${scrollbar}px`);
+    root.classList.add("is-archive-active");
+    render();
+    dialog.showModal();
+    // 첫 위치 설정은 즉시 적용하고, 선택 카드에서 확대되는 등장만 재생한다.
+    panelPosition.style.transition = "none";
+    layout();
+    panelPosition.getBoundingClientRect();
+    setOrigin();
+    panel.getBoundingClientRect();
+    panelPosition.style.removeProperty("transition");
+    state = "opening";
+    requestAnimationFrame(() => {
+      if (request !== generation || state !== "opening") return;
+      dialog.classList.add("is-visible");
+      closeButton.focus({ preventScroll: true });
+      timer = window.setTimeout(() => {
+        if (state !== "opening") return;
+        state = "active";
+        if (desired !== displayed) switchScene();
+      }, duration());
+    });
+  };
+  // 패널 전체가 사라진 뒤 위치와 정보를 교체한다. 오버레이의 is-visible은 유지한다.
+  const switchScene = () => {
+    state = "switching-out";
+    panelPosition.classList.add("is-switching-out");
+    panelPosition.getBoundingClientRect();
+    contentTimer = window.setTimeout(() => {
+      render();
+      layout();
+      // 투명해진 패널을 다음 생물의 출발점에 놓은 뒤 진입 전환을 시작한다.
+      if (tablet.matches) {
+        panel.style.transition = "none";
+        panel.getBoundingClientRect();
+        panel.style.removeProperty("transition");
+      }
+      panelPosition.classList.remove("is-switching-out");
+      state = "switching-in";
+      contentTimer = window.setTimeout(() => {
+        state = "active";
+        if (desired !== displayed) switchScene();
+      }, tablet.matches ? duration() : (motion.matches ? 0 : 250));
+    }, tablet.matches ? duration() : (motion.matches ? 0 : 150));
+  };
+  const navigate = (step) => {
+    if (!["active", "opening", "switching-out", "switching-in"].includes(state)) return;
+    desired = (desired + step + creatures.length) % creatures.length;
+    // 전환 중 입력은 최신 목적지로 합산하고, 현재 Fade를 끊거나 위치를 먼저 바꾸지 않는다.
+    if (state === "active" && desired !== displayed) switchScene();
+  };
+  const finishClose = async () => {
+    state = "restoring";
+    dialog.close();
+    panelPosition.classList.remove("is-switching-out");
+    root.classList.add("is-archive-restoring");
+    root.classList.remove("is-archive-active");
+    root.style.removeProperty("--archive-scrollbar-space");
+    dialog.style.removeProperty("--archive-scrollbar-space");
+    if (savedScroll) window.scrollTo({ ...savedScroll, behavior: "instant" });
+    returnFocus?.focus({ preventScroll: true });
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    if (savedScroll) window.scrollTo({ ...savedScroll, behavior: "instant" });
+    root.classList.remove("is-archive-restoring");
+    savedScroll = returnFocus = null;
+    state = "idle";
+  };
+  const close = () => {
+    if (state === "closing" || state === "idle" || state === "restoring") return;
+    generation += 1;
+    window.clearTimeout(timer);
+    window.clearTimeout(contentTimer);
+    if (!dialog.open) { state = "idle"; return; }
+    state = "closing";
+    setOrigin();
+    dialog.classList.remove("is-visible");
+    timer = window.setTimeout(finishClose, duration());
+  };
+  targets.forEach(target => {
+    target.addEventListener("click", () => open(target));
+    target.addEventListener("keydown", event => {
+      if ((event.key === "Enter" || event.key === " ") && !event.repeat) { event.preventDefault(); open(target); }
+    });
+  });
+  closeButton.addEventListener("click", close);
+  dialog.querySelector(".archive-prev").addEventListener("click", () => navigate(-1));
+  dialog.querySelector(".archive-next").addEventListener("click", () => navigate(1));
+  dialog.addEventListener("cancel", event => { event.preventDefault(); close(); });
+  dialog.addEventListener("click", event => { if (event.target === dialog) close(); });
+  dialog.addEventListener("keydown", event => {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      navigate(event.key === "ArrowRight" ? 1 : -1);
+    }
+  });
+  window.addEventListener("resize", layout);
+})();
+
+// 07. Reservation: 원본 벡터 곡선의 진행 파동과 장식 모션 수명주기.
+(() => {
+  const section = document.querySelector("#reservation");
+  if (!section) return;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let visible = false;
+  let frameId = 0;
+  let lastFrame = null;
+  let elapsed = 0;
+  let lastParticleFrame = -1;
+  const tau = Math.PI * 2;
+  const waveSets = [...section.querySelectorAll(".reservation-wave")].map(group => ({
+    kind: group.dataset.wave,
+    paths: [...group.querySelectorAll("path[d]")].map((node, index) => {
+      const original = node.getAttribute("d");
+      // 제공된 웨이브는 절대좌표 M/C/S/L/Z로 구성된다. x는 고정하고 각 y만 보정한다.
+      const tokens = original.match(/[MCSLZ]|-?(?:\d*\.?\d+)(?:e[-+]?\d+)?/gi).map(value => Number.isFinite(Number(value)) ? Number(value) : value);
+      const pairs = [];
+      let x = 0;
+      let coordinate = 0;
+      tokens.forEach((value, slot) => {
+        if (typeof value !== "number") return;
+        if (coordinate++ % 2 === 0) x = value;
+        else pairs.push({ slot, x, y: value });
+      });
+      const joins = [];
+      let previousEnd = null;
+      let previousControl = null;
+      for (let slot = 0; slot < tokens.length;) {
+        const command = tokens[slot++];
+        const count = { M: 2, C: 6, S: 4, L: 2, Z: 0 }[command];
+        if (command === "C" && previousEnd && previousControl) {
+          const dx = tokens[previousEnd] - tokens[previousControl];
+          const dy = tokens[previousEnd + 1] - tokens[previousControl + 1];
+          const nextDx = tokens[slot] - tokens[previousEnd];
+          const nextDy = tokens[slot + 1] - tokens[previousEnd + 1];
+          const product = Math.hypot(dx, dy) * Math.hypot(nextDx, nextDy);
+          if (Math.abs(dx) > 0.001 && product > 0 && dx * nextDx + dy * nextDy > 0
+            && Math.abs(dx * nextDy - dy * nextDx) / product < 0.0005) {
+            joins.push({ controlY: slot + 1, endY: previousEnd + 1, previousY: previousControl + 1, ratio: nextDx / dx });
+          }
+        }
+        previousControl = command === "C" || command === "S" ? slot + count - 4 : null;
+        previousEnd = count ? slot + count - 2 : null;
+        slot += count;
+      }
+      return { node, original, tokens, pairs, joins, phase: (index % 5) * 0.035 };
+    }),
+    dots: [...group.querySelectorAll("circle")].map(node => ({ node, x: Number(node.getAttribute("cx")), y: Number(node.getAttribute("cy")) })),
+  }));
+  const flowGuides = Object.fromEntries(["main", "sub"].map(kind => {
+    const node = section.querySelector(`#reservation-flow-${kind}`);
+    return [kind, { node, length: node.getTotalLength() }];
+  }));
+  const flows = [...section.querySelectorAll(".reservation-flow-particle")].map((node, index) => ({
+    node, kind: node.dataset.flow, period: (node.dataset.flow === "main" ? 9 : 12) + (index % 4) * 1.3,
+    phase: (index * 0.137) % 1, strength: 0.5 + (index % 3) * 0.15,
+  }));
+  const lights = [1, 2, 3].map((number, index) => {
+    const node = section.querySelector(`.reservation-motion--light-point-0${number}`);
+    const image = node.querySelector("image");
+    return { node, image, x: Number(image.getAttribute("x")) + Number(image.getAttribute("width")) / 2,
+      y: Number(image.getAttribute("y")) + Number(image.getAttribute("height")) / 2,
+      kind: "main", phase: 0.2 + index * 0.24, period: 12 + index * 2 };
+  });
+  // 넓은 PNG의 접선 회전 대신 실제 외곽 path 위에 일정 폭의 빛을 합성한다.
+  const tablet = window.matchMedia(document.querySelector('link[href="./css/tablet.css"]').media);
+  const createEdgeRenderer = () => {
+    const edgeOutline = section.querySelector(tablet.matches ? "#pad-outline" : "#reservation-Ticket_Outline");
+    const edgeLength = edgeOutline.getTotalLength();
+    const wrapEdge = distance => ((distance % edgeLength) + edgeLength) % edgeLength;
+    const edgePoint = distance => edgeOutline.getPointAtLength(wrapEdge(distance));
+    const edgeGlows = [1, 2, 3].map(number => {
+      const node = section.querySelector(`.reservation-motion--edge-glow-0${number}`);
+      const [x, y] = tablet.matches ? [[490, 2], [149, 878], [490, 878]][number - 1]
+        : [Number(node.dataset.edgeX), Number(node.dataset.edgeY)];
+      const segmentLength = 112 / 32;
+      node.querySelectorAll("[data-edge-index]").forEach(segment => {
+        segment.setAttribute("d", edgeOutline.getAttribute("d"));
+        const local = (Number(segment.dataset.edgeIndex) - 16) * segmentLength;
+        segment.setAttribute("stroke-dasharray", `${segmentLength} ${edgeLength - segmentLength}`);
+        segment.dataset.edgeLocal = local;
+      });
+      // 최초 위치는 시안의 기존 발광 포인트에 대응하는 가장 가까운 테두리 지점이다.
+      let distance = 0;
+      let best = Infinity;
+      const findNearest = (center, step, samples) => {
+        for (let index = -samples; index <= samples; index++) {
+          const candidate = center + index * step;
+          const point = edgePoint(candidate);
+          const error = (point.x - x) ** 2 + (point.y - y) ** 2;
+          if (error < best) { best = error; distance = wrapEdge(candidate); }
+        }
+      };
+      findNearest(0, edgeLength / 256, 256);
+      findNearest(distance, edgeLength / 2048, 8);
+      findNearest(distance, edgeLength / 16384, 8);
+      return { node, x, y, distance, segments: [...node.querySelectorAll("[data-edge-index]")], filter: section.querySelector(`#reservation-edge-soft-0${number}`) };
+    });
+    return time => {
+      edgeGlows.forEach(glow => {
+        const distance = glow.distance + time / 10 * edgeLength;
+        // SVG 실제 사용자 단위로 dash와 offset을 맞춘다. 10초에 한 바퀴 시계 방향 순환.
+        glow.segments.forEach(segment => {
+          segment.setAttribute("stroke-dashoffset", -wrapEdge(distance) - Number(segment.dataset.edgeLocal));
+        });
+        // 112px 발광 구간 주변만 필터 처리한다. 굴곡에서도 중심선과 blur 폭은 일정하다.
+        const samples = Array.from({ length: 17 }, (_, index) => edgePoint(distance - 56 + index * 7));
+        const left = Math.min(...samples.map(point => point.x)) - 4;
+        const top = Math.min(...samples.map(point => point.y)) - 4;
+        glow.filter.setAttribute("x", left);
+        glow.filter.setAttribute("y", top);
+        glow.filter.setAttribute("width", Math.max(...samples.map(point => point.x)) + 4 - left);
+        glow.filter.setAttribute("height", Math.max(...samples.map(point => point.y)) + 4 - top);
+      });
+    };
+  };
+  let renderEdge = createEdgeRenderer();
+  tablet.addEventListener("change", () => {
+    renderEdge = createEdgeRenderer();
+    renderEdge(reducedMotion.matches ? 0 : elapsed);
+  });
+  renderEdge(0);
+  const displacement = (x, time, kind, phase = 0) => {
+    const smooth = value => { const t = Math.max(0, Math.min(1, value)); return t * t * (3 - 2 * t); };
+    // 좌측 위상/시간 주기는 그대로 두고 우측의 공간 파장만 약1.54배 길게 만든다.
+    const phaseX = x - 0.35 * Math.max(0, x - 730) * smooth((x - 730) / 320);
+    const subProgress = Math.max(0, Math.min(1, (x - 1030) / 522));
+    const sub = Math.sin(Math.PI * subProgress) * (8 * Math.sin(phaseX / 70 - tau * time / 9 + phase)
+      + 3 * Math.sin(phaseX / 145 - tau * time / 13 + phase));
+    const rightScale = 1 - 0.45 * smooth((x - 730) / 320);
+    if (kind === "sub") return sub * rightScale;
+    // 좌측의 기존 파동은 보존하고 절취선 이후 진폭을 줄이며 우측 파동에 위상을 맞춘다.
+    const envelope = x <= 730 ? Math.sin(Math.PI * Math.max(0, (x + 35) / 965))
+      : Math.sin(Math.PI * 765 / 965) * (1 - smooth((x - 730) / 822));
+    const main = envelope * (11 * Math.sin(phaseX / 82 - tau * time / 7 + phase)
+      + 3 * Math.sin(phaseX / 145 - tau * time / 11 + phase));
+    const blend = smooth((x - 1030) / 220);
+    return (main * (1 - blend) + sub * blend) * rightScale;
+  };
+  const renderWaves = time => {
+    const updateDots = time - lastParticleFrame >= 1 / 15;
+    waveSets.forEach(wave => {
+      wave.paths.forEach(path => {
+        const values = [...path.tokens];
+        path.pairs.forEach(point => { values[point.slot] = (point.y + displacement(point.x, time, wave.kind, path.phase)).toFixed(2); });
+        // 원래 접선이 일치하던 연결점은 변형 후에도 같은 방향을 유지한다.
+        path.joins.forEach(join => {
+          const endY = Number(values[join.endY]);
+          values[join.controlY] = (endY + (endY - Number(values[join.previousY])) * join.ratio).toFixed(2);
+        });
+        path.node.setAttribute("d", values.join(" "));
+      });
+      if (updateDots) wave.dots.forEach(dot => dot.node.setAttribute("cy", (dot.y + displacement(dot.x, time, wave.kind)).toFixed(2)));
+    });
+    if (updateDots) lastParticleFrame = time;
+    // 경로 끝에서 투명해진 뒤 재진입하므로 반복 경계에서 빛이 튀지 않는다.
+    [...flows, ...lights].forEach(flow => {
+      const progress = (time / flow.period + flow.phase) % 1;
+      const guide = flowGuides[flow.kind];
+      const point = guide.node.getPointAtLength(guide.length * progress);
+      const y = point.y + displacement(point.x, time, flow.kind);
+      const rightFade = flow.kind === "main" ? 1 - 0.83 * Math.max(0, Math.min(1, (point.x - 730) / 822)) : 0.85;
+      const opacity = Math.sin(Math.PI * progress) ** 2 * rightFade;
+      if (flow.image) {
+        flow.node.setAttribute("transform", `translate(${(point.x - flow.x).toFixed(2)} ${(y - flow.y).toFixed(2)})`);
+        flow.image.setAttribute("opacity", opacity.toFixed(3));
+      } else {
+        flow.node.setAttribute("cx", point.x.toFixed(2));
+        flow.node.setAttribute("cy", y.toFixed(2));
+        flow.node.setAttribute("opacity", (opacity * flow.strength).toFixed(3));
+      }
+    });
+  };
+  const restoreWaves = () => {
+    waveSets.forEach(wave => {
+      wave.paths.forEach(path => path.node.setAttribute("d", path.original));
+      wave.dots.forEach(dot => dot.node.setAttribute("cy", dot.y));
+    });
+    flows.forEach(flow => flow.node.setAttribute("opacity", "0"));
+    lights.forEach(light => { light.node.removeAttribute("transform"); light.image.removeAttribute("opacity"); });
+    renderEdge(0);
+  };
+  const animate = now => {
+    if (lastFrame === null) lastFrame = now;
+    if (now - lastFrame >= 1000 / 30) {
+      elapsed += Math.min((now - lastFrame) / 1000, 0.1);
+      lastFrame = now;
+      renderWaves(elapsed);
+      renderEdge(elapsed);
+    }
+    frameId = requestAnimationFrame(animate);
+  };
+  const update = () => {
+    const active = visible && !document.hidden && !reducedMotion.matches;
+    section.classList.toggle("is-motion-reduced", reducedMotion.matches);
+    section.classList.toggle("is-motion-active", active);
+    if (active && !frameId) frameId = requestAnimationFrame(animate);
+    else if (!active && frameId) { cancelAnimationFrame(frameId); frameId = 0; lastFrame = null; }
+    if (reducedMotion.matches) restoreWaves();
+  };
+  const observer = new IntersectionObserver(entries => {
+    visible = entries[0].isIntersecting;
+    update();
+  });
+  observer.observe(section);
+  reducedMotion.addEventListener("change", update);
+  document.addEventListener("visibilitychange", update);
+  const choices = section.querySelectorAll(".reservation-choice");
+  const clearHover = () => choices.forEach(button => button.classList.remove("is-mouse-over"));
+  tablet.addEventListener("change", clearHover);
+  choices.forEach(button => {
+    const updateHover = event => {
+      if (!tablet.matches) return;
+      if (event.pointerType === "mouse") button.classList.add("is-mouse-over");
+      else clearHover();
+    };
+    button.addEventListener("pointerenter", updateHover);
+    button.addEventListener("pointermove", updateHover);
+    button.addEventListener("pointerleave", () => button.classList.remove("is-mouse-over"));
+    button.addEventListener("click", event => {
+      // URL/폼/팝업이 확정되기 전에는 임의의 예약 동작을 만들지 않는다.
+      if (button.getAttribute("aria-disabled") === "true") event.preventDefault();
+    });
+  });
+  update();
+})();
+
+// 08. Floor Guide — 이미지 준비 중에는 이전 장면을 유지한다.
+(() => {
+  const guide = document.querySelector("#floor-guide");
+  if (!guide) return;
+  const buttons = guide.querySelectorAll(".floor-choice");
+  const scenes = guide.querySelectorAll(".floor-scene");
+  const tablet = window.matchMedia(document.querySelector('link[href="./css/tablet.css"]').media);
+  const selector = guide.querySelector(".floor-selector");
+  const overview = selector.querySelector('[aria-controls="floor-overview"]');
+  // 태블릿은 시안의 OVERVIEW → B1 → 1F → 2F → 3F 순서로 키보드도 이동한다.
+  const syncFloorOrder = () => {
+    overview.hidden = !tablet.matches;
+    selector.append(...(tablet.matches ? [...buttons].reverse() : buttons));
+  };
+  if (tablet.matches) syncFloorOrder();
+  tablet.addEventListener("change", syncFloorOrder);
+  let selected = null;
+
+  buttons.forEach(button => {
+    if (button !== overview) button.dataset.floor = button.querySelector("text").textContent;
+    button.addEventListener("click", async () => {
+      if (selected === button) return;
+      selected = button;
+      const scene = document.getElementById(button.getAttribute("aria-controls"));
+      const image = scene.querySelector("img");
+      try {
+        await image.decode();
+      } catch {
+        if (!image.naturalWidth) {
+          if (selected === button) selected = null;
+          return;
+        }
+      }
+      if (selected !== button) return;
+      buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+      scenes.forEach(item => item.setAttribute("aria-hidden", String(item !== scene)));
+    });
+  });
+})();

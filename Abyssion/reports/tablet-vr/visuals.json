@@ -1,0 +1,895 @@
+{
+  "checks": [
+    {
+      "name": "whale",
+      "width": 1024,
+      "height": 1418,
+      "state": {
+        "time": 0.880951,
+        "paused": false,
+        "muted": true,
+        "loop": true,
+        "rate": 1,
+        "media": [
+          1916,
+          1080,
+          5.041667
+        ],
+        "transform": "none",
+        "fit": "cover",
+        "position": "54% 50%",
+        "playVisible": true,
+        "pressed": "true",
+        "heading": {
+          "x": 80,
+          "y": 80,
+          "w": 299.859375,
+          "h": 40.625
+        },
+        "controls": {
+          "x": 780.0625,
+          "y": 80,
+          "w": 163.9375,
+          "h": 44
+        },
+        "buttons": [
+          {
+            "x": 780.0625,
+            "y": 80,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 840.03125,
+            "y": 80,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 900,
+            "y": 80,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "viewport": [
+          1024,
+          1418
+        ],
+        "fade": "0.4s"
+      }
+    },
+    {
+      "name": "whale",
+      "width": 820,
+      "height": 1180,
+      "state": {
+        "time": 1.930646,
+        "paused": false,
+        "muted": true,
+        "loop": true,
+        "rate": 1,
+        "media": [
+          1916,
+          1080,
+          5.041667
+        ],
+        "transform": "none",
+        "fit": "cover",
+        "position": "54% 50%",
+        "playVisible": true,
+        "pressed": "true",
+        "heading": {
+          "x": 64.0625,
+          "y": 64.0625,
+          "w": 269.984375,
+          "h": 32.53125
+        },
+        "controls": {
+          "x": 598.375,
+          "y": 64.0625,
+          "w": 157.5625,
+          "h": 44
+        },
+        "buttons": [
+          {
+            "x": 598.375,
+            "y": 64.0625,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 655.15625,
+            "y": 64.0625,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 711.9375,
+            "y": 64.0625,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "viewport": [
+          820,
+          1180
+        ],
+        "fade": "0.4s"
+      }
+    },
+    {
+      "name": "whale",
+      "width": 768,
+      "height": 1024,
+      "state": {
+        "time": 2.266549,
+        "paused": false,
+        "muted": true,
+        "loop": true,
+        "rate": 1,
+        "media": [
+          1916,
+          1080,
+          5.041667
+        ],
+        "transform": "none",
+        "fit": "cover",
+        "position": "54% 50%",
+        "playVisible": true,
+        "pressed": "true",
+        "heading": {
+          "x": 60,
+          "y": 60,
+          "w": 262.359375,
+          "h": 30.46875
+        },
+        "controls": {
+          "x": 552.0625,
+          "y": 60,
+          "w": 155.9375,
+          "h": 44
+        },
+        "buttons": [
+          {
+            "x": 552.0625,
+            "y": 60,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 608.03125,
+            "y": 60,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 664,
+            "y": 60,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "viewport": [
+          768,
+          1024
+        ],
+        "fade": "0.4s"
+      }
+    },
+    {
+      "name": "whale",
+      "width": 601,
+      "height": 950,
+      "state": {
+        "time": 2.616714,
+        "paused": false,
+        "muted": true,
+        "loop": true,
+        "rate": 1,
+        "media": [
+          1916,
+          1080,
+          5.041667
+        ],
+        "transform": "none",
+        "fit": "cover",
+        "position": "54% 50%",
+        "playVisible": true,
+        "pressed": "true",
+        "heading": {
+          "x": 46.953125,
+          "y": 46.953125,
+          "w": 347.09375,
+          "h": 65.328125
+        },
+        "controls": {
+          "x": 403.296875,
+          "y": 46.953125,
+          "w": 150.75,
+          "h": 44
+        },
+        "buttons": [
+          {
+            "x": 403.296875,
+            "y": 46.953125,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 456.671875,
+            "y": 46.953125,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 510.046875,
+            "y": 46.953125,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "viewport": [
+          601,
+          950
+        ],
+        "fade": "0.4s"
+      }
+    },
+    {
+      "name": "whale",
+      "width": 1024,
+      "height": 768,
+      "state": {
+        "time": 3.289892,
+        "paused": false,
+        "muted": true,
+        "loop": true,
+        "rate": 1,
+        "media": [
+          1916,
+          1080,
+          5.041667
+        ],
+        "transform": "none",
+        "fit": "cover",
+        "position": "54% 50%",
+        "playVisible": true,
+        "pressed": "true",
+        "heading": {
+          "x": 80,
+          "y": 53.75,
+          "w": 299.859375,
+          "h": 40.625
+        },
+        "controls": {
+          "x": 780.0625,
+          "y": 53.75,
+          "w": 163.9375,
+          "h": 44
+        },
+        "buttons": [
+          {
+            "x": 780.0625,
+            "y": 53.75,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 840.03125,
+            "y": 53.75,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 900,
+            "y": 53.75,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "viewport": [
+          1024,
+          768
+        ],
+        "fade": "0.4s"
+      }
+    },
+    {
+      "name": "jellyfish",
+      "width": 1024,
+      "height": 1418,
+      "state": {
+        "time": 0.917696,
+        "paused": false,
+        "muted": true,
+        "loop": true,
+        "rate": 1,
+        "media": [
+          1916,
+          1080,
+          10.041667
+        ],
+        "transform": "none",
+        "fit": "cover",
+        "position": "85% 50%",
+        "playVisible": true,
+        "pressed": "true",
+        "heading": {
+          "x": 80,
+          "y": 80,
+          "w": 299.859375,
+          "h": 40.625
+        },
+        "controls": {
+          "x": 780.0625,
+          "y": 80,
+          "w": 163.9375,
+          "h": 44
+        },
+        "buttons": [
+          {
+            "x": 780.0625,
+            "y": 80,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 840.03125,
+            "y": 80,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 900,
+            "y": 80,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "viewport": [
+          1024,
+          1418
+        ],
+        "fade": "0.4s"
+      }
+    },
+    {
+      "name": "jellyfish",
+      "width": 820,
+      "height": 1180,
+      "state": {
+        "time": 1.920024,
+        "paused": false,
+        "muted": true,
+        "loop": true,
+        "rate": 1,
+        "media": [
+          1916,
+          1080,
+          10.041667
+        ],
+        "transform": "none",
+        "fit": "cover",
+        "position": "85% 50%",
+        "playVisible": true,
+        "pressed": "true",
+        "heading": {
+          "x": 64.0625,
+          "y": 64.0625,
+          "w": 269.984375,
+          "h": 32.53125
+        },
+        "controls": {
+          "x": 598.375,
+          "y": 64.0625,
+          "w": 157.5625,
+          "h": 44
+        },
+        "buttons": [
+          {
+            "x": 598.375,
+            "y": 64.0625,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 655.15625,
+            "y": 64.0625,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 711.9375,
+            "y": 64.0625,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "viewport": [
+          820,
+          1180
+        ],
+        "fade": "0.4s"
+      }
+    },
+    {
+      "name": "jellyfish",
+      "width": 768,
+      "height": 1024,
+      "state": {
+        "time": 2.250942,
+        "paused": false,
+        "muted": true,
+        "loop": true,
+        "rate": 1,
+        "media": [
+          1916,
+          1080,
+          10.041667
+        ],
+        "transform": "none",
+        "fit": "cover",
+        "position": "85% 50%",
+        "playVisible": true,
+        "pressed": "true",
+        "heading": {
+          "x": 60,
+          "y": 60,
+          "w": 262.359375,
+          "h": 30.46875
+        },
+        "controls": {
+          "x": 552.0625,
+          "y": 60,
+          "w": 155.9375,
+          "h": 44
+        },
+        "buttons": [
+          {
+            "x": 552.0625,
+            "y": 60,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 608.03125,
+            "y": 60,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 664,
+            "y": 60,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "viewport": [
+          768,
+          1024
+        ],
+        "fade": "0.4s"
+      }
+    },
+    {
+      "name": "jellyfish",
+      "width": 601,
+      "height": 950,
+      "state": {
+        "time": 2.701766,
+        "paused": false,
+        "muted": true,
+        "loop": true,
+        "rate": 1,
+        "media": [
+          1916,
+          1080,
+          10.041667
+        ],
+        "transform": "none",
+        "fit": "cover",
+        "position": "85% 50%",
+        "playVisible": true,
+        "pressed": "true",
+        "heading": {
+          "x": 46.953125,
+          "y": 46.953125,
+          "w": 347.09375,
+          "h": 65.328125
+        },
+        "controls": {
+          "x": 403.296875,
+          "y": 46.953125,
+          "w": 150.75,
+          "h": 44
+        },
+        "buttons": [
+          {
+            "x": 403.296875,
+            "y": 46.953125,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 456.671875,
+            "y": 46.953125,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 510.046875,
+            "y": 46.953125,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "viewport": [
+          601,
+          950
+        ],
+        "fade": "0.4s"
+      }
+    },
+    {
+      "name": "jellyfish",
+      "width": 1024,
+      "height": 768,
+      "state": {
+        "time": 3.918822,
+        "paused": false,
+        "muted": true,
+        "loop": true,
+        "rate": 1,
+        "media": [
+          1916,
+          1080,
+          10.041667
+        ],
+        "transform": "none",
+        "fit": "cover",
+        "position": "85% 50%",
+        "playVisible": true,
+        "pressed": "true",
+        "heading": {
+          "x": 80,
+          "y": 53.75,
+          "w": 299.859375,
+          "h": 40.625
+        },
+        "controls": {
+          "x": 780.0625,
+          "y": 53.75,
+          "w": 163.9375,
+          "h": 44
+        },
+        "buttons": [
+          {
+            "x": 780.0625,
+            "y": 53.75,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 840.03125,
+            "y": 53.75,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 900,
+            "y": 53.75,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "viewport": [
+          1024,
+          768
+        ],
+        "fade": "0.4s"
+      }
+    },
+    {
+      "name": "intro",
+      "width": 1024,
+      "height": 1418,
+      "state": {
+        "time": 0.929694,
+        "paused": false,
+        "muted": true,
+        "loop": true,
+        "rate": 1,
+        "media": [
+          1916,
+          1080,
+          10.041667
+        ],
+        "transform": "none",
+        "fit": "cover",
+        "position": "50% 50%",
+        "playVisible": true,
+        "pressed": "true",
+        "heading": {
+          "x": 80,
+          "y": 80,
+          "w": 295.84375,
+          "h": 40.625
+        },
+        "controls": {
+          "x": 780.0625,
+          "y": 80,
+          "w": 163.9375,
+          "h": 44
+        },
+        "buttons": [
+          {
+            "x": 780.0625,
+            "y": 80,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 840.03125,
+            "y": 80,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 900,
+            "y": 80,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "viewport": [
+          1024,
+          1418
+        ],
+        "fade": "0.4s"
+      }
+    },
+    {
+      "name": "intro",
+      "width": 820,
+      "height": 1180,
+      "state": {
+        "time": 2.003208,
+        "paused": false,
+        "muted": true,
+        "loop": true,
+        "rate": 1,
+        "media": [
+          1916,
+          1080,
+          10.041667
+        ],
+        "transform": "none",
+        "fit": "cover",
+        "position": "50% 50%",
+        "playVisible": true,
+        "pressed": "true",
+        "heading": {
+          "x": 64.0625,
+          "y": 64.0625,
+          "w": 265.96875,
+          "h": 32.53125
+        },
+        "controls": {
+          "x": 598.375,
+          "y": 64.0625,
+          "w": 157.5625,
+          "h": 44
+        },
+        "buttons": [
+          {
+            "x": 598.375,
+            "y": 64.0625,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 655.15625,
+            "y": 64.0625,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 711.9375,
+            "y": 64.0625,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "viewport": [
+          820,
+          1180
+        ],
+        "fade": "0.4s"
+      }
+    },
+    {
+      "name": "intro",
+      "width": 768,
+      "height": 1024,
+      "state": {
+        "time": 2.33016,
+        "paused": false,
+        "muted": true,
+        "loop": true,
+        "rate": 1,
+        "media": [
+          1916,
+          1080,
+          10.041667
+        ],
+        "transform": "none",
+        "fit": "cover",
+        "position": "50% 50%",
+        "playVisible": true,
+        "pressed": "true",
+        "heading": {
+          "x": 60,
+          "y": 60,
+          "w": 258.34375,
+          "h": 30.46875
+        },
+        "controls": {
+          "x": 552.0625,
+          "y": 60,
+          "w": 155.9375,
+          "h": 44
+        },
+        "buttons": [
+          {
+            "x": 552.0625,
+            "y": 60,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 608.03125,
+            "y": 60,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 664,
+            "y": 60,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "viewport": [
+          768,
+          1024
+        ],
+        "fade": "0.4s"
+      }
+    },
+    {
+      "name": "intro",
+      "width": 601,
+      "height": 950,
+      "state": {
+        "time": 2.674393,
+        "paused": false,
+        "muted": true,
+        "loop": true,
+        "rate": 1,
+        "media": [
+          1916,
+          1080,
+          10.041667
+        ],
+        "transform": "none",
+        "fit": "cover",
+        "position": "50% 50%",
+        "playVisible": true,
+        "pressed": "true",
+        "heading": {
+          "x": 46.953125,
+          "y": 46.953125,
+          "w": 347.09375,
+          "h": 65.328125
+        },
+        "controls": {
+          "x": 403.296875,
+          "y": 46.953125,
+          "w": 150.75,
+          "h": 44
+        },
+        "buttons": [
+          {
+            "x": 403.296875,
+            "y": 46.953125,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 456.671875,
+            "y": 46.953125,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 510.046875,
+            "y": 46.953125,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "viewport": [
+          601,
+          950
+        ],
+        "fade": "0.4s"
+      }
+    },
+    {
+      "name": "intro",
+      "width": 1024,
+      "height": 768,
+      "state": {
+        "time": 3.415161,
+        "paused": false,
+        "muted": true,
+        "loop": true,
+        "rate": 1,
+        "media": [
+          1916,
+          1080,
+          10.041667
+        ],
+        "transform": "none",
+        "fit": "cover",
+        "position": "50% 50%",
+        "playVisible": true,
+        "pressed": "true",
+        "heading": {
+          "x": 80,
+          "y": 53.75,
+          "w": 295.84375,
+          "h": 40.625
+        },
+        "controls": {
+          "x": 780.0625,
+          "y": 53.75,
+          "w": 163.9375,
+          "h": 44
+        },
+        "buttons": [
+          {
+            "x": 780.0625,
+            "y": 53.75,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 840.03125,
+            "y": 53.75,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 900,
+            "y": 53.75,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "viewport": [
+          1024,
+          768
+        ],
+        "fade": "0.4s"
+      }
+    },
+    {
+      "fullscreenWithBrowserGesture": false
+    }
+  ],
+  "errors": [],
+  "videos": [],
+  "crops": []
+}

@@ -463,6 +463,218 @@
   opacity: 1;
 }
 
+/* 09-5. VR Experience — 세로 선택 화면, PC와 공유하는 영상 모달 */
+.vr-experience {
+  margin-top: calc(174px - var(--section-gap));
+}
+
+.vr-label {
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.vr-heading {
+  margin-top: min(80px, 8vw);
+  font-size: clamp(28px, 3.125vw, 32px);
+}
+
+.vr-description {
+  margin-top: min(54px, 5.3vw);
+  font-size: clamp(18px, 2vw, 20px);
+}
+
+.vr-track {
+  height: auto;
+  margin-top: min(180px, 17.58vw);
+}
+
+.vr-stage {
+  position: relative;
+  top: auto;
+  height: auto;
+  aspect-ratio: 1086 / 1448;
+}
+
+.vr-scene {
+  inset: 0;
+  aspect-ratio: 1086 / 1448;
+  transform: none;
+}
+
+.vr-creature {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.vr-guide {
+  bottom: min(80px, 7.8125vw);
+  padding-inline: 12px;
+  font-size: clamp(18px, 1.953125vw, 20px);
+  text-wrap: balance;
+}
+
+.vr-player {
+  height: 100dvh;
+  --vr-ui-logo-width: clamp(128px, 15.625vw, 160px);
+  --vr-ui-guide-bottom: max(min(89px, 8.691406vw, 8vh), env(safe-area-inset-bottom));
+  --vr-ui-top-shade: min(200px, 22vh);
+  --vr-ui-bottom-shade: min(240px, 26vh);
+}
+
+/* 04-2의 보이는 로고 왼쪽 80px·제목 시작 295px을 맞춘다.
+   SVG 자체의 투명한 좌우 여백은 원본을 수정하지 않고 배치에서 보정한다. */
+.vr-player-heading {
+  top: max(min(67px, 6.542969vw, 6vh), env(safe-area-inset-top));
+  left: calc(var(--tablet-inset) - var(--vr-ui-logo-width) * 0.04);
+  gap: 0;
+  font-size: clamp(18px, 1.953125vw, 20px);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.vr-player-logo {
+  flex: none;
+  width: var(--vr-ui-logo-width);
+  margin-right: 16px;
+}
+
+.vr-player-divider {
+  flex: none;
+  width: 24px;
+  margin-right: 22px;
+  transform: translateY(2px);
+}
+
+.vr-player-heading h2 {
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  transform: translateY(4px);
+}
+
+.vr-player-controls {
+  top: max(min(65px, 6.347656vw, 6vh), env(safe-area-inset-top));
+  right: calc(var(--tablet-inset) - 7px);
+  gap: 12px;
+}
+
+.vr-player-control {
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* 시안의 상단 아이콘을 유지하고 접근성 이름은 HTML 텍스트로 제공한다. */
+.vr-player-controls .vr-player-control span,
+.vr-player .vr-intro-play > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.vr-player-controls .vr-player-control svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* PC의 나가기 아이콘은 보존하고, 태블릿에서는 시안의 가는 X를 표시한다. */
+.vr-player-exit > svg {
+  display: none;
+}
+
+.vr-player-exit::before {
+  content: "";
+  width: 28px;
+  height: 28px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M4 4 24 24M24 4 4 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.vr-player .vr-player-look-guide,
+.vr-player .vr-player-help {
+  display: none;
+}
+
+.vr-player .vr-view-video {
+  transform: none;
+  transition: none;
+}
+
+.vr-player .vr-view-scene::after {
+  background:
+    linear-gradient(to bottom, var(--color-background), transparent var(--vr-ui-top-shade)),
+    linear-gradient(to top, var(--color-background), transparent var(--vr-ui-bottom-shade));
+}
+
+.vr-player .vr-intro-scene {
+  --vr-intro-top-shade: var(--vr-ui-top-shade);
+  --vr-intro-bottom-shade: var(--vr-ui-bottom-shade);
+  --vr-intro-shade-color: var(--color-background);
+}
+
+/* 고래는 양 끝 시점의 크롭을 균형 있게, 해파리는 오른쪽 큰 갓을 우선한다.
+   좌우로 시점이 바뀌는 고래 영상의 전 구도를 세로 cover에 담을 수는 없다. */
+[data-vr-scene="whale"] .vr-view-video {
+  object-position: 54% center;
+}
+
+[data-vr-scene="jellyfish"] .vr-view-video {
+  object-position: 85% center;
+}
+
+.vr-player .vr-intro-playbar {
+  bottom: calc(var(--vr-ui-guide-bottom) + 48px);
+}
+
+.vr-player .vr-intro-playbar:not([hidden]) {
+  display: flex;
+}
+
+.vr-player .vr-intro-play {
+  width: 68px;
+  height: 50px;
+  gap: 0;
+}
+
+.vr-player .vr-intro-play svg {
+  display: none;
+}
+
+/* 04-2의 손가락·양방향 화살표를 같은 크기의 벡터로 옮긴다.
+   원래 재생 버튼과 접근성 이름·이벤트는 유지하며 드래그 기능을 추가하지 않는다. */
+.vr-player .vr-intro-play::before {
+  content: "";
+  width: 68px;
+  height: 50px;
+  flex: none;
+  transform: translateX(-2px);
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 50'%3E%3Cpath d='M1 10h20M7 4l-6 6 6 6M47 10h20M61 4l6 6-6 6M30 22V5a4 4 0 0 1 8 0v15c2-4 5-4 8 1h4l7 6v10l-7 10H35L23 32c-3-3-3-5-1-7s4-2 6 0l5 5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.vr-tablet-playbar:not([hidden]) {
+  z-index: 1;
+}
+
+.vr-tablet-guide {
+  position: absolute;
+  right: var(--tablet-inset);
+  bottom: var(--vr-ui-guide-bottom);
+  left: var(--tablet-inset);
+  z-index: 2;
+  font-size: 20px;
+  font-weight: 200;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+}
+
 /* 09-6. Deep Archive — 세로 이미지와 선택 영역을 한 SVG로 표시한다. */
 .deep-archive {
   margin-top: calc(174px - var(--section-gap));

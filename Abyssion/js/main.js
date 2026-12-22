@@ -8,6 +8,7 @@
   const origin = scene.querySelector(".about-story-content");
   const dimension = scene.querySelector(".about-story-content--dimension");
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const mobile = window.matchMedia("(max-width: 600px)");
   const clamp = (value) => Math.min(1, Math.max(0, value));
   let frame = null;
   let activeDimension = false;
@@ -33,7 +34,13 @@
 
   const update = () => {
     frame = null;
-    track.style.setProperty("--about-scene-height", `${scene.getBoundingClientRect().height}px`);
+    const sceneHeight = scene.getBoundingClientRect().height;
+    track.style.setProperty("--about-scene-height", `${sceneHeight}px`);
+    if (mobile.matches) {
+      track.style.setProperty("--about-scroll-distance", `${Math.min(720, Math.max(360, sceneHeight))}px`);
+    } else {
+      track.style.removeProperty("--about-scroll-distance");
+    }
     const distance = parseFloat(getComputedStyle(track).getPropertyValue("--about-scroll-distance"));
     const stickyTop = parseFloat(getComputedStyle(scene).top);
     const progress = clamp((stickyTop - track.getBoundingClientRect().top) / distance);
@@ -96,7 +103,8 @@
     selected = null;
   };
 
-  const tablet = window.matchMedia(document.querySelector('link[href="./css/tablet.css"]').media);
+  const slider = window.matchMedia("(max-width: 1024px)");
+  const mobile = window.matchMedia("(max-width: 600px)");
   const slides = [...cards.children];
   const controls = gallery.querySelector(".exhibition-controls");
   const bars = controls.querySelectorAll(".exhibition-bars span");
@@ -108,17 +116,18 @@
   let visible = false;
   let paused = false;
   let timer;
+  let touching = false;
   const pointers = new Set();
 
   // 모든 전환과 조작 종료는 같은 타이머를 다시 예약한다.
   const scheduleSlide = () => {
     clearTimeout(timer);
-    if (!tablet.matches || !visible || document.hidden || paused || pointers.size) return;
+    if (!slider.matches || !visible || document.hidden || paused || pointers.size || touching) return;
     timer = setTimeout(() => showSlide(1), 3000);
   };
 
   const showSlide = (step) => {
-    if (!tablet.matches) return;
+    if (!slider.matches) return;
     index = (index + step + slides.length) % slides.length;
     slides.forEach((slide, i) => {
       slide.inert = i !== index;
@@ -128,28 +137,32 @@
     scheduleSlide();
   };
 
-  const observer = new IntersectionObserver(([entry]) => {
+  let observer;
+  const onVisibility = ([entry]) => {
     visible = entry.isIntersecting;
     scheduleSlide();
-  }, { rootMargin: "-80px 0px 0px" });
+  };
 
   const syncGallery = () => {
     start = null;
+    touching = false;
     pointers.clear();
     visible = false;
     clearTimeout(timer);
-    observer.disconnect();
-    controls.hidden = !tablet.matches;
-    if (tablet.matches) {
+    observer?.disconnect();
+    controls.hidden = !slider.matches;
+    if (slider.matches) {
       closeExhibition();
       showSlide(0);
+      observer = new IntersectionObserver(onVisibility, { rootMargin: `-${mobile.matches ? 50 : 80}px 0px 0px` });
       observer.observe(gallery);
     } else {
       slides.forEach(slide => { slide.inert = false; });
     }
   };
   syncGallery();
-  tablet.addEventListener("change", syncGallery);
+  slider.addEventListener("change", syncGallery);
+  mobile.addEventListener("change", () => { if (slider.matches) syncGallery(); });
   controls.firstElementChild.addEventListener("click", () => showSlide(-1));
   controls.querySelector(".exhibition-next").addEventListener("click", () => showSlide(1));
   playback.addEventListener("click", () => {
@@ -160,7 +173,7 @@
   });
   document.addEventListener("visibilitychange", scheduleSlide);
   gallery.addEventListener("pointerdown", event => {
-    if (!tablet.matches) return;
+    if (!slider.matches) return;
     pointers.add(event.pointerId);
     clearTimeout(timer);
   });
@@ -170,8 +183,22 @@
   window.addEventListener("pointerup", endInteraction);
   window.addEventListener("pointercancel", endInteraction);
 
+  // 세로 pan-y로 pointercancel이 발생해도 실제 손가락을 뗄 때까지 모바일 자동 재생을 멈춘다.
+  gallery.addEventListener("touchstart", () => {
+    if (!mobile.matches) return;
+    touching = true;
+    clearTimeout(timer);
+  }, { passive: true });
+  const endTouch = event => {
+    if (!touching || event.touches.length) return;
+    touching = false;
+    scheduleSlide();
+  };
+  window.addEventListener("touchend", endTouch, { passive: true });
+  window.addEventListener("touchcancel", endTouch, { passive: true });
+
   cards.addEventListener("pointerdown", event => {
-    if (!tablet.matches || event.pointerType === "mouse") return;
+    if (!slider.matches || event.pointerType === "mouse") return;
     start = event.isPrimary ? event : null;
     if (start) cards.setPointerCapture(event.pointerId);
   });
@@ -188,7 +215,7 @@
 
   buttons.forEach((button) => {
     button.addEventListener("click", async () => {
-      if (tablet.matches || selected) return;
+      if (slider.matches || selected) return;
       const currentRequest = ++requestId;
       const card = button.closest(".exhibition-card");
       const image = expanded.querySelector(".exhibition-image");
@@ -230,6 +257,25 @@
   const section = document.querySelector("#vr-experience");
   const targets = [...section?.querySelectorAll(".vr-creature") ?? []];
   if (!targets.length) return;
+  const compact = window.matchMedia("(max-width: 1024px)");
+  const mobile = window.matchMedia("(max-width: 600px)");
+  const artwork = section.querySelector(".vr-targets");
+  const padPaths = section.querySelector("#vr-tablet-paths").content;
+  const desktopViewBox = artwork.getAttribute("viewBox");
+  const desktopPaths = targets.map(target => [...target.children].map(path => path.cloneNode(true)));
+  const syncTargets = () => {
+    artwork.setAttribute("viewBox", compact.matches ? "0 0 1086 1448" : desktopViewBox);
+    targets.forEach((target, index) => {
+      const key = target.dataset.content ? "data-content" : "data-experience";
+      const source = compact.matches
+        ? padPaths.querySelector(`[${key}="${target.getAttribute(key)}"]`).children
+        : desktopPaths[index];
+      target.replaceChildren(...[...source].map(path => path.cloneNode(true)));
+      target.classList.remove("is-highlighted");
+    });
+  };
+  if (compact.matches) syncTargets();
+  compact.addEventListener("change", syncTargets);
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let pointed = null;
   let focused = null;
@@ -257,7 +303,8 @@
   };
 
   targets.forEach((target) => {
-    target.addEventListener("pointerenter", () => {
+    target.addEventListener("pointerenter", event => {
+      if (mobile.matches && event.pointerType === "touch") return;
       pointed = target;
       updateHighlight();
     });
@@ -273,7 +320,10 @@
       focused = null;
       updateHighlight();
     });
-    const requestContent = () => entries[target.dataset.content ?? target.dataset.experience]?.();
+    const requestContent = () => {
+      if (mobile.matches) { pointed = null; focused = null; updateHighlight(); }
+      entries[target.dataset.content ?? target.dataset.experience]?.();
+    };
     target.addEventListener("click", requestContent);
     target.addEventListener("keydown", (event) => {
       if (event.key !== "Enter" && event.key !== " ") return;
@@ -290,6 +340,12 @@
   if (!player || !section) return;
   const exitButton = player.querySelector(".vr-player-exit");
   const fullscreenButton = player.querySelector(".vr-player-fullscreen");
+  const compact = window.matchMedia("(max-width: 1024px)");
+  const tabletGuide = player.querySelector(".vr-tablet-guide");
+  const defaultTabletGuide = tabletGuide.textContent;
+  const syncTabletGuide = () => { tabletGuide.hidden = !compact.matches; };
+  syncTabletGuide();
+  compact.addEventListener("change", syncTabletGuide);
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let state = "idle";
   let generation = 0;
@@ -316,21 +372,41 @@
     const originalTitle = mute.title;
     const events = new AbortController();
     const options = { signal: events.signal };
-    bindPlaybackKey(() => {
-      if (video.paused) video.play().catch(() => { /* 재생이 거부되면 일시정지를 유지한다. */ });
-      else video.pause();
-    }, options);
+    const playbar = scene.querySelector(".vr-tablet-playbar");
+    const playButton = playbar.querySelector("button");
     let zoom = 1.03;
     let frame = null;
+    const syncPlayback = () => {
+      playButton.setAttribute("aria-pressed", String(!video.paused));
+      playButton.querySelector("span").textContent = video.paused ? "재생" : "일시정지";
+    };
+    const togglePlayback = () => {
+      if (video.paused) video.play().catch(() => { /* 재생이 거부되면 일시정지를 유지한다. */ });
+      else video.pause();
+    };
+    const syncTabletPlayback = () => {
+      playbar.hidden = !compact.matches;
+      if (compact.matches) {
+        zoom = 1.03;
+        video.style.removeProperty("transform");
+      }
+    };
+    syncTabletPlayback();
+    compact.addEventListener("change", syncTabletPlayback, options);
+    playButton.addEventListener("click", togglePlayback, options);
+    video.addEventListener("play", syncPlayback, options);
+    video.addEventListener("pause", syncPlayback, options);
+    bindPlaybackKey(togglePlayback, options);
     const renderView = () => {
       frame = null;
-      video.style.transform = `scale(${zoom})`;
+      if (compact.matches) video.style.removeProperty("transform");
+      else video.style.transform = `scale(${zoom})`;
     };
     const scheduleView = () => {
       if (frame === null) frame = requestAnimationFrame(renderView);
     };
     viewport.addEventListener("wheel", (event) => {
-      if (event.ctrlKey) return;
+      if (compact.matches || event.ctrlKey) return;
       event.preventDefault();
       const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 800 : 1);
       zoom = Math.max(1.03, Math.min(1.16, zoom - delta * 0.0003));
@@ -356,10 +432,12 @@
     syncMute();
     video.src = video.dataset.src;
     video.load();
+    if (compact.matches) video.play().catch(syncPlayback);
     return () => {
       events.abort();
       cancelAnimationFrame(frame);
       video.pause();
+      playbar.hidden = true;
       // 종료 페이드가 끝날 때까지 마지막 화면을 유지한다.
       player.addEventListener("close", () => {
         video.classList.remove("is-ready");
@@ -458,6 +536,7 @@
       muteButton.querySelector("span").textContent = previousMute.text;
     }, { once: true });
     video.loop = true;
+    if (compact.matches) video.muted = true;
     showFallback();
     if (source) {
       video.src = source;
@@ -539,6 +618,9 @@
     returnFocus = trigger;
     savedScroll = { left: window.scrollX, top: window.scrollY };
     player.querySelector("#vr-player-title").textContent = experience.title;
+    tabletGuide.textContent = name === "whale" || name === "jellyfish"
+      ? "화면을 좌우로 밀어 주변을 둘러보세요."
+      : defaultTabletGuide;
     experience.scene.hidden = false;
     document.documentElement.style.setProperty("--vr-scrollbar-space", `${window.innerWidth - document.documentElement.clientWidth}px`);
     document.documentElement.classList.add("is-vr-active");
@@ -601,6 +683,9 @@
   if (!section || !dialog) return;
   const targets = [...section.querySelectorAll(".archive-target")];
   const tablet = window.matchMedia(document.querySelector('link[href="./css/tablet.css"]').media);
+  const mobile = window.matchMedia("(max-width: 600px)");
+  const compact = () => mobile.matches || tablet.matches;
+  const scrollArea = dialog.querySelector(".archive-panel-scroll");
   const scene = section.querySelector(".archive-scene");
   const artwork = scene.querySelector("image");
   const desktopPoints = targets.map(target => target.getAttribute("points"));
@@ -610,18 +695,26 @@
     "374,293 862,403 862,492 781,521 781,695 374,650",
     "781,521 1068,445 1068,827 781,879",
   ];
+  // archive_mobile.png 원본 좌표. 위아래 빈 여백만 SVG viewport에서 크롭한다.
+  const mobilePoints = [
+    "21,692 289,760 289,798 397,822 397,1121 21,1111",
+    "289,492 687,594 687,718 618,742 618,873 289,798",
+    "618,742 844,670 845,1040 618,1077",
+  ];
   const syncScene = () => {
     const pad = tablet.matches;
-    const [width, height] = pad ? [1086, 1449] : [1671, 941];
-    scene.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    const [width, height] = mobile.matches ? [860, 1828] : pad ? [1086, 1449] : [1671, 941];
+    scene.setAttribute("viewBox", mobile.matches ? "0 236 860 1360" : `0 0 ${width} ${height}`);
     artwork.setAttribute("width", width);
     artwork.setAttribute("height", height);
-    artwork.setAttribute("href", pad ? "./images/archive_pad.png" : "./images/archive.png");
-    const points = pad ? tabletPoints : desktopPoints;
+    artwork.setAttribute("href", mobile.matches ? "./images/archive_mobile.png" : pad ? "./images/archive_pad.png" : "./images/archive.png");
+    scrollArea.tabIndex = mobile.matches ? 0 : -1;
+    const points = mobile.matches ? mobilePoints : pad ? tabletPoints : desktopPoints;
     targets.forEach(target => target.setAttribute("points", points[target.dataset.creature]));
   };
-  if (tablet.matches) syncScene();
+  if (compact()) syncScene();
   tablet.addEventListener("change", syncScene);
+  mobile.addEventListener("change", syncScene);
   const panelPosition = dialog.querySelector(".archive-panel-position");
   const panel = dialog.querySelector(".archive-panel");
   const closeButton = dialog.querySelector(".archive-close");
@@ -646,7 +739,7 @@
   let contentTimer = null;
   let generation = 0;
 
-  const duration = () => motion.matches ? 0 : (tablet.matches ? 500 : 400);
+  const duration = () => motion.matches ? 0 : (compact() ? 500 : 400);
   const updateMotion = () => {
     dialog.style.setProperty("--archive-duration", `${duration()}ms`);
     dialog.style.setProperty("--archive-fade-out", motion.matches ? "0ms" : "150ms");
@@ -658,6 +751,7 @@
   updateMotion();
   motion.addEventListener("change", updateMotion);
   tablet.addEventListener("change", updateMotion);
+  mobile.addEventListener("change", updateMotion);
 
   const prepare = () => {
     if (assets) return assets;
@@ -671,6 +765,7 @@
 
   const render = () => {
     const creature = creatures[desired];
+    if (mobile.matches) scrollArea.scrollTop = 0;
     displayed = desired;
     panel.dataset.creature = displayed;
     dialog.querySelector(".archive-creature-image").src = creature.image;
@@ -691,6 +786,7 @@
     dialog.style.setProperty("--archive-panel-top", `${header + (window.innerHeight - header - 840 * scale) / 2}px`);
   };
   const setOrigin = () => {
+    if (mobile.matches) return;
     const target = targets.find(node => Number(node.dataset.creature) === displayed).getBoundingClientRect();
     const bounds = panelPosition.getBoundingClientRect();
     const scale = bounds.width / 580;
@@ -751,7 +847,7 @@
       render();
       layout();
       // 투명해진 패널을 다음 생물의 출발점에 놓은 뒤 진입 전환을 시작한다.
-      if (tablet.matches) {
+      if (compact()) {
         panel.style.transition = "none";
         panel.getBoundingClientRect();
         panel.style.removeProperty("transition");
@@ -761,7 +857,7 @@
       contentTimer = window.setTimeout(() => {
         state = "active";
         if (desired !== displayed) switchScene();
-      }, tablet.matches ? duration() : (motion.matches ? 0 : 250));
+      }, compact() ? duration() : (motion.matches ? 0 : 250));
     }, tablet.matches ? duration() : (motion.matches ? 0 : 150));
   };
   const navigate = (step) => {

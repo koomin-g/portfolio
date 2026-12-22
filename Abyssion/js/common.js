@@ -11,7 +11,8 @@
   const groups = new Map([...dropdown.querySelectorAll(".header-submenu")]
     .map((group) => [group.getAttribute("aria-labelledby"), group]));
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const tablet = window.matchMedia(document.querySelector('link[href="./css/tablet.css"]').media);
+  const compact = window.matchMedia("(max-width: 1024px)");
+  const mobile = window.matchMedia(document.querySelector('link[href="./css/mobile.css"]').media);
   const toggle = header.querySelector(".header-toggle");
   const panel = header.querySelector(".header-nav");
   const groupContainer = dropdown.querySelector(".header-dropdown-groups");
@@ -19,11 +20,30 @@
   let lastTrigger = null;
   let closeTimer = null;
   let pointerInside = false;
+  let savedMobileScroll = null;
+
+  const lockMobileScroll = () => {
+    if (!mobile.matches || savedMobileScroll !== null) return;
+    savedMobileScroll = { x: window.scrollX, y: window.scrollY };
+    const root = document.documentElement;
+    root.style.setProperty("--mobile-menu-offset", `${-savedMobileScroll.y}px`);
+    root.classList.add("is-mobile-menu-open");
+  };
+
+  const unlockMobileScroll = () => {
+    if (savedMobileScroll === null) return;
+    const position = savedMobileScroll;
+    savedMobileScroll = null;
+    const root = document.documentElement;
+    root.classList.remove("is-mobile-menu-open");
+    root.style.removeProperty("--mobile-menu-offset");
+    window.scrollTo({ left: position.x, top: position.y, behavior: "instant" });
+  };
 
   // ARCHIVE의 빈 열까지 포함해 드롭다운에 대메뉴의 실제 너비를 공유한다.
   const labels = items.map((item) => item.querySelector(".header-menu-link"));
   const updateColumnWidths = () => {
-    if (tablet.matches) return;
+    if (compact.matches) return;
     const columns = labels.map((label) => label.getBoundingClientRect().width + "px").join(" ");
     dropdown.style.setProperty("--header-menu-columns", columns);
   };
@@ -56,6 +76,8 @@
   };
 
   const setTabletMenu = (open) => {
+    if (open) lockMobileScroll();
+    else unlockMobileScroll();
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
     header.classList.toggle("is-tablet-open", open);
@@ -81,7 +103,7 @@
   };
 
   const openMenu = (trigger) => {
-    if (tablet.matches) return;
+    if (compact.matches) return;
     cancelClose();
     // ARCHIVE는 닫힌 패널을 열지 않고, 열린 패널에는 영향을 주지 않는다.
     if (!trigger.hasAttribute("aria-controls")) return;
@@ -94,22 +116,24 @@
     header.classList.add("is-menu-open");
   };
 
-  // 같은 링크를 태블릿에서는 해당 버튼 바로 뒤에 배치해 탭 순서도 맞춘다.
+  // 같은 링크를 태블릿·모바일에서는 해당 버튼 바로 뒤에 배치해 탭 순서도 맞춘다.
   const syncNavigation = () => {
     closeMenu();
     lastTrigger = null;
-    toggle.hidden = !tablet.matches;
+    toggle.hidden = !compact.matches;
     triggers.forEach((trigger) => {
       const group = groups.get(trigger.id);
-      group.inert = tablet.matches;
-      trigger.setAttribute("aria-controls", tablet.matches ? group.id : dropdown.id);
-      if (tablet.matches) trigger.after(group);
+      group.inert = compact.matches;
+      trigger.setAttribute("aria-controls", compact.matches ? group.id : dropdown.id);
+      if (compact.matches) trigger.after(group);
       else groupContainer.append(group);
     });
     updateColumnWidths();
   };
-  if (tablet.matches) syncNavigation();
-  tablet.addEventListener("change", syncNavigation);
+  if (compact.matches) syncNavigation();
+  compact.addEventListener("change", syncNavigation);
+  // 600/601px 경계에서도 모바일 잠금을 해제하고 닫힌 메뉴로 전환한다.
+  mobile.addEventListener("change", closeMenu);
   toggle.addEventListener("click", () => {
     if (header.classList.contains("is-tablet-open")) closeMenu();
     else setTabletMenu(true);
@@ -120,7 +144,7 @@
     item.addEventListener("pointerenter", () => openMenu(trigger));
     trigger.addEventListener("focus", () => openMenu(trigger));
     trigger.addEventListener("click", () => {
-      if (!tablet.matches) return openMenu(trigger);
+      if (!compact.matches) return openMenu(trigger);
       if (!groups.has(trigger.id)) return;
       const expand = trigger.getAttribute("aria-expanded") !== "true";
       setAccordion(expand ? trigger : null);
@@ -128,7 +152,7 @@
     });
     trigger.addEventListener("keydown", (event) => {
       const group = groups.get(trigger.id);
-      if (tablet.matches || event.key !== "ArrowDown" || !group) return;
+      if (compact.matches || event.key !== "ArrowDown" || !group) return;
       event.preventDefault();
       openMenu(trigger);
       group.querySelector(".header-submenu-link").focus();
@@ -147,13 +171,13 @@
   });
   header.addEventListener("pointerleave", () => {
     pointerInside = false;
-    if (tablet.matches) return;
+    if (compact.matches) return;
     cancelClose();
     closeTimer = window.setTimeout(closeMenu, 150);
   });
 
   header.addEventListener("focusout", (event) => {
-    if (tablet.matches && event.relatedTarget && !header.contains(event.relatedTarget)) closeMenu();
+    if (compact.matches && event.relatedTarget && !header.contains(event.relatedTarget)) closeMenu();
     // 패널 빈 공간 클릭으로 포커스가 해제되어도 포인터가 내부에 있으면 유지한다.
     if (!event.relatedTarget && pointerInside) return;
     if (isOpen && !header.contains(event.relatedTarget)) closeMenu();
@@ -175,7 +199,7 @@
     if (!header.contains(event.target)) closeMenu();
   });
 
-  const updateScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 0);
+  const updateScroll = () => header.classList.toggle("is-scrolled", (savedMobileScroll?.y ?? window.scrollY) > 0);
   updateScroll();
   window.addEventListener("scroll", updateScroll, { passive: true });
 

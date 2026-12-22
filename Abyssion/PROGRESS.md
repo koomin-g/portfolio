@@ -1,6 +1,435 @@
 # PROGRESS.md
 
-최종 업데이트: 2026-12-21
+최종 업데이트: 2026-12-22
+
+## 10-6. Responsive — Mobile Deep Archive 구현 및 검증 (2026-12-22)
+
+- AGENTS.md·최신 PROGRESS.md와 현재 Archive 코드를 확인하고 모바일 `05-1_아카이브.jpg`·`05-2_아카이브.jpg`를 각각 직접 열었다. `archive_mobile.png` 및 기존 상세 생물 이미지도 확인했다. 과거 PC 구현 기록보다 현재 Tablet의500ms 방향별 모달 전환을 기준으로 모바일 작업을 진행했다.
+- **Mobile Deep Archive까지만 완료**했다. 다음 작업 지시를 기다리며 Reservation·Floor Guide 및 완료된 앞 섹션은 변경하지 않는다. CSS는mobile.css 끝의 Archive 전용 블록, JS는Archive 블록에만 추가했다. HTML은Archive dialog 내부 스크롤 래퍼만 추가했으며 기존 버튼·문구·데이터·인라인 SVG는 유지했다. 기존 PC/Tablet 선택 좌표와 생물 데이터가 작업 전과 동일함을 비교했다. 원본 이미지/SVG·다른 CSS/JS·에셋 이름은 변경하지 않았다. 신규 웹 이미지·라이브러리·Commit·Push 없이 기존 미커밋/미추적 파일을 보존했다.
+- 기본 화면은`archive_mobile.png`와 별도mobilePoints 데이터를 하나의 SVG 좌표계에 연결한다. 원본 비트맵860×1828은 그대로 표시하고 빈 상하 여백만viewport에서 크롭한다. 기존 PC/Tablet 좌표 배열은 수정하지 않으며600/601px·1024/1025px 경계에서 해당 이미지/viewBox/좌표를 다시 적용한다. 모바일에서는 Tablet과 같은 일반 스크롤, 추가 Sticky 트랙 없음, 포인터 호버 강조 없음으로 구성했다.
+- 상세 패널은 PC580×840 전체를 축소하지 않는다. 모바일에서는 글자16px을 유지하는 grid로 이미지·이름·학명·정보4행·페이지·이전/다음을 다시 배치한다. 스크롤 래퍼는 모바일에서만 grid/overflow:auto를 사용하며 PC/Tablet의 기존 absolute 배치에는 영향을 주지 않는다. 닫기는 같은 래퍼의 전체 행에 걸친sticky 요소로 항상 상단에 남고, 기존 닫기→이전→다음 순서와 이벤트를 유지한다.
+
+### 적용 수치
+
+| 항목 | 적용값 |
+|---|---|
+| 범위·공통 간격 | 기존600px 이하 연결. 이전 VR→Archive150px, Archive→예약150px. 소개문 좌우30px, 소개글 하단→이미지80px. |
+| 소개문 | 라벨20px·선20px·간격10px. 제목24px/36px·400·위54px. 설명16px/27.2px·300·위40px, 기존 br를 모바일에서만 숨겨 가로 문장으로 표시. |
+| 기본 이미지 | SVG viewBox `0 236 860 1360`, image는원본860×1828 그대로. 가로배율 하나로 이미지와 선택 영역을 함께 표시하며 왜곡하지 않는다. 400px에서그래픽 영역높이약632.56px. 원본 하단 웨이브를 유지하고 기존 PC 중복 웨이브/오버레이는 모바일에서 숨긴다. |
+| 선택 좌표 | 모바일 원본 좌표의 아귀/오징어/해파리 다각형을 별도로 정의했다. 앞 카드에 가려지는 경계를 반영한다. viewBox 크롭에도 이미지와 좌표의공통 CTM이 유지된다. 포인터 fill/stroke/filter 강조는 없고 focus-visible은 기존 규칙 유지. |
+| 기본 안내 | 선택 문구16px/24px·300, 원본의같은 위치를 따라margin-top:-30.930233vw. 필수 대표 종/이미지 재해석 문구는 웨이브 아래14px/21px로 정확히 한 번 유지한다. ARCHIVE 서브페이지는 제작/연결하지 않는다. |
+| 상세 패널 | 너비min(400px,100%), 높이min(720px,100dvh - 32px), vh fallback 포함. 화면 가로·세로 중앙이며 최소 상하16px 확보. 모바일scale 없음. |
+| 패널 내부 | 좌우24px, 생물 이미지 높이284px·상단16px. 이름28px/42px·600·위16px, 학명20px/30px. 정보 영역 위8px·본문16px/22px·300, 항목 열96px, 행 최소54px·마지막64px. 특징값은 최대180px와 단어 단위 줄바꿈으로 시안처럼 두 줄 이상 자연스럽게 표시한다. |
+| 배경·프레임 | 기존archive_panel.png 및 원래의Silver 아이콘·#75C8FF→#7064C9 프레임 색상을 재사용한다. 모바일 재배치와 맞지 않는 기존 고정 SVG 장식은 모바일에서만 숨기고 같은 테두리/구분선/아이콘을 CSS로 배치한다. 본문 뒤 그라데이션은 기존 Navy 계열55~65%로 조정해 배경 사진을 남긴다. 패널 자체에 배경 dim 필터를 추가하지 않았다. |
+| 닫기·순환 | 기존44×44px 버튼 유지. 닫기는 상단/우측 약12px, 실제 테두리 포함 상단13px. 하단 페이지16px/24px, 44px이전+80px번호+44px다음의 중앙 배치, footer 행84px. |
+| 내부 스크롤 | 패널 높이가 부족하면 본문과 순환 버튼을 함께 내부 스크롤. scrollbar-width:none 및webkit scrollbar 숨김, 스크롤 기능·키보드 포커스 유지. 닫기는 스크롤 중 같은 상단 위치에 남는다. 생물 전환 시 내부 위치는 처음으로 복귀한다. |
+| 방향·시간 | 아귀-40px X→중앙, 오징어-40px Y→중앙, 해파리+40px X→중앙. 각 등장/퇴장500ms ease-in-out, opacity와 이동 동시. 닫기는 각 출발점 방향으로 퇴장한다. 순환은 기존 Tablet처럼500ms Out 후500ms In. reduced motion은0ms. |
+| 전체 배경 | native dialog의backdrop만rgb(3 10 19 / 65%)로500ms 전환. 생물 순환 중에는 dim을 유지하고 닫기 시 부드럽게 복원한다. 패널/위치 래퍼의 활성 opacity는1이다. |
+
+### 검증 결과와 한계
+
+- Windows Chrome 헤드리스·로컬 HTTP·모바일 viewport/터치 에뮬레이션에서320·360·390·400·430·600px(높이912px)을 확인했다. 각 폭에서 모바일 이미지/viewBox·일반 스크롤·추가 트랙 없음, 앞뒤 간격150px·소개글→이미지80px, 필수 안내1개·문서 가로 넘침0을 확인했다.
+- 각 폭의 카드/겹침 부분5개 지점과 장식/빈 영역3개 지점을 실제elementFromPoint로 확인했다. 아귀·오징어·해파리 카드의 native touch 진입과 기존 생물명/이미지/학명/정보/페이지 동기화를 확인했다. 카드 전체 프레임과 같은 좌표계이며 원본 작은 장식 카드는 선택하지 않는다.
+- 400px 기본 화면과 아귀 상세 캡처를 두 JPG와 직접 비교했고, 320/400/600px 상세 이미지와 낮은 화면도 직접 열어 보았다. 마지막으로 닫기 상단 위치를 보정한 후6개 폭에서 이미지/이름/정보영역 좌표가 그대로이고 닫기만 상단13px임을 다시 확인했다. 관련 최종값은checks.json의layoutAudit에 기록했다. JPG와 폰트 래스터화까지 픽셀 동일하다고 판단하지 않는다.
+- 여섯 폭×세 생물에서 이미지/opacity 중간값과 방향별matrix 부호, 완료 시opacity1/transform:none,500ms·ease-in-out, 닫힐 때 반대 이동 방향 및0.65 배경alpha를 확인했다. 순환 중에는 배경alpha를 유지하며01→02→03→01, ArrowLeft, 외부 탭·X·ESC 종료를 확인했다. 각 종료에서 원래 문서scrollY와 선택 대상 포커스 복원·잠금 해제를 확인했다.
+- 높이768·640·400·320px에서 패널이 중앙/상하16px 안에 남고 내부 스크롤로 하단 조작부에 도달하며 외부 문서 위치는 유지됨을 확인했다. 실제wheel로 내부scrollTop이 증가하고 스크롤바 점유 폭은0이었다. 400×320에서 내용 끝까지 이동한 후에도 닫기 상단 좌표가 같고 실제 터치로 종료됨을 재확인했다.
+- Tab→오징어focus-visible→Enter 진입, 닫기에서Tab→기존 이전 버튼, 스크롤 영역 포커스 후ArrowDown 내부 스크롤, ESC 종료/복원을 확인했다. reduced motion의0초도 확인했다. CSS의 투명 탭 하이라이트와 포인터 강조 해제로 터치 후 선택색을 남기지 않는다.
+- 601·768·1024·1025·1920px에서 작업 전HTML/mobile.css/main.js와 비교해 앞 섹션·Archive·예약·층 안내·Footer 주요 좌표/계산 스타일과 기존SVG 좌표가 동일했다. 601·1025px에서는 열린 아귀 패널의 좌표·전체 계산 스타일도 동일하며 닫기 버튼 모서리3곳의 클릭 대상도 유지됐다.
+- Runtime 예외0, node --check(js/main.js·검증 도구)·git diff --check 통과. 실제iOS Safari/Android의 내부 터치 관성·스크린리더·주소창은 미검증이며 Chrome 에뮬레이션과 구분한다.
+- 변경 파일:index.html, css/mobile.css, js/main.js, PROGRESS.md. 검증 도구tools/check-mobile-archive.cjs와reports/mobile-archive/의 사본·화면·결과는 웹사이트에서 연결하지 않는다. [400px 기본 화면](reports/mobile-archive/selection-400.png), [400px 최종 아귀 패널](reports/mobile-archive/panel-0-400.png), [검증 결과](reports/mobile-archive/checks.json), [범위 확인](reports/mobile-archive/scope-check.json).
+
+## 10-5. Responsive — Mobile VR Experience 구현 및 검증 (2026-12-22)
+
+- AGENTS.md·최신 PROGRESS.md 및 현재 선택/영상 코드를 확인하고 모바일 `04-1_vr.jpg`·`04-2_vr.jpg`를 각각 직접 열었다. 과거 이미지 고래·스크러빙 기록보다 현재 영상 모달 구현을 우선했다. `vr_01_pad.png`와 기존 Tablet 영상 구도 비교 자료도 직접 열어 확인했다.
+- **Mobile VR Experience까지만 완료**했다. 다음 작업 지시를 기다리며 Deep Archive 및 이후 영역은 수정하지 않는다. 완료된 Common/Main Visual/About/Exhibition CSS와 JS, VR 이후 JS가 작업 전 사본과 동일함을 확인했다. HTML 변경은 모바일 picture source 한 줄뿐이다. 기존 PC/Tablet SVG 경로·CSS·원본 이미지/영상/로고는 수정하지 않았다. 신규 웹 에셋·라이브러리·드래그/탐색/핀치 확대 기능·Commit·Push는 없다. 기존 미커밋/미추적 파일은 보존했다.
+- index.html에600px 이하의 `vr_01_pad.png` source를 추가하고 기존 Tablet source는 그대로 유지했다. js/main.js의 VR 선택 및 영상 블록만1024px 이하에서 기존 Tablet 동작을 공유하도록 확장했다. 선택 경로는 원본1086×1448 좌표계의 기존 template을 재사용하며, 1025px 이상에서 저장한 PC 경로/viewBox를 복원한다. 새 모바일 경로가 필요하지 않아 기존 SVG 데이터를 수정하거나 복제하지 않았다.
+- 선택 화면의 Soft Glow·Enter/Space·focus-visible을 유지하고 모바일 touch pointerenter에서는 hover를 남기지 않는다. 모바일 선택 직후에도 포인터 강조를 해제하며, 키보드 종료 복원 시에는 기존 focus-visible 규칙을 따른다. 물고기/배경은 선택 대상이 아니다.
+
+### 적용 수치
+
+| 항목 | 적용값 |
+|---|---|
+| 범위·간격 | 기존600px 이하 stylesheet 연결. 이전 전시→VR150px, 다음 섹션과150px 유지. 소개글 하단→이미지80px, 소개문 좌우30px. |
+| 소개문 | 라벨20px·양옆 선20px·간격10px. 제목24px/36px·400·위60px. 설명16px/27.2px·300·자간0·위40px. 기존 문구/br 유지. |
+| 선택 이미지 | 높이min(220vw,1100px). 400px에서880px, 320px에서704px, 600px에서1100px. 일반 스크롤이며 track 높이=stage 높이, Sticky·추가 감상 거리 없음. |
+| 이미지/SVG | 동일한 전체 영역에서 PNG cover/center와 SVG xMidYMid slice를 사용한다. viewBox1086×1448. 기존 사람·고래·해파리 경로를 같은 scale/offset으로 크롭하며 상하200px 그라데이션을 유지한다. |
+| 모달 | 기존 전체 viewport native dialog, 높이100dvh(기존100vh fallback),400ms Fade 및 종료 수명주기 유지. 시안의 소개문 아래 영상 영역을 모달 전체 영역의 배치 기준으로 대응했다. |
+| 상단 로고 | 기존 메탈릭 SVG, 폭min(40vw,160px). 400px에서는160px, 320px에서는128px. 원본 내부 투명 여백4%를 보정해 보이는 좌측을30px에 맞춘다. |
+| 체험명 | 로고 아래 grid 두 번째 행. 구분선24px·선과 제목 사이12px, 글자16px/24px·300. 400px에서 제목 박스x약75.59/y65.33px. 360px 이하에서는 행 간격을2→10px로 늘려 상단 버튼과 겹치지 않게 한다. |
+| 상단 버튼 | 우측20px·상단20px, safe-area 값이 더 크면 해당 inset 사용. 조작 영역44×44px·간격0, SVG28px. 400px에서 중심270/314/358px. 기존 가는 X 마스크를 재사용하고 색상은Silver 유지. |
+| 하단 UI | 기존 재생/정지 버튼에 Tablet의 손가락·화살표 마스크68×50px을 그대로 재사용한다. 접근성 이름/pressed 상태/재생 동작 유지. 안내16px/24px·300, 중앙 정렬. 기본 하단40px 또는safe-area-bottom+16px 중 큰 값. 버튼 하단은 안내 하단+48px이므로 아이콘과 안내 박스 사이24px. |
+| 하단 문구 | 고래·해파리는 기존 확정 문구 “화면을 좌우로 밀어 주변을 둘러보세요.” 유지. 인물은 현재 HTML의 기존 안내 문구 유지. 안내는 시각적으로 남기되 실제 드래그/시점 변경 기능은 추가하지 않았다. 최종 유지/삭제는 전체 검수 때 결정한다. |
+| 영상 | 고래vr_02.mp4·해파리vr_03.mp4·인물vr_04.mp4. cover, 고래54% center·해파리85% center·인물center. 모바일 transform/휠 확대 없음. 상단min(200px,25dvh)·하단min(240px,28dvh) 그라데이션으로 UI 가독성을 유지한다. |
+
+### 검증 결과와 한계
+
+- Windows Chrome 헤드리스·로컬 HTTP·모바일 viewport/터치 에뮬레이션에서320·360·390·400·430·600px(높이912px)을 확인했다. 모든 폭에서 이미지/SVG 박스가 동일하고 pad 이미지·viewBox가 일치하며, 일반 스크롤·추가 트랙 없음·문서 가로 넘침0·섹션 간격150px·소개글→이미지80px을 확인했다.
+- 각 폭에서 원본 좌표의 사람/고래 몸통·지느러미/해파리 갓 등5개 선택 지점과 물고기/빈 배경3개 지점을 실제 elementFromPoint 판정으로 확인했다. 세 대상의 native touch 진입을 모두 확인했다. 기존 경로는 잔머리·가는 촉수의 모든 반투명 픽셀을 정밀 분할한 마스크는 아니며 이번에 해당 윤곽을 변경하지 않았다.
+- 여섯 폭×세 영상에서 지연 로딩 전src 없음, 선택한 영상의 실제 MP4 디코딩·자동 재생·loop·기본 음소거·1배속, 손가락 버튼의 정지/시간 유지/재개, 음소거 왕복, wheel 입력 후transform 없음, X 종료 후 정지·0초·src 해제·저장 스크롤 및 선택 대상 포커스 복원을 확인했다. 전체 viewport 비디오 박스와cover를 측정했고 상단/하단 UI 이탈·버튼/제목 겹침이 없었다.
+- 400px 선택 화면을04-1과, 모달 UI를04-2의 영상 영역과 직접 비교했다. 320/400/600px의 재생 캡처와 세 영상의6개 시점 원본/모바일 cover 비교도 직접 열어 보았다. 고래는 약5초 동안 오른쪽→정면→왼쪽으로 이동하므로 고정 세로 cover에서 양 끝 시점의 머리·몸통·지느러미 크롭이 남는다. 해파리는 오른쪽 큰 갓을 우선하며 일부 갓 가장자리·촉수/주변 개체가 잘린다. 자동 패닝이나 탐색으로 보정하지 않았다. JPG와 다른 영상 프레임/폰트 렌더링까지 픽셀 동일하다고 판단하지 않는다.
+- 세 영상 모두 실제 끝 직전 seek 완료 후 반복 경계에서0초대로 돌아와 재생됨을 확인했다. 자동 재생 거절은play()의NotAllowedError를 모의하고 버튼 재시도로 실제 재생을 확인했다. 고래의 실제 로딩 실패에서는 기존 모달 자동 종료, 인물 실패에서는 기존vr_04.png·오류 안내·버튼 비활성 처리를 확인했다. 기존 실패 수명주기는 변경하지 않았다.
+- Tab으로 고래 포커스 이동→Soft Glow/focus-visible→Enter 진입→ESC 종료 및 스크롤 복원을 확인했다. 세 영상 재생 중400×768↔600×400↔400×912 전환에서도 재생과 UI 배치를 유지했다. 일시정지 상태의 영상 위 터치 드래그는시간·transform을 변경하지 않았다.
+- Chrome safe-area override로top44/left20/right34/bottom34px을 적용했을 때 상단 버튼이inset 안에 남고 하단 안내/아이콘도 잘리지 않음을 측정·캡처했다. 실제 모바일 주소창·회전·노치의 실기기 동작 검증과 구분한다.
+- 601·768·1024·1025·1920px에서 작업 전 HTML/mobile.css/main.js 비교 페이지와 현재 페이지의 주요 영역 좌표·계산 스타일 및 PC/Tablet SVG 경로가 동일했다. 601px에서는 세 영상의 실제 재생 중 UI/영상 상태도 작업 전과 동일했다. 체험을 연 채400→601→1025→600→400px 이동 시 재생 유지, PC에서 휠 확대, 모바일 복귀 시transform 해제와 종료 복원을 확인했다.
+- **전체화면 성공은 미검증**이다. 세 영상의 native touch 전체화면 요청이 테스트 Chrome에서 거절됐으며 기존 안내 제목·일반 모달·재생 유지 경로를 확인했다. 전체화면 API는 수정하지 않았다. 허용되는 실기기/브라우저에서 진입·해제·브라우저 이탈 확인이 남아 있다. 실제 iOS Safari/Android 자동 재생 정책·음원 청취·주소창 동작도 미검증이다.
+- Runtime 예외0, node --check(js/main.js·검증 도구)·git diff --check 통과. 변경 파일은 index.html, css/mobile.css, js/main.js, PROGRESS.md다. 검증 도구tools/check-mobile-vr.cjs 및reports/mobile-vr/의 사본·결과·캡처는 웹사이트에서 연결하지 않는다. [400px 선택 화면](reports/mobile-vr/selection-400.png), [400px 고래 UI](reports/mobile-vr/whale-400.png), [안전 영역 확인](reports/mobile-vr/safe-area-400.png), [검증 결과](reports/mobile-vr/checks.json), [범위 확인](reports/mobile-vr/scope-check.json).
+
+## 10-4. Responsive — Mobile Exhibition 구현 및 검증 (2026-12-22)
+
+- AGENTS.md·최신 PROGRESS.md와 PC/Tablet 전시 HTML·CSS·슬라이드 코드를 확인하고, 모바일 `03_전시.jpg`(400×1316)와 첫 전시 원본 PNG를 직접 열어 비교했다. 기존 이미지·전시 순서·제목·본문·조작부를 그대로 사용하며 모바일에서는 한 장씩 표시한다. 신규 웹 에셋은 생성하지 않았다.
+- css/mobile.css 끝에 Exhibition 전용 규칙을 추가했다. js/main.js의 Exhibition 블록에서만 기존 Tablet 슬라이드 조건을1024px 이하로 확장했다. Tablet stylesheet의601~1024px 조건 및 다른 섹션의 JS 조건은 유지한다. 가시 영역 판정의 상단 제외 높이는 Mobile50px/Tablet80px로 구분하며600/601px 전환 때 observer를 다시 연결한다.
+- 기존3000ms 단일 자동 타이머·무한 순환·600ms 전환·화살표·스와이프·수동 재생/정지를 재사용했다. 모바일에서 세로 pan-y가 pointercancel을 발생시켜도 손가락을 뗄 때까지 정지하도록 passive touchstart/end/cancel 상태만 추가했다. 조작 종료 후3초부터 다시 진행하며 수동 정지는 재생 버튼을 누를 때까지 유지한다. preventDefault·스크롤 잠금·새 인터랙션은 추가하지 않았다.
+- **Mobile Exhibition까지만 완료**했다. 다음 작업 지시를 기다리며 VR Experience 및 이후 영역은 변경하지 않는다. 완료된 Mobile Common/Main Visual/About CSS, About JS, VR 이후 JS, index.html 전체가 작업 전 사본과 동일함을 비교했다. PC/Tablet CSS·공통 JS·기존 에셋도 수정하지 않았다. 사용자 기존 미커밋/미추적 파일을 보존했으며 Commit·Push는 실행하지 않았다.
+
+### 적용 수치와 재생 버튼 배치
+
+| 항목 | 적용값 |
+|---|---|
+| 범위·섹션 간격 | 기존600px 이하 stylesheet 연결. 이전 About→Exhibition150px, 다음 섹션과150px은 공통 gap 그대로. 소개글 하단→이미지80px. |
+| 소개문 | 좌우30px·중앙 정렬. 라벨20px, 양옆 선20px·간격10px. 제목24px/36px·400·위60px. 설명16px/27.2px·300·자간0·위40px. 기존 문구/br 유지. |
+| 이미지/Sticky 영역 | 높이min(880px,100svh - 50px), vh fallback 포함. 기존 Sticky top50px와 추가 감상 거리300px 유지. 이미지 카드 높이는 영역보다40px 작게 하여 시안의 관람객·벽·바닥 비율을 맞췄다. |
+| 400×912 높이 | Sticky 영역862px, 사진 카드822px, 트랙1162px. 높은 비교 화면에서는 영역880px·사진840px. 원본 비율을 유지하는 cover. |
+| 이미지 크롭·그라데이션 | 첫 전시50% center, 두 번째는 기존68% center, 세 번째는center. 기존 상단44%/하단32% 그라데이션으로 텍스트 및 배경 연결을 유지한다. |
+| 전시 설명 | 카드 상단20px·좌우30px, 좌측 정렬. 번호18px/27px·선98px·간격20px. 영문명32px/38.4px·700·위20px, 한글명22px/33px·600·위28px, 본문16px/27.2px·300·위24px. |
+| 전환 | 이미지600ms. 텍스트300ms Out 후300ms In. reduced motion에서는0ms. 비활성 카드는inert로 조작/접근성 트리에서 제외한다. |
+| 하단 조작부 | 너비min(304px,100% - 60px), 가로 중앙. 44px 버튼 +22px 간격 +막대/번호 +22px 간격 +44px 버튼. 400px에서좌측x48px, 화살표 중심x70/330px. |
+| 막대·번호 | 400px에서막대48×3px·간격14px. 좁은 화면에서는 가용 폭 안에서막대 폭을 줄인다. 번호14px/20px, 막대 아래8px, 번호/막대 영역 상단20px. |
+| 하단 위치 | 기본40px. 이미지가 viewport 하단까지 차면84px로 올려 기존 fixed TOP 버튼과 겹치지 않게 한다. 실제 식은max(40px, 영역높이 + 헤더높이 + 84px - 100svh), vh fallback 포함. |
+| 재생·정지 버튼 | 기존 아이콘과44×44px 조작 영역 유지. 다음 화살표와 가로 중심을 맞춰 약57px 위에 둔다. 400×912 Sticky 상태의 버튼 박스는x308/y720px, 화살표는x308/y777px다. 시안에는 이 버튼이 없지만 기능 유지 지시에 따라 별도 장식을 추가하지 않고 배치했다. |
+| 낮은 화면 | 높이500px 이하에서는 최소 이미지 영역420px·간결한 설명 여백·28px 영문명/20px 한글명을 사용한다. 배경 상단 그라데이션을 강화해 밝은 사진 위 가독성을 확보한다. 조작부는 재생 버튼까지 한 행, 하단84px. 화면보다 긴 경우 일반 스크롤로 Sticky가 해제된 뒤 하단 조작부에 도달한다. |
+
+### 검증 결과와 한계
+
+- Windows Chrome 헤드리스·로컬 HTTP·모바일 viewport/터치 에뮬레이션에서320·360·390·400·430·600px(높이912px)을 확인했다. 각 폭에서01→02→03→01 및 이전 화살표의01→03 이동, 활성 카드/원본 이미지/전시 번호/막대/페이지 동기화,600ms 계산 스타일과 실제 opacity 중간값을 확인했다.
+- 400px 전체 구성 캡처를 모바일 JPG와 직접 비교했고, 여섯 폭의 첫 전시 및400px의 나머지 두 전시 캡처도 직접 열어 확인했다. 첫 사진을 가로 중앙에 두고 사진 높이를 조정해 관람객과 곡면 벽의 위치를 맞췄다. 글꼴 렌더링까지 픽셀 동일하다고 판단하지 않는다.
+- 여섯 폭 모두 문서 가로 넘침0, 조작부 좌우30px 이상 확보, 설명과 조작부 비겹침, 앞뒤 간격150px·소개글→이미지80px을 확인했다. 기존 TOP과 다음 화살표가 겹쳐 터치가 TOP으로 전달되던 문제를 조작부 하단 여유만으로 해결했다. 완료된 TOP CSS/JS는 변경하지 않았다.
+- 400px에서 실제 touchStart/Move/End 입력으로 좌/우 스와이프를 확인했다. 세로 드래그는315px 페이지 스크롤을 발생시키고 수동 정지 중 전시 인덱스를 바꾸지 않았다. 기존48px 최소 수평 이동·가로/세로1.3배 판정을 그대로 사용한다. pan-y pinch-zoom과 passive touch 상태 처리로 세로 스크롤/확대를 막지 않는다.
+- 실제 시간으로 자동02→03→01 순환을 확인했다. 연속 전환 시작 간격은 약3015/3009ms였다. 터치를3.25초 유지하는 동안 정지, 종료2.2초 시점까지 유지 후3초대에 재개, 세로 pan으로 pointercancel이 발생한 상태에서3.25초 터치 유지/종료 후 재개도 확인했다.
+- 수동 정지 후 화살표로 이동하고3.25초 이상 기다려도 정지 상태가 유지됐다. 재생 버튼을 누른 후 재개, 화면 밖3.25초 동안 정지와 재진입2초까지 유지 후3초대 재개도 확인했다. 재생/정지 버튼을 삭제하거나 자동으로 정지 상태를 해제하지 않는다.
+- 키보드 Tab으로 이전→다음→재생/정지 이동, Enter/Space 동작과 focus-visible/기본 outline 유지를 확인했다. 버튼 배경transparent·투명 tap highlight를 적용하고 별도 hover 스타일을 추가하지 않았다. reduced motion에서는 전환0초·즉시 새 카드 표시를 확인했다.
+- 높이768·640·500·320px에서는 세 전시의 설명/조작부 비겹침과 버튼 터치를 추가 검증했다. 낮은 화면의 조작부를 일반 스크롤로 노출시킨 뒤 실제 터치로 정지/이동하고 TOP과 버튼 박스가 겹치지 않음을 확인했다. 320px 높이에서 설명과 하단 조작부를 한 화면에 강제로 축소하지 않았다.
+- 601·768·1024·1025·1920px에서 작업 전mobile.css/main.js 비교 페이지와 현재 페이지의 Header/Main Visual/About/Exhibition/VR/Footer 주요 좌표·계산 스타일이 같았다. 비교는600ms 전환 종료 후 수행했다. 601px Tablet 화살표,601→600px의 인덱스 유지,1025px 복귀 시 조작부 숨김/3열/모든 카드 inert 해제와 PC 확대·ESC 복귀도 확인했다.
+- Runtime 예외0, node --check(js/main.js·검증 도구)·git diff --check 통과. 실제 iOS Safari/Android 기기의 터치 판정·주소창·기본 탭 하이라이트는 미검증이며 에뮬레이션과 구분한다.
+- 변경 파일: css/mobile.css, js/main.js, PROGRESS.md. 검증 도구: tools/check-mobile-exhibition.cjs. 사본·캡처·결과는 reports/mobile-exhibition/에 보관하며 웹사이트에서 연결하지 않는다. [400px 시안 비교용 전체 화면](reports/mobile-exhibition/comparison-400.png), [400px 조작부 배치](reports/mobile-exhibition/slide-01-400.png), [검증 결과](reports/mobile-exhibition/checks.json), [범위 확인](reports/mobile-exhibition/scope-check.json).
+
+## 10-3. Responsive — Mobile About 구현 및 검증 (2026-12-22)
+
+- AGENTS.md·최신 PROGRESS.md와 기존 PC/Tablet About HTML·CSS·JS를 확인하고, 모바일 `02_어바웃.jpg`(400×1231)와 기존 이미지2개를 직접 열어 비교했다. 요청의3단계와 실제 구현의2단계가 달라 확인했으며, 사용자가 **현재 구현된2단계 콘텐츠 유지**를 선택했다. The Origin / 공간의 기원 → The New Dimension / 새로운 차원의 탄생 순서·문구·이미지를 그대로 유지한다. The Past·The Reconstruction은 추가하지 않는다.
+- css/mobile.css 끝에 About 전용 규칙을 추가했다. js/main.js에서는 About 초기화 안에만600px 이하 조건을 추가해 실제 장면 높이에 맞는 감상 거리(px)를 전달한다. 601px 이상에서는 모바일 inline 거리값을 제거하여 기존 CSS의1200px로 복귀한다. 이미지400ms ease-in-out·텍스트125ms Out+125ms In·전환 중400ms 역전 방지와 완료 후 재판정·50%/48% 왕복 경계는 기존 코드 그대로다.
+- **Mobile About까지만 완료**했다. 다음 작업 지시를 기다리며 Exhibition 및 이후 영역에는 착수하지 않는다. 완료된 Mobile Common/Main Visual CSS가 작업 전 사본과 동일하고, index.html 전체 및 js/main.js의Exhibition 이후 코드도 동일함을 비교했다. PC/Tablet CSS·공통 JS·웨이브 JS·이미지/SVG/영상 원본을 수정하지 않았고 신규 웹 에셋·라이브러리·Commit·Push도 없다. 기존 미커밋 작업은 보존했다.
+
+### 적용 수치
+
+| 항목 | 적용값 |
+|---|---|
+| 범위·간격 | 기존600px 이하 stylesheet 연결 재사용. 이전 Main Visual→About150px, About→다음 섹션150px은 기존 site-main gap 유지. 소개글 박스 하단→이미지80px. |
+| 소개문 좌우 | 30px. 400px에서 내부340px. 시안에 맞춰 중앙 정렬하며 좁은 화면에서는 기존 문구가 자연스럽게 줄바꿈된다. |
+| 라벨 | 20px, 기존 display 폰트. 양쪽 선20px, 선과 글자 사이10px. |
+| 소개 제목·본문 | 제목24px/36px·700, 라벨 다음60px. 본문16px/27.2px·300·자간0, 제목 다음40px. 기존 br와 문구 유지. |
+| 이미지/Sticky 높이 | min(840px, 100svh - 50px), vh fallback 포함. 400×912에서840px. 폭에 비례해 높이를 줄이지 않아 좁고 긴 화면의 하단 빈 공간을 줄인다. Sticky top50px. |
+| 감상 거리 | 실제 장면 높이를360~720px 범위로 제한. 높이912px에서는720px, 768px에서는718px, 640px에서는590px, 320px에서는360px. 전체 트랙=장면 높이+감상 거리이며 별도 빈 트랙을 추가하지 않는다. |
+| 전환 위치 | 감상 거리50%에서 두 번째 장면, 역방향48% 미만에서 첫 번째 장면. 400×912 기준 하향360px/상향345.6px, 완충14.4px. |
+| 크롭 | 같은 전체 영역에서object-fit:cover, 복도56.5% top·고래53% top. 복도 소실점을 중앙에, 고래 머리와 상단 몸통을 화면 안에 둔다. 원본 비율 유지. |
+| 그라데이션 | 기존 상하·좌측 그라데이션 구조 유지. 상단100px·하단200px, 좌측Background65%에서 가로85% 지점까지 투명해지는 레이어로 모바일 가독성을 조정했다. 원본 필터·색상 변경 없음. |
+| 스토리 설명 | 이미지 하단 좌측30px. 하단min(70px,8svh), vh fallback 포함. 400×912에서는70px. 두 장면 모두 같은 위치·272.56px 높이를 사용한다. |
+| 스토리 글자·여백 | 번호20px/30px, 영문명20px/24px·위18px, 선60px·위24px. 한글명32px/48px·위26px, 본문16px/27.2px·300·위20px. |
+| 낮은 화면 | 높이500px 이하에서 하단16px, 번호18px, 장면 제목28px, 본문 행간24px. 영문명/선/제목/본문의 위 간격을10/12/14/12px로 줄여 기존 콘텐츠를50px 헤더 아래에 유지한다. 다른 영역의 규칙은 변경하지 않았다. |
+
+### 검증 결과와 한계
+
+- Windows Chrome 헤드리스·로컬 HTTP·모바일 viewport/터치 에뮬레이션에서320·360·390·400·430·600px(높이912px)을 검증했다. 각 폭의 첫 장면 캡처와400px 두 번째 장면·낮은 화면 캡처를 직접 열어 보았고, 400px 전체 구성 캡처를 모바일 시안과 직접 비교했다. 복도 크롭은 초기59%에서56.5%로 조정해 소실점을 중앙에 맞췄다. JPG와 브라우저의 글꼴 렌더링까지 픽셀 동일하다고 판단하지 않는다.
+- 여섯 폭 모두 문서 가로 넘침0, 스토리 콘텐츠 좌우30px 확보·이미지 안에서 세로 이탈 없음, 앞뒤 간격150px·소개글→이미지80px을 확인했다. 두 장면이 같은 프레임과 설명 위치를 사용한다. 전체 About 높이는 소개문·이미지·720px 감상 거리의 합계이며 화면 전체 높이로 강제하지 않는다.
+- 각 폭에서 하향 전환 중 이미지opacity0~1 중간값과 텍스트Fade를 확인하고, 완료 시 두 번째 이미지opacity1/활성 텍스트opacity1·비활성inert/aria-hidden을 확인했다. 49% 위치에서 두 번째 장면 유지, 47%에서 첫 번째로 복귀, 감상 거리+80px 이동 시 Sticky top이50px보다 위로 해제됨과 다음 섹션 간격150px 유지를 확인했다.
+- 400px에서 실제 CDP touchStart/Move/End 드래그로 scrollY1306→1741px 하향 이동 및 두 번째 장면, 역방향1456px 이동 및 첫 번째 장면 복귀를 확인했다. 스크롤은 브라우저 기본 동작을 유지하며 터치/휠을 차단하지 않는다. 전환 중 빠른 역방향 이동 후 최종 위치에 맞는 첫 번째 장면 정착과 reduced motion의 즉시 왕복도 확인했다.
+- 400px의 높이768·640·500·320·912px에서 두 장면의 설명이50px 헤더 아래와 뷰포트 안에 들어옴을 확인했다. 안정적인svh 높이를 사용하며, 실제 모바일 주소창 출입/회전과 iOS Safari·Android 실기기 동작은 아직 검증하지 않았다.
+- 600→601→400px resize에서 감상 거리720→1200→720px 복귀를 확인했다. 601·768·1024·1025·1920px에서는 작업 전mobile.css/main.js를 제공하는 비교 페이지와 현재 페이지의 Header/Main Visual/About/Exhibition/Footer 주요 요소 좌표·크기·계산 스타일이 동일했다. 기존 PC/Tablet 기능을 유지하며 새 모바일 조건은 About만 담당한다.
+- Runtime 예외0, node --check(js/main.js·검증 도구)·git diff --check 통과. 자동 검사 및 에뮬레이션과 실기기 검증을 구분한다.
+- 웹사이트 변경 파일: css/mobile.css, js/main.js, PROGRESS.md. 검증 도구: tools/check-mobile-about.cjs. 작업 전 사본·화면·결과는 reports/mobile-about/에 보관하며 웹사이트에서 연결하지 않는다. [400px 시안 비교용 전체 화면](reports/mobile-about/comparison-400.png), [400px 고래 장면](reports/mobile-about/dimension-400.png), [검증 결과](reports/mobile-about/checks.json), [범위 확인](reports/mobile-about/scope-check.json).
+
+## 10-2. Responsive — Mobile Main Visual 구현 및 검증 (2026-12-22)
+
+- AGENTS.md와 최신 PROGRESS.md를 확인하고 모바일 01-1(400×912)·01-2(400×768) JPG를 직접 열어 보았다. 01-1의 세로 배경, 링/워드마크, 위·아래 영문 문구를 기준으로 구현했다. 01-2의 완료된 Mobile Common은 유지한다. 이번 작업은 **Mobile Main Visual까지만 완료**했으며 다음 작업 지시를 기다린다.
+- 웹사이트 변경은 css/mobile.css 끝에 추가한 Main Visual 전용 규칙뿐이다. 기존 index.html의600px 이하 stylesheet 연결을 재사용한다. 기존 Mobile Common CSS가 변경 전 사본과 동일함을 확인했다. HTML·JavaScript·PC/Tablet CSS·About 및 이후 섹션·이미지/SVG/영상 원본은 수정하지 않았으며 신규 웹 에셋·라이브러리·Commit·Push도 없다. 시작 시 존재한 미커밋 작업은 보존했다.
+
+### 적용 수치
+
+| 항목 | 적용값 |
+|---|---|
+| 높이 | 100vh fallback → 100svh. 주소창 출입 중 작은 viewport 높이를 기준으로 구도를 유지한다. 헤더 높이를 차감하거나 상단 패딩을 추가하지 않는다. |
+| 배경 영상·대체 이미지 | 같은 전체 영역, object-fit:cover, object-position:20% center. 360px 이하에서는24% center로 조정해 영상에서 유영하는 가오리 몸통을 확보한다. 원본 비율과 기존 상하200px 그라데이션 유지. |
+| 링/브랜드 중앙 | 섹션 높이36.5%, 가로 중앙. 400×912에서 중심y약333px. |
+| 링 레이어 폭 | min(85vw, 42svh, 50svh - 60px), vh fallback 포함. 400×912에서340px, 원본1998:787 비율 유지. 높이320px 같은 짧은 화면에서는 별도 높이 한계로 문구와 겹침을 방지한다. |
+| 메인 워드마크 | 링 폭의88.2353%, 400×912에서300px. 원본 비율 유지, translateX(-2%)로6px 왼쪽 정렬 보정. 실제 이미지 박스x44px/y약292.24px/높이81.25px이며 원본 투명 여백을 포함한다. |
+| 영문 문구 | font-size:min(4vw,16px), line-height:1.5, 자간/들여쓰기0.3em, 한 줄 유지. 400px에서16px/24px·자간4.8px, 320px에서는12.8px. |
+| 위·아래 문구 중앙 | 각각 높이21.9%/46.5%. 400×912에서y약199.72px/424.08px. 텍스트 박스 폭은약272.53px/382px이며 가로 중앙 정렬. |
+
+- 기존 영상 autoplay/muted/loop/playsinline/preload, 실제 프레임 확인 뒤300ms 전환, 실패 시main.png, 링의 PNG 질감/후경→로고→전경 합성·8초 흐름·30fps·ResizeObserver를 그대로 재사용한다. 모바일을 위한 JS 변경은 필요하지 않았다. reduced motion의 정적 링과 즉시 영상 전환도 유지했다.
+- 400px 영상 재생/대체 이미지 캡처를 직접 열어01-1과 비교했다. 1차27% 크롭에서 왼쪽으로 치우친 가오리를20%로 보정했으며 링 폭과 로고 정렬을 조정했다. 원본 영상은 피사체가 움직이므로 JPG와 모든 프레임의 위치·밝기가 동일하다고 판단하지 않는다. 320·360px은 더 좁은 cover 영역에 맞춰24% 크롭을 사용한다.
+
+### 검증 결과와 한계
+
+- Windows Chrome 헤드리스·로컬 HTTP·모바일 viewport/터치 에뮬레이션에서320·360·390·400·430·600px(높이912px)을 확인했다. 여섯 폭의 실제 캡처를 직접 열어 배경 크롭·수면 빛·가오리·바위와 링/로고/문구를 확인했다. 문서 가로 넘침0, 주요 콘텐츠 박스의 화면 이탈0, 위 문구→링→아래 문구 비겹침, Main Visual 상단y0/헤더 뒤 배경 연결을 측정했다. 링/로고의 의도한 전후 겹침은 유지된다.
+- 모든 모바일 폭에서 실제 영상 재생과 has-video-frame/대체 이미지opacity0, 시간차 캔버스 픽셀 변화로 웨이브 애니메이션을 확인했다. 400px에서 영상 끝 직전으로 이동한 뒤0초대로 반복 재생됨을 확인했다. 일시정지 및 존재하지 않는 영상 경로의 실제 로딩 실패에서 대체 이미지opacity1/has-video-frame 해제를 확인했다. reduced motion에서는 링 PNG 표시·두 캔버스 숨김·전환0초를 확인했다.
+- 400px에서 높이768·640·320·912px 전환을 추가 검증했다. 각 높이에서 Main 높이 일치·주요 요소 화면 이탈 없음·링/문구 박스 비겹침을 확인했다. 영상/대체 이미지의 영역과 크롭도 동일하다. 주소창 대응은CSS의svh와 viewport 높이 변경으로 확인했으며, 실제 주소창 열림/닫힘 동작을 실기기로 검증한 것은 아니다.
+- 601·768·1024·1025·1920px에서 변경 전mobile.css를 제공하는 비교 페이지와 최종 페이지의 Main Visual 주요12개 요소 좌표·크기·글자/크롭/transform 값이 동일했다. 기존 PC/Tablet 레이아웃과 관련 JS는 유지했다. Runtime 예외0, node --check(검증 도구)·git diff --check 통과. iOS Safari/Android 실기기의 자동재생 정책·주소창 동작은 후속 검증 항목이다.
+- 변경 파일: css/mobile.css, PROGRESS.md. 추가 검증 도구: tools/check-mobile-main-visual.cjs. 변경 전 사본·화면·결과는 reports/mobile-main-visual/에 보관하며 웹사이트에서 연결하지 않는다. [400px 재생 화면](reports/mobile-main-visual/main-400.png), [400px 대체 이미지](reports/mobile-main-visual/fallback-400.png), [검증 결과](reports/mobile-main-visual/checks.json).
+
+## 10-1. 모바일 아코디언 하단 여백·스크롤바 조정 (2026-12-22)
+
+- css/mobile.css의 공통 하위 목록 마지막 항목 margin-bottom을38→8px로 줄였다. EXPLORE·RESERVATION·INFORMATION 모두 열린 상태에서 마지막 하위 메뉴와 구분선 사이의 여백이30px 감소한다. 기존 translateY(-26px)를 포함한 마지막 링크 박스 하단→구분선의 실제 간격은64→34px이다. 닫힌 대메뉴 행·배치·대메뉴와 첫 하위 메뉴 간격·하위 항목 간격·0.35s ease-in-out은 변경하지 않았다.
+- 메뉴 내부 overflow-y:auto를 유지하면서 scrollbar-width:none 및 ::-webkit-scrollbar의 display:none/크기0으로 기본 스크롤바만 시각적으로 숨겼다. 스크롤바용 여유 폭을 추가하지 않아 닫힘/펼침·스크롤 발생 여부에 관계없이 메뉴 폭과 가로 위치를 유지한다. 기존600px 이하 연결 조건도 그대로다.
+- 실제 Chrome400px에서 변경 전/후 닫힌 대메뉴의 좌표·크기가 동일하고, 세 아코디언의 첫/중간/마지막 링크 좌표·크기가 유지되며 하단 간격만30px 줄었음을 측정했다. 400×912의 세 그룹과400×320의 넘치는 메뉴 모두 내부 폭340px·좌측30px을 유지했고 스크롤바 점유 폭은0이었다. 펼친 화면 캡처를 직접 열어 확인했다.
+- 400×320에서 실제 터치 드래그로 내부 scrollTop165px, 마우스 휠로100px 이동을 확인했다. 닫힌/열린 상태와 낮은 화면에서 메뉴 폭이 같았으며 기존0.35s ease-in-out도 유지됐다.601·1025px에서 변경 전/후 메뉴 측정값이 동일했다. Runtime 예외0. 실기기 검증은 미실시다.
+- 웹사이트 변경 파일은 css/mobile.css와 PROGRESS.md만이다. HTML·JS·PC/Tablet CSS·다른 영역은 수정하지 않았다. 검증 사본과 결과는 reports/mobile-accordion-spacing/에 보관한다. [400px 펼친 메뉴](reports/mobile-accordion-spacing/expanded-400.png), [검증 결과](reports/mobile-accordion-spacing/checks.json). Commit·Push 없음.
+
+## 10-1. 모바일 햄버거 메뉴 세로 여백 조정 (2026-12-22)
+
+- css/mobile.css의 메뉴 세로 여백만 변경했다. 메뉴 상단 padding을10→40px로 늘려 헤더와 첫 대메뉴 사이에30px을 추가했다. 대메뉴 padding은 `0 16px 10px 6px`→`10px 16px 20px 6px`로 변경하여 위·아래 각각10px을 추가했다.
+- 고정된 대메뉴 행도 각각20px씩 늘려 첫 행100→120px, ARCHIVE/INFORMATION91→111px, RESERVATION111→131px로 조정했다. 위에서부터 순서대로 배치하며 수직 중앙 정렬·space-between은 추가하지 않았다. 글자 크기·좌우 여백·구분선 스타일·배경·아이콘·0.35s ease-in-out·하위 목록 스타일은 그대로다.
+- 실제 Chrome의400px 모바일 viewport에서 첫 대메뉴 버튼의 상단y90px이 접힘·열림 진행 중·열림 완료·닫힘 진행 중 모두 동일함을 확인했다. 400×768 캡처를 직접 열어 배치를 확인했고,400×320에서는 기존 메뉴 내부 스크롤·휠 입력에 따른 scrollTop 증가·배경 잠금과 종료 후 위치 복원을 확인했다. 검사 Runtime 예외0, 공백 검사 통과. 실기기 검증은 미실시다.
+- 변경 전 CSS와 대조해 위5개 선언 이외의 차이가 없음을 확인했다. mobile.css의 기존600px 이하 media 조건을 유지하므로 PC/Tablet에는 적용되지 않는다. HTML·JavaScript·다른 CSS·Footer·TOP·메인 섹션은 수정하지 않았다. Commit·Push 없음.
+- 웹사이트 변경 파일은 css/mobile.css와 PROGRESS.md다. 검증 사본·결과는 reports/mobile-menu-spacing/에 보관하며 웹사이트에서 연결하지 않는다. [400px 열린 메뉴](reports/mobile-menu-spacing/menu-400.png), [검증 결과](reports/mobile-menu-spacing/checks.json).
+
+## 10-1. Responsive — Mobile Common 구현 및 검증 (2026-12-22)
+
+- AGENTS.md·10-0 분석과 모바일 01-1/01-2/08 JPG를 다시 직접 열어 확인한 뒤 Header·Footer·TOP 및 공통 토큰만 구현했다. 다음 단계는 **10-2. Main Visual**이며 사용자 지시를 기다린다. 아래 10-0의 mobile.css 미생성·구현 대기 표기는 당시 상태다.
+- index.html에서 기존 CSS 뒤에 css/mobile.css를 `media="(max-width: 600px)"`로 연결했다. Tablet의601~1024px 조건은 유지했다. HTML 변경은 이 link1개뿐이며 Header/Footer/TOP 마크업·문구·링크·아이콘·모든 메인 섹션은 그대로다.
+- js/common.js의 헤더 분기만1024px 이하의 공통 메뉴로 확장했다. 기존 Tablet 아코디언·그룹 DOM 재배치·inert·햄버거/X·앵커·ESC를 재사용한다. 모바일에서 열 때 스크롤 X/Y를 저장하고 root 클래스+fixed body로 배경 스크롤을 잠근다. 닫기·ESC·앵커 이동·범위 이탈 때 잠금 해제와 즉시 위치 복원을 수행하며 잠금 중에도 기존 스크롤 헤더 상태를 유지한다. 600/601px 경계에서는 열린 메뉴를 닫고 잠금을 해제한다. Tablet에는 배경 잠금을 추가하지 않았다.
+- 모바일 메뉴는 viewport 전체 배경과 헤더 아래 내부 스크롤을 사용한다. 100vh fallback 뒤100dvh를 적용하고 하단 안전영역을 고려했다. 아코디언은 열림·닫힘 모두0.35s ease-in-out, reduced motion에서는0ms다. 탭 하이라이트와 터치 후 남는 hover 색/배경을 공통 조작 요소에 한정해 정리하고 기본 focus-visible을 유지했다.
+- Footer는 브랜드→연락처→운영시간→QUICK LINKS→정책→저작권 단일 열이다. 기존 실제 문구와 링크·aria-disabled를 그대로 유지하고 모바일 시안의 임시 연락처를 넣지 않았다. 정책은 CSS order로 저작권 위에 배치한다. 기존 배경·원본 SVG 로고를 재사용하며 로고 색상/그라데이션을 수정하지 않았다.
+- TOP의 원형·기존24px 화살표·Main 경계 표시·smooth 상단 이동·Floor 끝 정지 로직을 재사용했다. TOP JavaScript는 수정 전과 동일하다. 모바일 CSS의 정지 보정8px을 이용해 버튼 하단이 Floor 끝+92px에서 멈추며, Footer 앞150px 중58px을 비워 둔다. 일반 고정 하단은36px과 safe-area 중 큰 값이다.
+
+### 실제 적용 수치
+
+| 항목 | 적용값 |
+|---|---|
+| 모바일 범위 | 600px 이하, 기준400px |
+| 공통 좌우 여백 토큰 | --mobile-inset: min(7.5vw, 30px). 320px에서24px, 400~600px에서30px. Header/Footer/TOP에 적용하며 본문 모든 섹션에 강제하지 않는다. |
+| 기본 섹션 간격 / Footer 앞 | 각각150px |
+| 소개글→이미지 기본 간격 | --intro-image-gap:80px 정의. 실제 각 섹션 적용은 후속 섹션 작업에서 진행한다. 이번에 개별 섹션의 기존 margin을 변경하지 않았다. |
+| 헤더 | 높이50px. 400px에서 로고 그룹 박스x52px·너비244px, 버튼을 제외한 영역의 중앙 정렬 |
+| 헤더 로고 | 심볼54px·워드마크190px, 원본 비율 유지. 320px에서는 가용 폭 안에서 비례 축소 |
+| 햄버거/X | SVG24px, 조작 영역44×44px. 400px에서 버튼x332px, 보이는 아이콘은 약x342px |
+| 메뉴 | 좌우30px(400px 기준), 상단10px. 대메뉴28px/400·자간0.05em, 하위22px/300·행간44px·자간0.05em |
+| 메뉴 행 | 첫 행100px, ARCHIVE/INFORMATION91px, RESERVATION111px(각 구분선1px 별도). EXPLORE 하위 목록 아래38px. 400×768에서 시안 구분선y약375/467/579/671px에 대응 |
+| 열린 메뉴 배경 | 기존 Secondary80%·blur20px. 전체 viewport 높이, 헤더 아래는 내부 스크롤 |
+| Footer | 좌우30px·상단80px. 그룹 간격30px, 운영시간 다음은18px. 심볼48px·워드마크166px |
+| Footer 글자 | 제목16px/24px·300, 본문14px/26px·300, 브랜드 문구14px/21px·300. 정책/저작권14px/22px·300 |
+| Footer 하단 | 상단 구분선, 패딩20px 0 28px, 정책/저작권 사이18px. 실제 기존 텍스트를 유지하므로 시안의 임시 문구와 글자 폭은 다르다. |
+| TOP | 34×34px, 아이콘24px, 우측30px(400px 기준),300ms Fade·기존 smooth 이동 유지 |
+
+- 400px의 헤더·열린 메뉴·Footer를 실제 Chrome 캡처로 열어 시안과 시각 비교했다. 메뉴 구분선과 Footer 로고·브랜드 문구·그룹 제목·구분선의 위치를 조정했다. 로고 자체의 발광은 기존 에셋 그대로이며 JPG와 브라우저 글꼴 렌더링·동영상 프레임까지 픽셀 동일하다고 판단하지 않는다. 설치된 Pretendard의 Light(300)를 모바일 공통 본문에 사용하고 영문 대메뉴는 기존 display 폰트 계열을 유지했다.
+- html/body의 overflow-x:clip으로 장식/미대응 본문이 모바일 layout viewport를 가로로 확장해 화면 전체를 축소시키는 현상을 방지했다. clip은 새 스크롤 컨테이너를 만들지 않는다. Main Visual과 나머지 본문은 아직 PC 구조이므로 그 내부의 글자/이미지 잘림과 모바일 재배치는 각 후속 단계에서 해결한다. 이번에 전체 모바일 콘텐츠 검수를 완료한 것으로 기록하지 않는다.
+
+### 검증 결과와 범위
+
+- Windows Chrome 헤드리스·로컬 HTTP·모바일 viewport/터치 에뮬레이션에서320·360·390·400·430·600px(기본 높이912px)을 확인했다. 모든 폭에서 document 가로 넘침0, Footer 요소의 화면 폭 이탈0, 로고/메뉴 버튼 비겹침을 확인했다. 메뉴 내부도 가로 넘침이 없었다.
+- 각 폭에서 터치 메뉴 열기/닫기·EXPLORE 열림/닫힘 전환 중간값과 완료 상태·ESC·400px 스크롤 위치 복원을 확인했다. 400px에서는 RESERVATION→INFORMATION 선택과 이전 그룹 접힘도 확인했다. 높이320px에서는 내부 스크롤 가능·휠 입력으로 실제 내부 scrollTop 증가·배경 fixed와 저장 offset 유지·종료 후 원위치 복원을 확인했다. 열린 상태의 높이 변경과400→601px 및601→1025px 전환도 확인했다.
+- 400px에서 키보드 Enter로 메뉴 열기→Tab으로 대메뉴→Enter로 펼치기→Tab으로 About 링크→Enter 이동 및50px 헤더 보정을 확인했다. focus-visible 유지, ESC 종료, 투명 탭 하이라이트와 reduced motion0ms를 확인했다. 숨긴 하위 목록의 inert 설정은 코드에서도 확인했다. Footer의 #exhibition/#reservation 링크 보존과 예약 안내의 실제 해시 이동을 확인했다.
+- 각 모바일 폭에서 Main 영역 이후 TOP 표시, 터치 클릭 후 smooth 최상단 이동 및 숨김, 문서 끝에서 버튼 하단이 Footer 시작보다 위에 남음을 확인했다. 기존 표시 판정·접근성 상태·Floor 정지 계산 코드는 그대로 재사용한다.
+- 601·768·1024·1025·1920px에서 이번 작업 시작 시점의 index.html/common.js를 사용하는 비교 페이지와 현재 페이지를 대조했다. 공통 영역과 메인 각 섹션의 주요 요소 좌표·계산 스타일 및 열린 메뉴 최종 상태가 동일했다. 비교 시 헤더 전환을 완료시켜 중간 프레임을 제외했으며, Chromium이 동일 위치의 container 티켓 auto 좌우 margin을0으로 직렬화하는 차이4개 항목은 제외했다. 실제 티켓 x/y/너비/높이와 다른 스타일은 동일했다. 기존1025px PC 헤더 잘림은 수정하지 않았다.
+- 최종 자동 검사: 모바일6개 폭·회귀5개 폭 통과, Runtime 예외0. node --check(js/common.js·검증 도구), git diff --check 통과. 실기기 iOS Safari/Android 및 브라우저 주소창 실제 동작은 미검증이며 에뮬레이션과 구분한다.
+- 범위 보존: 작업 전후 SHA-256으로 기존 reset.css·common.css·main.css·tablet.css, js/main.js·main-visual.js·기타JS, 이미지·SVG·로고·시안이 동일함을 확인했다. 다른 섹션의 JS media 조건도 그대로다. 사용자 기존 미커밋 변경과 미추적 파일을 보존했다. Commit·Push 없음.
+- 변경/추가 파일: index.html, css/mobile.css(신규), js/common.js, PROGRESS.md. 검증용 tools/check-mobile-common.cjs와 reports/mobile-common/은 웹사이트에서 연결하지 않는다. 결과는 [checks.json](reports/mobile-common/checks.json), [범위 확인](reports/mobile-common/scope-check.json), [400px 헤더](reports/mobile-common/header-400.png), [400px 메뉴](reports/mobile-common/menu-400.png), [400px Footer](reports/mobile-common/footer-400.png)에 보관한다. 헤더 캡처의 Main은 아직 모바일 미구현 상태이며 평가 범위는 헤더다.
+
+## 10-0. Responsive — Mobile 준비 및 시안 분석 (2026-12-22)
+
+### 범위와 현재 상태
+
+- AGENTS.md와 PROGRESS.md의 최신 태블릿 기록, index.html, css/common.css·main.css·tablet.css, js/common.js·main.js·main-visual.js 관련 구조, 에셋 목록과 Floor Guide README를 확인했다. PC·Tablet 각 섹션 구현 상태를 기준으로 분석하며 과거의 미구현·이미지 VR·스크러빙 기록을 현재 구현으로 해석하지 않는다.
+- 이번 작업은 분석만 완료했다. PROGRESS.md만 갱신하며 HTML·CSS·JS·원본 이미지·SVG·영상은 수정하지 않는다. mobile.css 및 신규 에셋 생성, 실제 모바일 구현, Commit·Push는 진행하지 않는다. 시작 시 존재한 미커밋 변경과 미추적 시안·에셋·검증 파일을 보존한다.
+- 확정 구간: Desktop 1025px 이상 / Tablet 601~1024px / Mobile 600px 이하. 모바일 시안 기준은 400px이다. 향후 reset.css → common.css → main.css → tablet.css 구조를 유지하고 마지막에 모바일 전용 mobile.css를 600px 이하 조건으로 연결할 예정이다.
+- 현재 600px 이하에는 태블릿 CSS와 관련 JS 분기가 적용되지 않아 PC 구조가 남는다. 모바일 CSS만 추가해도 햄버거 메뉴·전시 슬라이드·VR 대상 좌표·아카이브·티켓·층 탭은 자동으로 재사용되지 않는다. JS가 tablet.css 링크의 media 문자열을 직접 참조하기 때문이다. 향후 태블릿 CSS의 적용 범위를 늘리지 않고 기능별 모바일 조건을 명시하여 필요한 동작을 공유해야 한다. 각 경계 전환 때 원래 PC/Tablet 상태 복원도 확인한다.
+- 태블릿 최종 통합 검수와 1025px PC 헤더 잘림은 별도 검수 범위로 남긴다. 과거 검증 기록을 모바일 검증으로 대체하지 않는다.
+
+### 모바일 시안 목록 — 11개 모두 직접 열어 확인
+
+폴더: `시안/모바일/`. 모두 JPG이며 폭은 400px이다. 파일 크기만 확인한 것이 아니라 아래 11개를 각각 이미지 뷰어로 열어 시각적으로 확인했다. 긴 JPG의 전체 높이를 곧바로 실제 모바일 viewport 높이 또는 섹션 고정 높이로 사용하지 않는다.
+
+| 파일명 | 해상도 | 확인한 화면 |
+|---|---|---|
+| 01-1_헤더_메인.jpg | 400×912 | 중앙 로고·우측 햄버거, 세로 메인 영상 구도와 링·문구 |
+| 01-2_헤더_메인.jpg | 400×768 | X 닫기와 EXPLORE가 열린 세로 메뉴 |
+| 02_어바웃.jpg | 400×1231 | 소개문·복도 이미지·하단 좌측 The Origin 설명 |
+| 03_전시.jpg | 400×1316 | 한 장 전시, 상단 좌측 설명과 하단 화살표·막대·번호 |
+| 04-1_vr.jpg | 400×1272 | 세로 VR 선택 이미지, 고래·사람·해파리와 하단 안내 |
+| 04-2_vr.jpg | 400×1287 | 고래 체험, 로고 아래 체험명·우측 3개 아이콘·하단 손가락 안내 |
+| 05-1_아카이브.jpg | 400×1072 | 중앙 소개문, 세로 생물 카드와 하단 웨이브·선택 안내 |
+| 05-2_아카이브.jpg | 400×1191 | 아귀 상세 패널·정보 행·X·이전/다음·번호 |
+| 06_예약.jpg | 400×1060 | 세로 티켓, 상단 브랜드·하단 예약 2행·바코드 |
+| 07_스토어.jpg | 400×854 | 가로 5개 층 탭·외관 사진·하단 설명 |
+| 08_탑버튼_푸터.jpg | 400×869 | 우측 TOP, 세로 단일 열 푸터·정책·저작권 |
+
+### 크기·여백 판독 기준
+
+- 아래 수치는 400px JPG의 시각적 추정/좌표 판독이며 피그마 원본의 정확한 CSS font-size·font-weight·line-height 확정값은 아니다. 원본 텍스트 스타일 정보가 없으므로 정밀 수치를 확정한 것으로 기록하지 않는다.
+- 일반 소개 제목은 약24px, 영문 섹션 라벨은 약20px, 소개/본문은 약16px 수준으로 보인다. 기존 PC 36px 제목·22px 설명과 Tablet 28~36px 제목·18~22px 설명보다 작다. About 장면 한글 제목·전시 영문명은 약32px, 전시 한글명은 약22px, 푸터 본문/보조 문구는 약14px 수준이다. 기존 공통 본문18px 하한과의 모바일 예외는 구현 지시에서 확인한다.
+- 많은 텍스트·티켓·층 안내는 좌우 약30px(내부 폭340px)을 사용하지만 VR/Archive 이미지와 Archive 상세는 화면 폭을 활용한다. 헤더 로고도 별도 배치다. 모든 섹션에 동일한 패딩이나 max-width를 강제하지 않는다.
+- 소개문 이후 이미지까지의 여백, 섹션 상단 여백은 서로 다르다. About 라벨 시작 약100px, 제목 약180px, 본문 약260px, 이미지가 드러나는 지점 약380~400px이다. 전시 라벨 약155px·제목 약240px·본문 약315px·카드 설명 시작 약470px, VR 선택 이미지 시작 약405px, Archive 카드 배경 약420px부터다. 배경 페이드 때문에 이미지 시작 경계는 근사값이다.
+- JPG가 각기 잘린 독립 화면이므로 섹션 사이 간격을 정확히 역산할 수 없다. PC --section-gap:250px·Footer 앞180px을 모바일에도 그대로 확정하지 않으며, 모바일 전체 연결 기준은 후속 확인한다.
+
+### 에셋 목록과 대응
+
+images 폴더의 래스터 이미지 25개와 MP4 4개를 확인했다. PNG 해상도는 파일에서 읽었고 MP4는 컨테이너의 영상 트랙 크기·재생 길이를 읽었다. 이번에는 영상 전체를 새로 재생·청취 검증하지 않았으며 기존 재생 검증은 위 09-5 기록을 참조한다.
+
+| 구분 | 파일 | 해상도 / 용도 |
+|---|---|---|
+| 모바일 전용 | images/archive_mobile.png | 860×1828. 모바일 05-1의 아귀 좌하·오징어 중앙상·해파리 우측 카드와 하단 웨이브에 대응. 직접 열어 시안과 비교했다. 상하 여백을 포함하므로 전체를 무조건 비례 축소하는 배치는 재검토한다. |
+| 모바일 전용 | svg/abyssion_mobile_ticket.svg | 선언 크기340×467.5, viewBox 0 0 400 550. 내부 원본 티켓 그룹은 scale(0.625), 내장 이미지13개 및 실제 텍스트가 있다. 06 시안의 약340×467px 티켓 비율과 대응한다. 구조·문자열을 확인했으며 SVG 자체의 브라우저 렌더링 대조는 미실시. |
+| 태블릿 전용·모바일 재사용 후보 | images/vr_01_pad.png | 1086×1448. 직접 열어 04-1의 고래·사람·해파리 구도와 대응 확인. 모바일은 더 긴 세로 영역이므로 크롭과 SVG 판정을 함께 조정해야 한다. 별도 vr 모바일 이미지 없음. |
+| 태블릿 전용 | images/archive_pad.png | 1086×1449. 모바일에서는 archive_mobile.png와 카드 배치가 달라 그대로 사용하지 않는다. |
+| 태블릿 전용 | svg/abyssion_tablet_ticket.svg | 640×880. 모바일 티켓과 같은 세로 비율이지만 텍스트·좌표·장식 적용을 동일하다고 단정하지 않는다. |
+| 공통 Main | images/main.png / main.mp4 | 각1916×1080. 영상 약10.042초. PNG를 직접 열어 수면 빛·가오리·바위가 01-1에 대응함을 확인. 세로 cover의 수평 기준 조정 필요. |
+| 공통 Main 링 | images/Abyssion_silver_wave.png / svg/Abyssion_silver_wave.svg | PNG1998×787. 기존 캔버스 질감·마스크 및 reduced motion 정적 링을 유지하는 필수 에셋. |
+| 공통 About | images/about_01.png / about_02.png | 각각1620×971. 두 이미지를 직접 확인. 모바일 시안은 복도 첫 장면만 제공되며 두 번째 고래 장면의 모바일 별도 시안 없음. |
+| 공통 Exhibition | images/exhibition_01.png / exhibition_02.png / exhibition_03.png | 1672×941 / 1670×941 / 1672×941. 01을 직접 열어 03 시안의 물고기 영상 벽·관람객과 비교. 02/03의 모바일 개별 시안 없음. |
+| 공통 VR PC 선택 | images/vr_01.png | 1670×941. PC 선택 이미지와 원본 SVG 좌표를 보존한다. |
+| 공통 VR 영상 | images/vr_02.mp4 / vr_03.mp4 / vr_04.mp4 | 모두1916×1080. 각각 약5.042초 / 10.042초 / 10.042초. 고래·해파리·소개 영상으로 계속 사용. |
+| 공통 VR 대체 | images/vr_04.png | 1672×941. 소개 영상 실패 시 대체 이미지 유지. |
+| 공통 Archive PC | images/archive.png | 1671×941. 기존 PC 전용 가로 배치 보존. |
+| 공통 Archive 상세 | images/archive_panel.png | 1199×1312. 직접 열어 05-2 배경의 빛·기포와 대응 확인. |
+| 공통 Archive 생물 | images/archive_panel_01.png / archive_panel_02.png / archive_panel_03.png | 모두1536×1024. 01 아귀를 직접 열어 05-2의 피사체와 비교. 오징어·해파리 상세의 모바일 별도 시안 없음. |
+| 공통 Reservation | images/reservation_bk.png | 1671×941. 기존 예약 배경과 웨이브·빛 장식 재사용 후보. |
+| 공통 Floor Guide | images/store_01.png | 1672×941. 직접 열어 07 시안의 외관과 대응 확인. |
+| 공통 Floor 각 층 | images/store_02_bar.png / store_03_cafe.png / store_04_vr.png / store_05_ex.png | 각각1774×887. 기존 B1·1F·2F·3F 사진 재사용. 모바일 시안은 OVERVIEW만 제공. |
+| 공통 Floor 배경 | images/store_bk.png | 1672×941. 기존 배경을 세로 영역에 크롭하는 방향 검토. |
+| 공통 Footer | images/footer_bk.png | 1672×941. 직접 열어 08 시안 하단 원근 격자·푸른 배경과 대응 확인. |
+
+- 공통 로고: logo/Abyssion_symbol.svg(viewBox520×340), logo/Abyssion_metallic_glow_logo.svg(480×130), 기존 PNG 대안 logo/Abyssion_metallic_glow.png. 원본 비율·그라데이션 유지. 헤더·메인·푸터의 최종 조합은 기존 SVG를 재배치하는 방향이다.
+- 공통 UI: svg/vr_ui.svg(1920×1080), svg/archive_panel_ui.svg(580×840), svg/reservation_ticket_motion.svg 및 reservation_ticket_motion_assets, svg/store_floorguid.svg(1520×900)와 분리 에셋. 실제 페이지의 인라인 UI·HTML 버튼을 우선 재사용한다. Floor SVG README는 최초 Overview·수동 선택과 텍스트의 HTML 재입력을 설명한다.
+- 누락 판정: 제공된 모바일 시안의 주요 사진/그래픽에 대응하는 에셋 부재는 현재 확인되지 않았다. 별도 모바일 Main/About/Exhibition/VR 영상은 없으며 공통 에셋의 크롭으로 검토한다. 손가락 안내의 독립 원본 SVG는 없지만 기존 태블릿 CSS 마스크가 있다. 새로운 에셋은 만들지 않는다. 사진의 색감·크롭·동영상 특정 프레임까지 JPG와 완전히 일치하는지는 구현 시 비교가 필요하다.
+
+### 10-1. Common — Header / Footer / TOP
+
+- 차이/디자인: PC 가로 GNB·전체 드롭다운 대신 Tablet처럼 중앙 로고+우측 햄버거·X와 세로 아코디언이다. 400px 시안 헤더의 보이는 로고는 x약60~285px, 메뉴 아이콘은 x약343~365px이며 본체는 약50px 높이로 보인다. 메뉴는 좌우30px, 대메뉴 약28px·하위 약22px, 구분선과 우측 방향 표시가 있다. 열린 배경은 화면 아래까지 어둡고 흐리게 이어진다. Tablet의 80px 헤더·100px 메뉴 행을 그대로 확정하지 않는다.
+- Footer는 PC4열/Tablet 브랜드+3열에서 브랜드→연락처→운영시간→링크→정책→저작권의 단일 열로 바뀐다. x약30px 정렬, 브랜드 표시 폭약205px, 약14px 본문, 제목약16px. 시안 연락처는 ‘주소 입력/대표 전화 입력/이메일 입력’이지만 현재 사이트의 확정 문구와 다르므로 임의로 대체하지 않는다.
+- TOP은 08 시안에서 x약336px·y약49px의 약34px 원형으로 푸터 위에 보인다. 기존40px 버튼의 시각 크기와 터치 영역을 구분해 검토한다. 위치를 JPG 절대 좌표로 고정하지 않고 기존 Main 하단 표시·Floor 끝 정지 로직을 재사용한다.
+- 에셋/재사용: 기존 로고2종·footer_bk.png·햄버거/X 및 TOP 인라인 SVG. 기존 메뉴 DOM·아코디언·해시·inert·스크롤 상태·TOP 이동 재사용 가능하나 모바일 분기 필요.
+- 터치: 탭으로 메뉴/그룹 열기·닫기, 닫기 후 포커스 복원, 짧은 화면의 메뉴 스크롤, 앵커의 헤더 높이 보정. 터치 하이라이트·고정 hover 배경을 영역별 제거하고 키보드 focus-visible은 유지한다.
+- 예상 수정: css/mobile.css, index.html(연결), js/common.js. css/common.css·tablet.css는 유지 우선.
+- 확인 필요: 실제 모바일 헤더 높이, 열린 메뉴 전체 화면 처리/배경 스크롤 잠금, Footer 문구와 TOP 시각 크기·정지 여백. 기존 미제작 링크는 그대로 보류한다.
+
+### 10-2. Main Visual
+
+- 차이/디자인: Desktop 가로 구도, Tablet 세로 구도보다 좁고 긴400×912 화면이다. 수면 빛·가오리·바위가 중심에 남는다. 링/워드마크는 x약50~345px·y약285~380px, 상단 영문 문구 y약195px, 하단 문구 y약420px이며 두 문구는 한 줄이다. 이는 이 시안 높이에서의 배치 참고값이다.
+- 에셋: main.mp4·main.png·메탈릭 워드마크·링 PNG/사전 계산 데이터 그대로 사용. 모바일 영상은 없다. Tablet의 object-position:27%를 출발점으로 비교할 수 있지만 모바일 최종값으로 확정하지 않는다.
+- 재사용/터치: 영상의 autoplay/muted/loop/playsinline·실패 시 PNG·독립 링 애니메이션 재사용. 터치 인터랙션 추가 없음. 모바일 주소창/회전 때 viewport 높이와 캔버스 크기 변경 확인.
+- 예상 수정: css/mobile.css. 필요성이 확인된 경우에만 js/main-visual.js의 크기 대응 검토.
+- 확인 필요: 100vh와 동적 viewport 사용 기준, 한 줄 영문 자간·최소 크기, 400px 외 폭과 짧은 가로 화면에서 링·문구 간격. 기존 영상·그라데이션을 임의 교체하지 않는다.
+
+### 10-3. About
+
+- 차이/디자인: 중앙 소개문 아래 세로로 크롭한 복도, 하단 좌측30px에 번호→영문명→짧은 선→한글명→본문을 배치한다. PC 세로 중앙 텍스트보다 아래에 있고 Tablet의 하단 배치와 유사하다. 시안 이미지 영역은 대략400×850px이며 원본1620:971을 변형하지 않고 cover/크롭한다. 본문은 약16px, 장면 제목약32px다.
+- 에셋: about_01.png·about_02.png. 02 고래 장면의 모바일 구도는 별도 시안이 없어 구현 시 같은 프레임에서 피사체 잘림을 확인한다.
+- 재사용/터치: 기존2장면 sticky·1200px 감상 거리·50/48% 판정·이미지400ms/텍스트250ms 시간 기반 전환은 재사용 가능하다. 정적 시안만으로 모바일 sticky 해제나 감상 거리 변경을 확정할 수 없으므로 임의 변경하지 않는다. 자연스러운 세로 터치 스크롤 유지.
+- 예상 수정: css/mobile.css. sticky 거리/viewport 처리 변경이 승인될 때만 js/main.js 해당 영역 검토.
+- 확인 필요: 모바일 sticky 유지·감상 거리, 화면 높이보다 긴 시안의 하단 설명을 실제 짧은 화면에 배치하는 기준, 본문16px 예외와 두 번째 장면 크롭.
+
+### 10-4. Exhibition
+
+- 차이/디자인: PC3분할·확대 UI 대신 Tablet과 같은 단일 전시 슬라이드다. 전체 폭 이미지 위 좌측30px 설명, 하단에 좌우 화살표·3개 막대·01/03. 모바일은 전시명과 설명이 이미지 상단에 충분히 남으며, 사진이 그 아래부터 두드러진다. 카드가 드러나는 영역은 대략400×900px이고 viewport 고정값으로 단정하지 않는다.
+- 에셋: exhibition_01~03.png와 기존 HTML 설명·조작부. 첫 사진의 시안 관람객/벽 위치에 맞춰 cover 기준점을 조정한다.
+- 재사용/터치: 기존 Tablet3초 자동 순환·600ms 전환·화살표·스와이프·막대/번호·일시정지 상태·비가시/조작 중 타이머 중단을 모바일에서도 유지하는 방향이다. 현재 코드의 Tablet 전용 조건 확장 검토가 필요하다. 세로 스크롤과 가로 스와이프를 구분한다.
+- 예상 수정: css/mobile.css, js/main.js. 기존 조작부 재사용으로 HTML 변경은 최소화.
+- 확인 필요: 모바일 JPG에는 재생/정지 버튼이 보이지 않지만 자동 슬라이드는 유지 지시가 있다. 현재 정지 버튼의 모바일 표시 위치/형태를 후속 결정하며 임의 삭제·추가하지 않는다. Sticky 감상 거리와2/3번째 슬라이드 구도도 확인한다.
+
+### 10-5. VR Experience
+
+- 차이/디자인: 04-1은 중앙 소개문 아래 약400×866px의 긴 세로 선택 장면이다. vr_01_pad.png의3:4 전체 표시보다 더 좁게 크롭되어 고래 오른쪽 머리 일부가 잘리고 사람은 좌측, 해파리는 하단/우측에 남는다. 이미지와 SVG를 같은 cover 좌표계로 맞춰 세 대상만 선택 가능하게 한다. 물고기는 계속 비활성이다.
+- 04-2는 제목/소개문을 남긴 채 그 아래 고래 체험을 보여주는 JPG다. 현재 구현은 전체 viewport의 dialog이므로 이 JPG만으로 인라인 체험 전환을 확정하지 않는다. 체험 상단 로고는 좌측, 체험명은 로고 아래, 전체화면·음향·X는 우측이다. 현재 Tablet의 로고 옆 체험명 배치와 다르다.
+- 에셋: 선택 장면 vr_01_pad.png 후보, 체험 vr_02.mp4·vr_03.mp4·vr_04.mp4, 소개 대체 vr_04.png와 기존 UI. 공통 영상 기반·기본 음소거/1배속 반복·선택 시 로드·종료 정리·400ms Fade를 유지한다. 과거 PNG 각도 전환·스크러빙·새 드래그 시점 이동으로 되돌리지 않는다.
+- 재사용/터치: 기존 공통 dialog·재생/정지·음소거·종료·스크롤/포커스 복원 재사용. 태블릿의 휠 차단·터치 대상·재생 재시도는 모바일 조건으로 공유 검토. 세로 영상 cover는 Tablet보다 좌우 손실이 커지므로 영상별 피사체 기준점과 전체 시간대 크롭을 확인한다.
+- 예상 수정: css/mobile.css, js/main.js, index.html(이미지 source 조건·기존 SVG/안내의 모바일 대응이 필요할 경우).
+- 확인 필요: 전체 viewport 모달 유지와 시안의 섹션 내 표현 관계, 세로 cover 구도 허용 범위, 상단 안전영역·짧은 화면/회전·전체화면 지원. **하단 손가락/안내 UI의 유지·삭제는 미정**으로 남기며 이번에 결정하지 않는다. 현재 손가락 영역은 재생/정지 버튼이므로 모바일 디자인 결정 시 의미와 접근성 이름도 함께 확인한다.
+
+### 10-6. Deep Archive
+
+- 차이/디자인: PC 좌측 카피+우측 가로 그래픽에서 중앙 카피+모바일 전용 세로 그래픽으로 바뀐다. Tablet도 세로이지만 카드 좌표와 세로 길이가 다르므로 archive_mobile.png의860×1828 좌표계에 맞춰3개 선택 다각형을 새로 정해야 한다. 하단 웨이브는 에셋 안에 있다.
+- 상세05-2는 폭약400px·높이약720px의 패널이며 테두리·우상단X·상단 아귀·중하단 정보4행·하단 이전/다음/번호가 있다. 현재580×840 패널을400px로 단순 축소하면 높이는약579px이고18px 정보가약12.4px가 되어 시안과 다르다. 모바일에서 정보·그림·닫기/이동 버튼을 재배치하고 작은 화면의 내용 스크롤을 검토해야 한다. 현재 JS layout()의 scale·left·top 계산이 CSS를 덮어쓰는 점도 고려한다.
+- 에셋: archive_mobile.png, archive_panel.png, archive_panel_01~03.png, 기존 투명 인라인 패널 UI/HTML 정보. 이미지와 정보는 실제 요소로 유지한다.
+- 재사용/터치: 생물 데이터·3종 순환·X/외부 닫기·네이티브 dialog·잠금과 복원·전환 수명주기 재사용 가능. 탭 대상은 카드의 보이는 면과 일치시킨다. Tablet의 눌린 뒤 hover 제거 방식을 검토한다.
+- 예상 수정: css/mobile.css, js/main.js, index.html(모바일 좌표/패널 재배치에 필요한 최소 구조).
+- 확인 필요: 패널을 viewport 중앙에 띄우는지 시안처럼 섹션 위치와 맞추는지, 좁은 폭/짧은 높이에서 스크롤과 터치 영역, Tablet 방향별500ms 진입의 모바일 재사용 여부. 정적 JPG에는 전환 정보가 없다. 대표 종 고지 문구는 시안에 보이지 않아도 메인 하단에 정확히1회 유지하며 ARCHIVE 서브페이지는 연결하지 않는다.
+
+### 10-7. Reservation
+
+- 차이/디자인: PC 가로 티켓 대신 Tablet처럼 세로 티켓이나, 모바일은 좌우30px·폭340px·높이약467px이다. 시안에서 티켓 시작은 y약516px. 상단 심볼/워드마크/YOUR JOURNEY·중간 웨이브와 절취선·하단 VR/BAR 두 행·원형 화살표·바코드로 구성한다. 티켓 전체를 UI 이미지로 삽입하지 않는다.
+- 에셋: abyssion_mobile_ticket.svg와 기존 로고·reservation_bk.png·웨이브/빛점·순환 조명. 모바일 SVG의 텍스트와 실제 HTML 버튼 텍스트를 중복 표시하지 않도록 검토한다. 내장 PNG를 임의 삭제하지 않는다.
+- 재사용/터치: 기존 티켓 모션과 VR/BAR 버튼 재사용 가능하나 경로 길이·외곽선/웨이브 기준좌표·빛점 좌표의 모바일 대응 필요. :hover 고착을 막는 실제 마우스 상태와 focus-visible 처리도 재사용 검토. 목적지 미확정 aria-disabled는 유지한다.
+- 예상 수정: css/mobile.css, index.html(필요한 모바일 SVG 적용 구조), js/main.js(티켓 경로/조명·버튼 대응).
+- 확인 필요: SVG 내부 텍스트/정적 웨이브와 기존 HTML/동적 웨이브를 합성하는 기준, 작은 폭의 라벨 가독성, 400px 이외에서 티켓 비율·행 클릭 영역. 새로운 장식·영상·에셋 생성은 하지 않는다.
+
+### 10-8. Floor Guide
+
+- 차이/디자인: PC 사진+층 스택의 좌우 구조 대신 Tablet처럼 OVERVIEW→B1→1F→2F→3F 가로 탭, 사진, 설명 순서다. 좌우30px·폭340px, 탭 약16px과 활성 밑줄, 외관 사진은 x30/y약319px부터 약340×250px로 보여 Tablet16:9보다 세로가 길다. 원본을 늘이지 않고 cover로 좌우 크롭한다. 사진 모서리는 둥글고 아래 설명은 좌측 정렬이다.
+- 에셋: store_01.png·store_02_bar.png·store_03_cafe.png·store_04_vr.png·store_05_ex.png, store_bk.png와 기존 텍스트. Overview 외 모바일 층별 사진 시안은 없다.
+- 재사용/터치: 기존5개 버튼·이미지 decode·350ms 수동 전환·aria-pressed/aria-hidden을 재사용한다. **자동 전환·스와이프·추가 화살표는 넣지 않는다.** 현재 Overview 표시/DOM 순서가 Tablet 분기에 있어 모바일 분기 적용 검토가 필요하다. 좁은 폭에서도5개 탭의 글자가 겹치지 않게 한다.
+- 예상 수정: css/mobile.css, js/main.js(층 순서/Overview 조건). 기존 HTML 최대한 재사용.
+- 확인 필요: 사진의 최종 표시 비율과 층별 피사체 기준점, OVERVIEW의 긴 글자에 맞춘 탭 너비, 하단 설명과 TOP 겹침 및 Footer 앞 간격. 초기 Overview 뒤 자동 B1 전환은 하지 않는다.
+
+### 10-9. 전체 모바일 반응형 검수 계획 — 아직 미실시
+
+- 400px 시안 정밀 비교 후320·360·375·390·414·480·600px 중간 폭과600/601·1024/1025px 경계에서 확인한다. 최소 지원 폭의 확정은 별도다. Tablet 주요 폭과 Desktop1920px의 기존 스타일/동작도 변경 전 상태와 대조한다. 1025px 헤더 기존 잘림의 수정은 별도다.
+- 문서/내부 요소 가로 넘침·글자 잘림·중첩·이미지 왜곡·터치 영역·터치 하이라이트·hover 고착·focus-visible·확대 글자·키보드·inert/aria 상태를 확인한다. 미제작 링크 상태와 상대 경로도 유지한다.
+- 짧은 화면·가로 회전·주소창 표시/숨김·safe-area에서 헤더/메뉴·영상·모달·닫기 버튼·TOP을 확인한다. About/Exhibition sticky와 일반 세로 스크롤, 모달 종료 후 위치 복원도 확인한다.
+- 전시 자동 순환/정지/스와이프, VR3종 자동재생 거절 후 재시도·loop·음소거·종료 정리, Archive3종·정보 행/이동, 티켓 모션·버튼, Floor 수동 선택을 검증한다. reduced motion을 포함한다.
+- Chrome 터치 에뮬레이션과 실제 iOS Safari/Android의 검증을 구분한다. 특히 전체화면 성공 경로·브라우저 미디어 정책·실제 음원은 기존 미검증 제한을 승계한다. 분석만 진행한 이번 단계에서는 정상 동작을 단정하지 않는다.
+
+### 후속 확인 사항과 다음 작업
+
+- 우선 확인할 항목: Common의 헤더 높이/메뉴 배경 범위/푸터 문구, 본문 약16px 사용 예외, 모바일 섹션 간격·sticky 거리, 전시 재생/정지 버튼 표시, VR 모달 표시 범위·영상 크롭·하단 안내, Archive 상세 재배치와 표시 위치다. 각 섹션 작업 지시에서 순차 확정하며 이번에는 임의 구현하지 않는다.
+- 다음 작업은 **10-1. Common (Header, Footer, TOP)**에 대한 사용자 지시를 기다린다. css/mobile.css는 아직 생성하지 않았다.
+- 마무리 확인: 이번 기록 전후 index.html·AGENTS.md·css/·js/·images/·svg/·logo/·시안/ 전체 파일의 SHA-256이 동일했다. PROGRESS.md 공백 검사도 통과했다. 실제 브라우저 모바일 구현/동작 검증은 실행하지 않았다.
+
+## 09-5. Tablet VR 고래·해파리 안내 문구 변경 (2026-12-22)
+
+- 태블릿 고래·해파리 체험의 하단 안내만 “화면을 좌우로 밀어 주변을 둘러보세요.”로 변경한다. 공통 안내 노드의 텍스트를 체험 진입 시 구분해 지정하며 소개 영상은 기존 “화면을 드래그하여 주변을 둘러보세요.”를 유지한다. PC 안내·아이콘·CSS·폰트·크기·색상·위치·영상/입력 동작은 변경하지 않는다. 기존 문구 검증의 기대값도 두 체험에 한해 갱신했다.
+- Chrome --bottom 재검증에서 두 체험의 새 문구와 소개 영상의 기존 문구, 기존 UI 및 재생/정지·음소거·종료를 확인했다(10개 기록·오류0). JS 구문·git diff --check 통과.
+
+## 09-5. Tablet VR 하단 UI 원시안 복원 (2026-12-22)
+
+- 최신 사용자 지시에 따라 하단은 현재 기능과의 일치 여부보다 패드04-2_vr.jpg의 손가락·좌우 화살표와 원문 안내를 우선한다. 이 UI의 유지/삭제는 추후 결정하며 기능을 이유로 아이콘이나 문구를 다시 대체하지 않는다. 상단 UI·PC·영상 구도/재생 코드·VR 메인·다른 섹션·모바일은 이번 수정 대상이 아니다.
+- 원본 JPG와 하단/아이콘 확대본을 직접 확인했다. 별도 손가락 원본 벡터 에셋은 없어 실제 윤곽을 좌표로 옮긴68×50px SVG 마스크를 태블릿 하단 버튼에 적용했다. 선 두께1.5px, Silver(#D9DFE5), 중앙 기준 왼쪽2px의 시안 광학 정렬을 사용한다. 기존 재생·정지 버튼의 아이콘 표시만 손가락으로 바꾸므로 동일 영역의 클릭/터치·키보드 조작과 접근성 이름/재생 상태는 유지된다. 드래그 기능은 추가하지 않았다.
+- 안내 문구는 정확히 “화면을 드래그하여 주변을 둘러보세요.”다. 앞선18px 안내는 시안보다 작아20px로 보정했다. 설치된 Pretendard의200/300/400 굵기를 실제 캡처로 대조해 시안 획 두께에 가장 가까운200을 적용했다. 색상은 Silver, 행간30px·자간0·중앙 정렬이다. 1024px 기준 안내 line box 하단89px, 아이콘 버튼 하단137px이며 아이콘과 글자 사이의 보이는 간격은 약27px이다. inline 버튼의 baseline 아래7px 여유는 재생 바를 flex로 표시해 제거했다.
+- 기존 하단240px의 배경색→투명 그라데이션을 시안과 대조해 유지했다. CSS에서는 하단 안내 여백 변수와 재생 바/버튼/하단 문구에 해당하는 규칙만 수정했으며 index.html은 하단 안내 문자열만 바꿨다. js/main.js는 이번 작업 시작 시점과 완전히 동일하다. 상단 UI·영상별 object-position·상단 그라데이션 및 다른 태블릿 CSS도 변경되지 않았음을 정적으로 비교했다.
+- Chrome 헤드리스1024×1393의 실제 세 영상 재생 화면과 패드 시안 하단을 같은 크기로 나란히 캡처해 비교했다. 문구의 밝은 픽셀 경계는 시안x366~659px, 적용x365~658px 수준으로 폭이 약294px이며 수직 위치도 약1px 내로 대응한다. 손가락·화살표의 위치/크기, 문구·색상·간격·하단 배경 연결을 시각 대조했다. 원본 영상 프레임과 JPG/브라우저 글꼴 래스터화 차이까지 포함한 전체 픽셀 동일성은 주장하지 않는다.
+- 세 영상의 손가락 영역 클릭/터치 재생·정지, 음소거, X 종료와 스크롤·포커스 복원 및 cover·loop·400ms Fade를 확인했다. 820·768·601px 및1024×768에서도 하단 UI의 화면 내 표시와 기존 조작을 확인했다. 이전 CSS와 대조해 상단 로고·제목·버튼의 위치/스타일이 세 영상 모두 동일했다. 600/601/768/820/1024/1025/1920px에서 VR 메인 및 다른 섹션의 기존 스타일·치수·SVG 경로도 동일했다. 전체화면 코드와 기존 검증 제한은 그대로다.
+- 검증 도구는 tools/check-tablet-vr.cjs --bottom이며 reports/tablet-vr-bottom/checks.json(10개 기록·브라우저 오류0), scope-check.json과 캡처를 보관한다. [시안/실제 하단 나란히 비교](reports/tablet-vr-bottom/side-by-side.png), [1024px 전체 화면](reports/tablet-vr-bottom/whale-1024.png), [굵기 비교](reports/tablet-vr-bottom/font-comparison.png). 수정 파일은 index.html, css/tablet.css, PROGRESS.md 및 검증 도구/결과다. 원본 에셋 수정·Commit·Push 없음.
+
+## 09-5. Tablet VR 체험 UI 시안 재대조 (2026-12-22)
+
+- 재확인: 현재 시안 기준 UI가 소스에 반영된 상태에서 --ui 검증을 다시 실행했다. 1024px의 세 영상 재생·정지·음소거·X 종료·스크롤/포커스 복원과 시안 대응 좌표를 재확인했고 10개 기록·브라우저 오류0이었다. UI 소스는 추가 변경하지 않고 검증 결과와 비교 캡처를 갱신했다. PC·VR 메인·다른 섹션의 기존 대조도 통과했다.
+- 시안/패드/04-2_vr.jpg를 다시 열고 이미지 영역(상단 약630px 이후)의 UI를 전체 뷰포트 모달 좌표에 대응시켰다. 1024px에서 시안 상단·하단을 실제 재생 화면과 나란히 비교했다. 아래 이전 기록의 축소·제목 줄바꿈 배치는 이번 UI로 대체한다.
+- css/tablet.css의 체험 모달 UI 블록만 조정했다. 로고 에셋은 보존하고 표시 박스를160px로 맞춘 뒤 SVG 내부 투명 여백을 배치에서 보정했다. 보이는 로고 시작은 시안의 약80px, 제목 시작은295.6px이다. 제목은20px/400·자간0.05em, 구분선24px과 시안의 수직 정렬을 적용했다. 601px에서도 제목을 로고 옆에 유지한다.
+- 상단 버튼은44×44px 조작 영역과12px 간격으로 구성해 1024px에서 중심817/873/929px을 맞췄다. 전체화면·음소거 SVG는28px이며, PC의 나가기 SVG는 그대로 두고 태블릿 CSS 마스크로 시안의 가는 X를 표시한다. 접근성 이름과 기존 클릭 이벤트는 유지한다.
+- 시안의 하단 드래그 아이콘 위치에 기존 재생·정지 SVG 버튼을 배치했다. 조작 영역48px·아이콘40px이며 글자 라벨은 접근성 트리에 유지하고 시각적으로 숨겼다. 1024px 기준 버튼 하단140px, 하단 안내는18px/400·행간27px·하단88px의 중앙 정렬이다. 안내는 “재생 버튼으로 영상을 조작해 보세요.”이며 드래그·시점 이동 안내는 표시하지 않는다. index.html에는 이 태블릿 안내 한 문단만 추가했고 js/main.js에는 미디어 조건에 따라 hidden을 전환하는 UI 코드4줄만 추가했다.
+- 영상 위/UI 아래에 상단200px·하단240px의 공통 배경색→투명 그라데이션을 적용해 시안의 어두운 가장자리와 가독성을 맞췄다. 짧은 화면에서는 viewport 높이에 맞춰 범위를 제한한다. MP4·cover·고래54%/해파리85%/소개중앙의 object-position, 반복 재생과 재생 조작, 전체화면 API, 400ms Fade 및 종료·스크롤·포커스 복원 코드는 변경하지 않았다.
+- 실제 Chrome 헤드리스1024×1393에서 세 영상의 재생 화면을 캡처해 시안과 비교하고 로고·제목·구분선·버튼 좌표/크기 및 하단 안내 위치를 측정했다. 터치 에뮬레이션의 재생/정지·음소거·X 종료와 스크롤·포커스 복원을 확인했다. 820×1180·768×1024·601×950·1024×768에서도 제목/버튼 비겹침과 화면 내 표시, cover·영상 재생 유지를 확인했다. 전체화면 성공 경로와 실기기 검증은 이전 제한대로 남아 있으며 이번 UI 수정에서 성공으로 판정하지 않았다.
+- 이번 작업 시작 시점의 소스를 별도 보관해 비교했다. VR 메인 선택 화면 및 다른 섹션은600·601·768·820·1024·1025·1920px에서 스타일·치수·SVG 경로가 동일했다. 600·1025·1920px에서는 새 안내가 숨겨진다. 태블릿 CSS의 체험 UI 바깥 부분, main.css·common.css·common.js는 변경되지 않았고 HTML/JS 변경도 안내 문단·표시 코드에 한정됨을 정적 대조했다. JS 구문·git diff --check 통과. 다른 영역 구현, 전체 태블릿 검수, 모바일 작업 및 Commit·Push 없음.
+- 검증 도구: tools/check-tablet-vr.cjs --ui. 결과는 reports/tablet-vr-ui/checks.json(10개 기록·브라우저 오류0), scope-check.json에 보관한다. [시안/적용 UI 비교](reports/tablet-vr-ui/ui-comparison.png)는 시안 상단→적용 상단→시안 하단→적용 하단 순이다. [1024px 고래](reports/tablet-vr-ui/whale-1024.png), [해파리](reports/tablet-vr-ui/jellyfish-1024.png), [소개](reports/tablet-vr-ui/intro-1024.png), [601px](reports/tablet-vr-ui/whale-601.png), [가로 화면](reports/tablet-vr-ui/whale-landscape.png) 캡처도 보관한다. 영상 프레임과 기존 fallback 서체의 차이를 포함한 전체 픽셀 동일 비교는 하지 않았다.
+
+## 09-5. Tablet VR Experience 구현 및 검증 (2026-12-22)
+
+- index.html, css/tablet.css, js/main.js의 VR 영역만 수정했다. 아래 기록의 09-5 미완료·보류 표기는 당시 상태다. 기존 PC SVG 경로·main.css·common.css·common.js와 완료된 다른 태블릿 섹션 및 원본 에셋은 변경하지 않았다. 모바일 구현, 전체 태블릿 검수, Commit·Push는 진행하지 않았다.
+- 601~1024px에서 picture의 vr_01_pad.png(1086×1448)를 사용한다. 이미지 비율을 유지하며 Sticky와 추가 300px 트랙을 해제하고 일반 스크롤로 표시한다. 패드 04-1_vr.gif를 참고해 제목·소개문·이미지 간격과 하단 안내를 조정하고 기존 상하단 200px 그라데이션을 유지했다.
+- 태블릿용 SVG 경로는 HTML template에 보관하고 기존 사람·고래·해파리 g 버튼의 자식 경로만 교체한다. viewBox는 0 0 1086 1448이며 범위 이탈 시 저장한 PC 경로와 viewBox를 복원한다. 물고기는 제외한다. Soft Glow·Enter/Space·focus-visible은 기존 이벤트를 재사용하고 태블릿 탭 하이라이트를 투명하게 처리했다. 주요 실루엣과 촉수를 수작업으로 추적했으며 잔머리·가는 촉수의 모든 반투명 픽셀을 정밀 분할한 마스크는 아니다.
+- 공통 dialog와 vr_02.mp4 / vr_03.mp4 / vr_04.mp4를 재사용한다. 선택 시에만 로드, 처음부터 기본 음소거·1배속 자동 반복, 400ms Fade, 스크롤 잠금과 종료 후 스크롤·포커스 복원, 소스 해제를 유지했다. 기존 소개 영상과 같은 재생·일시정지 버튼을 고래·해파리에도 태블릿에서만 표시하며 자동재생 거절 후 재시도할 수 있다. 태블릿에서는 휠 확대를 중단하고 지원하지 않는 시점 이동·휠·ESC 안내 패널을 숨긴다. PC Space·휠·전체화면·종료 구조는 유지했다. 태블릿 소개 영상 재진입 시 기본 음소거를 복원한다.
+- 패드 04-2는 상단 배치 참고로만 사용했다. 로고·기존 아이콘과 최소 44px 조작 영역을 유지하고 좁은 폭에서는 체험명을 로고 아래로 배치한다. 체험 중 PC→Tablet 전환 검사에서 기존 180ms 확대 전환의 잔여 값을 발견해 태블릿 영상의 transform 전환을 제거하고 확대값을 초기화했다.
+- 구도 결정: 실제 세로 cover와 contain 비교를 제시한 뒤 사용자가 세로도 cover 유지와 몰입감 우선으로 확정했다. 영상은 모두 원본 1916×1080이며 왜곡·상하 여백 없이 표시한다. 처음~끝 6개 시점의 원본/여러 cover 기준점을 비교해 고래 54% center, 해파리 85% center, 소개 center를 적용했다. 고래는 약 5.04초 동안 머리가 오른쪽→정면→왼쪽으로 이동하므로 고정 object-position으로 모든 머리 위치를 보존할 수 없다. 세로 화면의 양 끝 시점에는 머리가 화면 밖으로 나가는 구간과 몸통·지느러미 크롭이 남는다. 해파리는 약 10.04초 동안 큰 갓이 있는 오른쪽을 우선하며 일부 촉수·주변 개체는 잘린다. 자동 패닝·드래그·스크러빙·핀치 확대는 추가하지 않았다. 대안은 전체 영상 표시(contain) 또는 별도 태블릿 영상 제작이며, 이번에는 선택하지 않았다.
+
+### 실제 Chrome 검증 범위
+
+- Windows Chrome의 실제 MP4 디코딩을 사용하는 헤드리스 브라우저, 로컬 HTTP에서 확인했다. 기능 검증 결과는 reports/tablet-vr/checks.json, 최종 구도·상단 배치 검증은 visuals.json, 체험 중 경계 전환·동작 줄이기 검증은 boundaries.json에 저장했다. 재현 도구는 tools/check-tablet-vr.cjs이며 웹사이트에서는 연결하지 않는다.
+- 1024×1418, 820×1180, 768×1024, 601×950: 세로 이미지 경로·비율, 이미지/SVG 치수 일치, 일반 스크롤, 문서 가로 넘침 없음, 세 대상 마우스·터치 에뮬레이션 진입 및 영상 연결, Soft Glow 호버, 키보드 focus-visible·Enter·ESC, 대상별 판정 지점 10곳과 물고기/배경 비활성을 확인했다.
+- 네 폭 모두 세 영상의 자동 재생·loop·기본 음소거·1배속, 터치 재생/정지와 시간 유지·재개, 음소거 전환, Space, 휠 입력 시 확대 없음, 종료 후 정지·0초·src 해제와 저장 스크롤·트리거 포커스 복원을 확인했다. 1024px에서 세 영상 모두 실제 반복 경계의 시간 되감김을 확인했다. 자동재생 거절은 브라우저 play()의 NotAllowedError 모의로 세 영상 각각 재시도 버튼의 실제 재생을 확인했다.
+- 체험을 연 채 각 폭에서 가로 배치로 전환하고 복귀했을 때 재생을 유지했다. 최종 구도는 1024×1418·820×1180·768×1024·601×950·1024×768에서 다시 확인했다. 상단 제목·버튼의 화면 내 배치와 비겹침, 영상 cover·재생 유지, 여백·왜곡 없음과 앞서 설명한 크롭 한계를 확인했다.
+- 600·601·768·820·1024·1025·1920px에서 변경 전 HEAD와 다른 섹션의 주요 스타일·치수를 비교해 동일함을 확인했다. 600·1025·1920px에서 PC VR 이미지·SVG 경로·Sticky와 태블릿 재생 버튼 숨김이 기존과 같았다. 체험 중 1025→820→600→1024px 전환에서 태블릿 재생 버튼과 휠 동작을 확인했다. reduced motion의 Fade·Glow 전환 0초와 소개 영상 재진입 시 음소거 복원을 확인했다.
+- **전체화면 성공 경로는 미검증**: 세 영상·네 폭에서 터치 및 마우스 요청이 이 테스트 Chrome에서 거절됐다. 브라우저 사용자 제스처를 지정한 추가 요청도 거절됐으며, 기존 안내 제목과 일반 모달·재생 유지가 확인됐다. 기존 전체화면 API 코드는 변경하지 않았다. 허용되는 실기기/브라우저에서 전체화면 진입·해제·브라우저 ESC 이탈의 추가 확인이 필요하다.
+- 실기기 iPad/Safari·Android 터치, 실제 음원 청취·음질, 다른 브라우저의 자동재생 정책은 검증하지 않았다. 터치는 에뮬레이션이며 전체 태블릿 검수를 완료한 것으로 간주하지 않는다. JS 구문과 git diff --check 검사를 통과했다.
+
+- 대표 결과: [메인 1024px](reports/tablet-vr/selection-1024.png), [메인 601px](reports/tablet-vr/selection-601.png), [태블릿 SVG 경로 대조](reports/tablet-vr/selection-paths-1024.png), [고래 세로](reports/tablet-vr/portrait-whale-1024.png), [해파리 세로](reports/tablet-vr/portrait-jellyfish-1024.png), [고래 가로](reports/tablet-vr/landscape-whale-1024.png), [고래 전체 구간 비교](reports/tablet-vr/timeline-whale.png), [해파리 전체 구간 비교](reports/tablet-vr/timeline-jellyfish.png).
+
+- 다음 작업은 사용자 지시를 기다린다. 전체 태블릿 검수 및 모바일 반응형에는 착수하지 않았다.
 
 ## 09-8. Floor Guide 수동 선택 유지 (2026-12-21)
 

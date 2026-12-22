@@ -1,0 +1,459 @@
+{
+  "checks": [
+    {
+      "width": 600,
+      "selectionAndOtherSectionsUnchanged": true,
+      "tabletGuideHidden": true
+    },
+    {
+      "width": 601,
+      "selectionAndOtherSectionsUnchanged": true,
+      "tabletGuideHidden": false
+    },
+    {
+      "width": 768,
+      "selectionAndOtherSectionsUnchanged": true,
+      "tabletGuideHidden": false
+    },
+    {
+      "width": 820,
+      "selectionAndOtherSectionsUnchanged": true,
+      "tabletGuideHidden": false
+    },
+    {
+      "width": 1024,
+      "selectionAndOtherSectionsUnchanged": true,
+      "tabletGuideHidden": false
+    },
+    {
+      "width": 1025,
+      "selectionAndOtherSectionsUnchanged": true,
+      "tabletGuideHidden": true
+    },
+    {
+      "width": 1920,
+      "selectionAndOtherSectionsUnchanged": true,
+      "tabletGuideHidden": true
+    },
+    {
+      "name": "whale",
+      "width": 1024,
+      "ui": {
+        "logo": {
+          "x": 73.59375,
+          "y": 67,
+          "w": 160,
+          "h": 43.328125
+        },
+        "title": {
+          "x": 295.59375,
+          "y": 77.65625,
+          "w": 115.734375,
+          "h": 30
+        },
+        "titleFont": "20px",
+        "titleWeight": "400",
+        "divider": {
+          "x": 249.59375,
+          "y": 90.15625,
+          "w": 24,
+          "h": 1
+        },
+        "controls": [
+          {
+            "x": 795,
+            "y": 65,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 851,
+            "y": 65,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 907,
+            "y": 65,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "icons": [
+          {
+            "rect": {
+              "x": 803,
+              "y": 73,
+              "w": 28,
+              "h": 28
+            },
+            "display": "block"
+          },
+          {
+            "rect": {
+              "x": 859,
+              "y": 73,
+              "w": 28,
+              "h": 28
+            },
+            "display": "block"
+          },
+          {
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            },
+            "display": "none"
+          }
+        ],
+        "exitMask": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M4 4 24 24M24 4 4 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E\")",
+        "guide": {
+          "x": 80,
+          "y": 1278,
+          "w": 864,
+          "h": 27
+        },
+        "guideFont": "18px",
+        "guideText": "재생 버튼으로 영상을 조작해 보세요.",
+        "guideHidden": false
+      },
+      "video": {
+        "time": 0.582761,
+        "paused": false,
+        "muted": true,
+        "loop": true,
+        "rate": 1,
+        "media": [
+          1916,
+          1080,
+          5.041667
+        ],
+        "transform": "none",
+        "fit": "cover",
+        "position": "54% 50%",
+        "playVisible": true,
+        "pressed": "true",
+        "heading": {
+          "x": 73.59375,
+          "y": 67,
+          "w": 337.734375,
+          "h": 43.328125
+        },
+        "controls": {
+          "x": 795,
+          "y": 65,
+          "w": 156,
+          "h": 44
+        },
+        "buttons": [
+          {
+            "x": 795,
+            "y": 65,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 851,
+            "y": 65,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 907,
+            "y": 65,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "viewport": [
+          1024,
+          1393
+        ],
+        "fade": "0.4s"
+      }
+    },
+    {
+      "name": "jellyfish",
+      "width": 1024,
+      "ui": {
+        "logo": {
+          "x": 73.59375,
+          "y": 67,
+          "w": 160,
+          "h": 43.328125
+        },
+        "title": {
+          "x": 295.59375,
+          "y": 77.65625,
+          "w": 115.734375,
+          "h": 30
+        },
+        "titleFont": "20px",
+        "titleWeight": "400",
+        "divider": {
+          "x": 249.59375,
+          "y": 90.15625,
+          "w": 24,
+          "h": 1
+        },
+        "controls": [
+          {
+            "x": 795,
+            "y": 65,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 851,
+            "y": 65,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 907,
+            "y": 65,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "icons": [
+          {
+            "rect": {
+              "x": 803,
+              "y": 73,
+              "w": 28,
+              "h": 28
+            },
+            "display": "block"
+          },
+          {
+            "rect": {
+              "x": 859,
+              "y": 73,
+              "w": 28,
+              "h": 28
+            },
+            "display": "block"
+          },
+          {
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            },
+            "display": "none"
+          }
+        ],
+        "exitMask": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M4 4 24 24M24 4 4 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E\")",
+        "guide": {
+          "x": 80,
+          "y": 1278,
+          "w": 864,
+          "h": 27
+        },
+        "guideFont": "18px",
+        "guideText": "재생 버튼으로 영상을 조작해 보세요.",
+        "guideHidden": false
+      },
+      "video": {
+        "time": 0.619566,
+        "paused": false,
+        "muted": true,
+        "loop": true,
+        "rate": 1,
+        "media": [
+          1916,
+          1080,
+          10.041667
+        ],
+        "transform": "none",
+        "fit": "cover",
+        "position": "85% 50%",
+        "playVisible": true,
+        "pressed": "true",
+        "heading": {
+          "x": 73.59375,
+          "y": 67,
+          "w": 337.734375,
+          "h": 43.328125
+        },
+        "controls": {
+          "x": 795,
+          "y": 65,
+          "w": 156,
+          "h": 44
+        },
+        "buttons": [
+          {
+            "x": 795,
+            "y": 65,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 851,
+            "y": 65,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 907,
+            "y": 65,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "viewport": [
+          1024,
+          1393
+        ],
+        "fade": "0.4s"
+      }
+    },
+    {
+      "name": "intro",
+      "width": 1024,
+      "ui": {
+        "logo": {
+          "x": 73.59375,
+          "y": 67,
+          "w": 160,
+          "h": 43.328125
+        },
+        "title": {
+          "x": 295.59375,
+          "y": 77.65625,
+          "w": 112.265625,
+          "h": 30
+        },
+        "titleFont": "20px",
+        "titleWeight": "400",
+        "divider": {
+          "x": 249.59375,
+          "y": 90.15625,
+          "w": 24,
+          "h": 1
+        },
+        "controls": [
+          {
+            "x": 795,
+            "y": 65,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 851,
+            "y": 65,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 907,
+            "y": 65,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "icons": [
+          {
+            "rect": {
+              "x": 803,
+              "y": 73,
+              "w": 28,
+              "h": 28
+            },
+            "display": "block"
+          },
+          {
+            "rect": {
+              "x": 859,
+              "y": 73,
+              "w": 28,
+              "h": 28
+            },
+            "display": "block"
+          },
+          {
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            },
+            "display": "none"
+          }
+        ],
+        "exitMask": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M4 4 24 24M24 4 4 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E\")",
+        "guide": {
+          "x": 80,
+          "y": 1278,
+          "w": 864,
+          "h": 27
+        },
+        "guideFont": "18px",
+        "guideText": "재생 버튼으로 영상을 조작해 보세요.",
+        "guideHidden": false
+      },
+      "video": {
+        "time": 0.634047,
+        "paused": false,
+        "muted": true,
+        "loop": true,
+        "rate": 1,
+        "media": [
+          1916,
+          1080,
+          10.041667
+        ],
+        "transform": "none",
+        "fit": "cover",
+        "position": "50% 50%",
+        "playVisible": true,
+        "pressed": "true",
+        "heading": {
+          "x": 73.59375,
+          "y": 67,
+          "w": 334.265625,
+          "h": 43.328125
+        },
+        "controls": {
+          "x": 795,
+          "y": 65,
+          "w": 156,
+          "h": 44
+        },
+        "buttons": [
+          {
+            "x": 795,
+            "y": 65,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 851,
+            "y": 65,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "x": 907,
+            "y": 65,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "viewport": [
+          1024,
+          1393
+        ],
+        "fade": "0.4s"
+      }
+    }
+  ],
+  "errors": [],
+  "videos": [],
+  "crops": []
+}

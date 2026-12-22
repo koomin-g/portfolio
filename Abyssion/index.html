@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="./css/common.css">
   <link rel="stylesheet" href="./css/main.css">
   <link rel="stylesheet" href="./css/tablet.css" media="(min-width: 601px) and (max-width: 1024px)">
+  <link rel="stylesheet" href="./css/mobile.css" media="(max-width: 600px)">
   <link rel="preload" as="image" href="./images/Abyssion_silver_wave.png" fetchpriority="high">
   <script src="./js/main-wave-data.js" defer fetchpriority="high"></script>
   <script src="./js/main-visual.js" defer fetchpriority="high"></script>
@@ -233,7 +234,11 @@
       <div class="vr-track">
         <div class="vr-stage">
           <div class="vr-scene">
-          <img class="vr-background" src="./images/vr_01.png" alt="" width="1670" height="941">
+          <picture>
+            <source media="(max-width: 600px)" srcset="./images/vr_01_pad.png" width="1086" height="1448">
+            <source media="(min-width: 601px) and (max-width: 1024px)" srcset="./images/vr_01_pad.png" width="1086" height="1448">
+            <img class="vr-background" src="./images/vr_01.png" alt="" width="1670" height="941">
+          </picture>
           <svg class="vr-targets" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1670 941" preserveAspectRatio="xMidYMid slice" aria-label="VR 콘텐츠 선택">
             <defs>
               <!-- 흐린 결과만 출력한다. 선명한 SourceGraphic을 합성하지 않는다. -->
@@ -254,6 +259,26 @@
               <path d="M744 695 C761 663 803 658 823 690 Q837 719 795 709 L767 703 Q740 706 744 695Z M776 704 Q761 742 717 759 Q763 748 785 706Z M786 707 Q771 760 690 805 Q777 767 797 709Z"/>
             </g>
           </svg>
+          <!-- PC 경로는 그대로 두고 태블릿 범위에서만 같은 선택 버튼의 경로를 교체한다. -->
+          <template id="vr-tablet-paths">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1086 1448">
+              <g data-content="intro-video">
+                <path d="M123 918 Q140 878 129 840 Q112 804 137 756 Q159 721 177 684 Q182 662 176 630 Q180 572 216 528 Q239 487 278 474 Q315 447 356 455 Q385 455 408 477 L431 488 L451 478 Q468 470 481 487 L529 532 Q543 545 542 554 L521 568 Q508 579 517 592 L525 602 Q537 609 528 616 L520 619 Q528 625 525 631 L538 641 Q548 658 530 668 L509 675 Q485 686 483 712 L472 758 Q465 776 480 795 L498 819 Q521 864 533 900 L559 951 L573 982 Q538 975 506 988 L471 1001 Q437 1014 404 1008 Q303 1013 246 991 L190 963 Q148 945 123 918Z"/>
+                <path d="M223 526 Q197 522 179 545 Q154 577 164 611 Q175 648 152 683 Q131 720 139 746 Q145 770 117 790 Q148 784 158 757 Q160 735 151 719 Q163 690 177 666 Q193 642 181 608 Q173 577 191 554 Q203 537 223 537Z M176 780 Q141 780 124 805 Q113 827 124 852 Q137 880 117 903 Q144 892 147 869 Q144 850 137 837 Q132 807 176 790Z"/>
+              </g>
+              <g data-experience="whale">
+                <path d="M179 219 C223 166 280 161 329 190 Q354 179 377 191 Q409 205 424 233 Q447 260 475 253 Q534 242 592 203 C710 132 847 70 977 61 Q1015 62 1036 82 Q1048 100 1027 120 Q997 139 976 159 Q945 191 916 213 Q878 255 835 279 Q816 294 777 310 Q711 350 652 352 Q594 365 540 351 Q474 344 421 305 Q377 280 354 251 L330 224 Q304 192 267 187 Q218 185 179 219Z"/>
+                <path d="M703 248 Q731 246 728 271 Q719 305 691 331 Q638 376 563 414 Q496 446 416 453 Q395 455 404 445 Q450 424 489 389 Q549 338 620 292 Q673 260 703 248Z M835 278 Q818 332 768 379 Q719 415 674 429 Q694 410 711 386 Q744 344 764 311Z"/>
+              </g>
+              <g data-experience="jellyfish">
+                <path d="M724 1005 C724 945 785 867 858 855 Q940 833 995 891 Q1021 924 1017 944 Q1006 958 970 954 L938 959 Q914 978 884 975 Q850 991 825 983 Q793 1002 769 993 Q740 1018 724 1005Z M783 989 Q779 1040 727 1074 Q685 1108 639 1127 Q699 1111 747 1073 Q794 1037 805 988Z M842 983 Q822 1060 765 1111 Q694 1175 602 1202 Q673 1196 750 1136 Q842 1068 868 980Z M900 973 Q895 1035 845 1119 Q800 1194 740 1227 Q810 1201 863 1132 Q918 1059 925 963Z M962 954 Q971 1013 946 1058 Q929 1102 884 1137 Q940 1108 965 1061 Q989 1006 980 955Z"/>
+                <path d="M456 1032 C459 1000 493 982 528 984 C562 985 588 1002 593 1027 Q597 1044 567 1046 L544 1041 Q528 1057 509 1045 Q482 1054 456 1032Z M501 1048 Q482 1090 439 1112 Q387 1140 350 1148 Q405 1147 452 1119 Q495 1094 517 1047Z M543 1046 Q531 1105 475 1136 Q427 1163 376 1169 Q434 1170 490 1138 Q546 1100 554 1045Z"/>
+                <path d="M170 1093 C170 1065 199 1044 229 1045 C258 1044 285 1061 289 1083 Q292 1096 266 1099 Q244 1108 227 1098 Q197 1112 170 1093Z M220 1101 Q204 1137 171 1155 Q139 1176 106 1174 Q143 1183 185 1160 Q221 1139 235 1101Z M251 1101 Q238 1142 205 1172 Q173 1199 132 1208 Q178 1205 218 1175 Q254 1141 266 1100Z"/>
+                <path d="M289 1287 C297 1248 337 1220 381 1224 C426 1225 463 1251 468 1280 Q470 1297 438 1299 Q410 1313 388 1302 Q359 1314 338 1301 Q307 1308 289 1287Z M337 1302 Q318 1349 265 1381 Q227 1402 180 1407 Q239 1410 280 1383 Q333 1349 353 1305Z M387 1307 Q373 1360 334 1401 L288 1448 L307 1448 Q370 1397 404 1306Z M433 1303 Q429 1356 394 1397 Q375 1420 352 1433 Q386 1421 410 1394 Q444 1356 449 1301Z"/>
+                <path d="M44 1172 Q54 1152 77 1156 Q92 1157 99 1173 Q94 1184 77 1181 Q61 1187 44 1172Z M974 1212 Q981 1186 1002 1186 Q1028 1186 1040 1212 Q1027 1224 1006 1218 Q987 1226 974 1212Z M790 1344 Q798 1317 823 1319 Q847 1318 858 1344 Q840 1357 822 1349 Q804 1354 790 1344Z"/>
+              </g>
+            </svg>
+          </template>
           </div>
           <p id="vr-guide" class="vr-guide">이미지 속 대상을 선택하여 VR 체험을 시작해 보세요.</p>
         </div>
@@ -563,10 +588,22 @@
   <dialog id="vr-player" class="vr-player" aria-labelledby="vr-player-title">
     <div class="vr-player-viewport">
       <div class="vr-view-scene" data-vr-scene="whale" hidden>
-        <video class="vr-view-video" data-src="./images/vr_02.mp4" autoplay loop preload="none" playsinline muted aria-label="고래와의 유영"></video>
+        <video id="vr-whale-video" class="vr-view-video" data-src="./images/vr_02.mp4" autoplay loop preload="none" playsinline muted aria-label="고래와의 유영"></video>
+        <div class="vr-intro-playbar vr-tablet-playbar" hidden>
+          <button class="vr-player-control vr-intro-play" type="button" aria-controls="vr-whale-video" aria-pressed="false">
+            <svg viewBox="0 0 26 26" aria-hidden="true"><path class="vr-intro-play-icon" d="M8 5 21 13 8 21Z"/><path class="vr-intro-pause-icon" d="M9 6v14M17 6v14"/></svg>
+            <span>재생</span>
+          </button>
+        </div>
       </div>
       <div class="vr-view-scene" data-vr-scene="jellyfish" hidden>
-        <video class="vr-view-video" data-src="./images/vr_03.mp4" autoplay loop preload="none" playsinline muted aria-label="해파리의 군무"></video>
+        <video id="vr-jellyfish-video" class="vr-view-video" data-src="./images/vr_03.mp4" autoplay loop preload="none" playsinline muted aria-label="해파리의 군무"></video>
+        <div class="vr-intro-playbar vr-tablet-playbar" hidden>
+          <button class="vr-player-control vr-intro-play" type="button" aria-controls="vr-jellyfish-video" aria-pressed="false">
+            <svg viewBox="0 0 26 26" aria-hidden="true"><path class="vr-intro-play-icon" d="M8 5 21 13 8 21Z"/><path class="vr-intro-pause-icon" d="M9 6v14M17 6v14"/></svg>
+            <span>재생</span>
+          </button>
+        </div>
       </div>
       <!-- 소개 영상은 사람을 선택할 때만 data-src를 실제 src로 연결한다. -->
       <div class="vr-intro-scene" data-vr-scene="intro" hidden>
@@ -588,6 +625,7 @@
         <span class="vr-player-divider" aria-hidden="true"></span>
         <h2 id="vr-player-title">고래와의 유영</h2>
       </div>
+      <p class="vr-tablet-guide" hidden>화면을 드래그하여 주변을 둘러보세요.</p>
       <!-- vr_ui.svg의 아이콘 경로를 UI 버튼 안에서 재사용한다. 원본 파일은 유지한다. -->
       <div class="vr-player-controls">
         <button class="vr-player-control vr-player-fullscreen" type="button" aria-label="전체화면" aria-pressed="false">
@@ -626,6 +664,7 @@
         <div class="archive-panel-shade" aria-hidden="true"></div>
         <!-- archive_panel_ui.svg의 테두리/아이콘만 인라인 재사용. 전체 면 fill은 투명하게 두고 archive_panel.png를 배경으로 표시한다. -->
         <div class="archive-panel-ui" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="580" height="840" viewBox="0 0 580 840"><defs><linearGradient id="archive-ui-edge"><stop stop-color="#75C8FF"/><stop offset="1" stop-color="#7064C9"/></linearGradient></defs><rect x="1" y="1" width="578" height="838" rx="16" fill="none" stroke="url(#archive-ui-edge)" stroke-width="1.5"/><g font-family="Pretendard, Noto Sans KR, sans-serif" fill="#D9DFE5"><path d="M530 28l20 20m0-20l-20 20" stroke="#D9DFE5" stroke-width="1.5"/><path d="M40 500H540" stroke="#34536D" stroke-width="1"/><path d="M40 562H540" stroke="#34536D" stroke-width="1"/><path d="M40 624H540" stroke="#34536D" stroke-width="1"/><path d="M40 686H540" stroke="#34536D" stroke-width="1"/><path d="M40 748H540" stroke="#34536D"/><path d="M210 781l-9 9 9 9M370 781l9 9-9 9" fill="none" stroke="#D9DFE5" stroke-width="2"/></g></svg></div>
+        <div class="archive-panel-scroll" tabindex="-1" aria-label="생물 상세 정보 스크롤 영역">
         <div class="archive-panel-content" aria-live="polite" aria-atomic="true">
           <img class="archive-creature-image" alt="" width="1536" height="1024">
           <h2 id="archive-creature-name"></h2>
@@ -642,6 +681,7 @@
         <button class="archive-close" type="button" aria-label="생물 상세 정보 닫기"></button>
         <button class="archive-prev" type="button" aria-label="이전 생물"></button>
         <button class="archive-next" type="button" aria-label="다음 생물"></button>
+        </div>
       </div>
     </div>
   </dialog>
