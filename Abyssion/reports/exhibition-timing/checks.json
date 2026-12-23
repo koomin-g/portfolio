@@ -1,0 +1,195 @@
+{
+  "widths": [
+    {
+      "width": 768,
+      "initial": {
+        "time": 2814.2999999999884,
+        "page": "01 / 03",
+        "paused": false,
+        "transition": "0.6s",
+        "videos": [
+          {
+            "active": true,
+            "paused": false,
+            "time": 0.254981,
+            "duration": 10.041667,
+            "playing": true
+          },
+          {
+            "active": false,
+            "paused": true,
+            "time": 0,
+            "duration": 10.041667,
+            "playing": false
+          },
+          {
+            "active": false,
+            "paused": true,
+            "time": 0,
+            "duration": null,
+            "playing": false
+          }
+        ]
+      },
+      "firstChange": {
+        "time": 7631.900000000023,
+        "page": "02 / 03"
+      },
+      "auto": [
+        {
+          "elapsed": 6006.399999999965,
+          "page": "03 / 03"
+        },
+        {
+          "elapsed": 6004.200000000012,
+          "page": "01 / 03"
+        }
+      ],
+      "arrow": {
+        "elapsed": 5998,
+        "page": "03 / 03"
+      },
+      "swipe": {
+        "elapsed": 5998.100000000035,
+        "page": "02 / 03"
+      },
+      "hold": {
+        "elapsed": 5999.800000000047,
+        "page": "03 / 03"
+      },
+      "resume": {
+        "elapsed": 6000.599999999977,
+        "page": "02 / 03"
+      },
+      "reentry": {
+        "elapsed": 6017.199999999953,
+        "page": "03 / 03"
+      },
+      "final": {
+        "time": 75445.60000000003,
+        "page": "03 / 03",
+        "paused": false,
+        "transition": "0.6s",
+        "videos": [
+          {
+            "active": false,
+            "paused": true,
+            "time": 6.706183,
+            "duration": 10.041667,
+            "playing": false
+          },
+          {
+            "active": false,
+            "paused": true,
+            "time": 0.3722,
+            "duration": 10.041667,
+            "playing": false
+          },
+          {
+            "active": true,
+            "paused": false,
+            "time": 8.40443,
+            "duration": 10.041667,
+            "playing": true
+          }
+        ]
+      }
+    },
+    {
+      "width": 400,
+      "initial": {
+        "time": 1629,
+        "page": "01 / 03",
+        "paused": false,
+        "transition": "0.6s",
+        "videos": [
+          {
+            "active": true,
+            "paused": false,
+            "time": 0.21375,
+            "duration": 10.041667,
+            "playing": true
+          },
+          {
+            "active": false,
+            "paused": true,
+            "time": 0,
+            "duration": 10.041667,
+            "playing": false
+          },
+          {
+            "active": false,
+            "paused": true,
+            "time": 0,
+            "duration": null,
+            "playing": false
+          }
+        ]
+      },
+      "firstChange": {
+        "time": 7305.199999999953,
+        "page": "02 / 03"
+      },
+      "auto": [
+        {
+          "elapsed": 6017.099999999977,
+          "page": "03 / 03"
+        },
+        {
+          "elapsed": 6009.300000000047,
+          "page": "01 / 03"
+        }
+      ],
+      "arrow": {
+        "elapsed": 6000.599999999977,
+        "page": "03 / 03"
+      },
+      "swipe": {
+        "elapsed": 6001.29999999993,
+        "page": "02 / 03"
+      },
+      "hold": {
+        "elapsed": 6001.599999999977,
+        "page": "03 / 03"
+      },
+      "resume": {
+        "elapsed": 6011.79999999993,
+        "page": "02 / 03"
+      },
+      "reentry": {
+        "elapsed": 6019.699999999953,
+        "page": "03 / 03"
+      },
+      "final": {
+        "time": 75052.19999999995,
+        "page": "03 / 03",
+        "paused": false,
+        "transition": "0.6s",
+        "videos": [
+          {
+            "active": false,
+            "paused": true,
+            "time": 7.520227,
+            "duration": 10.041667,
+            "playing": false
+          },
+          {
+            "active": false,
+            "paused": true,
+            "time": 0.316224,
+            "duration": 10.041667,
+            "playing": false
+          },
+          {
+            "active": true,
+            "paused": false,
+            "time": 8.322808,
+            "duration": 10.041667,
+            "playing": true
+          }
+        ]
+      }
+    }
+  ],
+  "errors": []
+}

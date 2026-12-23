@@ -613,6 +613,18 @@ html.is-mobile-menu-open body {
 .archive-scene g[clip-path] { clip-path: none; }
 .archive-target { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .archive-target:not(:focus-visible) { fill: transparent; stroke: transparent; filter: none; transition-property: none; }
+/* 동일한 WebP 패널을 모바일 폭에 맞춘 짧은 거리에서 최초 한 번 표시한다. */
+@media (prefers-reduced-motion: no-preference) {
+  .archive-card:has([data-creature="1"]) { --entry: translateY(-48px); --delay: 0ms; }
+  .archive-card:has([data-creature="0"]) { --entry: translateX(-64px); --delay: 300ms; }
+  .archive-card:has([data-creature="2"]) { --entry: translateX(64px); --delay: 600ms; }
+  .archive-scene.is-waiting .archive-card { opacity: 0; transform: var(--entry); }
+  .archive-scene.is-waiting .archive-target { pointer-events: none; }
+  .archive-scene.is-entering .archive-card {
+    animation: archive-enter 850ms cubic-bezier(0.22, 1, 0.36, 1) var(--delay) backwards;
+  }
+  .archive-scene.is-entering .archive-target { pointer-events: visibleFill; }
+}
 .archive-guidance { position: relative; bottom: auto; transform: none; margin-top: -30.930233vw; padding-inline: 30px; text-wrap: balance; }
 .archive-prompt { opacity: 1; font-size: 16px; font-weight: 300; letter-spacing: 0; }
 .archive-disclaimer { margin-top: 100px; font-size: 14px; font-weight: 300; line-height: 1.5; letter-spacing: 0; }

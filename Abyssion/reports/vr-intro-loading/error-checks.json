@@ -1,0 +1,75 @@
+{
+  "cases": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "error": {
+        "at": 2129.600000000093,
+        "time": 0,
+        "paused": true,
+        "ready": 0,
+        "hidden": true,
+        "status": "영상을 재생할 수 없습니다.",
+        "statusHidden": false,
+        "error": 4,
+        "playDisabled": "true",
+        "muteDisabled": "true",
+        "activeTimers": []
+      }
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "error": {
+        "at": 1926.5,
+        "time": 0,
+        "paused": true,
+        "ready": 0,
+        "hidden": true,
+        "status": "영상을 재생할 수 없습니다.",
+        "statusHidden": false,
+        "error": 4,
+        "playDisabled": "true",
+        "muteDisabled": "true",
+        "activeTimers": []
+      }
+    },
+    {
+      "width": 400,
+      "height": 854,
+      "error": {
+        "at": 1464.7000000001863,
+        "time": 0,
+        "paused": true,
+        "ready": 0,
+        "hidden": true,
+        "status": "영상을 재생할 수 없습니다.",
+        "statusHidden": false,
+        "error": 4,
+        "playDisabled": "true",
+        "muteDisabled": "true",
+        "activeTimers": []
+      }
+    }
+  ],
+  "errors": [],
+  "scope": "only startIntro changed",
+  "protectedHashes": {
+    "index.html": "d7e73a4912c3942b18ab878e46b23b2d402baa56f23edc36246993b0a738788c",
+    "css/common.css": "02ca06e9a1c69537ce721f2a3c4e98bce6d77723e0c5a7699ac772fe3572d19b",
+    "css/fonts.css": "c36bfdc97f615411153e5c81522e9045c393d948f28d1c73f411d0d08fb6f4cc",
+    "css/main.css": "f719f379706d106d41e520e2dc1023055289d84797a7e0616802d891eb15a27a",
+    "css/mobile.css": "ebb31ec2b15d9862283f9ecbf088e87f44ab93e7c03dbc8a7ff4391e598c26b6",
+    "css/reset.css": "afef88a18e7ec19d07d2648471f96eec943605e6324274849a283e2289105d6f",
+    "css/tablet.css": "b7905e31864443193da5d08c0bc81b5684fc8b49f5feb5ad5b11c01eeb69754b",
+    "js/common.js": "e783b0b4b0234bdfeab4f56aaf972ed1a92ef83a3c651626e7a654daf50bc4f2",
+    "js/footer-bubbles-data.js": "d1aca648b7b342ea5220c59d19952573f2b0e35f8bbad803c724190f26e6beab",
+    "js/main-visual.js": "cdbd3854a8839afcae6043fc4dbf734f3c9ad8927f1612d6caa3f0dba19395f1",
+    "js/main-wave-data.js": "4232753c1c38b366410caa4094c45d371e32dbc17875cc948fb7959c679dc9b4",
+    "js/vr-whale-mesh.js": "1b6c04f4e1bd0b27deeab0debb8bc754379b0b88f58b2648b8ca68027fb80255",
+    "images/vr_02.mp4": "74e7f86083c8e93b13bfe118ab8bfb37abf72645375ef06e004477ce3340d943",
+    "images/vr_03.mp4": "4dff95ce5a6cabffc24e7d60da1065491edfa86e10dea2390fffeeb3f27f917c",
+    "images/vr_04.mp4": "0c8fb8563ffb8bfb1cb4802fa07f891c7322aba99181eee99b41a3a4c7feb404"
+  },
+  "protectedFilesUnchanged": true
+}

@@ -45,6 +45,16 @@ body {
   cursor: default;
 }
 
+/* 좁은 PC에서 로고와 메뉴 사이 공간을 확보한다. 1440px 이상 시안은 유지한다.
+   본체와 드롭다운이 같은 여백·열 간격을 공유해 메뉴 중심축도 함께 이동한다. */
+@media (min-width: 1025px) and (max-width: 1439px) {
+  .site-header {
+    --header-menu-gap: clamp(40px, calc(15vw - 116px), 100px);
+    --header-side-space: clamp(24px, calc(10vw - 84px), 60px)
+      clamp(32px, calc(15vw - 118.5px), 97.5px);
+  }
+}
+
 /* 열린 패널 전체가 헤더의 실제 포인터 영역에 포함된다. */
 .site-header.is-menu-open {
   height: calc(var(--header-height) + var(--header-dropdown-height));
@@ -167,6 +177,18 @@ body {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+}
+
+/* 열리는 첫 순간부터 키보드 포커스를 허용하고, 닫을 때만 Fade 뒤에 숨긴다. */
+@media (min-width: 1025px) {
+  .header-dropdown {
+    transition: opacity var(--header-transition),
+      visibility 0s linear var(--header-transition);
+  }
+
+  .site-header.is-menu-open .header-dropdown {
+    transition-delay: 0s;
+  }
 }
 
 .header-dropdown-groups {
@@ -324,6 +346,13 @@ body {
 .footer-logo-wordmark {
   display: block;
   width: 210px;
+}
+
+/* 좁은 PC에서도 다음 컬럼 앞 여백을 확보하며 두 원본 로고의 비율을 유지한다. */
+@media (min-width: 1025px) and (max-width: 1279px) {
+  .footer-logo { width: min(286px, calc(100% - 12px)); }
+  .footer-logo-symbol { width: 26.573427%; }
+  .footer-logo-wordmark { width: 73.426573%; }
 }
 
 .footer-tagline {
@@ -489,4 +518,80 @@ body {
   stroke-width: 1.4;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* PC 마우스 전용. 위치에는 보간을 적용하지 않고 링의 상태만 전환한다. */
+.custom-cursor {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 2147483647;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: transparent;
+  transform: translate3d(var(--cursor-x, 0px), var(--cursor-y, 0px), 0);
+}
+
+.custom-cursor,
+.custom-cursor *,
+.custom-cursor::backdrop { pointer-events: none !important; }
+.custom-cursor::backdrop { background: transparent; }
+.custom-cursor[hidden] { display: none !important; }
+
+.custom-cursor-ring,
+.custom-cursor-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.custom-cursor-ring {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--color-silver);
+  background: transparent;
+  transition: width 0.25s ease, height 0.25s ease, box-shadow 0.25s ease,
+    border-color 0.25s ease, border-width 0.25s ease;
+}
+
+.custom-cursor-dot {
+  width: 4px;
+  height: 4px;
+  background: var(--color-silver);
+  transition: background-color 0.25s ease;
+}
+
+.custom-cursor.is-hover .custom-cursor-ring {
+  width: 36px;
+  height: 36px;
+  border-width: 1.5px;
+  border-color: var(--color-silver);
+  box-shadow: 0 0 2px 1px color-mix(in srgb, var(--color-background) 60%, transparent),
+    0 0 22px 6px color-mix(in srgb, var(--color-primary) 23%, transparent);
+}
+
+.custom-cursor.is-hover .custom-cursor-dot { background-color: var(--color-silver); }
+
+/* 밝은 실버로 채워지는 예약 화살표 안에서만 어두운 커서로 반전한다. */
+.custom-cursor.is-reservation-arrow .custom-cursor-ring {
+  border-color: var(--color-background);
+  box-shadow: none;
+}
+
+.custom-cursor.is-reservation-arrow .custom-cursor-dot {
+  background-color: var(--color-background);
+}
+
+@media (min-width: 1025px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * { cursor: none !important; }
+}
+
+@media (max-width: 1024px), (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .custom-cursor { display: none !important; }
 }

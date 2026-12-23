@@ -1,5 +1,124 @@
 "use strict";
 
+// 스크롤 텍스트: 부모의 기존 Fade/transform과 분리해 자식의 translate/opacity만 1회 재생한다.
+(() => {
+  if (!("IntersectionObserver" in window) || !Element.prototype.animate || !CSS.supports("translate", "0px 0px")) return;
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const records = [];
+  const events = new AbortController();
+  let observer;
+  let activation;
+  let stopped = false;
+
+  const cancel = record => {
+    for (const animation of record.animations) animation.cancel();
+    record.animations.clear();
+    if (record.seen) record.element.dataset.textReveal = "done";
+  };
+  const failOpen = () => {
+    stopped = true;
+    observer?.disconnect();
+    activation?.disconnect();
+    events.abort();
+    records.forEach(cancel);
+  };
+  const active = record => !record.watch.inert && record.watch.getAttribute("aria-hidden") !== "true";
+  const reveal = record => {
+    if (stopped || record.seen || !record.visible || !active(record)) return;
+    record.seen = true;
+    record.element.dataset.textReveal = "done";
+    if (motion.matches || document.hidden) return;
+    try {
+      const style = getComputedStyle(record.element);
+      const duration = parseFloat(style.getPropertyValue("--text-reveal-duration"));
+      const step = parseFloat(style.getPropertyValue("--text-reveal-step"));
+      const distance = parseFloat(style.getPropertyValue("--text-reveal-distance"));
+      const easing = style.getPropertyValue("--text-reveal-easing").trim();
+      const start = record.direction === "right" ? `${-distance}px 0px`
+        : `0px ${record.direction === "down" ? -distance : distance}px`;
+      // 방금 활성화된 About/전시만 기존 부모 Fade의 시작 지연에 맞춘다.
+      const parentDelay = parseFloat(style.transitionDelay) * 1000 || 0;
+      const activationDelay = record.activatedAt === null ? 0
+        : Math.max(0, parentDelay - (performance.now() - record.activatedAt));
+      record.element.dataset.textReveal = "running";
+      record.items.forEach(({ element, order }) => {
+        const animation = element.animate([
+          { opacity: 0, translate: start },
+          { opacity: 1, translate: "0px 0px" }
+        ], { duration, delay: activationDelay + order * step, easing, fill: "backwards" });
+        animation.id = "text-reveal";
+        record.animations.add(animation);
+        const finish = () => {
+          record.animations.delete(animation);
+          if (!record.animations.size) record.element.dataset.textReveal = "done";
+        };
+        animation.finished.then(finish, finish);
+      });
+    } catch {
+      // 초기화가 일부만 완료됐더라도 기존 텍스트 표시 상태로 모두 복구한다.
+      failOpen();
+    }
+  };
+
+  try {
+    const add = (selector, direction, orders, watchSelector) => {
+      document.querySelectorAll(selector).forEach(element => {
+        element.classList.add("text-reveal-group");
+        element.dataset.textReveal = "pending";
+        element.dataset.textRevealDirection = direction;
+        const watch = watchSelector ? element.closest(watchSelector) : element;
+        records.push({ element, watch, direction, seen: false, visible: false, activatedAt: null,
+          active: !watch.inert && watch.getAttribute("aria-hidden") !== "true", animations: new Set(),
+          items: [...element.children].map((child, index) => ({ element: child, order: orders[index] ?? index })) });
+      });
+    };
+    add(".about-intro, .exhibition-intro, .vr-intro", "up", [0, 1, 2]);
+    add(".about-story-content", "right", [0, 0, 1, 2]);
+    add(".exhibition-caption", "down", [0, 0, 1, 2], ".exhibition-card");
+    add(".archive-copy", "right", [0, 1, 2]);
+    add(".reservation-heading, .floor-heading", "down", [0, 1, 2]);
+
+    const byElement = new Map(records.map(record => [record.element, record]));
+    observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const record = byElement.get(entry.target);
+        record.visible = entry.isIntersecting;
+        if (record.visible) reveal(record);
+        else cancel(record);
+      }
+    }, { threshold: 0 });
+    activation = new MutationObserver(() => {
+      for (const record of records) {
+        const next = active(record);
+        if (record.active === next) continue;
+        record.active = next;
+        if (next) {
+          record.activatedAt = performance.now();
+          reveal(record);
+        } else cancel(record);
+      }
+    });
+    for (const record of records) {
+      observer.observe(record.element);
+      if (record.element.matches(".about-story-content, .exhibition-caption")) {
+        activation.observe(record.watch, { attributes: true, attributeFilter: ["inert", "aria-hidden"] });
+      }
+    }
+    motion.addEventListener("change", () => {
+      if (motion.matches) records.forEach(cancel);
+      records.forEach(reveal);
+    }, { signal: events.signal });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) records.forEach(cancel);
+    }, { signal: events.signal });
+    window.addEventListener("pageshow", event => {
+      if (event.persisted) records.forEach(cancel);
+    }, { signal: events.signal });
+  } catch {
+    failOpen();
+  }
+})();
+
 // 03. About: sticky 50%에서 시간 기반 전환. 강제 스크롤·이미지 이동 없음.
 (() => {
   const track = document.querySelector("#about .about-story-track");
@@ -221,7 +340,7 @@
   const scheduleSlide = () => {
     clearTimeout(timer);
     if (!slider.matches || !visible || document.hidden || paused || pointers.size || touching) return;
-    timer = setTimeout(() => showSlide(1), 3000);
+    timer = setTimeout(() => showSlide(1), 6000);
   };
 
   const showSlide = (step) => {
@@ -577,6 +696,8 @@
     const options = { signal: events.signal };
     let stopped = false;
     let failed = false;
+    let hasPlayed = false;
+    let loadingTimer = null;
     const previousMute = {
       disabled: muteButton.getAttribute("aria-disabled"),
       pressed: muteButton.getAttribute("aria-pressed"),
@@ -589,7 +710,31 @@
     };
     const available = () => Boolean(source) && !failed && !video.error;
     const showFallback = () => { video.hidden = true; };
+    const clearLoadingTimer = () => {
+      window.clearTimeout(loadingTimer);
+      loadingTimer = null;
+    };
+    const showLoading = () => {
+      showFallback();
+      setStatus("영상을 불러오는 중입니다.");
+    };
+    const waitForPlayback = () => {
+      if (stopped || failed) return;
+      if (!hasPlayed) {
+        showLoading();
+        return;
+      }
+      // 재생 후 순간 대기에서는 마지막 프레임을 유지한다. 반복 waiting도 같은 타이머를 쓴다.
+      if (loadingTimer !== null) return;
+      loadingTimer = window.setTimeout(() => {
+        loadingTimer = null;
+        if (!stopped && !failed && !video.paused && video.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) {
+          showLoading();
+        }
+      }, 300);
+    };
     const fail = () => {
+      clearLoadingTimer();
       failed = true;
       video.pause();
       showFallback();
@@ -613,6 +758,7 @@
       } catch (error) {
         if (stopped) return;
         if (error.name === "NotAllowedError") {
+          clearLoadingTimer();
           showFallback();
           setStatus("재생 버튼을 눌러 영상을 시작해 주세요.");
           syncControls();
@@ -632,10 +778,18 @@
     for (const name of ["play", "pause", "volumechange"]) {
       video.addEventListener(name, syncControls, options);
     }
-    video.addEventListener("playing", () => { video.hidden = false; setStatus(""); syncControls(); }, options);
-    video.addEventListener("waiting", () => { showFallback(); setStatus("영상을 불러오는 중입니다."); }, options);
+    video.addEventListener("playing", () => {
+      clearLoadingTimer();
+      hasPlayed = true;
+      video.hidden = false;
+      setStatus("");
+      syncControls();
+    }, options);
+    video.addEventListener("waiting", waitForPlayback, options);
+    video.addEventListener("pause", clearLoadingTimer, options);
     video.addEventListener("error", fail, options);
     player.addEventListener("close", () => {
+      clearLoadingTimer();
       // Fade가 끝난 뒤 디코더/네트워크를 해제한다. 다음 진입은 항상0초부터 시작한다.
       video.pause();
       video.removeAttribute("src");
@@ -662,6 +816,7 @@
     }
     return () => {
       stopped = true;
+      clearLoadingTimer();
       events.abort();
       // 종료 시작에 재생/음성을 멈추고 위치를 초기화한다. Fade 동안 대체 이미지를 유지한다.
       video.pause();
@@ -803,13 +958,21 @@
   const cards = [...scene.querySelectorAll(".archive-card image")];
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let entered = false;
+  let tabletEntered = false;
+  let mobileEntered = false;
+  const hasEntered = () => mobile.matches ? mobileEntered : tablet.matches ? tabletEntered : entered;
+  const markEntered = () => {
+    if (mobile.matches) mobileEntered = true;
+    else if (tablet.matches) tabletEntered = true;
+    else entered = true;
+  };
   let inView = false;
   let ready = false;
   let sceneVersion = 0;
 
   const reveal = () => {
-    if (entered || compact() || !inView || !ready) return;
-    entered = true;
+    if (hasEntered() || !inView || !ready) return;
+    markEntered();
     observer.disconnect();
     scene.classList.remove("is-waiting");
     if (!motion.matches) scene.classList.add("is-entering");
@@ -820,8 +983,8 @@
   });
   // 스크롤보다 먼저 Tab으로 진입한 경우 포커스 표시를 기다리지 않게 한다.
   scene.addEventListener("focusin", event => {
-    if (compact() || !event.target.matches(":focus-visible")) return;
-    entered = true;
+    if (!event.target.matches(":focus-visible")) return;
+    markEntered();
     observer.disconnect();
     scene.classList.remove("is-waiting", "is-entering");
   });
@@ -834,43 +997,78 @@
     if (motion.matches) scene.classList.remove("is-entering");
   });
   const desktopPoints = targets.map(target => target.getAttribute("points"));
-  // archive_pad.png의 카드 외곽을 기준으로 앞 카드에 가려진 부분은 제외한다.
-  const tabletPoints = [
-    "42,480 374,563 374,650 516,676 516,926 42,895",
-    "374,293 862,403 862,492 781,521 781,695 374,650",
-    "781,521 1068,445 1068,827 781,879",
-  ];
-  // archive_mobile.png 원본 좌표. 위아래 빈 여백만 SVG viewport에서 크롭한다.
-  const mobilePoints = [
-    "21,692 289,760 289,798 397,822 397,1121 21,1111",
-    "289,492 687,594 687,718 618,742 618,873 289,798",
-    "618,742 844,670 845,1040 618,1077",
-  ];
+  const desktopRects = cards.map(image => ["x", "y", "width", "height"].map(name => Number(image.getAttribute(name))));
+  // 같은 WebP의 비율/원근을 유지하고 기존 태블릿 시안의 세 중심에 배치한다.
+  const tabletRects = [[0, 510, 580], [300, 315.5, 636.12], [710, 495, 367.285]];
+  const tabletPoints = desktopPoints.map((points, i) => {
+    const [x, y, width] = desktopRects[i];
+    const [left, top, size] = tabletRects[i];
+    const scale = size / width;
+    return points.split(" ").map(point => {
+      const [px, py] = point.split(",").map(Number);
+      return `${left + (px - x) * scale},${top + (py - y) * scale}`;
+    }).join(" ");
+  });
+  // 터치가 남긴 :hover 대신 실제 마우스 포인터가 있는 패널만 발광한다.
+  targets.forEach(target => {
+    target.addEventListener("pointerenter", event => {
+      if (tablet.matches && event.pointerType === "mouse") target.parentElement.classList.add("is-mouse-hover");
+    });
+    const clearHover = () => target.parentElement.classList.remove("is-mouse-hover");
+    target.addEventListener("pointerleave", clearHover);
+    target.addEventListener("pointercancel", clearHover);
+    target.addEventListener("pointerdown", event => { if (event.pointerType !== "mouse") clearHover(); });
+  });
+  // 기존 모바일 viewport와 시안의 상단 중앙 / 하단 좌우 구도를 유지한다.
+  const mobileRects = [[0, 700, 455], [220, 515, 570], [565, 710, 294]];
+  const mobilePoints = desktopPoints.map((points, i) => {
+    const [x, y, width] = desktopRects[i];
+    const [left, top, size] = mobileRects[i];
+    const scale = size / width;
+    return points.split(" ").map(point => {
+      const [px, py] = point.split(",").map(Number);
+      return `${left + (px - x) * scale},${top + (py - y) * scale}`;
+    }).join(" ");
+  });
   const syncScene = () => {
     const version = ++sceneVersion;
     const desktop = !compact();
-    // SVG는 뒤에 그린 그룹이 앞에 온다. PC에서만 오징어를 아귀 뒤로 보낸다.
-    const backCard = cards[desktop ? 1 : 0].parentElement;
+    // SVG의 그리기 순서가 쌓임 순서다. 아귀와 해파리를 오징어 앞에 둔다.
+    const backCard = cards[1].parentElement;
     if (artwork.nextElementSibling !== backCard) artwork.after(backCard);
     observer.disconnect();
     inView = ready = false;
     scene.classList.remove("is-entering");
-    scene.classList.toggle("is-waiting", desktop && !entered);
+    const waiting = !hasEntered();
+    scene.classList.toggle("is-waiting", waiting);
     const pad = tablet.matches;
-    const [width, height] = mobile.matches ? [860, 1828] : pad ? [1086, 1449] : [1671, 941];
+    const [width, height] = mobile.matches ? [860, 1360] : pad ? [1086, 1449] : [1671, 941];
     scene.setAttribute("viewBox", mobile.matches ? "0 236 860 1360" : `0 0 ${width} ${height}`);
     artwork.setAttribute("width", width);
     artwork.setAttribute("height", height);
+    if (mobile.matches) artwork.setAttribute("y", 236);
+    else artwork.removeAttribute("y");
     artwork.setAttribute("preserveAspectRatio", desktop ? "xMidYMid slice" : "xMidYMid meet");
-    artwork.setAttribute("href", mobile.matches ? "./images/archive_mobile.png" : pad ? "./images/archive_pad.png" : "./images/archive_bk.webp");
-    cards.forEach(image => {
-      if (desktop) image.setAttribute("href", image.dataset.src);
-      else image.removeAttribute("href");
+    artwork.setAttribute("href", mobile.matches ? "./images/archive_bk_mobile.png" : pad ? "./images/archive_bk_pad.png" : "./images/archive_bk.webp");
+    cards.forEach((image, i) => {
+      image.parentElement.classList.remove("is-mouse-hover");
+      const rect = [...desktopRects[i]];
+      if (compact()) {
+        const [x, y, width] = (mobile.matches ? mobileRects : tabletRects)[i];
+        rect.splice(0, 4, x, y, width, rect[3] * width / rect[2]);
+      }
+      ["x", "y", "width", "height"].forEach((name, j) => image.setAttribute(name, rect[j]));
+      image.setAttribute("href", image.dataset.src);
     });
-    if (desktop && !entered) {
-      observer.observe(section);
+    if (waiting) {
+      observer.observe(compact() ? scene : section);
       // 느린 로딩에서도 세 패널의 순서와 시간차를 유지한다.
-      Promise.allSettled([artwork, ...cards].map(image => image.decode?.())).then(() => {
+      Promise.allSettled([artwork, ...cards].map(image => {
+        if (desktop) return image.decode?.();
+        const preload = new Image();
+        preload.src = image.getAttribute("href");
+        return preload.decode();
+      })).then(() => {
         if (version !== sceneVersion) return;
         ready = true;
         reveal();

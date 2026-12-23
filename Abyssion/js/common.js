@@ -411,3 +411,124 @@
   for (const query of [mobile, tablet, reduced]) query.addEventListener("change", sync);
   document.addEventListener("visibilitychange", sync);
 })();
+
+// Custom Cursor — 포인터 입력만 관찰하며 기존 클릭/포커스/선택 이벤트는 유지한다.
+(() => {
+  const media = matchMedia("(min-width: 1025px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+  const root = document.documentElement;
+  const actionable = 'a[href], button, [role="button"], [role="link"], summary';
+  const nativeArea = 'input, textarea, select, option, video[controls], audio[controls], iframe, object, embed';
+  let cursor = null;
+  let point = null;
+  let frame = null;
+  let selecting = false;
+
+  const hide = () => {
+    root.classList.remove("has-custom-cursor");
+    if (!cursor) return;
+    if (cursor.hasAttribute("popover") && cursor.matches(":popover-open")) cursor.hidePopover();
+    cursor.hidden = true;
+  };
+
+  const isActionable = target => {
+    const control = target.closest(actionable);
+    return Boolean(control && !control.matches(":disabled") && !control.closest('[aria-disabled="true"], [inert]'));
+  };
+
+  const onScrollbar = (target, x, y) => {
+    if (x >= root.clientWidth || y >= root.clientHeight) return true;
+    for (let node = target; node && node !== root; node = node.parentElement) {
+      if (!(node instanceof HTMLElement)) continue;
+      const style = getComputedStyle(node);
+      const borderX = parseFloat(style.borderLeftWidth) + parseFloat(style.borderRightWidth);
+      const borderY = parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
+      const vertical = node.offsetWidth - node.clientWidth - borderX > 1 && node.scrollHeight > node.clientHeight;
+      const horizontal = node.offsetHeight - node.clientHeight - borderY > 1 && node.scrollWidth > node.clientWidth;
+      const box = node.getBoundingClientRect();
+      if (vertical && x >= box.right - parseFloat(style.borderRightWidth) - (node.offsetWidth - node.clientWidth - borderX)) return true;
+      if (horizontal && y >= box.bottom - parseFloat(style.borderBottomWidth) - (node.offsetHeight - node.clientHeight - borderY)) return true;
+    }
+    return false;
+  };
+
+  // 텍스트의 실제 글자 위에서만 네이티브 선택 커서를 사용한다. 링크/버튼은 제외한다.
+  const onText = (target, x, y) => {
+    if (target.closest(actionable) || getComputedStyle(target).userSelect === "none") return false;
+    const caret = document.caretPositionFromPoint?.(x, y);
+    const fallback = !caret && document.caretRangeFromPoint?.(x, y);
+    const node = caret?.offsetNode || fallback?.startContainer;
+    const offset = caret?.offset ?? fallback?.startOffset;
+    if (node?.nodeType !== Node.TEXT_NODE || !node.textContent.trim()) return false;
+    const range = document.createRange();
+    for (const index of [offset, offset - 1]) {
+      if (index < 0 || index >= node.length) continue;
+      range.setStart(node, index);
+      range.setEnd(node, index + 1);
+      for (const box of range.getClientRects()) {
+        if (x >= box.left && x <= box.right && y >= box.top && y <= box.bottom) return true;
+      }
+    }
+    return false;
+  };
+
+  const render = () => {
+    frame = null;
+    if (!media.matches || !point || document.hidden) return hide();
+    const { x, y } = point;
+    const target = document.elementFromPoint(x, y);
+    if (!target || x < 0 || y < 0 || x >= innerWidth || y >= innerHeight || selecting ||
+        document.getSelection()?.isCollapsed === false || target.closest(nativeArea) || target.isContentEditable ||
+        onScrollbar(target, x, y) || onText(target, x, y)) return hide();
+
+    if (!cursor) {
+      cursor = document.createElement("div");
+      cursor.className = "custom-cursor";
+      cursor.setAttribute("aria-hidden", "true");
+      if (typeof cursor.showPopover === "function") cursor.setAttribute("popover", "manual");
+      for (const name of ["ring", "dot"]) {
+        const part = document.createElement("span");
+        part.className = `custom-cursor-${name}`;
+        cursor.append(part);
+      }
+    }
+    const host = document.fullscreenElement || [...document.querySelectorAll("dialog[open]")].at(-1) || document.body;
+    if (cursor.parentElement !== host) host.append(cursor);
+    cursor.style.setProperty("--cursor-x", `${x}px`);
+    cursor.style.setProperty("--cursor-y", `${y}px`);
+    const reservationArrow = Boolean(target.closest(".reservation-choice-arrow"));
+    cursor.classList.toggle("is-reservation-arrow", reservationArrow);
+    cursor.classList.toggle("is-hover", reservationArrow || isActionable(target) || target.matches("#archive-dialog"));
+    cursor.hidden = false;
+    if (cursor.hasAttribute("popover") && !cursor.matches(":popover-open")) cursor.showPopover();
+    root.classList.add("has-custom-cursor");
+  };
+
+  const schedule = () => { if (frame === null) frame = requestAnimationFrame(render); };
+  const leave = () => { point = null; selecting = false; hide(); };
+  const updateMedia = () => {
+    leave();
+    cursor?.remove();
+    cursor = null;
+  };
+  document.addEventListener("pointermove", event => {
+    if (event.pointerType !== "mouse") return leave();
+    if (!media.matches) return;
+    point = { x: event.clientX, y: event.clientY };
+    schedule();
+  }, { passive: true });
+  document.addEventListener("pointerdown", event => {
+    if (event.pointerType !== "mouse") return leave();
+    if (!media.matches) return;
+    selecting = onText(event.target, event.clientX, event.clientY);
+    if (selecting) hide();
+  }, { passive: true });
+  document.addEventListener("pointerup", () => { selecting = false; schedule(); }, { passive: true });
+  document.addEventListener("selectionchange", schedule);
+  document.addEventListener("scroll", schedule, { passive: true, capture: true });
+  document.addEventListener("pointerleave", leave);
+  window.addEventListener("blur", leave);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) leave(); });
+  document.addEventListener("fullscreenchange", schedule);
+  new MutationObserver(schedule).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] });
+  media.addEventListener("change", updateMedia);
+})();

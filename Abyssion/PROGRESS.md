@@ -1,6 +1,231 @@
 # PROGRESS.md
 
-최종 업데이트: 2026-12-22
+최종 업데이트: 2026-12-23
+
+## 11-1-3. 스크롤 텍스트 Easing 변경 (2026-12-23)
+
+- css/main.css의 `--text-reveal-easing` 한 줄만 `cubic-bezier(0.22, 1, 0.36, 1)`에서 `ease-in-out`으로 변경했다. 직전CSS와 비교해 이 변수 외의 내용이 완전히 동일하다. 1.2초/40px/0.2초간격·섹션별방향·실행시점·최초1회 정책은 유지했다. js/main.js·공통CSS/JS·Tablet/Mobile CSS·HTML·영상/이미지/SVG/폰트 해시가 같으며, Archive생물패널 등의 기존 cubic-bezier와 커스텀커서는 변경하지 않았다.
+- 실제 로컬Chrome 헤드리스에서 PC1920×1080/Tablet768×1024/Mobile400×854를 검증했다. 각37개,총111개 텍스트 효과의 실제keyframes/getTiming이 ease-in-out/1200ms/기존±40px방향/200ms순차간격으로 일치했고 재진입·About복귀·슬라이드이동 후 추가재생 없이37개를 유지했다.
+- 모든효과의 생성직후 opacity0/정확한±40px 시작값, 시작·종료시 기존transform 보존 및 종료후 translate:none을 확인했다. 실제초반표본은 약16.6ms에 opacity0.00037/잔여이동39.99px,약216.7ms에 opacity0.066/잔여이동37.35px로 완만하게 시작했고 이후opacity가 역행하지 않았다. 종료후 기존텍스트·부모배치가 초기값과 같아 초기위치 점프나 transform덮어쓰기를 발견하지 못했다. 실행시점과 부모전환 처리JS는 수정하지 않았다.
+- Runtime예외·console error/warning·HTTP/네트워크오류0건, 도구구문·git diff --check 통과. 첫진단의 특정중간시간대 프레임표본 필수조건은 헤드리스의 표본간격에 맞춰 보정했고 사이트코드는 추가변경하지 않았다. [최종검증](reports/text-reveal-easing/checks.json), [변경범위/초반표본 요약](reports/text-reveal-easing/scope-check.json). tools/check-text-reveal-easing.cjs는 비연결 진단도구다.
+- 아래최초구현 기록의 Easing은 당시값이며 현재는 이번 ease-in-out이 우선한다. 다른애니메이션/인터랙션 수정·전체통합검수·Git Commit·Push·배포 없이 다음 사용자 지시 대기.
+
+## 11-1-3. 스크롤 텍스트 등장 애니메이션 추가 (2026-12-23)
+
+- AGENTS.md·최신 기록·실제 텍스트 구조와 About/Exhibition 전환 코드를 확인했다. 사이트 수정은 css/main.css와 js/main.js 두 곳이다. HTML/문구/DOM구조·공통CSS/JS·커스텀커서·Tablet/Mobile CSS·이미지/영상/SVG/로고/폰트는 변경하지 않았다. 기존 About부터 Floor까지의 JS 전체와 기존 섹션CSS도 직전 사본과 동일하며 전용 설정/초기화 블록만 추가했다.
+- **대상/방향:** About소개 FadeUp,01/02 내부 FadeRight 각각 최초 활성화; Exhibition소개 FadeUp·카드3종 내부 FadeDown; VR소개 FadeUp; DeepArchive소개 FadeRight; Reservation소개 FadeDown; FloorGuide소개만 FadeDown. 총11묶음/37요소다. MainVisual/Header/Footer·층별캡션/사진/탭·버튼·미디어·생물패널 자체는 새 효과에서 제외했다.
+- **공통 수치:** main.css의 .text-reveal-group에서1200ms/이동40px/opacity0→1/step200ms/`cubic-bezier(0.22, 1, 0.36, 1)`을 관리한다. 영문0→한글200→설명400ms이며 번호는 영문과 함께 시작한다. Floor는 기존영문/한글2요소만, Archive 두문단은 기존설명 묶음을 유지한다. 바운스/블러/scale은 없다.
+- **방식:** threshold0 IntersectionObserver로 화면 가장자리 진입부터 실행하고 Web Animations API로 기존 자식 텍스트의 opacity/개별translate만 재생한다. 기존 부모article/caption/copy의 opacity/transform은 유지하므로 래퍼나 레이아웃 변경이 없다. About aria-hidden/inert와 전시카드 inert를 MutationObserver로 읽고, 방금 활성화된 경우 기존부모Fade의 지연125ms/About·150/300ms/전시에 맞춰 시작한다. 원래장면교체/슬라이드/영상 타이머는 수정하지 않았다.
+- 묶음별seen 상태로 페이지 내 최초1회만 재생하며 About2장면·전시3카드가 각각 독립적으로 기억된다. 화면이탈·비활성화·문서숨김 시 진행중효과를 취소하고 원래스타일로 복구한다. 기본CSS에 텍스트숨김을 두지 않아 JS미실행/API미지원/초기화실패 때 새효과가 추가로 숨김을 남기지 않는다. ReducedMotion은 즉시표시, 재생도중 설정변경도 취소한다. 기존 비활성장면/슬라이드의 부모숨김 정책은 그대로다.
+- **실제8개 너비 검증:** Windows Chrome159 헤드리스·로컬HTTP `/Abyssion/`,DPR1에서1920×1080/1440×900/1025×768/1024×1024/768×1024/600×854/400×854/320×854를 확인했다. 총296개 효과(37×8)의 실제keyframes/getTiming으로 방향/거리/opacity/시간/easing/200ms간격을 확인했다. 소개글은 화면하단20px 진입에서 시작해 중앙까지 기다리지 않았다. 재진입·상향·About복귀·슬라이드순환 후 각요소1회 유지, 종료후 대상텍스트의 위치/폰트/크기/줄바꿈 관련 치수/여백 및 모든섹션박스가 수정전과 동일했다. 문서가로넘침0px다.
+- 기존 About50%/48%전환·02영상, PC전시Hover영상/모달·비PC수동전환/설정6000ms의 실제자동순환/일시정지, VR소개영상 재생/종료, Archive상세모달/스크롤복원, 예약웨이브·PC화살표반전커서, Floor B1선택을 관련회귀로 확인했다. 전체통합검수나 모든기존기능의 재검수를 진행한 것은 아니다. 전시의 일부원시기본캡처는 기존Fade중간이므로 captures/에 전환완료후 화면도 별도 보관했다.
+- **안전동작:** 전8개너비 ReducedMotion초기표시 통과. 추가1920/400px에서 실행중설정변경(효과3개취소)/빠른스크롤·재진입/Reservation해시진입·새로고침/첫효과실행후 다음효과에 실제초기화오류를 넣은 부분실패 복구/브라우저JS실행비활성화를 확인했다. 추가opacity/translate가 남지 않았다. Runtime예외·console error/warning·HTTP/네트워크실패0건, JS/도구구문·git diff --check 통과. 실기기·다른브라우저 검수와 구분한다.
+- [구현/검증 보고서](reports/text-reveal/REVIEW.md), [8개너비 결과](reports/text-reveal/after/checks.json), [안전동작](reports/text-reveal/fallback/checks.json), [배치/변경범위 비교](reports/text-reveal/scope-check.json), [320px전시 정착화면](reports/text-reveal/captures/320-exhibition-settled.png), [JS비활성 화면](reports/text-reveal/fallback/400-javascript-disabled.png). 도구tools/check-text-reveal.cjs와 사본/캡처는 사이트에서 연결하지 않는다. 최초계측의 중복등록·동치translate직렬화·전환/모달복원/미디어설정 전달 대기는 도구에서 보정했으며 최초전체검사와 최종검사 사이 사이트소스해시는 동일하다.
+- 기존미커밋변경 보존. 다른디자인/커스텀커서/원본에셋 변경·파일삭제·전체통합검수·Git Commit·Push·배포 없음. 다음 사용자 지시 대기.
+
+## Custom Cursor — Reservation 화살표 전용 반전 (2026-12-23)
+
+- 사용자 요청에 따라 VR/BAR 예약의 `.reservation-choice-arrow`에 실제 포인터가 올라온 동안에만 `is-reservation-arrow` 상태를 적용했다. 내부SVG/path도 같은 화살표 영역으로 판별한다. 이 영역은 시각적 커서만36px/1.5px Hover 상태를 사용하며, 기존예약의 aria-disabled/클릭 무동작/목적지 보류 상태는 바꾸지 않았다.
+- 링·중앙 점은 기존 `--color-background: #061321`, 링36×36px/테두리1.5px·점4px로 적용한다. 해당 상태의 box-shadow는none으로 블루 글로우와 어두운 외곽 그림자를 모두 해제한다. 기존 색상/크기/그림자0.25s ease 전환은 유지해 화살표 이탈 시 기존 스타일로 자연스럽게 복귀한다.
+- 예약 텍스트 영역의 기존 커서 판별·색상과 다른모든영역의 실버/블루글로우/어두운그림자는 유지했다. 수정은 css/common.css의 전용 커서 스타일과 js/common.js의 포인터 영역 판별뿐이다. css/main.css·HTML·다른CSS/JS·에셋 해시는 직전 검증과 동일해 예약 버튼 배경/기존Hover효과·레이아웃·클릭·추적·반응형/접근성 조건은 그대로다.
+- 실제 로컬 Chrome 헤드리스1920×1080/1025×768,네이티브 배율2에서 VR/BAR 양쪽 화살표를 확인했다. 버튼 배경RGB217/223/229(#D9DFE5), 커서 링/점RGB6/19/33(#061321), 실측36px/1.5px·점4px·shadow:none 및 SVG위 hit 확인. 텍스트→화살표→텍스트 이동에서 기존 실버 상태 복귀, 버튼클릭 후URL불변, 티켓/예약버튼 좌표불변, 일반Header Hover의 기존실버/두그림자 유지도 확인했다. 스크린샷을 직접 열어 실버화살표 배경 위의 가독성을 확인했다.
+- Runtime예외·console error/warning·HTTP/네트워크 실패0건, JS/도구 구문·git diff --check 통과. 최초 진단은 전환이 끝나기 전 고정 대기 측정이었으므로 완료조건 대기로 수정한 뒤 재검증했다. 사이트 코드는 그 사이 변경하지 않았다. [VR 화살표](reports/cursor-reservation-arrow/1025-vr-arrow.png), [BAR 화살표](reports/cursor-reservation-arrow/1025-bar-arrow.png), [텍스트 복귀](reports/cursor-reservation-arrow/1025-vr-text-restored.png), [검증 결과](reports/cursor-reservation-arrow/checks.json), [수정 범위](reports/cursor-reservation-arrow/scope-check.json). tools/check-reservation-arrow-cursor.cjs는 비연결 진단도구다.
+- 다른 작업·전체 통합 검수·Git Commit·Push·배포 없이 다음 사용자 지시 대기.
+
+## Custom Cursor — 가독성 개선 (2026-12-23)
+
+- AGENTS.md·최신 기록·현재 커서 CSS/JS와 모달 구조를 확인했다. 기본26×26px/1px/실버#D9DFE5/점4px를 유지하고 Hover36×36px의 링 테두리를1.5px로, 링·점 색상을기존 --color-silver/#D9DFE5로 적용했다. 블루 글로우는 --color-primary/#6C9FBE 기반23% alpha/blur22px/spread6px를 유지한다.
+- 밝은 이미지에서 경계를 보완하도록 앞쪽에 `0 0 2px 1px color-mix(in srgb, var(--color-background) 60%, transparent)`만 추가했다. 기존Background#061321의 작은 blur2px/spread1px 그림자로 과도한 두께·범위를 추가하지 않았다. 기존0.25s ease를 유지하고 border-width도 같은 시간으로 전환한다. 크기·추적 JS·Hover 판별·반응형·접근성 조건은 변경하지 않았다.
+- 실제 로컬 Chrome 헤드리스1920×1080/1025×768(DPR1) 수정 전후 및1025×768의 네이티브 배율2에서 Reservation 티켓/버튼, Deep Archive 생물 카드/밝은 해파리 이미지/상세 조작부, Exhibition 카드/실제Hover영상, VR 선택/실제영상 모달을 확인하고 스크린샷을 비교했다. 실버 링·점과 얇은 어두운 경계로 밝고 어두운 배경의 구분을 보완했다. 기본/확대 크기·점4px·중심좌표·실버 복귀와 클릭/재생·종료·순환 유지 확인.
+- **레이어 수정 없음:** 수정 전후 Popover top layer/host(BODY 또는 해당dialog)/z-index2147483647/pointer-events:none과 실제 hit 대상이 동일했다. Reservation/Archive 위에서 요소에 가려지는 현상은 없었으며 기존 모달/오버레이/콘텐츠 구조를 유지했다. 예약 버튼은 현재aria-disabled=true로 기존처럼 기본26px/1px 상태이며 이번에 활성화하거나 커서 확대 판별을 바꾸지 않았다.
+- CSS 선언은1.5px다. DPR1 Chrome의 물리 픽셀 스냅으로 computed값이1px인 점을 확인해 검사 조건을 보정했고, 네이티브 배율2에서는 실측1.5px를 확인했다. 크기를 바꾸거나 테두리를2px로 올리지 않았다. Runtime예외·console error/warning·HTTP/네트워크 실패·가로 넘침0건, 도구 구문·git diff --check 통과.
+- 사이트 변경은 css/common.css의 커서 관련 선언뿐이며 JS/HTML/다른CSS·이미지/SVG/폰트/로고는 검사 전후 해시가 동일하다. [결과 보고서](reports/custom-cursor-readability/REVIEW.md), [수정 전후 비교](reports/custom-cursor-readability/comparison.png), [Archive 고밀도 화면](reports/custom-cursor-readability/after-dpr2/1025-archive-bright-card.png), [범위/레이어 비교](reports/custom-cursor-readability/scope-check.json). tools/check-cursor-readability.cjs는 비연결 검증 도구다.
+- 아래 직전 ‘Hover 브랜드 컬러 통일’의 블루 링/점은 당시 이력이고 현재 링/점은 실버, 글로우만 브랜드 블루다. 스크롤 등장 애니메이션·다른 섹션 수정·전체 통합 검수·Git Commit·Push·배포 없이 다음 지시 대기.
+
+## Custom Cursor — Hover 브랜드 컬러 통일 (2026-12-23)
+
+- 기존 Header 메뉴 및 예약 버튼 텍스트 Hover에 쓰는 `--color-primary: #6C9FBE`를 확인하고 커서 Hover 링 테두리와 중앙 점에 동일하게 적용했다. 기본 상태는 기존 `--color-silver: #D9DFE5`를 유지한다. 새 컬러 변수나 별도 HEX는 추가하지 않았다.
+- 글로우는 `0 0 22px 6px color-mix(in srgb, var(--color-primary) 23%, transparent)`로 변경했다. 브랜드 Primary 기반이며 기존 blur22px/spread6px/alpha0.23을 유지한다. 링 border-color와 점 background-color에0.25s ease를 적용해 Hover 해제 시 실버로 자연스럽게 복귀한다. 기존 크기26/36px·점4px·형태·위치 추적·크기/그림자 전환 속도는 유지했다.
+- 실제 로컬 Chrome 헤드리스1920×1080/1025×768에서 기본 실버/글로우 없음→Hover 링/점 RGB108/159/190(#6C9FBE),26→36px·점4px 고정 및 글로우 alpha0.23/22px/6px를 확인했다. Hover 해제 중간색과 최종 RGB217/223/229(#D9DFE5) 복귀, 각 색상 전환0.25s도 확인하고 스크린샷을 남겼다. Runtime예외·console error/warning·HTTP/네트워크 오류0건, 도구 구문·git diff --check 통과.
+- 사이트 변경은 css/common.css의 커서 색상 관련 선언뿐이다. 직전 구현 결과의 전체 사이트 해시와 비교해 js/common.js·HTML·다른 CSS/JS·이미지/SVG/폰트/로고는 동일했다. [1025px Hover](reports/custom-cursor-color/1025-hover.png), [기본 상태](reports/custom-cursor-color/1920-base.png), [검증 결과](reports/custom-cursor-color/checks.json). tools/check-custom-cursor-color.cjs는 이번 색상만 검증하는 비연결 도구다.
+- 아래11-1-2의 실버 Hover 링/점과 옛 글로우 색상은 당시 구현 이력이며 현재는 이번 브랜드 컬러가 우선한다. 기존 인터랙션/디자인·기본 실버·반응형 조건은 유지했다. 전체 통합 검수·Commit·Push·배포 없이 다음 지시 대기.
+
+## 11-1-2. Custom Cursor 구현 및 검증 (2026-12-23)
+
+- AGENTS.md·최신 PROGRESS.md·기존 공통 코드/클릭 대상/native dialog를 확인했다. css/common.css와 js/common.js 뒤에 커서 전용 블록만 추가했다. 원래 두 파일의 기존 코드가 prefix로 그대로 남고, index.html·다른 CSS/JS·Tablet/Mobile CSS·이미지/SVG/로고/폰트가 직전 작업 이후 동일함을 해시로 확인했다. 별도 웹 에셋은 생성하지 않았다.
+- 기본 링26×26px/1px Silver(--color-silver, #D9DFE5)/투명·점4×4px, 기본 글로우 없음. 실제 클릭 대상에서만 링36px/점4px 유지, box-shadow:0 0 22px 6px rgba(168,187,255,.23), width/height/shadow0.25s ease로 전환한다. 커서 문구/아이콘/추가scale·위치 보간/잔상은 없다.
+- 최신 pointer 좌표를 단일 requestAnimationFrame으로 반영하고 링/점을 같은 중심에 배치한다. aria-hidden·pointer-events:none의 div/span2개이며 기존 이벤트의 preventDefault/stopPropagation·포커스 조작은 추가하지 않았다. 수동 Popover top layer를 사용하고 열린 dialog/fullscreenElement에 호스트를 맞춰 모달에 가리지 않게 했다. 미지원 환경은 해당 호스트의 fixed 레이어를 사용한다.
+- 활성 조건은 Desktop1025px 이상 + hover:hover + pointer:fine + reduced-motion:no-preference다. 조건 해제 시 커서DOM/활성 클래스를 제거한다. 마우스 외 포인터, 콘텐츠 영역 이탈·blur·문서 숨김에서도 숨긴다. 활성화된 실제 영역에서만 시스템 cursor:none을 적용한다.
+- 실제 링크/활성 버튼/role=button·link/summary를 확대 대상으로 판별하며 disabled/aria-disabled/inert는 제외한다. 기존 ARCHIVE/미연결 예약·정보·정책 버튼은 커서 확대를 하지 않고 기존 요소의 호버 디자인은 유지한다. Archive의 실제 닫힘 동작이 있는 바깥 배경은 확대 대상이다. 입력·편집·일반 글자 선택/드래그·선택 범위 유지, native 미디어 컨트롤·문서/내부 스크롤바·iframe 등에서는 기존 시스템 커서를 사용한다.
+- **실제 검증:** Windows Chrome159 헤드리스·로컬HTTP `/Abyssion/`,DPR1에서1920×1080/1440×900/1280×800/1025×768의 기본26/확대36/점4px·색상/테두리/그림자·중심오차0.1px 미만을 확인했다. 시스템 cursor:none·커서가 hit target을 가로채지 않음·이탈 숨김·모달 위 표시와 가로 넘침0px도 확인했다.
+- 각PC 너비에서 Header ESC→ArrowDown/focus-visible, Exhibition 실제 영상 모달/닫기, VR3종 선택hover·소개 영상 재생/정지·고래 휠 확대·종료/스크롤 복원, Archive3종hover·상세/순환/배경 종료, 예약 비활성 상태·Floor B1 클릭·Footer링크/정책·TOP 이동을 확인했다. 1024×1024/768×1024/400×854에서는 커서DOM/활성 클래스가 없고 기존 메뉴 열기/ESC가 동작했다. 1025→1024→1025 전환도 확인했다.
+- 각PC 너비 Reduced Motion에서 시스템 커서·DOM제거,1920px coarse/no-hover/실제 터치 이벤트 에뮬레이션에서 비활성화를 확인했다. 원래 폼이 없는 페이지에는 브라우저 세션 안에서만 임시 진단DOM을 생성/제거해 input실제입력·textarea/select/contenteditable·controls video·텍스트 드래그 선택·내부 양방향 스크롤바/휠을 확인했다. HTML 소스에는 추가하지 않았다. 커스텀 active=false 및 원래 text/default/auto 복원 확인.
+- 커서 표시 전후/관련 조작 종료 후 기존 섹션·Header·예약·Footer의 측정 좌표가 같았다. Runtime예외·console error/warning·HTTP오류·취소되지 않은 네트워크 실패0건. JS/도구 구문·git diff --check 통과. OS네이티브 포인터는 헤드리스 캡처 대상이 아니므로 브라우저 계산스타일/상태로 숨김·복원을 검증했다. 실제 다른PC브라우저/물리포인터·OS테마·Fullscreen API·Popover 미지원 fallback은 별도 환경 검증과 구분한다.
+- [구현/검증 보고서](reports/custom-cursor/REVIEW.md), [기본 커서](reports/custom-cursor/1920-base.png), [1025px Hover](reports/custom-cursor/1025-hover.png), [VR 모달](reports/custom-cursor/1920-vr-modal.png), [Archive 상세](reports/custom-cursor/1025-archive-modal.png), [최종 원시 결과](reports/custom-cursor/checks.json), [범위/조건 요약](reports/custom-cursor/scope-check.json). tools/check-custom-cursor.cjs 및 진단자료는 사이트에서 연결하지 않는다. 최초 도구의 전환 대기/Archive DOM순서 가정 오류는 도구만 고쳐 재검증했고 최초/최종 사이트 해시는 동일하다.
+- 기존 미커밋 변경을 보존했다. 스크롤 등장 애니메이션·다른 섹션/원본 에셋 변경·에셋 삭제·전체 통합 검수·Git Commit·Push·배포 없음. 다음 사용자 지시 대기.
+
+## 11-1-1. PC 최종 검수 필수 오류 3건 수정 (2026-12-23)
+
+- AGENTS.md·최신 PROGRESS.md·직전 PC 최종 검수 보고서 및 현재 코드를 확인했다. 직전 검수의 필수3건만 해결했으며 사이트 변경 파일은 css/common.css, css/main.css 두 곳이다. index.html·모든 JS·Tablet/Mobile CSS·이미지/SVG/폰트/로고는 검사 전후 해시가 동일하다. 기존 미커밋 변경은 보존했다.
+- **Header 원인/해결:** 기존 visibility300ms 전환은 열리는 첫 순간에 숨김 상태라 같은 ArrowDown 이벤트 안의 첫 하위 링크 focus()가 누락될 수 있었다. 1025px 이상에서 visibility 전환은0ms, 닫을 때만 기존 --header-transition만큼 지연하며 열린 상태의 지연은0ms로 처리했다. opacity/배경의300ms Fade, hover·열 배치·ESC·inert·focus-visible과 reduced-motion 변수는 유지했다. JS/포커스 타이머를 추가하지 않았다. 수정 전 추가 검사에서는 EXPLORE 외 두 그룹과1920px 일부 그룹에서도 누락됐으며 수정 후 모두 해결했다.
+- **Reservation 원인/해결:** 비례 축소되는 티켓 안에40px 제목/12px 간격이 고정돼1025px 텍스트와 화살표 공간이 부족했다. PC1025–1279px에만 제목 clamp(30px, calc(3.921569vw - 10.196078px),40px), 텍스트 내부 간격 clamp(6px, calc(2.352941vw - 18.117647px),12px), 텍스트/화살표 최소 flex gap16px를 적용했다. 1025px는30px/6px,1280px의 기존40px/12px로 연속적으로 이어진다. 라벨18px·서체·굵기·색상·티켓SVG 비율·로고·모션·호버는 유지했다. 1025px 두 텍스트 블록 간격은−9.58→11.42px, VR텍스트/화살표 간격0→21.77px, 화살표의 버튼 밖 돌출19.97→0px다.
+- **Footer 원인/해결:** 1025px 브랜드 열236.23px보다 고정 로고286px가 커서 다음 제목과 겹쳤다. PC1025–1279px에만 로고 width:min(286px,calc(100% - 12px)), 심볼/워드마크26.573427%/73.426573%(원래76:210 비율)를 적용했다. 1025px 로고224.23px, 다음 제목과의 간격−49.77→12px로 해결했다. 4열 구성/열 위치·기존 이미지 비율·서체 및 버블 영역/동작 코드는 유지했다.
+- **실제 검증:** Windows Chrome159 헤드리스·로컬 HTTP `/Abyssion/`,DPR1에서 수정 전후1920×1080/1600×900/1440×900/1280×800/1025×768/1024×1024/400×854를 실행하고 스크린샷을 비교했다. 각PC 너비에서 EXPLORE/RESERVATION/INFORMATION의 ESC→ArrowDown을 각3회,총45회 모두 첫 About/VR Booking/Notice로 한 번에 이동하고 focus-visible 유지. 전체 드롭다운 위치/그룹 배치/열림 완료opacity는 수정 전과 동일하며 hover·빈 배경/ARCHIVE 유지·영역 이탈/ESC 닫기를 확인했다.
+- **정상 디자인 유지:** 1920/1600/1440/1280px 및1024/400px의 측정한 정적 레이아웃·서체·색상·간격·정렬 스타일이 수정 전과 동일했다. 전 너비의 각 섹션 박스·버블 레이어 범위와 예약호버 색상/화살표 배경도 동일했다. 1024/400px는 햄버거/아코디언/ESC, 예약호버/비활성 클릭과 Footer 버블을 확인했으며 기존 반응형 분기를 바꾸지 않았다. 태블릿·모바일 전 섹션 통합 검수는 하지 않았다.
+- 전7개 너비에서 예약웨이브 경로/버블 프레임 변화와 가로 넘침0px를 확인했다. Runtime 예외·console error/warning·HTTP오류·취소되지 않은 네트워크 실패0건. JS·도구 구문 및 git diff --check 통과. 움직이는 영상/애니메이션의 캡처 시점까지 픽셀 동일하다고 주장하지 않으며 실제 창·다른 브라우저/실기기 검증과 구분한다.
+- [수정·검증 보고서](reports/pc-required-fixes/REVIEW.md), [1025px 전후 비교](reports/pc-required-fixes/comparison-1025.png), [1920/1440px 전후 비교](reports/pc-required-fixes/comparison-large-pc.png), [1024/400px 전후 비교](reports/pc-required-fixes/comparison-compact.png), [수치/범위 비교](reports/pc-required-fixes/comparison.json). 원본 크기 캡처/직전 소스/전체 검증 결과는 같은 폴더에 보관했다. tools/check-pc-required-fixes.cjs와 tools/summarize-pc-required-fixes.cjs는 사이트에서 연결하지 않는다.
+- 이번 사용자 제외 항목인 Exhibition 줄바꿈·Archive수치/에셋정리·VR안내는 수정하지 않았다. HTML/JS 구조 변경, 에셋 삭제, Git Commit·Push·배포 없음. 다음 사용자 지시 대기. 아래11-1의 필수3건은 당시 발견 기록이며 현재 해결 상태는 이번 항목이 우선한다.
+
+## 11-1. PC 최종 검수 (2026-12-23, 검증만)
+
+- AGENTS.md·최신 PROGRESS.md·현재 HTML/CSS/JS와 PC 시안 JPG 24개를 확인했다. Windows 실제 Chrome 헤드리스·로컬 HTTP `/Abyssion/`에서 1920×1080/1600×900/1440×900/1280×800/1025×768, DPR 1로 전 섹션과 Header/모달/TOP/폰트를 검수했다. 실제 디코딩·포인터·클릭·키 입력·자연 영상 반복 및 스크린샷으로 확인했으며 물리적인 브라우저 창/실기기 검수와 구분한다.
+- **필수 수정 3건:** ① 1600/1440/1280/1025px에서 EXPLORE의 열린 패널을 ESC로 닫은 뒤 ArrowDown을 누르면 첫 About으로 포커스가 이동하지 않고 EXPLORE에 남는다(패널은 열림, 한 번 더 누르면 이동). 별도 각 3회 재현, 1920px는 정상. ② 1025px Reservation에서 텍스트 블록 높이99px 대비 버튼 높이63.11px로 VR/BAR 텍스트 박스가 세로9.58px 중첩하고 VR 화살표 여백0px/버튼 밖19.97px 돌출. ③ 1025px Footer의286px 로고가236.23px 브랜드 열을 넘어 다음 VISIT & CONTACT 제목과49.77px 중첩하며 실제 화면에서도 겹친다. 코드·디자인을 수정하지 않았다.
+- **개선 권장:** 좁은 PC Exhibition 본문의 짧은 어절 고립(1440px 두 번째 카드 마지막 ‘요.’ 등), Archive 중복 PNG와 삭제 완료 기록 정리.
+- **추가 확인 필요:** 고래·해파리 PC 안내의 ‘마우스로 시선을 움직여…/시점 둘러보기’는 실제 시점 이동이 제거된 상태와 다르다. 다만 과거 ‘VR 시점 고정 및 Space 재생 제어’에서 안내 유지도 명시했으므로 구현 회귀로 단정하지 않고 최종 유지/변경 결정 항목으로 기록한다. Archive 이미지에 인쇄된 Profile과 상세 데이터의 수심/크기 차이도 기준 확인이 필요하다(예: 아귀200–4,000m 대100–4,500m). 실제 데스크톱 Fullscreen API·작은 탭 파비콘의 테마별 표시·다른 PC 브라우저/OS 배율은 이번 헤드리스에서 미확인이다. Fullscreen API는 이번 환경에서 지원 불가 안내 경로로 처리됐다.
+- **정상 또는 의도된 디자인:** 기존1025px 헤더 메뉴 잘림은 재현되지 않았다(마지막 메뉴 오른쪽974.75px, 로고→첫 메뉴26.58px). 1920/1440px 메뉴 간격100px 유지, 전체 드롭다운의3그룹 정렬/빈 공간·ARCHIVE 유지/앵커 정상. 전 너비 문서 가로 넘침0px, 섹션 간격250px·Footer 앞180px. 다만 가로 스크롤이 없어도 위 내부 중첩은 존재한다.
+- Main 영상은 각 너비에서 약10.04초 자연 반복1회·이탈 시 paused/시간 유지·재진입 재생 확인. About 02와 VR3종은 각 너비에서 자연 반복1회씩 및 장면 복귀/종료/재진입을 확인했다. About/VR 원본 시작·끝 차이는 앞선 사용자 승인대로 유지 대상이다. VR 소개 경계의 순간 waiting은 영상 hidden=false로 유지되고 정상 재개됐다. 이전300ms 지연/오류 주입 실험은 이번에 반복하지 않았다.
+- Exhibition은 PC3분할·각 카드 호버 영상·3개 모달 자동재생/loop·X/ESC/스크롤 복원을 확인했다. 초기 검사 마지막 정지 assertion은 좌표(5,100)가 첫 카드 안이라 정상 재생을 다시 시작한 **도구 좌표 오류**였다. (5,40) 카드 밖과 섹션 밖으로 고쳐 전 너비 정지를 재확인했고 모두 통과했다. 원시 로그는 보존하고 제품 오류에 포함하지 않았다. PC에는 비PC용6초 자동 슬라이드가 없는 것이 정상이며 Tablet/Mobile은 이번에 검사하지 않았다.
+- Archive3종 상세/이전·다음/방향키·스크롤/포커스 복원, 필수 대표 종 문구1회, Reservation 호버·웨이브·aria-disabled 유지, Floor 초기Overview/수동4층 선택, Footer 버블·앵커·TOP 최상단 및 Floor 하단+100px 정지를 확인했다. 파비콘 두 선언은 동일 상대 PNG/180×180, 실제 Cormorant/Pretendard custom font 렌더링 확인. Runtime 예외·console error/warning·HTTP 오류·취소되지 않은 네트워크 실패·실패 이미지·favicon404는 전체/추가 검사 모두0건이다.
+- **기록 차이:** 초기AGENTS의 미구현/반응형 보류/폰트 fallback/스크러빙 설명보다 현재 구현과 최근 확정을 우선한다. Floor 수동Overview·TOP+100px·좁은PC 헤더·PNG 파비콘이 현재 상태다. PROGRESS의 ‘PC Archive PNG4개 삭제’와 달리 archive_bk.png 및 archive_p_01~03.png가 실제 존재하며 WebP4개와 함께 남아 있다. 실행 코드는 WebP를 사용한다. 삭제는 하지 않았다. 공유 이미지 절대URL은 미배포로 계속 보류한다.
+- 상세 분류/화면별 수치/재현 절차: [PC 최종 검수 보고서](reports/pc-final-review/REVIEW.md). [전체 원시 결과](reports/pc-final-review/checks.json), [Exhibition 재확인](reports/pc-final-review/exhibition-exit-checks.json), [메인 영상·키보드 재확인](reports/pc-final-review/targeted-checks.json). [1025px 예약](reports/pc-final-review/1025-reservation.png), [1025px 푸터](reports/pc-final-review/1025-footer.png), [1025px 키보드 포커스](reports/pc-final-review/1025-header-arrowdown-focus.png). 5개 너비 비교/시안 묶음과 원본 크기 캡처는 같은 보고서 폴더에 보관했다.
+- 추가/수정은 PROGRESS.md와 reports/pc-final-review/ 및 tools/check-pc-final-review.cjs뿐이다. 사이트HTML/CSS/JS/이미지/SVG/로고/폰트 전체 해시가 검사 전후 동일하다. 기존 미커밋 변경 보존. 사이트 코드·디자인 수정, 에셋 삭제, Tablet/Mobile 검수, Git Commit·Push·배포 없음. 다음 사용자 지시 대기.
+
+## 최종 검수 전 수정 06 — 공유 이미지 제작 및 메타데이터 준비 (2026-12-23)
+
+- 사용자 확정: 아직 Abyssion은 GitHub Pages 배포 전이다. 이번 범위는 공유 이미지와 배포 주소가 필요하지 않은 메타데이터까지이며, 임의 URL 설정/배포는 하지 않는다. Git 원격 저장소 주소가 공개 페이지의 실제 배포 주소를 보장하는 것으로 취급하지 않는다.
+- logo/og-image.png를 1200×630px PNG로 제작했다(88,288B). css/common.css의 --color-background/#061321을 정확히 사용한 불투명 배경 위에 기존 logo/Abyssion_metallic_glow_logo.svg만 직접 렌더링했다. SVG 원본 480×130 비율을 유지해 이미지 배치 박스는 600×162.5px, 위치는 x=300/y=233.75이며 가로·세로 중앙은 600/315다. 원본 viewBox와 투명 여백/색상/내장 그라데이션·글로우를 그대로 유지했고 별도 심볼·문구·사진·새 효과는 추가하지 않았다. 기존 PNG를 확대하지 않고 SVG에서 내보냈다.
+- index.html head에 og:type=website, og:site_name=Abyssion, og:locale=ko_KR, og:title, og:description, twitter:card=summary_large_image, twitter:title, twitter:description의 8개 항목을 설정했다. 제목은 기존 문서 제목 ‘Abyssion | 어비션’, 설명은 기존 About 02 문구를 이어 쓴 ‘빛과 물결이 공간을 채우고, 심해와 우주가 공존하는 어비션만의 세계가 탄생합니다.’를 사용했다. 이미지 자체에는 설명 문구를 넣지 않았다.
+- **배포 주소 확정 후 남은 작업:** 실제 공개 페이지의 HTTPS 절대 URL을 확인한 뒤 og:url, og:image, twitter:image를 연결한다. 공유 이미지의 공개 위치가 확정되면 og:image의 width=1200/height=630/type=image/png 및 이미지 대체 설명도 함께 연결하고 공개 URL의 200 응답/소셜 크롤러 접근/미리보기를 확인한다. 현재는 URL 필드를 생략하고 HTML 주석으로 보류 사유만 표시했다. 상대 URL·예상 GitHub Pages URL·예시 도메인을 실제 공유 URL로 넣지 않았다. 공개 공유 미리보기까지 완료된 상태는 아니다.
+- 로컬 Chrome 헤드리스에서 원본 SVG 480×130과 위 배치 수치, PNG 1200×630 디코딩 및 네 모서리 RGBA 6/19/33/255를 확인했다. 내보낸 이미지를 직접 열어 구성/중앙 배치를 확인했다. 로컬 루트와 /Abyssion/ 경로 모두 공유 이미지 HTTP 200 및 메타데이터 8개 일치/절대 URL 항목 미선언을 확인했다. 기존 워드마크 SVG·심볼 SVG·favicon.png·CSS·JS 해시가 동일하며, HTML 차이도 해당 메타데이터와 보류 주석뿐이다. 런타임 예외 0건, 도구 구문·git diff --check 통과.
+- 수정/추가: logo/og-image.png, index.html, PROGRESS.md. tools/build-check-og-image.cjs 및 reports/og-image/의 직전 HTML/검증 결과는 사이트에서 연결하지 않는다. [공유 이미지](logo/og-image.png), [검증 결과](reports/og-image/checks.json). 다른 섹션 수정·전체 통합 검수·GitHub 배포·Commit·Push 없음. 기존 미커밋 변경은 보존했다.
+
+## Favicon 단일 PNG 통합 (2026-12-23)
+
+- 사용자 요청으로 파비콘 디자인은 유지하고 운영 파일을 logo/favicon.png 하나로 통합했다. 기존 favicon.svg를 180×180으로 렌더링한 결과와 브랜드 원본 SVG로 재구성한 벡터의 180×180 직접 렌더링을 비교해 RGBA 채널 차이 0을 확인했다. 512px PNG를 축소한 것이 아니라 SVG에서 직접 내보냈다. 색상 --color-background/#061321, 실버 그라데이션·심볼·전후 웨이브·비율·중앙 정렬·여백을 유지했다. 심볼의 긴 변은 147.6px(82%), 배경 라운드는 21.6px(12%)이며 모서리의 투명도를 유지한다. PNG 실제 크기는 180×180, 파일 크기는 9,839B다.
+- index.html head의 일반 icon과 apple-touch-icon 모두 `./logo/favicon.png`, sizes=180x180을 참조한다. 일반 icon의 MIME은 image/png다. 작업 전 HTML과 비교해 파비콘 link 선언 이외의 내용은 동일하다.
+- 로컬 Chrome 헤드리스·캐시 비활성 환경에서 루트 및 /Abyssion/ 하위 경로 각각 두 선언이 동일한 PNG URL로 해석되고 실제 이미지가 180×180으로 디코딩됨을 확인했다. PNG 요청은 모두 HTTP 200, 배경 픽셀은 RGBA 6/19/33/255(#061321), 모서리는 투명했다. 먼저 연결/디코딩/HTTP 검증을 통과한 뒤 이번에 만든 logo/favicon.svg와 프로젝트 최상위 favicon.ico만 제거했다. 제거 후 두 경로를 다시 로드해 PNG 200과 favicon 관련 404 0건, 이전 SVG/ICO 자동 요청 0건을 확인했다. 삭제된 옛 URL의 직접 접근을 지원하는 구성은 아니며 정상 문서 로드의 요청을 검사했다.
+- 기존 브랜드 logo/Abyssion_symbol.svg는 보존했다. 원본 심볼과 CSS/JS 해시가 검사 전후 동일하며 다른 섹션은 변경하지 않았다. 기존 SVG/ICO 제작 및 실제 탭 캡처 대기 기록은 당시 이력이고 현재 운영 구성은 이번 PNG 단일 참조가 우선한다. Apple Touch Icon은 선언/URL/PNG를 확인했으며 실제 iOS 홈 화면 등록과 GitHub Pages 실배포는 검증하지 않았다. 사용자 Chrome 조작 없이 이번 변환/연결 검증을 완료했다.
+- 수정/정리: logo/favicon.png 생성, index.html 및 PROGRESS.md 갱신, logo/favicon.svg·favicon.ico 제거. tools/build-check-favicon.cjs도 원본 브랜드 SVG에서 PNG 하나만 생성하도록 바꿔 SVG/ICO를 다시 만들지 않는다. 이전 도구 사본과 렌더링 PNG는 reports/favicon/의 비연결 검증 이력이며 운영 파비콘 파일로 사용하지 않는다. [PNG](logo/favicon.png), [변환/제거 전후 검증](reports/favicon/png-checks.json). 런타임 예외 0건, 도구 구문·git diff --check 통과. 전체 통합 검수·다른 섹션 수정·Commit·Push 없음.
+
+## 최종 검수 전 수정 05 — Favicon 제작 및 적용 (2026-12-23, 실제 탭 캡처 대기)
+
+- css/common.css의 Background는 `--color-background: #061321`임을 직접 확인하고 파비콘 배경에 HEX 그대로 적용했다. logo/Abyssion_symbol.svg의 원본 defs/paths/실버 그라데이션/전후 웨이브 궤도를 수정 없이 재사용했다. 워드마크는 포함하지 않는다. logo/favicon.svg는 512×512/viewBox 0 0 512 512, 배경 rect rx=61.44(12%)이다. 실제 심볼 경로 외곽 getBBox(약 x17.4749/y23/w481.0207/h288)를 기준으로 가장 긴 변을 419.84(82%)로 등비 확대/축소하고 중앙 256/256에 맞췄다. 외부 이미지/폰트/스타일 의존성은 없다.
+- 프로젝트 최상위 favicon.ico에 16×16/32×32/48×48의 32비트 BGRA DIB 및 AND mask 3개를 담았다. Chrome에서 SVG를 각 크기로 직접 래스터화했으며 외부 라이브러리를 추가하지 않았다. Windows System.Drawing.Icon의 16/32/48 개별 선택·디코딩과 Chrome의 ICO 48px 디코딩을 확인했다. 배경 표본은 FF061321, 라운드 바깥은 투명/앤티앨리어싱으로 유지된다.
+- index.html head에 `./favicon.ico`(image/x-icon, 16x16 32x32 48x48) 및 `./logo/favicon.svg`(image/svg+xml, any)를 연결했다. 작업 전 HTML과 비교해 icon link 2줄 외의 차이는 없다. 로컬 HTTP 루트와 /Abyssion/ 하위 경로에서 SVG/ICO 요청 4개 모두 200이며 검증 단계의 404는 0건이다. 하위 경로에서 두 icon URL 모두 /Abyssion/ 아래로 해석된다. GitHub Pages 실배포 검증은 하지 않았다.
+- 16/32/48px 원래 크기와 확대 아이콘을 밝은/어두운 배경에서 직접 확인했다. 심볼 형태와 비율은 유지되며 작은 크기에서는 원본의 가는 궤도가 픽셀 단위로 축소된다. [크기/배경 미리보기](reports/favicon/size-theme-preview.png), [512px 미리보기](reports/favicon/favicon-512.png). 이 이미지는 크기·배경 검증 자료이며 실제 브라우저 탭 화면으로 표기하지 않는다.
+- **미완료: 실제 브라우저 탭 표시 및 밝은/어두운 브라우저 테마의 적용 스크린샷.** Computer Use가 사용자 Chrome 창에 대한 입력을 두 차례 `user input was detected in this window; call get_window_state before continuing`으로 중단했다. 상태를 다시 읽어도 같은 결과였으며 입력을 강행하지 않았다. 브라우저 연결 도구에도 Chrome 연결이 없었다. 사용자에게 약 1분간 Chrome 입력을 멈출 수 있는지 비동기 질문을 전달했고 답변 대기 중이다. 탭 표시가 정상이라고 완료 처리하지 않는다.
+- 제작/수정: logo/favicon.svg, favicon.ico, index.html 및 PROGRESS.md. tools/build-check-favicon.cjs와 reports/favicon/에는 재현 도구·직전 HTML·ICO 디코딩 PNG·검증 결과를 보관하며 사이트에서는 연결하지 않는다. [HTTP/구조 검증](reports/favicon/checks.json). 원본 심볼과 CSS/JS 해시 일치, 헤더/Main Visual 초기 좌표 일치, 런타임 예외 0건, 도구 구문·git diff --check 통과. 기존 로고·에셋·CSS/JS·다른 섹션 변경, 공유 이미지 제작·전체 통합 검수·Commit·Push 없음.
+
+## 최종 검수 전 수정 04-1 — VR 소개 영상 로딩 처리 보정 (2026-12-23)
+
+- 사용자 확정: 고래/해파리/소개 MP4 원본과 1배속 native loop 재생 방식을 모두 유지한다. 원본 시작/끝 동작 차이는 이번 수정 대상이 아니다. 아래 확인 04의 소개 영상 순간 대체 표시 경로만 보정했다.
+- js/main.js의 startIntro에 진입별 hasPlayed 상태와 300ms 로딩 타이머를 추가했다. 최초 재생 전에는 기존 대체 PNG/로딩 문구를 즉시 유지하고, 실제 playing 이후의 waiting에서는 영상 레이어를 유지한다. 300ms 후에도 재생 요청 상태이며 readyState가 HAVE_FUTURE_DATA 미만일 때만 기존 대체 이미지/로딩 문구를 표시한다. 같은 대기 중 반복 waiting은 타이머를 다시 만들지 않는다. playing·pause·실제 error·자동재생 거절·종료 시작·native close에서 타이머를 해제한다. hasPlayed/타이머는 재진입마다 새로 생성된다. 기존 UI·크롭·영상 크기·native loop·컨트롤·공통 모달 수명주기는 유지했다.
+- 실제 Windows Chrome 헤드리스·로컬 HTTP에서 PC 1920×1080, Tablet 768×1024, Mobile 400×854를 확인했다. 소개 영상을 처음부터 가속/끝부분 탐색 없이 화면별 자연 반복 3회(총 9회) 관찰했다. 각 waiting의 300ms 타이머가 playing에서 모두 취소됐고, 자연 반복 구간의 video.hidden=true 또는 로딩 문구 노출은 DOM 변경 기록/rAF 표본 모두 0건이었다.
+
+| 화면 | 자연 반복 경계 | 불필요한 대체/로딩 표시 | 실제 버퍼 고갈 후 로딩 타이머 실행 |
+|---|---|---|---|
+| PC 1920px | 3회 | 0건 | 약 307.5ms |
+| Tablet 768px | 3회 | 0건 | 약 305.7ms |
+| Mobile 400px | 3회 | 0건 | 약 300.9ms |
+
+- 최초 로딩 검사는 영상 응답을 실제로 800ms 지연시켜 time=0/readyState=0에서 기존 대체 이미지와 ‘영상을 불러오는 중입니다.’ 표시를 확인했다. 지속 지연 검사는 MP4 앞 4MiB만 전송하고 나머지 응답을 보류했다. 약 1.18초 지점에서 실제 버퍼가 고갈돼 readyState=2/waiting이 발생했으며, 직후에는 영상 레이어를 유지하고 로딩 문구를 숨기며 위 표의 약 300ms 후에만 기존 로딩 상태를 표시했다. 전송을 재개하자 playing/readyState=4로 영상이 다시 표시되고 로딩 문구가 숨겨졌으며 활성 타이머가 0개였다. 시간 가속이나 가짜 waiting/error 이벤트를 사용하지 않았다. 정상 경계 대기는 약 수 ms로 끝나고 실제 지속 대기는 300ms에서 표시돼 이번 환경에서는 300ms 기준이 적절했다.
+- 대기가 시작돼 타이머가 살아 있는 상태에서 실제 ESC 종료를 요청했다. 세 화면에서 타이머가 약 25~40ms 안에 취소되고 300ms 이후에도 실행되지 않았다. 닫힌 뒤 3개 영상 모두 paused=true/src=null/currentTime=0, 소개 재진입 시 초반부터 재생·영상 표시·활성 타이머 0개를 확인했다. 실제 HTTP 404 응답에서는 video.error.code=4, 기존 대체 이미지/‘영상을 재생할 수 없습니다.’ 및 재생/음소거 비활성 상태를 유지했다. 오류 화면은 기존 400ms 모달 진입 Fade 완료 후에도 별도로 확인했다.
+- 고래·해파리는 세 화면에서 각각 실제 MP4 재생·시간 증가·loop=true·playbackRate=1·종료 정리를 확인했다. 작업 직전 main.js와 대조해 startIntro 바깥의 소스가 완전히 같았다. HTML/CSS/다른 JS 및 VR MP4 3개는 검사 전후 해시가 같아 기존 UI/디자인/크롭/다른 섹션과 원본 에셋이 유지됐다. 고래/해파리의 전체 3회 자연 루프는 앞선 확인 04 결과를 유지하며 이번에는 재생·종료 회귀 확인만 수행했다.
+- 웹사이트 변경 파일은 js/main.js 한 곳이며 PROGRESS.md를 업데이트했다. tools/check-vr-intro-loading.cjs와 reports/vr-intro-loading/에 직전 JS·실제 HTTP 지연/부분 전송/404 재현 도구·타이머/표시 기록·캡처를 보관하고 사이트에서는 연결하지 않는다. [검증 결과](reports/vr-intro-loading/checks.json), [진입 Fade 완료 후 오류 확인](reports/vr-intro-loading/error-checks.json), [400px 정상 반복](reports/vr-intro-loading/loop-400.png). Runtime 예외 0건, JS 구문·git diff --check 통과. 기존 미커밋 변경 보존. 실기기/다른 브라우저·전체 통합 검수·Commit·Push 미실시.
+
+## 최종 검수 전 확인 04 — VR 3종 반복 경계 (2026-12-23, 검증만)
+
+- About 02 유지에 대한 사용자 확정은 바로 아래 별도 기록에 반영했다. 이번 검증에서도 영상/HTML/CSS/JS/기존 UI는 변경하지 않았다. 로컬 HTTP·Windows Chrome 헤드리스의 PC 1920×1080, Tablet 768×1024, Mobile 400×854에서 고래/해파리/소개 각 3회 자연 반복 경계를 관찰했다(9개 조합, 총 27회). 모달은 실제 SVG 트리거의 키보드 Enter로 열고 ESC 또는 기존 종료 버튼으로 닫았다. 원래 1배속·무음·native loop를 유지하고 관찰 중 시간 탐색/가속/강제 재생 재시작은 하지 않았다. 실기기 터치·다른 브라우저·전체 통합 검수와 구분한다.
+- Video Understanding과 자연 경계의 원본 프레임을 대조했다. 세 파일 모두 1916×1080/24fps이며 고래는 약 5.0417초, 해파리/소개는 약 10.0417초다. 고래는 마지막 왼쪽 사선 자세에서 첫 오른쪽 사선 자세로 크게 돌아온다. 해파리는 큰 갓/촉수/주변 개체/기포의 위치·모양이 다르고, 소개는 암반 구도가 대체로 유지되지만 수면 빛·기포·해초 흐름이 처음 상태로 복귀한다. 이 시각 차이는 원본에도 있으며 CSS 이동이나 코드의 영상 반전/탐색으로 발생한 것이 아니다. 원본의 완벽하지 않은 연결만으로 수정하지 않는다.
+
+| 화면 / 영상 | 자연 경계 | 경계 waiting(초기 로딩 제외) | waiting→playing 이벤트 간격 | 프레임 콜백 간격 |
+|---|---|---|---|---|
+| 1920 / 고래 | 3회 | 3회 | 3.1~4.0ms | 49.9 / 66.6 / 99.9ms |
+| 1920 / 해파리 | 3회 | 3회 | 2.6~95.4ms | 66.6 / 83.3 / 50.1ms |
+| 1920 / 소개 | 3회 | 3회 | 5.3~8.4ms | 100 / 117.1 / 66.6ms |
+| 768 / 고래 | 3회 | 3회 | 4.0~103.0ms | 66.7 / 83.3 / 116.6ms |
+| 768 / 해파리 | 3회 | 3회 | 3.8~5.8ms | 117 / 99.9 / 100ms |
+| 768 / 소개 | 3회 | 3회 | 4.1~7.3ms | 66.6 / 133.3 / 50ms |
+| 400 / 고래 | 3회 | 3회 | 4.0~78.4ms | 83.3 / 100.1 / 50ms |
+| 400 / 해파리 | 3회 | 3회 | 4.3~5.0ms | 83.1 / 66.6 / 133.4ms |
+| 400 / 소개 | 3회 | 3회 | 6.1~6.6ms | 83.4 / 83.3 / 83.3ms |
+
+- 모든 조합에서 stalled/미디어 error/런타임 예외 0건이다. 자연 경계마다 seeking/waiting/seeked/playing으로 복귀했으며 src 변경은 최초 진입 연결 1회뿐이고 반복 중 src 재설정·loadeddata 재발생은 없었다. 4510개 영상 프레임 표본에서 검은 프레임은 없었다(파일별 최소 평균 RGB 고래 약 54.22, 해파리 84.34, 소개 66.78/255). 캡처에서 지속적인 검은 화면이나 재생 중단은 관찰하지 못했다. 모든 디코딩 프레임/합성 화면을 빠짐없이 기록한 검사는 아니므로 순간 깜빡임이 절대 없다고 단정하지 않는다. 콜백 간격과 이벤트 간격은 다른 지표이며 픽셀 읽기·캡처·메인 스레드 스케줄링 영향도 포함해 실제 보이는 정지 시간과 동일시하지 않는다.
+- 사이트 JS/CSS 없는 별도 빈 HTML에서도 같은 세 파일을 각각 1회 자연 반복시켜 대조했다(위 27회 외 추가 검사). 고래/해파리/소개 모두 seeking/waiting이 재현됐고 경계 콜백 간격은 약 33.3/83.2/66.6ms, waiting→playing은 약 4.6/31.9/30.0ms였다. 따라서 짧은 경계 처리와 waiting 자체를 사이트 코드의 재생 실패로 보지 않는다. 일부 본 페이지의 78~103ms 이벤트 지연은 계측/부하 영향을 분리하지 못했으며, 인코딩/브라우저 디코더 중 하나로 세부 원인을 확정하지 않았다. 장기 정지·지속 버퍼링은 없었다.
+- **소개 영상 표시 로직의 별도 검토 후보:** js/main.js의 startIntro는 모든 waiting에서 video.hidden=true와 대체 PNG/로딩 문구를 적용하고 playing에서 복귀한다. 세 화면 각각 3회 경계에서 hidden 설정/해제 3쌍이 기록됐고, 각 화면의 rAF 표본 1개에서 실제 hidden=true/display:none 상태가 잡혔다. 원본 동작 차이와 별개의 짧은 대체 표시 경로이며 고래/해파리는 이런 표시 전환이 없었다. 검은 화면은 아니고, 지속적인 체감 깜빡임을 합성 화면 녹화로 확정한 것은 아니다. 수정 필요성은 추가 시각 확인 후 결정할 항목이다. 필요하면 최초 로딩/장기 버퍼링과 정상 루프의 순간 waiting을 구분해 마지막 프레임을 유지하는 방식을 검토할 수 있으나 이번에는 변경하지 않았다.
+- 9개 조합 모두 종료 요청 약 60ms 후 VR 영상 3개 전부 paused=true, 모달 닫힘 후 src=null/currentTime=0/잠금 해제를 확인했다. 같은 영상 재진입은 초반부터 자동 재생했고 시간이 증가했다. 화면별로 고래→해파리→소개를 기존 닫기/열기 UI로 차례로 선택했을 때 재생 중인 VR 영상은 항상 1개이며 이전 영상은 정지·소스 해제 상태였다. 모달 안에서 다른 생물을 직접 선택하는 신규 동작을 추가/가정하지 않았다.
+- 해결 필요성: 원본 경계 차이는 사용자 지침대로 유지 가능하며 자동 교체/편집하지 않는다. 짧은 native loop 이벤트는 현재 기능 장애가 확인되지 않아 즉시 수정 사유로 보지 않는다. 소개의 순간 대체 표시는 별도 검토 후보로 보고하고 사용자 확인을 기다린다. 현재 자동 반복·종료/재진입·영상별 자원 정리에는 수정이 필요한 재생 실패를 발견하지 못했다.
+- PROGRESS.md 및 tools/check-vr-loops.cjs, reports/vr-loops/의 원본 메타데이터·프레임/스크린샷·계측 결과만 추가/갱신했다. [원본 경계 비교](reports/vr-loops/boundary-comparison.png), [전체 계측](reports/vr-loops/checks.json), [요약](reports/vr-loops/summary.json). index.html·css/·js/ 및 VR MP4 3개의 실행 전후 SHA-256 일치를 확인했다. 도구 구문·git diff --check 통과. 기존 미커밋 변경 보존, 다른 섹션 수정·영상 편집·에셋 교체·전체 통합 검수·Commit·Push 없음.
+
+## About 02 유지 결정 (2026-12-23, 사용자 확정)
+
+- 최종 확인 03 결과를 바탕으로 사용자가 About 02의 기존 영상과 구현을 유지하기로 결정했다. 원본 시작/끝 동작 차이는 수용하며, 현재 관찰 범위에서 수정이 필요한 재생/코드 문제는 발견되지 않았다. 짧은 native loop 경계 이벤트·프레임 콜백 간격과 실기기/다른 브라우저 미검증 범위는 아래 계측 기록대로 남긴다. 앞선 seamless loop 제작 등의 제안은 참고 이력이며 실행하지 않는다. 영상 편집·에셋 교체·CSS 효과·재생 방식 변경 없이 현 상태를 유지한다.
+
+## 최종 검수 전 확인 03 — About 02 영상 반복 경계 (2026-12-23, 검증만)
+
+- 기존 images/about_02.mp4와 HTML/CSS/JS를 유지하고 로컬 HTTP·Windows Chrome 헤드리스에서 PC 1920×1080, Tablet 768×1024, Mobile 400×854를 확인했다. 각 화면에서 처음부터 원래 1배속으로 3회 자연 반복 경계(총 9회)를 관찰했다. 자연 관찰 중 currentTime 변경·끝부분 탐색·재생 방식 변경은 하지 않았다. requestVideoFrameCallback의 시간·작은 캔버스의 영상 픽셀·실제 페이지 스크린샷·미디어 이벤트·속성 변경을 기록했다. 실기기/다른 브라우저 및 전체 통합 검수는 아니다.
+- Video Understanding으로 원본 메타데이터와 0초/끝부분을 별도 확인했다. 원본은 1860×1112, 24fps, 약 10.0417초다. 10.000초 마지막 프레임과 0초 첫 프레임에서 고래 머리는 비슷한 위치지만 꼬리/지느러미와 몸통 자세가 다르고, 빛의 리본·바닥 반사/수면 움직임이 처음 상태로 바뀐다. 기둥과 복도 구도 자체의 큰 이동은 없다. 원본에도 있는 불연속이며 웹 레이아웃 이동으로 생긴 현상이 아니다. 실제 세 화면의 끝부분/재시작 캡처에서도 동일한 구도 변화가 확인됐다.
+
+| 화면 | 자연 반복 경계 | 경계 waiting(초기 로딩 제외) | stalled | 경계 프레임 콜백 간격 |
+|---|---|---|---|---|
+| PC 1920px | 3회 | 3회, 약 3.7/4.3/4.7ms 후 playing | 0회 | 100 / 83.3 / 66.6ms |
+| Tablet 768px | 3회 | 3회, 약 3.4/4.5/3.0ms 후 playing | 0회 | 83.2 / 116.6 / 66.6ms |
+| Mobile 400px | 3회 | 3회, 약 3.5/2.8/2.7ms 후 playing | 0회 | 83.3 / 116.5 / 66.7ms |
+
+- 초기 로딩 waiting은 위 표와 별도로 화면마다 1회 있었다. 자연 루프에서는 seeking→waiting→seeked→playing으로 복귀했으며 src는 최초 연결 1회뿐이고 재연결/loadeddata 반복/opacity 해제가 없었다. 관찰 표본 564/599/580개에서 검은 영상 프레임은 없었고 평균 RGB는 약 86.11~87.55/255였다. 영상 opacity 저하 표본도 0건이다. 원본 밝기가 검게 꺼지는 현상과는 다르다. 모든 디코딩 프레임을 빠짐없이 저장한 검사는 아니며, 콜백 간격에는 픽셀 읽기/캡처/스케줄링 영향이 포함된다. 이 숫자를 그대로 사용자에게 보이는 정지 시간으로 해석하지 않는다.
+- 대조 검증은 같은 로컬 HTTP의 별도 빈 HTML에 동일 파일을 native muted/autoplay/loop로 연결하고 사이트 JS/CSS 없이 진행했다. 추가 3회 자연 반복에서도 경계 콜백 간격 약 83.2/83.3/83.3ms, seeking/waiting 및 약 4.2~5.6ms 뒤 playing이 재현됐고 stalled는 없었다. 전체 영상 요청은 최초 bytes=0- 1회였다. 따라서 페이지의 반복 소스 교체가 원인이라는 증거는 없으며, 파일/Chrome 네이티브 루프 조합의 짧은 경계 처리도 존재한다. 컨테이너 타임스탬프·오디오 패딩·키프레임 등의 세부 인코딩 원인까지 확정한 것은 아니다.
+- 세 화면 모두 About 01에서 정지, 하향 임계점 통과 후 02 자동 재생, 상향 01 복귀 시 정지, 다시 02에서 시간 진행, 장면을 완전히 벗어나면 정지, 재진입하면 재생을 확인했다. 기존 Sticky 및 접근성 전환 코드 변경 없음. 런타임 예외 0건이다.
+- 권장 후속 방법은 원본 제작 단계에서 고래 자세와 빛/수면의 시작·끝 위상을 맞춘 seamless loop 출력이다. 시작/끝 편집·영상 내부 짧은 겹침/보간도 검토할 수 있으나 고래 이중상/왜곡을 확인해야 한다. 원본 보정 후에도 지연이 남으면 인코딩/타임스탬프/오디오 트랙과 실브라우저 재생을 별도 비교한다. 이번에는 영상 편집·CSS 효과·재생 로직·에셋 교체를 실행하지 않았다. 사용자 확인 후 후속 수정한다.
+- PROGRESS.md와 tools/check-about-loop.cjs, reports/about-loop/의 계측 JSON·경계 프레임·캡처만 추가/갱신했다. [마지막/첫 프레임 비교](reports/about-loop/boundary-comparison.png), [세 화면 검증](reports/about-loop/checks.json), [사이트 코드 없는 대조 검증](reports/about-loop/native-checks.json). 두 검증에서 index.html·css/·js/ 및 about_02.mp4의 실행 전후 SHA-256 일치를 확인했다. 도구 구문·git diff --check 통과. 기존 미커밋 변경 보존, 다른 섹션 수정·전체 통합 검수·Commit·Push 없음.
+
+## 최종 검수 전 수정 02 — Exhibition 자동 순환 6초 (2026-12-23)
+
+- js/main.js의 Tablet/Mobile 공통 `scheduleSlide()`에서 자동 순환 지연을 3000→6000ms로 변경했다. 영상의 ended 이벤트와 연결하지 않고 전환/조작 종료 시점부터 6초 후 다음 슬라이드로 이동한다. 작업 직전 main.js와 비교해 타이머 숫자 한 곳만 바뀐 것을 확인했다. 기존 600ms 전환 CSS, 영상 재생·정지 조건, 화살표·스와이프·수동 정지 상태, 화면 이탈·탭 숨김·입력 중 타이머 중단 조건 및 PC 호버/영상 모달 코드는 그대로다.
+- 로컬 HTTP의 실제 Windows Chrome 헤드리스에서 Tablet 768×950, Mobile 400×950 및 터치 에뮬레이션으로 검증했다. 각 화면에서 실제 MP4 디코딩·활성 영상 재생과 비활성 영상 정지, 3초대에는 전환하지 않는 것, 01→02→03→01 순환을 확인했다. 연속 자동 전환 시작 간격은 Tablet 약 6006/6004ms, Mobile 약 6017/6009ms였다. 영상 길이는 약 10.04초이며 전체 재생 완료를 기다리지 않는다. 실제 타이머를 사용했고 시간을 가속하거나 미디어 재생을 모의하지 않았다.
+- 두 화면에서 화살표 조작 후 3.4초까지 해당 슬라이드를 유지하고 조작 후 약 6초에 자동 전환했다. native touch 스와이프의 다음 슬라이드 이동과 타이머 재시작도 확인했다. 터치를 6.5초 유지하는 동안 자동 전환이 없고 해제 후 약 6초에 재개했다. 수동 정지 후 화살표를 조작해도 6.5초 이상 정지를 유지했으며 재생 버튼을 누른 뒤 약 6초에 재개했다. 화면 밖 6.5초 동안 타이머/모든 전시 영상이 정지하고 재진입 후 약 6초에 순환했다. 전환 스타일은 두 화면 모두 0.6s였다.
+- 사이트 변경 파일은 js/main.js 한 곳이며 PROGRESS.md를 업데이트했다. tools/check-exhibition-timing.cjs 및 reports/exhibition-timing/에 작업 직전 JS, 실제 시간 측정 결과와 재생 화면을 보관하며 사이트에서는 연결하지 않는다. [검증 결과](reports/exhibition-timing/checks.json), [스와이프 확인](reports/exhibition-timing/swipe-checks.json). Runtime 예외 0건, JS 구문 및 git diff --check 통과. 탭 숨김 조건은 기존 코드 보존으로 확인했으며 별도의 탭 전환 실측은 하지 않았다. 실기기/다른 브라우저·전체 통합 검수·Commit·Push 미실시. PC 및 다른 섹션의 디자인/레이아웃/영상 에셋 변경 없음. 기존 미커밋 변경은 보존했다.
+
+## 최종 검수 전 수정 01 — PC Header 반응형 보정 (2026-12-23)
+
+- 최신 코드와 최근 기록을 우선해 PC Header만 보정했다. 로컬 Chrome 헤드리스/HTTP에서 웹폰트 로딩 후 수정 전 값을 먼저 측정했다. 로고 299px(심볼 76 + 간격 3 + 워드마크 220), 대메뉴 네 글자 박스 합계 505.171875px, 고정 간격 100px × 3이었다. 1025px에서 좌우 여백 42.7083/69.401px까지 합하면 약 1216.28px가 필요하지만 스크롤바를 제외한 헤더 가용 폭은 1010px였다. Flex 최소 콘텐츠 너비 때문에 메뉴가 로고에 붙고 INFORMATION 우측이 x1146.875px로 화면 밖으로 나갔으며, 오른쪽 정렬된 드롭다운과 대메뉴 중심도 약 206.27px 어긋났다.
+- css/common.css에 1025~1439px 전용 규칙만 추가했다. 메뉴 간격은 `clamp(40px, calc(15vw - 116px), 100px)`, 왼쪽 여백은 `clamp(24px, calc(10vw - 84px), 60px)`, 오른쪽 여백은 `clamp(32px, calc(15vw - 118.5px), 97.5px)`다. 본체와 드롭다운이 기존 변수를 공유하므로 같은 폭/간격으로 정렬된다. 로고·메뉴 폰트·높이·콘텐츠·상태/이벤트 JS와 기존 PC/Tablet/Mobile 분기 기준은 유지했다.
+
+| 뷰포트 폭 | 메뉴 간격 | 좌/우 여백 | 마지막 PC 메뉴 우측 | 확인 결과 |
+|---|---|---|---|---|
+| 1920px | 100px | 80 / 130px | 1775px | 수정 전 닫힘/열림 측정값 일치 |
+| 1440px | 100px | 60 / 97.5px | 1327.5px | 수정 전 닫힘/열림 측정값 일치 |
+| 1280px | 76px | 44 / 73.5px | 1191.5px | 잘림/겹침 없음 |
+| 1200px | 64px | 36 / 61.5px | 1123.5px | 잘림/겹침 없음 |
+| 1100px | 49px | 26 / 46.5px | 1038.5px | 잘림/겹침 없음 |
+| 1025px | 40px | 24 / 35.25px | 974.75px | 로고→첫 메뉴 약 26.58px, 잘림/겹침 없음 |
+| 1024px | 기존 Tablet | 기존 값 | 해당 없음 | 닫힌 헤더/열린 메뉴 측정값 일치 |
+| 601px | 기존 Tablet | 기존 값 | 해당 없음 | 닫힌 헤더/열린 메뉴 측정값 일치 |
+| 600px | 기존 Mobile | 기존 값 | 해당 없음 | 닫힌 헤더/열린 메뉴 측정값 일치 |
+| 400px | 기존 Mobile | 기존 값 | 해당 없음 | 닫힌 헤더/열린 메뉴 측정값 일치 |
+
+- 위 열 너비 모두 높이 900px, DPR 1에서 실제 Chrome 렌더링·웹폰트·포인터 입력으로 측정했다. PC 여섯 폭에서 로고/대메뉴와 하위 링크가 화면 안에 있고 대메뉴/각 하위 링크의 중심 오차가 0.1px 미만이며 문서 가로 넘침이 없었다. 메뉴 서체·22px/600·nowrap과 로고 이미지 비율은 유지됐다. 각 폭의 메인 7개 섹션 및 Footer 박스도 작업 전 값과 일치했다. 이 비교는 Header 변경의 영향 확인이며 전체 통합 검수는 아니다.
+- 1025px에서 실제 포인터로 열기·패널 빈 배경 유지·ARCHIVE 이동 유지·영역 이탈 후 닫기, 키보드 포커스 열기·ArrowDown→About·ESC 닫기와 대메뉴 포커스 복귀를 확인했다. 기존 JS는 수정하지 않았으며 정확한 150ms 경계의 재진입 타이밍은 이번 자동 검사에서 별도로 판정하지 않았다.
+- 수정 전/후 캡처와 측정 JSON은 reports/pc-header/에 보관한다. 1920/1440px 수정 전후와 PC 여섯 폭 비교 이미지, 1025px 원본, Tablet 1024/601px 및 Mobile 600/400px 열린 메뉴 캡처를 직접 열어 메뉴 배치·가독성을 확인했다. 영상/blur/페이드의 프레임 차이가 있어 전체 이미지 픽셀 동일성을 주장하지 않는다. [PC 여섯 폭 비교](reports/pc-header/desktop-overview.png), [1025px 수정 전](reports/pc-header/before-1025.png), [1025px 수정 후](reports/pc-header/after-1025.png), [검증 결과](reports/pc-header/after.json).
+- 웹사이트 변경 파일은 css/common.css 하나이며 PROGRESS.md를 갱신했다. tools/check-pc-header.cjs와 reports/pc-header/에 재현 도구·작업 전 CSS·측정 결과·캡처를 추가하고 웹사이트에는 연결하지 않는다. Runtime 예외 0건, 도구/기존 common.js 구문 및 git diff --check 확인. 기존 미커밋 변경을 보존했다. 다른 섹션·Tablet/Mobile 디자인·에셋 변경, 전체 통합 검수 및 Commit·Push 없음. 실기기/다른 브라우저 검증은 이번 범위에 포함하지 않았다.
+
+## Mobile Deep Archive 독립 패널 및 최초 등장 (2026-12-23)
+
+- 600px 이하에서 사용자 제공 images/archive_bk_mobile.png와 기존 archive_p_01.webp, archive_p_02.webp, archive_p_03.webp를 연결했다. 시안/모바일/05-1_아카이브.jpg의 상단 중앙 오징어·하단 왼쪽 아귀·하단 오른쪽 해파리 구도를 참고했다. PC 패널 원본의 비율과 원근을 그대로 유지하며 이미지와 선택 polygon을 동일 배율로 배치했다. SVG는 02→01→03 순으로 그려 아귀·해파리가 오징어 앞에서 보이고 겹친 영역에서도 앞 패널을 선택한다. 에셋 생성·복제·변환·삭제·덮어쓰기 없음.
+- 기존 0 236 860 1360 viewport, 장면 비율 860:1360, 제목·본문·하단 안내·대표 종 문구·섹션 높이와 여백을 유지했다. 새 배경은 해당 viewport 안에 원본 비율로 맞추고 기존 상하단 마스크를 유지한다. 패널을 합성했던 이전 archive_mobile.png는 보존하고 모바일 런타임 참조만 새 배경으로 바꿨다.
+- 모바일 최초 진입을 PC/Tablet과 별도로 기록한다. 배경과 세 패널 준비 및 장면 교차 후 02 위(-48 SVG 단위)/0ms, 01 왼쪽(-64)/300ms, 03 오른쪽(+64)/600ms에서 각 850ms, cubic-bezier(0.22, 1, 0.36, 1), opacity 0→1로 등장한다. 기존 archive-enter keyframes를 재사용하며 대기 중인 패널은 터치를 가로채지 않는다. 재진입 시 반복하지 않고 키보드 우선 진입·동작 줄이기에서는 즉시 표시한다.
+- 기존 생물별 상세 정보·닫기·ESC·배경 잠금·위치와 포커스 복원 코드를 유지했다. 모바일에는 이미지 호버 발광을 추가하지 않아 터치 후 발광이 남지 않는다. 로컬 Chrome 터치 에뮬레이션 320/360/390/400/430/600px에서 세 패널의 터치 진입·내용 일치·닫기/ESC, 앞 패널 겹침 선택, 패널 가로 경계와 가로 넘침 없음, 재진입 시 반복 없음 및 동작 줄이기를 확인했다. 400px에서 등장 중 오징어 터치도 상세 정보를 정상 표시했다.
+- 400px의 100/400/700ms 진행 시점을 지정한 화면과 최종 배치, 상세 정보를 캡처했다. 400px 최종 배치 및 400ms 중간 화면을 직접 확인했다. 시안의 모바일 전용 합성 패널과 현재 재사용하는 PC WebP의 형태·문구·비율은 달라 픽셀 동일성을 주장하지 않는다.
+- 작업 직전 파일을 대조본으로 사용해 601/768/1024/1025/1920px의 배경·패널 이미지 속성·선택 경로·그룹 순서·텍스트 및 주요 영역 위치/크기 일치를 확인했다. 모바일 6개 폭에서도 텍스트와 헤더·7개 섹션·푸터 및 Archive 장면/안내의 위치·크기가 같았다. 런타임 예외 0건, JS 구문 및 git diff --check 통과. 실기기와 전체 반응형 검수는 미실시다.
+- 이번 수정 파일: css/mobile.css, js/main.js, PROGRESS.md. tools/check-mobile-archive-entry.cjs 및 reports/mobile-archive-entry/에 재현 도구·작업 직전 코드·검증 결과를 보관하며 사이트에서는 연결하지 않는다. index.html, PC/Tablet CSS 및 Archive 외 로직은 변경하지 않았다. Commit·Push 없음.
+
+## Tablet Deep Archive 독립 패널 및 최초 등장 (2026-12-23)
+
+- 사용자 제공 images/archive_bk_pad.png를 601~1024px 배경으로 연결하고 PC의 archive_p_01.webp, archive_p_02.webp, archive_p_03.webp를 그대로 재사용했다. 이미지 생성·복제·변환·삭제 없음. 기존 1086×1449 좌표계와 텍스트·섹션 높이·여백은 유지했다. 패널 이미지는 기존 원근과 종횡비를 보존해 태블릿 시안의 좌/상/우 배치에 맞췄고 선택 polygon도 동일한 비율로 이동했다.
+- SVG 그리기 순서를 02→01→03으로 설정해 아귀가 오징어보다 앞에서 보이고 겹친 곳에서도 먼저 선택되게 했다. 태블릿 장면 최초 진입 및 이미지 준비 후 02 위(-80px)/0ms, 01 왼쪽(-120px)/300ms, 03 오른쪽(+120px)/600ms에서 등장한다. PC와 같은 850ms, cubic-bezier(0.22, 1, 0.36, 1), opacity 0→1 및 archive-enter keyframes를 사용한다. PC와 태블릿의 최초 진입 상태는 따로 관리하고, 키보드 우선 진입과 동작 줄이기는 즉시 표시한다.
+- 실제 mouse pointerenter/leave로 이미지 밝기 118%와 청색 6px·보라색 14px 외곽 발광을 적용한다. 터치·pointercancel·범위 변경 시 해당 발광 상태를 해제해 터치 :hover 고착을 피했다. 기존 상세 정보·이전/다음·닫기·ESC·스크롤/포커스 복원 로직은 유지했다.
+- 로컬 Chrome 헤드리스에서 601/768/820/1024px의 배경 연결·패널 순서·850ms 및 0/300/600ms 설정, 패널 이미지 가로 경계, 가로 넘침 없음, 실제 마우스 발광·터치 후 해제, 세 상세 정보 터치 진입·닫기/ESC, 겹침 지점의 아귀 선택, 재진입 시 등장 반복 없음과 동작 줄이기를 확인했다. 768/1024px 캡처를 직접 확인했다. 에뮬레이션이며 실기기는 미검증이다.
+- Git HEAD 대조에서 320/400/600/1025/1440/1920px의 PC/Mobile 배경·패널 이미지 속성·선택 경로·그룹 순서와 주요 영역 위치/크기가 같았다. 태블릿 4개 폭에서도 헤더·메인 7개 섹션·푸터 및 Archive 텍스트/장면/안내의 위치·크기가 같았다. 런타임 예외 0건, JS 구문 및 git diff --check 통과. 전체 반응형 검수·Commit·Push 미실시.
+- 수정 파일: css/tablet.css, js/main.js, PROGRESS.md. 재현 도구 tools/check-tablet-archive.cjs와 reports/tablet-archive/ 결과를 추가했으며 웹페이지에서 연결하지 않는다. index.html, PC/Mobile CSS 및 기존 에셋은 수정하지 않았다.
 
 ## PC Deep Archive 중복 PNG 정리 (2026-12-22)
 

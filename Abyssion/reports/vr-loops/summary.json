@@ -1,0 +1,1149 @@
+{
+  "cases": [
+    {
+      "width": 1920,
+      "name": "whale",
+      "loops": 3,
+      "frames": 275,
+      "gaps": [
+        49.9,
+        66.6,
+        99.9
+      ],
+      "waiting": 3,
+      "waitMs": [
+        3.1,
+        3.8,
+        4
+      ],
+      "stalled": 0,
+      "blackFrames": 0,
+      "minMean": 54.21836419753064,
+      "appearance": [],
+      "naturalAttributes": [],
+      "sourceConnections": [
+        {
+          "name": "src",
+          "value": "./images/vr_02.mp4",
+          "at": 1879.7999999998137,
+          "media": 0,
+          "phase": "opening"
+        }
+      ],
+      "closed": [
+        {
+          "id": "vr-whale-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": false,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-jellyfish-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": false,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-intro-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": true,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        }
+      ],
+      "reentry": [
+        {
+          "id": "vr-whale-video",
+          "src": "./images/vr_02.mp4",
+          "time": 1.083346,
+          "paused": false,
+          "hidden": false,
+          "sceneHidden": false,
+          "ready": 4,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-jellyfish-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": false,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-intro-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": true,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "name": "jellyfish",
+      "loops": 3,
+      "frames": 544,
+      "gaps": [
+        66.6,
+        83.3,
+        50.1
+      ],
+      "waiting": 3,
+      "waitMs": [
+        2.6,
+        3.4,
+        95.4
+      ],
+      "stalled": 0,
+      "blackFrames": 0,
+      "minMean": 84.3446502057611,
+      "appearance": [],
+      "naturalAttributes": [],
+      "sourceConnections": [
+        {
+          "name": "src",
+          "value": "./images/vr_03.mp4",
+          "at": 21962.399999999907,
+          "media": 0,
+          "phase": "opening"
+        }
+      ],
+      "closed": [
+        {
+          "id": "vr-whale-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": false,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-jellyfish-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": false,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-intro-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": true,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        }
+      ],
+      "reentry": [
+        {
+          "id": "vr-whale-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": false,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-jellyfish-video",
+          "src": "./images/vr_03.mp4",
+          "time": 1.098065,
+          "paused": false,
+          "hidden": false,
+          "sceneHidden": false,
+          "ready": 4,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-intro-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": true,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "name": "intro",
+      "loops": 3,
+      "frames": 577,
+      "gaps": [
+        100,
+        117.1,
+        66.6
+      ],
+      "waiting": 3,
+      "waitMs": [
+        5.9,
+        8.4,
+        5.3
+      ],
+      "stalled": 0,
+      "blackFrames": 0,
+      "minMean": 66.7825360082305,
+      "appearance": [
+        {
+          "at": 77825.69999999995,
+          "media": 0,
+          "hidden": true,
+          "display": "none",
+          "opacity": "1"
+        }
+      ],
+      "naturalAttributes": [
+        {
+          "name": "hidden",
+          "value": "",
+          "at": 67714.59999999986,
+          "media": 0,
+          "phase": "natural"
+        },
+        {
+          "name": "hidden",
+          "value": null,
+          "at": 67720.69999999995,
+          "media": 0.000999,
+          "phase": "natural"
+        },
+        {
+          "name": "hidden",
+          "value": "",
+          "at": 77820.79999999981,
+          "media": 0,
+          "phase": "natural"
+        },
+        {
+          "name": "hidden",
+          "value": null,
+          "at": 77829.29999999981,
+          "media": 0.000453,
+          "phase": "natural"
+        },
+        {
+          "name": "hidden",
+          "value": "",
+          "at": 87930.69999999995,
+          "media": 0,
+          "phase": "natural"
+        },
+        {
+          "name": "hidden",
+          "value": null,
+          "at": 87936,
+          "media": 0.000629,
+          "phase": "natural"
+        }
+      ],
+      "sourceConnections": [
+        {
+          "name": "src",
+          "value": "./images/vr_04.mp4",
+          "at": 57487.799999999814,
+          "media": 0,
+          "phase": "opening"
+        }
+      ],
+      "closed": [
+        {
+          "id": "vr-whale-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": false,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-jellyfish-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": false,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-intro-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": true,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        }
+      ],
+      "reentry": [
+        {
+          "id": "vr-whale-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": false,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-jellyfish-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": false,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-intro-video",
+          "src": "./images/vr_04.mp4",
+          "time": 1.086398,
+          "paused": false,
+          "hidden": false,
+          "sceneHidden": false,
+          "ready": 4,
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "name": "whale",
+      "loops": 3,
+      "frames": 316,
+      "gaps": [
+        66.7,
+        83.3,
+        116.6
+      ],
+      "waiting": 3,
+      "waitMs": [
+        5,
+        103,
+        4
+      ],
+      "stalled": 0,
+      "blackFrames": 0,
+      "minMean": 54.21836419753064,
+      "appearance": [],
+      "naturalAttributes": [],
+      "sourceConnections": [
+        {
+          "name": "src",
+          "value": "./images/vr_02.mp4",
+          "at": 1736.6999999999534,
+          "media": 0,
+          "phase": "opening"
+        }
+      ],
+      "closed": [
+        {
+          "id": "vr-whale-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": false,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-jellyfish-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": false,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-intro-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": true,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        }
+      ],
+      "reentry": [
+        {
+          "id": "vr-whale-video",
+          "src": "./images/vr_02.mp4",
+          "time": 1.044765,
+          "paused": false,
+          "hidden": false,
+          "sceneHidden": false,
+          "ready": 4,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-jellyfish-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": false,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-intro-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": true,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "name": "jellyfish",
+      "loops": 3,
+      "frames": 525,
+      "gaps": [
+        117,
+        99.9,
+        100
+      ],
+      "waiting": 3,
+      "waitMs": [
+        5.5,
+        5.8,
+        3.8
+      ],
+      "stalled": 0,
+      "blackFrames": 0,
+      "minMean": 84.3446502057611,
+      "appearance": [],
+      "naturalAttributes": [],
+      "sourceConnections": [
+        {
+          "name": "src",
+          "value": "./images/vr_03.mp4",
+          "at": 21051.09999999986,
+          "media": 0,
+          "phase": "opening"
+        }
+      ],
+      "closed": [
+        {
+          "id": "vr-whale-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": false,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-jellyfish-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": false,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-intro-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": true,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        }
+      ],
+      "reentry": [
+        {
+          "id": "vr-whale-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": false,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-jellyfish-video",
+          "src": "./images/vr_03.mp4",
+          "time": 1.115108,
+          "paused": false,
+          "hidden": false,
+          "sceneHidden": false,
+          "ready": 4,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-intro-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": true,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "name": "intro",
+      "loops": 3,
+      "frames": 645,
+      "gaps": [
+        66.6,
+        133.3,
+        50
+      ],
+      "waiting": 3,
+      "waitMs": [
+        4.1,
+        7.3,
+        6.8
+      ],
+      "stalled": 0,
+      "blackFrames": 0,
+      "minMean": 66.7825360082305,
+      "appearance": [
+        {
+          "at": 75474.29999999981,
+          "media": 0,
+          "hidden": true,
+          "display": "none",
+          "opacity": "1"
+        }
+      ],
+      "naturalAttributes": [
+        {
+          "name": "hidden",
+          "value": "",
+          "at": 65366.299999999814,
+          "media": 0,
+          "phase": "natural"
+        },
+        {
+          "name": "hidden",
+          "value": null,
+          "at": 65370.39999999991,
+          "media": 0.000662,
+          "phase": "natural"
+        },
+        {
+          "name": "hidden",
+          "value": "",
+          "at": 75471.19999999995,
+          "media": 0,
+          "phase": "natural"
+        },
+        {
+          "name": "hidden",
+          "value": null,
+          "at": 75478.59999999986,
+          "media": 0.000492,
+          "phase": "natural"
+        },
+        {
+          "name": "hidden",
+          "value": "",
+          "at": 85579.29999999981,
+          "media": 0,
+          "phase": "natural"
+        },
+        {
+          "name": "hidden",
+          "value": null,
+          "at": 85586.19999999995,
+          "media": 0.000513,
+          "phase": "natural"
+        }
+      ],
+      "sourceConnections": [
+        {
+          "name": "src",
+          "value": "./images/vr_04.mp4",
+          "at": 55213.19999999995,
+          "media": 0,
+          "phase": "opening"
+        }
+      ],
+      "closed": [
+        {
+          "id": "vr-whale-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": false,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-jellyfish-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": false,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-intro-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": true,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        }
+      ],
+      "reentry": [
+        {
+          "id": "vr-whale-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": false,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-jellyfish-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": false,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-intro-video",
+          "src": "./images/vr_04.mp4",
+          "time": 1.051223,
+          "paused": false,
+          "hidden": false,
+          "sceneHidden": false,
+          "ready": 4,
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "width": 400,
+      "name": "whale",
+      "loops": 3,
+      "frames": 320,
+      "gaps": [
+        83.3,
+        100.1,
+        50
+      ],
+      "waiting": 3,
+      "waitMs": [
+        6.3,
+        78.4,
+        4
+      ],
+      "stalled": 0,
+      "blackFrames": 0,
+      "minMean": 54.21836419753064,
+      "appearance": [],
+      "naturalAttributes": [],
+      "sourceConnections": [
+        {
+          "name": "src",
+          "value": "./images/vr_02.mp4",
+          "at": 1271.6000000000931,
+          "media": 0,
+          "phase": "opening"
+        }
+      ],
+      "closed": [
+        {
+          "id": "vr-whale-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": false,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-jellyfish-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": false,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-intro-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": true,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        }
+      ],
+      "reentry": [
+        {
+          "id": "vr-whale-video",
+          "src": "./images/vr_02.mp4",
+          "time": 1.026684,
+          "paused": false,
+          "hidden": false,
+          "sceneHidden": false,
+          "ready": 4,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-jellyfish-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": false,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-intro-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": true,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "width": 400,
+      "name": "jellyfish",
+      "loops": 3,
+      "frames": 663,
+      "gaps": [
+        83.1,
+        66.6,
+        133.4
+      ],
+      "waiting": 3,
+      "waitMs": [
+        4.3,
+        4.6,
+        5
+      ],
+      "stalled": 0,
+      "blackFrames": 0,
+      "minMean": 84.3446502057611,
+      "appearance": [],
+      "naturalAttributes": [],
+      "sourceConnections": [
+        {
+          "name": "src",
+          "value": "./images/vr_03.mp4",
+          "at": 19900.800000000047,
+          "media": 0,
+          "phase": "opening"
+        }
+      ],
+      "closed": [
+        {
+          "id": "vr-whale-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": false,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-jellyfish-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": false,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-intro-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": true,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        }
+      ],
+      "reentry": [
+        {
+          "id": "vr-whale-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": false,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-jellyfish-video",
+          "src": "./images/vr_03.mp4",
+          "time": 1.022957,
+          "paused": false,
+          "hidden": false,
+          "sceneHidden": false,
+          "ready": 4,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-intro-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": true,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "width": 400,
+      "name": "intro",
+      "loops": 3,
+      "frames": 645,
+      "gaps": [
+        83.4,
+        83.3,
+        83.3
+      ],
+      "waiting": 3,
+      "waitMs": [
+        6.6,
+        6.1,
+        6.2
+      ],
+      "stalled": 0,
+      "blackFrames": 0,
+      "minMean": 66.7825360082305,
+      "appearance": [
+        {
+          "at": 73816.80000000005,
+          "media": 0,
+          "hidden": true,
+          "display": "none",
+          "opacity": "1"
+        }
+      ],
+      "naturalAttributes": [
+        {
+          "name": "hidden",
+          "value": "",
+          "at": 63707.10000000009,
+          "media": 0,
+          "phase": "natural"
+        },
+        {
+          "name": "hidden",
+          "value": null,
+          "at": 63713.69999999995,
+          "media": 0.000738,
+          "phase": "natural"
+        },
+        {
+          "name": "hidden",
+          "value": "",
+          "at": 73813.69999999995,
+          "media": 0,
+          "phase": "natural"
+        },
+        {
+          "name": "hidden",
+          "value": null,
+          "at": 73819.80000000005,
+          "media": 0.001555,
+          "phase": "natural"
+        },
+        {
+          "name": "hidden",
+          "value": "",
+          "at": 83919,
+          "media": 0,
+          "phase": "natural"
+        },
+        {
+          "name": "hidden",
+          "value": null,
+          "at": 83925.3999999999,
+          "media": 0.000715,
+          "phase": "natural"
+        }
+      ],
+      "sourceConnections": [
+        {
+          "name": "src",
+          "value": "./images/vr_04.mp4",
+          "at": 53545.30000000005,
+          "media": 0,
+          "phase": "opening"
+        }
+      ],
+      "closed": [
+        {
+          "id": "vr-whale-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": false,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-jellyfish-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": false,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-intro-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": true,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        }
+      ],
+      "reentry": [
+        {
+          "id": "vr-whale-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": false,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-jellyfish-video",
+          "src": null,
+          "time": 0,
+          "paused": true,
+          "hidden": false,
+          "sceneHidden": true,
+          "ready": 0,
+          "opacity": "1"
+        },
+        {
+          "id": "vr-intro-video",
+          "src": "./images/vr_04.mp4",
+          "time": 1.020618,
+          "paused": false,
+          "hidden": false,
+          "sceneHidden": false,
+          "ready": 4,
+          "opacity": "1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "whale",
+      "gaps": [
+        33.30000000000018
+      ],
+      "events": [
+        {
+          "name": "waiting",
+          "at": 315.39999999990687,
+          "time": 0,
+          "ready": 0
+        },
+        {
+          "name": "playing",
+          "at": 349.60000000009313,
+          "time": 0.000766,
+          "ready": 4
+        },
+        {
+          "name": "seeking",
+          "at": 5433.399999999907,
+          "time": 0,
+          "ready": 1
+        },
+        {
+          "name": "waiting",
+          "at": 5433.399999999907,
+          "time": 0,
+          "ready": 1
+        },
+        {
+          "name": "seeked",
+          "at": 5437.800000000047,
+          "time": 0.000551,
+          "ready": 4
+        },
+        {
+          "name": "playing",
+          "at": 5438,
+          "time": 0.000639,
+          "ready": 4
+        }
+      ]
+    },
+    {
+      "name": "jellyfish",
+      "gaps": [
+        83.19999999999891
+      ],
+      "events": [
+        {
+          "name": "waiting",
+          "at": 324.60000000009313,
+          "time": 0,
+          "ready": 0
+        },
+        {
+          "name": "playing",
+          "at": 380.60000000009313,
+          "time": 0.002237,
+          "ready": 4
+        },
+        {
+          "name": "seeking",
+          "at": 10479.699999999953,
+          "time": 0,
+          "ready": 1
+        },
+        {
+          "name": "waiting",
+          "at": 10479.699999999953,
+          "time": 0,
+          "ready": 1
+        },
+        {
+          "name": "seeked",
+          "at": 10511.5,
+          "time": 0.00124,
+          "ready": 4
+        },
+        {
+          "name": "playing",
+          "at": 10511.600000000093,
+          "time": 0.001265,
+          "ready": 4
+        }
+      ]
+    },
+    {
+      "name": "intro",
+      "gaps": [
+        66.60000000000036
+      ],
+      "events": [
+        {
+          "name": "waiting",
+          "at": 339.19999999995343,
+          "time": 0,
+          "ready": 0
+        },
+        {
+          "name": "playing",
+          "at": 482.80000000004657,
+          "time": 0.000502,
+          "ready": 4
+        },
+        {
+          "name": "seeking",
+          "at": 10583.600000000093,
+          "time": 0,
+          "ready": 1
+        },
+        {
+          "name": "waiting",
+          "at": 10583.600000000093,
+          "time": 0,
+          "ready": 1
+        },
+        {
+          "name": "seeked",
+          "at": 10613.600000000093,
+          "time": 0.000708,
+          "ready": 4
+        },
+        {
+          "name": "playing",
+          "at": 10613.600000000093,
+          "time": 0.00074,
+          "ready": 4
+        }
+      ]
+    }
+  ],
+  "errors": 0,
+  "sourceUnchanged": true,
+  "failure": null
+}

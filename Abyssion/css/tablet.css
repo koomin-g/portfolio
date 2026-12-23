@@ -761,6 +761,26 @@
   transition-property: none;
 }
 
+/* PC와 같은 이미지 외곽 발광. 실제 mouse 이벤트만 클래스를 부여한다. */
+.archive-card.is-mouse-hover > image {
+  filter: brightness(1.18)
+    drop-shadow(0 0 6px rgb(117 200 255 / 90%))
+    drop-shadow(0 0 14px rgb(112 100 201 / 80%));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .archive-card > image { transition: filter 300ms ease; }
+  .archive-card:has([data-creature="1"]) { --entry: translateY(-80px); --delay: 0ms; }
+  .archive-card:has([data-creature="0"]) { --entry: translateX(-120px); --delay: 300ms; }
+  .archive-card:has([data-creature="2"]) { --entry: translateX(120px); --delay: 600ms; }
+  .archive-scene.is-waiting .archive-card { opacity: 0; transform: var(--entry); }
+  .archive-scene.is-waiting .archive-target { pointer-events: none; }
+  .archive-scene.is-entering .archive-card {
+    animation: archive-enter 850ms cubic-bezier(0.22, 1, 0.36, 1) var(--delay) backwards;
+  }
+  .archive-scene.is-entering .archive-target { pointer-events: visibleFill; }
+}
+
 .archive-guidance {
   position: relative;
   bottom: auto;

@@ -1,0 +1,647 @@
+{
+  "requests": [
+    {
+      "url": "/favicon.ico",
+      "status": 404
+    },
+    {
+      "url": "/logo/Abyssion_metallic_glow_logo.svg",
+      "status": 200
+    },
+    {
+      "url": "/",
+      "status": 200
+    },
+    {
+      "url": "/css/reset.css",
+      "status": 200
+    },
+    {
+      "url": "/css/fonts.css",
+      "status": 200
+    },
+    {
+      "url": "/css/main.css",
+      "status": 200
+    },
+    {
+      "url": "/css/common.css",
+      "status": 200
+    },
+    {
+      "url": "/css/tablet.css",
+      "status": 200
+    },
+    {
+      "url": "/images/Abyssion_silver_wave.png",
+      "status": 200
+    },
+    {
+      "url": "/js/main-wave-data.js",
+      "status": 200
+    },
+    {
+      "url": "/js/main-visual.js",
+      "status": 200
+    },
+    {
+      "url": "/logo/Abyssion_symbol.svg",
+      "status": 200
+    },
+    {
+      "url": "/logo/Abyssion_metallic_glow_logo.svg",
+      "status": 200
+    },
+    {
+      "url": "/logo/Abyssion_metallic_glow.png",
+      "status": 200
+    },
+    {
+      "url": "/js/common.js",
+      "status": 200
+    },
+    {
+      "url": "/js/main.js",
+      "status": 200
+    },
+    {
+      "url": "/images/main.png",
+      "status": 200
+    },
+    {
+      "url": "/images/about_01.png",
+      "status": 200
+    },
+    {
+      "url": "/images/about_02.png",
+      "status": 200
+    },
+    {
+      "url": "/images/exhibition_01.png",
+      "status": 200
+    },
+    {
+      "url": "/images/exhibition_02.png",
+      "status": 200
+    },
+    {
+      "url": "/images/exhibition_03.png",
+      "status": 200
+    },
+    {
+      "url": "/images/vr_01_pad.png",
+      "status": 200
+    },
+    {
+      "url": "/fonts/pretendard/PretendardVariable.subset.91.woff2",
+      "status": 200
+    },
+    {
+      "url": "/fonts/cormorant-garamond/CormorantGaramond-latin.woff2",
+      "status": 200
+    },
+    {
+      "url": "/images/reservation_bk.png",
+      "status": 200
+    },
+    {
+      "url": "/svg/reservation_ticket_motion_assets/Ticket_Particles.png",
+      "status": 200
+    },
+    {
+      "url": "/fonts/pretendard/PretendardVariable.subset.90.woff2",
+      "status": 200
+    },
+    {
+      "url": "/fonts/pretendard/PretendardVariable.subset.89.woff2",
+      "status": 200
+    },
+    {
+      "url": "/fonts/pretendard/PretendardVariable.subset.88.woff2",
+      "status": 200
+    },
+    {
+      "url": "/svg/reservation_ticket_motion_assets/Ticket_Bubble.png",
+      "status": 200
+    },
+    {
+      "url": "/fonts/pretendard/PretendardVariable.subset.85.woff2",
+      "status": 200
+    },
+    {
+      "url": "/fonts/pretendard/PretendardVariable.subset.84.woff2",
+      "status": 200
+    },
+    {
+      "url": "/svg/reservation_ticket_motion_assets/Ticket_Light_Point.png",
+      "status": 200
+    },
+    {
+      "url": "/images/store_01.png",
+      "status": 200
+    },
+    {
+      "url": "/images/store_02_bar.png",
+      "status": 200
+    },
+    {
+      "url": "/images/store_03_cafe.png",
+      "status": 200
+    },
+    {
+      "url": "/fonts/pretendard/PretendardVariable.subset.81.woff2",
+      "status": 200
+    },
+    {
+      "url": "/fonts/pretendard/PretendardVariable.subset.86.woff2",
+      "status": 200
+    },
+    {
+      "url": "/fonts/pretendard/PretendardVariable.subset.87.woff2",
+      "status": 200
+    },
+    {
+      "url": "/fonts/pretendard/PretendardVariable.subset.79.woff2",
+      "status": 200
+    },
+    {
+      "url": "/fonts/pretendard/PretendardVariable.subset.83.woff2",
+      "status": 200
+    },
+    {
+      "url": "/fonts/pretendard/PretendardVariable.subset.82.woff2",
+      "status": 200
+    },
+    {
+      "url": "/fonts/pretendard/PretendardVariable.subset.78.woff2",
+      "status": 200
+    },
+    {
+      "url": "/images/store_04_vr.png",
+      "status": 200
+    },
+    {
+      "url": "/images/store_05_ex.png",
+      "status": 200
+    },
+    {
+      "url": "/svg/store_floorguid/02_Individual_Floors/Floor_3F_default.svg",
+      "status": 200
+    },
+    {
+      "url": "/svg/store_floorguid/02_Individual_Floors/Floor_2F_default.svg",
+      "status": 200
+    },
+    {
+      "url": "/svg/store_floorguid/02_Individual_Floors/Floor_1F_default.svg",
+      "status": 200
+    },
+    {
+      "url": "/svg/store_floorguid/02_Individual_Floors/Floor_B1_default.svg",
+      "status": 200
+    },
+    {
+      "url": "/images/footer_bk.png",
+      "status": 200
+    },
+    {
+      "url": "/images/vr_04.png",
+      "status": 200
+    },
+    {
+      "url": "/images/archive_panel.png",
+      "status": 200
+    },
+    {
+      "url": "/images/main.mp4",
+      "status": 200
+    },
+    {
+      "url": "/images/store_bk.png",
+      "status": 200
+    },
+    {
+      "url": "/css/mobile.css",
+      "status": 200
+    },
+    {
+      "url": "/images/archive_bk_pad.png",
+      "status": 200
+    },
+    {
+      "url": "/images/archive_p_01.webp",
+      "status": 200
+    },
+    {
+      "url": "/images/archive_p_02.webp",
+      "status": 200
+    },
+    {
+      "url": "/images/archive_p_03.webp",
+      "status": 200
+    },
+    {
+      "url": "/logo/favicon.png",
+      "status": 200
+    },
+    {
+      "url": "/logo/og-image.png",
+      "status": 200
+    },
+    {
+      "url": "/logo/og-image.png",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/css/reset.css",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/css/fonts.css",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/css/common.css",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/css/main.css",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/css/tablet.css",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/images/Abyssion_silver_wave.png",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/js/main-wave-data.js",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/js/main-visual.js",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/logo/Abyssion_symbol.svg",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/logo/Abyssion_metallic_glow_logo.svg",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/logo/Abyssion_metallic_glow.png",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/js/common.js",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/js/main.js",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/images/main.png",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/images/about_01.png",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/images/about_02.png",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/images/exhibition_01.png",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/images/exhibition_02.png",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/images/exhibition_03.png",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/images/vr_01_pad.png",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/images/reservation_bk.png",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/svg/reservation_ticket_motion_assets/Ticket_Particles.png",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/svg/reservation_ticket_motion_assets/Ticket_Bubble.png",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/svg/reservation_ticket_motion_assets/Ticket_Light_Point.png",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/images/store_01.png",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/images/store_02_bar.png",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/images/store_03_cafe.png",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/images/store_04_vr.png",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/images/store_05_ex.png",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/svg/store_floorguid/02_Individual_Floors/Floor_3F_default.svg",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/svg/store_floorguid/02_Individual_Floors/Floor_2F_default.svg",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/svg/store_floorguid/02_Individual_Floors/Floor_1F_default.svg",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/svg/store_floorguid/02_Individual_Floors/Floor_B1_default.svg",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/images/footer_bk.png",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/images/vr_04.png",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/images/archive_panel.png",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/images/main.mp4",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/images/store_bk.png",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/css/mobile.css",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/images/archive_bk_pad.png",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/images/archive_p_01.webp",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/images/archive_p_02.webp",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/images/archive_p_03.webp",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/fonts/pretendard/PretendardVariable.subset.91.woff2",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/fonts/cormorant-garamond/CormorantGaramond-latin.woff2",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/fonts/pretendard/PretendardVariable.subset.90.woff2",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/fonts/pretendard/PretendardVariable.subset.89.woff2",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/fonts/pretendard/PretendardVariable.subset.88.woff2",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/fonts/pretendard/PretendardVariable.subset.85.woff2",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/fonts/pretendard/PretendardVariable.subset.84.woff2",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/fonts/pretendard/PretendardVariable.subset.81.woff2",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/fonts/pretendard/PretendardVariable.subset.86.woff2",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/fonts/pretendard/PretendardVariable.subset.87.woff2",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/fonts/pretendard/PretendardVariable.subset.79.woff2",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/fonts/pretendard/PretendardVariable.subset.83.woff2",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/fonts/pretendard/PretendardVariable.subset.82.woff2",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/fonts/pretendard/PretendardVariable.subset.78.woff2",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/logo/favicon.png",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/logo/og-image.png",
+      "status": 200
+    },
+    {
+      "url": "/Abyssion/logo/og-image.png",
+      "status": 200
+    }
+  ],
+  "errors": [],
+  "image": {
+    "sourceSize": [
+      480,
+      130
+    ],
+    "logoBox": {
+      "x": 300,
+      "y": 233.75,
+      "width": 600,
+      "height": 162.5
+    },
+    "corners": [
+      [
+        6,
+        19,
+        33,
+        255
+      ],
+      [
+        6,
+        19,
+        33,
+        255
+      ],
+      [
+        6,
+        19,
+        33,
+        255
+      ],
+      [
+        6,
+        19,
+        33,
+        255
+      ]
+    ],
+    "source": "logo/Abyssion_metallic_glow_logo.svg",
+    "color": "#061321",
+    "width": 1200,
+    "height": 630
+  },
+  "routes": [
+    {
+      "prefix": "",
+      "metadata": [
+        {
+          "key": "og:type",
+          "content": "website"
+        },
+        {
+          "key": "og:site_name",
+          "content": "Abyssion"
+        },
+        {
+          "key": "og:locale",
+          "content": "ko_KR"
+        },
+        {
+          "key": "og:title",
+          "content": "Abyssion | 어비션"
+        },
+        {
+          "key": "og:description",
+          "content": "빛과 물결이 공간을 채우고, 심해와 우주가 공존하는 어비션만의 세계가 탄생합니다."
+        },
+        {
+          "key": "twitter:card",
+          "content": "summary_large_image"
+        },
+        {
+          "key": "twitter:title",
+          "content": "Abyssion | 어비션"
+        },
+        {
+          "key": "twitter:description",
+          "content": "빛과 물결이 공간을 채우고, 심해와 우주가 공존하는 어비션만의 세계가 탄생합니다."
+        }
+      ],
+      "image": {
+        "width": 1200,
+        "height": 630,
+        "url": "http://127.0.0.1:8148/logo/og-image.png"
+      }
+    },
+    {
+      "prefix": "Abyssion/",
+      "metadata": [
+        {
+          "key": "og:type",
+          "content": "website"
+        },
+        {
+          "key": "og:site_name",
+          "content": "Abyssion"
+        },
+        {
+          "key": "og:locale",
+          "content": "ko_KR"
+        },
+        {
+          "key": "og:title",
+          "content": "Abyssion | 어비션"
+        },
+        {
+          "key": "og:description",
+          "content": "빛과 물결이 공간을 채우고, 심해와 우주가 공존하는 어비션만의 세계가 탄생합니다."
+        },
+        {
+          "key": "twitter:card",
+          "content": "summary_large_image"
+        },
+        {
+          "key": "twitter:title",
+          "content": "Abyssion | 어비션"
+        },
+        {
+          "key": "twitter:description",
+          "content": "빛과 물결이 공간을 채우고, 심해와 우주가 공존하는 어비션만의 세계가 탄생합니다."
+        }
+      ],
+      "image": {
+        "width": 1200,
+        "height": 630,
+        "url": "http://127.0.0.1:8148/Abyssion/logo/og-image.png"
+      }
+    }
+  ],
+  "protectedHashes": {
+    "logo/Abyssion_metallic_glow_logo.svg": "c177e480e20dda6a85c0d55c0efb8fa4bc88d76c307f8e099862a19a8230b21c",
+    "logo/Abyssion_symbol.svg": "18233a08b7595f8ac0ad0bb7bbf94c6321d7fbe423a371a5e04df9eca2615b2b",
+    "logo/favicon.png": "fb0ca45d0d1d7cf2f68de7814e6c535b668620129d58b1d1fb4996a42eb36bda",
+    "css/common.css": "02ca06e9a1c69537ce721f2a3c4e98bce6d77723e0c5a7699ac772fe3572d19b",
+    "css/fonts.css": "c36bfdc97f615411153e5c81522e9045c393d948f28d1c73f411d0d08fb6f4cc",
+    "css/main.css": "f719f379706d106d41e520e2dc1023055289d84797a7e0616802d891eb15a27a",
+    "css/mobile.css": "ebb31ec2b15d9862283f9ecbf088e87f44ab93e7c03dbc8a7ff4391e598c26b6",
+    "css/reset.css": "afef88a18e7ec19d07d2648471f96eec943605e6324274849a283e2289105d6f",
+    "css/tablet.css": "b7905e31864443193da5d08c0bc81b5684fc8b49f5feb5ad5b11c01eeb69754b",
+    "js/common.js": "e783b0b4b0234bdfeab4f56aaf972ed1a92ef83a3c651626e7a654daf50bc4f2",
+    "js/footer-bubbles-data.js": "d1aca648b7b342ea5220c59d19952573f2b0e35f8bbad803c724190f26e6beab",
+    "js/main-visual.js": "cdbd3854a8839afcae6043fc4dbf734f3c9ad8927f1612d6caa3f0dba19395f1",
+    "js/main-wave-data.js": "4232753c1c38b366410caa4094c45d371e32dbc17875cc948fb7959c679dc9b4",
+    "js/main.js": "58e0e2e698ee9a02fc9d0136883958c1f5db1fd63f6f3770fedad7af62de9c93",
+    "js/vr-whale-mesh.js": "1b6c04f4e1bd0b27deeab0debb8bc754379b0b88f58b2648b8ca68027fb80255"
+  },
+  "protectedFilesUnchanged": true
+}

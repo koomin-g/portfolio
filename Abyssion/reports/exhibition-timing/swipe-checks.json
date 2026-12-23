@@ -1,0 +1,81 @@
+{
+  "widths": [
+    {
+      "width": 768,
+      "initial": {
+        "time": 2111.399999999907,
+        "page": "01 / 03",
+        "paused": false,
+        "transition": "0.6s",
+        "videos": [
+          {
+            "active": true,
+            "paused": false,
+            "time": 0.271964,
+            "duration": 10.041667,
+            "playing": true
+          },
+          {
+            "active": false,
+            "paused": true,
+            "time": 0,
+            "duration": 10.041667,
+            "playing": false
+          },
+          {
+            "active": false,
+            "paused": true,
+            "time": 0,
+            "duration": null,
+            "playing": false
+          }
+        ]
+      },
+      "swipe": {
+        "elapsed": 5998.800000000047,
+        "page": "03 / 03",
+        "before": "01 / 03",
+        "after": "02 / 03"
+      }
+    },
+    {
+      "width": 400,
+      "initial": {
+        "time": 1531.5,
+        "page": "01 / 03",
+        "paused": false,
+        "transition": "0.6s",
+        "videos": [
+          {
+            "active": true,
+            "paused": false,
+            "time": 0.233831,
+            "duration": 10.041667,
+            "playing": true
+          },
+          {
+            "active": false,
+            "paused": true,
+            "time": 0,
+            "duration": 10.041667,
+            "playing": false
+          },
+          {
+            "active": false,
+            "paused": true,
+            "time": 0,
+            "duration": null,
+            "playing": false
+          }
+        ]
+      },
+      "swipe": {
+        "elapsed": 5999.900000000023,
+        "page": "03 / 03",
+        "before": "01 / 03",
+        "after": "02 / 03"
+      }
+    }
+  ],
+  "errors": []
+}

@@ -143,6 +143,14 @@
   width: 100%;
 }
 
+/* JS는 실제 진입 순간에만 재생한다. 초기 숨김 스타일을 두지 않아 실패 시에도 표시된다. */
+.text-reveal-group {
+  --text-reveal-duration: 1200ms;
+  --text-reveal-step: 200ms;
+  --text-reveal-distance: 40px;
+  --text-reveal-easing: ease-in-out;
+}
+
 .about-intro {
   text-align: center;
 }
@@ -1202,6 +1210,14 @@ html.is-archive-restoring { scroll-behavior: auto; }
 .reservation-choice:hover .reservation-choice-arrow,.reservation-choice:focus-visible .reservation-choice-arrow { color: var(--color-secondary); background: var(--color-silver); }
 .reservation-choice:focus:not(:focus-visible) { outline: none; }
 .reservation-choice:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 8px; border-radius: 4px; }
+
+/* 1280px의 기존 크기에 연속적으로 이어지며 좁은 PC의 두 예약 행을 분리한다. */
+@media (min-width: 1025px) and (max-width: 1279px) {
+  .reservation-choice { gap: 16px; }
+  .reservation-choice-copy { gap: clamp(6px, calc(2.352941vw - 18.117647px), 12px); }
+  .reservation-choice-title { font-size: clamp(30px, calc(3.921569vw - 10.196078px), 40px); }
+}
+
 .reservation-motion { transform-box: view-box; transform-origin: center; animation-play-state: var(--reservation-motion-state, paused) !important; }
 .reservation.is-motion-active { --reservation-motion-state: running; }
 .reservation-motion--particles { animation: reservation-pulse 8s ease-in-out infinite; }

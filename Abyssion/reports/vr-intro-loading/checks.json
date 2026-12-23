@@ -1,0 +1,2443 @@
+{
+  "cases": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "initial": {
+        "at": 2852.600000000093,
+        "time": 0,
+        "paused": false,
+        "ready": 0,
+        "hidden": true,
+        "status": "영상을 불러오는 중입니다.",
+        "statusHidden": false,
+        "error": null,
+        "playDisabled": "false",
+        "muteDisabled": "false",
+        "activeTimers": []
+      },
+      "natural": {
+        "phase": "natural",
+        "events": [
+          {
+            "at": 2747.399999999907,
+            "phase": "initial",
+            "media": 0,
+            "hidden": true,
+            "status": "영상을 불러오는 중입니다.",
+            "statusHidden": false,
+            "name": "waiting",
+            "ready": 0
+          },
+          {
+            "at": 3675,
+            "phase": "initial",
+            "media": 0.01681,
+            "hidden": true,
+            "status": "영상을 불러오는 중입니다.",
+            "statusHidden": false,
+            "name": "playing",
+            "ready": 4
+          },
+          {
+            "at": 13759.200000000186,
+            "phase": "natural",
+            "media": 0,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "seeking",
+            "ready": 1
+          },
+          {
+            "at": 13759.200000000186,
+            "phase": "natural",
+            "media": 0,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "waiting",
+            "ready": 1
+          },
+          {
+            "at": 13763.5,
+            "phase": "natural",
+            "media": 0.000384,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "seeked",
+            "ready": 4
+          },
+          {
+            "at": 13763.5,
+            "phase": "natural",
+            "media": 0.000412,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "playing",
+            "ready": 4
+          },
+          {
+            "at": 23863.700000000186,
+            "phase": "natural",
+            "media": 0,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "seeking",
+            "ready": 1
+          },
+          {
+            "at": 23863.700000000186,
+            "phase": "natural",
+            "media": 0,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "waiting",
+            "ready": 1
+          },
+          {
+            "at": 23867.200000000186,
+            "phase": "natural",
+            "media": 0.000289,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "seeked",
+            "ready": 4
+          },
+          {
+            "at": 23867.200000000186,
+            "phase": "natural",
+            "media": 0.000348,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "playing",
+            "ready": 4
+          },
+          {
+            "at": 33968.60000000009,
+            "phase": "natural",
+            "media": 0,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "seeking",
+            "ready": 1
+          },
+          {
+            "at": 33968.700000000186,
+            "phase": "natural",
+            "media": 0,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "waiting",
+            "ready": 1
+          },
+          {
+            "at": 33976,
+            "phase": "natural",
+            "media": 0.00039,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "seeked",
+            "ready": 4
+          },
+          {
+            "at": 33976.10000000009,
+            "phase": "natural",
+            "media": 0.000431,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "playing",
+            "ready": 4
+          }
+        ],
+        "states": [
+          {
+            "at": 2739.399999999907,
+            "phase": "initial",
+            "media": 0,
+            "hidden": true,
+            "status": "영상을 불러오는 중입니다.",
+            "statusHidden": false
+          },
+          {
+            "at": 2739.399999999907,
+            "phase": "initial",
+            "media": 0,
+            "hidden": true,
+            "status": "영상을 불러오는 중입니다.",
+            "statusHidden": false
+          },
+          {
+            "at": 2747.5,
+            "phase": "initial",
+            "media": 0,
+            "hidden": true,
+            "status": "영상을 불러오는 중입니다.",
+            "statusHidden": false
+          },
+          {
+            "at": 2747.5,
+            "phase": "initial",
+            "media": 0,
+            "hidden": true,
+            "status": "영상을 불러오는 중입니다.",
+            "statusHidden": false
+          },
+          {
+            "at": 3675.399999999907,
+            "phase": "initial",
+            "media": 0.017176,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true
+          },
+          {
+            "at": 3675.399999999907,
+            "phase": "initial",
+            "media": 0.017176,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true
+          },
+          {
+            "at": 13763.700000000186,
+            "phase": "natural",
+            "media": 0.000596,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true
+          },
+          {
+            "at": 23867.5,
+            "phase": "natural",
+            "media": 0.000548,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true
+          },
+          {
+            "at": 33976.200000000186,
+            "phase": "natural",
+            "media": 0.000593,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true
+          }
+        ],
+        "boundaries": [
+          {
+            "before": {
+              "at": 13703.1,
+              "media": 10
+            },
+            "after": {
+              "at": 13769.8,
+              "media": 0
+            },
+            "gap": 66.69999999999891
+          },
+          {
+            "before": {
+              "at": 23803.3,
+              "media": 10
+            },
+            "after": {
+              "at": 23870,
+              "media": 0
+            },
+            "gap": 66.70000000000073
+          },
+          {
+            "before": {
+              "at": 33903.6,
+              "media": 10
+            },
+            "after": {
+              "at": 33986.9,
+              "media": 0
+            },
+            "gap": 83.30000000000291
+          }
+        ],
+        "appearance": [],
+        "samples": 1742
+      },
+      "naturalTimers": [
+        {
+          "created": 13759.200000000186,
+          "phase": "natural",
+          "id": 3,
+          "cleared": 13763.5
+        },
+        {
+          "created": 23863.700000000186,
+          "phase": "natural",
+          "id": 4,
+          "cleared": 23867.399999999907
+        },
+        {
+          "created": 33968.799999999814,
+          "phase": "natural",
+          "id": 5,
+          "cleared": 33976.10000000009
+        }
+      ],
+      "bufferWaiting": {
+        "at": 37156.200000000186,
+        "time": 1.180187,
+        "paused": false,
+        "ready": 2,
+        "hidden": false,
+        "status": "",
+        "statusHidden": true,
+        "error": null,
+        "playDisabled": "false",
+        "muteDisabled": "false",
+        "activeTimers": [
+          {
+            "created": 37147.299999999814,
+            "phase": "buffer",
+            "id": 8
+          }
+        ]
+      },
+      "bufferLoading": {
+        "at": 37479.89999999991,
+        "time": 1.180187,
+        "paused": false,
+        "ready": 2,
+        "hidden": true,
+        "status": "영상을 불러오는 중입니다.",
+        "statusHidden": false,
+        "error": null,
+        "playDisabled": "false",
+        "muteDisabled": "false",
+        "activeTimers": []
+      },
+      "loadingDelay": 307.5,
+      "resumed": {
+        "at": 39776.39999999991,
+        "time": 1.241286,
+        "paused": false,
+        "ready": 4,
+        "hidden": false,
+        "status": "",
+        "statusHidden": true,
+        "error": null,
+        "playDisabled": "false",
+        "muteDisabled": "false",
+        "activeTimers": []
+      },
+      "closedTimers": [
+        {
+          "created": 41703.299999999814,
+          "phase": "close-pending",
+          "id": 11,
+          "cleared": 41728.60000000009
+        }
+      ],
+      "reentry": {
+        "at": 43035.60000000009,
+        "time": 0.154848,
+        "paused": false,
+        "ready": 4,
+        "hidden": false,
+        "status": "",
+        "statusHidden": true,
+        "error": null,
+        "playDisabled": "false",
+        "muteDisabled": "false",
+        "activeTimers": []
+      },
+      "error": {
+        "at": 43684.799999999814,
+        "time": 0,
+        "paused": true,
+        "ready": 0,
+        "hidden": true,
+        "status": "영상을 재생할 수 없습니다.",
+        "statusHidden": false,
+        "error": 4,
+        "playDisabled": "true",
+        "muteDisabled": "true",
+        "activeTimers": []
+      },
+      "otherVideos": [
+        {
+          "name": "whale",
+          "time": 0.17162,
+          "loop": true,
+          "rate": 1,
+          "paused": false
+        },
+        {
+          "name": "jellyfish",
+          "time": 0.168538,
+          "loop": true,
+          "rate": 1,
+          "paused": false
+        }
+      ],
+      "allTimers": [
+        {
+          "created": 13759.200000000186,
+          "phase": "natural",
+          "id": 3,
+          "cleared": 13763.5
+        },
+        {
+          "created": 23863.700000000186,
+          "phase": "natural",
+          "id": 4,
+          "cleared": 23867.399999999907
+        },
+        {
+          "created": 33968.799999999814,
+          "phase": "natural",
+          "id": 5,
+          "cleared": 33976.10000000009
+        },
+        {
+          "created": 37147.299999999814,
+          "phase": "buffer",
+          "id": 8,
+          "fired": 37454.799999999814
+        },
+        {
+          "created": 41703.299999999814,
+          "phase": "close-pending",
+          "id": 11,
+          "cleared": 41728.60000000009
+        }
+      ],
+      "events": [
+        {
+          "at": 2747.399999999907,
+          "phase": "initial",
+          "media": 0,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "waiting",
+          "ready": 0
+        },
+        {
+          "at": 3675,
+          "phase": "initial",
+          "media": 0.01681,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "playing",
+          "ready": 4
+        },
+        {
+          "at": 13759.200000000186,
+          "phase": "natural",
+          "media": 0,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeking",
+          "ready": 1
+        },
+        {
+          "at": 13759.200000000186,
+          "phase": "natural",
+          "media": 0,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "waiting",
+          "ready": 1
+        },
+        {
+          "at": 13763.5,
+          "phase": "natural",
+          "media": 0.000384,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeked",
+          "ready": 4
+        },
+        {
+          "at": 13763.5,
+          "phase": "natural",
+          "media": 0.000412,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "playing",
+          "ready": 4
+        },
+        {
+          "at": 23863.700000000186,
+          "phase": "natural",
+          "media": 0,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeking",
+          "ready": 1
+        },
+        {
+          "at": 23863.700000000186,
+          "phase": "natural",
+          "media": 0,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "waiting",
+          "ready": 1
+        },
+        {
+          "at": 23867.200000000186,
+          "phase": "natural",
+          "media": 0.000289,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeked",
+          "ready": 4
+        },
+        {
+          "at": 23867.200000000186,
+          "phase": "natural",
+          "media": 0.000348,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "playing",
+          "ready": 4
+        },
+        {
+          "at": 33968.60000000009,
+          "phase": "natural",
+          "media": 0,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeking",
+          "ready": 1
+        },
+        {
+          "at": 33968.700000000186,
+          "phase": "natural",
+          "media": 0,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "waiting",
+          "ready": 1
+        },
+        {
+          "at": 33976,
+          "phase": "natural",
+          "media": 0.00039,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeked",
+          "ready": 4
+        },
+        {
+          "at": 33976.10000000009,
+          "phase": "natural",
+          "media": 0.000431,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "playing",
+          "ready": 4
+        },
+        {
+          "at": 35221.89999999991,
+          "phase": "lifecycle",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "pause",
+          "ready": 1
+        },
+        {
+          "at": 35222.10000000009,
+          "phase": "lifecycle",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeking",
+          "ready": 1
+        },
+        {
+          "at": 35222.39999999991,
+          "phase": "lifecycle",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeked",
+          "ready": 4
+        },
+        {
+          "at": 35880.39999999991,
+          "phase": "buffer",
+          "media": 0,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "waiting",
+          "ready": 0
+        },
+        {
+          "at": 35927.10000000009,
+          "phase": "buffer",
+          "media": 0.00072,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "playing",
+          "ready": 4
+        },
+        {
+          "at": 37147.200000000186,
+          "phase": "buffer",
+          "media": 1.180187,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "waiting",
+          "ready": 2
+        },
+        {
+          "at": 39528.10000000009,
+          "phase": "buffer",
+          "media": 1.180187,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "stalled",
+          "ready": 2
+        },
+        {
+          "at": 39749,
+          "phase": "buffer",
+          "media": 1.23231,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "playing",
+          "ready": 3
+        },
+        {
+          "at": 39789.799999999814,
+          "phase": "buffer",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "pause",
+          "ready": 1
+        },
+        {
+          "at": 39789.89999999991,
+          "phase": "buffer",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeking",
+          "ready": 1
+        },
+        {
+          "at": 39790.299999999814,
+          "phase": "buffer",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeked",
+          "ready": 4
+        },
+        {
+          "at": 40427.39999999991,
+          "phase": "close-pending",
+          "media": 0,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "waiting",
+          "ready": 0
+        },
+        {
+          "at": 40481.89999999991,
+          "phase": "close-pending",
+          "media": 0,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "playing",
+          "ready": 4
+        },
+        {
+          "at": 41703.200000000186,
+          "phase": "close-pending",
+          "media": 1.180082,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "waiting",
+          "ready": 2
+        },
+        {
+          "at": 41739.39999999991,
+          "phase": "close-pending",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "pause",
+          "ready": 1
+        },
+        {
+          "at": 41739.5,
+          "phase": "close-pending",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeking",
+          "ready": 1
+        },
+        {
+          "at": 41739.60000000009,
+          "phase": "close-pending",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeked",
+          "ready": 3
+        },
+        {
+          "at": 42774.700000000186,
+          "phase": "reentry",
+          "media": 0,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "waiting",
+          "ready": 0
+        },
+        {
+          "at": 42842.799999999814,
+          "phase": "reentry",
+          "media": 0.002965,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "playing",
+          "ready": 4
+        },
+        {
+          "at": 43055.39999999991,
+          "phase": "reentry",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "pause",
+          "ready": 1
+        },
+        {
+          "at": 43055.39999999991,
+          "phase": "reentry",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeking",
+          "ready": 1
+        },
+        {
+          "at": 43056.5,
+          "phase": "reentry",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeked",
+          "ready": 4
+        },
+        {
+          "at": 43681.10000000009,
+          "phase": "error",
+          "media": 0,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "waiting",
+          "ready": 0
+        },
+        {
+          "at": 43683.5,
+          "phase": "error",
+          "media": 0,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "error",
+          "ready": 0
+        },
+        {
+          "at": 43683.89999999991,
+          "phase": "error",
+          "media": 0,
+          "hidden": true,
+          "status": "영상을 재생할 수 없습니다.",
+          "statusHidden": false,
+          "name": "pause",
+          "ready": 0
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "initial": {
+        "at": 1861,
+        "time": 0,
+        "paused": false,
+        "ready": 0,
+        "hidden": true,
+        "status": "영상을 불러오는 중입니다.",
+        "statusHidden": false,
+        "error": null,
+        "playDisabled": "false",
+        "muteDisabled": "false",
+        "activeTimers": []
+      },
+      "natural": {
+        "phase": "natural",
+        "events": [
+          {
+            "at": 1734.3000000002794,
+            "phase": "initial",
+            "media": 0,
+            "hidden": true,
+            "status": "영상을 불러오는 중입니다.",
+            "statusHidden": false,
+            "name": "waiting",
+            "ready": 0
+          },
+          {
+            "at": 2617.2000000001863,
+            "phase": "initial",
+            "media": 0.010045,
+            "hidden": true,
+            "status": "영상을 불러오는 중입니다.",
+            "statusHidden": false,
+            "name": "playing",
+            "ready": 4
+          },
+          {
+            "at": 12710.30000000028,
+            "phase": "natural",
+            "media": 0,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "seeking",
+            "ready": 1
+          },
+          {
+            "at": 12710.30000000028,
+            "phase": "natural",
+            "media": 0,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "waiting",
+            "ready": 1
+          },
+          {
+            "at": 12717.80000000028,
+            "phase": "natural",
+            "media": 0.001189,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "seeked",
+            "ready": 4
+          },
+          {
+            "at": 12717.80000000028,
+            "phase": "natural",
+            "media": 0.001214,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "playing",
+            "ready": 4
+          },
+          {
+            "at": 22817.700000000186,
+            "phase": "natural",
+            "media": 0,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "seeking",
+            "ready": 1
+          },
+          {
+            "at": 22817.700000000186,
+            "phase": "natural",
+            "media": 0,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "waiting",
+            "ready": 1
+          },
+          {
+            "at": 22824.5,
+            "phase": "natural",
+            "media": 0.000426,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "seeked",
+            "ready": 4
+          },
+          {
+            "at": 22824.700000000186,
+            "phase": "natural",
+            "media": 0.000514,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "playing",
+            "ready": 4
+          },
+          {
+            "at": 32926.700000000186,
+            "phase": "natural",
+            "media": 0,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "seeking",
+            "ready": 1
+          },
+          {
+            "at": 32926.700000000186,
+            "phase": "natural",
+            "media": 0,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "waiting",
+            "ready": 1
+          },
+          {
+            "at": 32934.700000000186,
+            "phase": "natural",
+            "media": 0.000816,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "seeked",
+            "ready": 4
+          },
+          {
+            "at": 32934.700000000186,
+            "phase": "natural",
+            "media": 0.000859,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "playing",
+            "ready": 4
+          }
+        ],
+        "states": [
+          {
+            "at": 1726.6000000000931,
+            "phase": "initial",
+            "media": 0,
+            "hidden": true,
+            "status": "영상을 불러오는 중입니다.",
+            "statusHidden": false
+          },
+          {
+            "at": 1726.6000000000931,
+            "phase": "initial",
+            "media": 0,
+            "hidden": true,
+            "status": "영상을 불러오는 중입니다.",
+            "statusHidden": false
+          },
+          {
+            "at": 1734.3999999999069,
+            "phase": "initial",
+            "media": 0,
+            "hidden": true,
+            "status": "영상을 불러오는 중입니다.",
+            "statusHidden": false
+          },
+          {
+            "at": 1734.3999999999069,
+            "phase": "initial",
+            "media": 0,
+            "hidden": true,
+            "status": "영상을 불러오는 중입니다.",
+            "statusHidden": false
+          },
+          {
+            "at": 2617.7000000001863,
+            "phase": "initial",
+            "media": 0.01052,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true
+          },
+          {
+            "at": 2617.7000000001863,
+            "phase": "initial",
+            "media": 0.01052,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true
+          },
+          {
+            "at": 12718,
+            "phase": "natural",
+            "media": 0.00133,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true
+          },
+          {
+            "at": 22824.700000000186,
+            "phase": "natural",
+            "media": 0.000625,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true
+          },
+          {
+            "at": 32934.89999999991,
+            "phase": "natural",
+            "media": 0.001086,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true
+          }
+        ],
+        "boundaries": [
+          {
+            "before": {
+              "at": 12652.2,
+              "media": 10
+            },
+            "after": {
+              "at": 12718.7,
+              "media": 0
+            },
+            "gap": 66.5
+          },
+          {
+            "before": {
+              "at": 22752.2,
+              "media": 10
+            },
+            "after": {
+              "at": 22835.6,
+              "media": 0
+            },
+            "gap": 83.39999999999782
+          },
+          {
+            "before": {
+              "at": 32852.4,
+              "media": 10
+            },
+            "after": {
+              "at": 32935.8,
+              "media": 0
+            },
+            "gap": 83.40000000000146
+          }
+        ],
+        "appearance": [],
+        "samples": 1781
+      },
+      "naturalTimers": [
+        {
+          "created": 12710.30000000028,
+          "phase": "natural",
+          "id": 3,
+          "cleared": 12717.80000000028
+        },
+        {
+          "created": 22817.80000000028,
+          "phase": "natural",
+          "id": 4,
+          "cleared": 22824.700000000186
+        },
+        {
+          "created": 32926.80000000028,
+          "phase": "natural",
+          "id": 5,
+          "cleared": 32934.700000000186
+        }
+      ],
+      "bufferWaiting": {
+        "at": 35466.80000000028,
+        "time": 1.180249,
+        "paused": false,
+        "ready": 2,
+        "hidden": false,
+        "status": "",
+        "statusHidden": true,
+        "error": null,
+        "playDisabled": "false",
+        "muteDisabled": "false",
+        "activeTimers": [
+          {
+            "created": 35462.30000000028,
+            "phase": "buffer",
+            "id": 8
+          }
+        ]
+      },
+      "bufferLoading": {
+        "at": 35771.200000000186,
+        "time": 1.180249,
+        "paused": false,
+        "ready": 2,
+        "hidden": true,
+        "status": "영상을 불러오는 중입니다.",
+        "statusHidden": false,
+        "error": null,
+        "playDisabled": "false",
+        "muteDisabled": "false",
+        "activeTimers": []
+      },
+      "loadingDelay": 305.6999999997206,
+      "resumed": {
+        "at": 37697.39999999991,
+        "time": 1.246389,
+        "paused": false,
+        "ready": 4,
+        "hidden": false,
+        "status": "",
+        "statusHidden": true,
+        "error": null,
+        "playDisabled": "false",
+        "muteDisabled": "false",
+        "activeTimers": []
+      },
+      "closedTimers": [
+        {
+          "created": 39608.30000000028,
+          "phase": "close-pending",
+          "id": 11,
+          "cleared": 39642.10000000009
+        }
+      ],
+      "reentry": {
+        "at": 40942.700000000186,
+        "time": 0.165825,
+        "paused": false,
+        "ready": 4,
+        "hidden": false,
+        "status": "",
+        "statusHidden": true,
+        "error": null,
+        "playDisabled": "false",
+        "muteDisabled": "false",
+        "activeTimers": []
+      },
+      "error": {
+        "at": 41616.700000000186,
+        "time": 0,
+        "paused": true,
+        "ready": 0,
+        "hidden": true,
+        "status": "영상을 재생할 수 없습니다.",
+        "statusHidden": false,
+        "error": 4,
+        "playDisabled": "true",
+        "muteDisabled": "true",
+        "activeTimers": []
+      },
+      "otherVideos": [
+        {
+          "name": "whale",
+          "time": 0.154189,
+          "loop": true,
+          "rate": 1,
+          "paused": false
+        },
+        {
+          "name": "jellyfish",
+          "time": 0.176442,
+          "loop": true,
+          "rate": 1,
+          "paused": false
+        }
+      ],
+      "allTimers": [
+        {
+          "created": 12710.30000000028,
+          "phase": "natural",
+          "id": 3,
+          "cleared": 12717.80000000028
+        },
+        {
+          "created": 22817.80000000028,
+          "phase": "natural",
+          "id": 4,
+          "cleared": 22824.700000000186
+        },
+        {
+          "created": 32926.80000000028,
+          "phase": "natural",
+          "id": 5,
+          "cleared": 32934.700000000186
+        },
+        {
+          "created": 35462.30000000028,
+          "phase": "buffer",
+          "id": 8,
+          "fired": 35768
+        },
+        {
+          "created": 39608.30000000028,
+          "phase": "close-pending",
+          "id": 11,
+          "cleared": 39642.10000000009
+        }
+      ],
+      "events": [
+        {
+          "at": 1734.3000000002794,
+          "phase": "initial",
+          "media": 0,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "waiting",
+          "ready": 0
+        },
+        {
+          "at": 2617.2000000001863,
+          "phase": "initial",
+          "media": 0.010045,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "playing",
+          "ready": 4
+        },
+        {
+          "at": 12710.30000000028,
+          "phase": "natural",
+          "media": 0,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeking",
+          "ready": 1
+        },
+        {
+          "at": 12710.30000000028,
+          "phase": "natural",
+          "media": 0,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "waiting",
+          "ready": 1
+        },
+        {
+          "at": 12717.80000000028,
+          "phase": "natural",
+          "media": 0.001189,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeked",
+          "ready": 4
+        },
+        {
+          "at": 12717.80000000028,
+          "phase": "natural",
+          "media": 0.001214,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "playing",
+          "ready": 4
+        },
+        {
+          "at": 22817.700000000186,
+          "phase": "natural",
+          "media": 0,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeking",
+          "ready": 1
+        },
+        {
+          "at": 22817.700000000186,
+          "phase": "natural",
+          "media": 0,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "waiting",
+          "ready": 1
+        },
+        {
+          "at": 22824.5,
+          "phase": "natural",
+          "media": 0.000426,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeked",
+          "ready": 4
+        },
+        {
+          "at": 22824.700000000186,
+          "phase": "natural",
+          "media": 0.000514,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "playing",
+          "ready": 4
+        },
+        {
+          "at": 32926.700000000186,
+          "phase": "natural",
+          "media": 0,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeking",
+          "ready": 1
+        },
+        {
+          "at": 32926.700000000186,
+          "phase": "natural",
+          "media": 0,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "waiting",
+          "ready": 1
+        },
+        {
+          "at": 32934.700000000186,
+          "phase": "natural",
+          "media": 0.000816,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeked",
+          "ready": 4
+        },
+        {
+          "at": 32934.700000000186,
+          "phase": "natural",
+          "media": 0.000859,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "playing",
+          "ready": 4
+        },
+        {
+          "at": 33554.30000000028,
+          "phase": "lifecycle",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "pause",
+          "ready": 1
+        },
+        {
+          "at": 33554.30000000028,
+          "phase": "lifecycle",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeking",
+          "ready": 1
+        },
+        {
+          "at": 33554.5,
+          "phase": "lifecycle",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeked",
+          "ready": 4
+        },
+        {
+          "at": 34195.80000000028,
+          "phase": "buffer",
+          "media": 0,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "waiting",
+          "ready": 0
+        },
+        {
+          "at": 34240.700000000186,
+          "phase": "buffer",
+          "media": 0.000434,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "playing",
+          "ready": 3
+        },
+        {
+          "at": 35462.30000000028,
+          "phase": "buffer",
+          "media": 1.180249,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "waiting",
+          "ready": 2
+        },
+        {
+          "at": 37681.30000000028,
+          "phase": "buffer",
+          "media": 1.236391,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "playing",
+          "ready": 4
+        },
+        {
+          "at": 37709.5,
+          "phase": "buffer",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "pause",
+          "ready": 1
+        },
+        {
+          "at": 37709.60000000009,
+          "phase": "buffer",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeking",
+          "ready": 1
+        },
+        {
+          "at": 37710.39999999991,
+          "phase": "buffer",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeked",
+          "ready": 4
+        },
+        {
+          "at": 38334.30000000028,
+          "phase": "close-pending",
+          "media": 0,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "waiting",
+          "ready": 0
+        },
+        {
+          "at": 38394.30000000028,
+          "phase": "close-pending",
+          "media": 0.007531,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "playing",
+          "ready": 4
+        },
+        {
+          "at": 39608.30000000028,
+          "phase": "close-pending",
+          "media": 1.180108,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "waiting",
+          "ready": 2
+        },
+        {
+          "at": 39654.39999999991,
+          "phase": "close-pending",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "pause",
+          "ready": 1
+        },
+        {
+          "at": 39654.5,
+          "phase": "close-pending",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeking",
+          "ready": 1
+        },
+        {
+          "at": 39654.80000000028,
+          "phase": "close-pending",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeked",
+          "ready": 3
+        },
+        {
+          "at": 40687.89999999991,
+          "phase": "reentry",
+          "media": 0,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "waiting",
+          "ready": 0
+        },
+        {
+          "at": 40741.30000000028,
+          "phase": "reentry",
+          "media": 0.004835,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "playing",
+          "ready": 4
+        },
+        {
+          "at": 40954.30000000028,
+          "phase": "reentry",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "pause",
+          "ready": 1
+        },
+        {
+          "at": 40954.39999999991,
+          "phase": "reentry",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeking",
+          "ready": 1
+        },
+        {
+          "at": 40955,
+          "phase": "reentry",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeked",
+          "ready": 4
+        },
+        {
+          "at": 41591.10000000009,
+          "phase": "error",
+          "media": 0,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "waiting",
+          "ready": 0
+        },
+        {
+          "at": 41593.5,
+          "phase": "error",
+          "media": 0,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "error",
+          "ready": 0
+        },
+        {
+          "at": 41593.60000000009,
+          "phase": "error",
+          "media": 0,
+          "hidden": true,
+          "status": "영상을 재생할 수 없습니다.",
+          "statusHidden": false,
+          "name": "pause",
+          "ready": 0
+        }
+      ]
+    },
+    {
+      "width": 400,
+      "height": 854,
+      "initial": {
+        "at": 1381.5,
+        "time": 0,
+        "paused": false,
+        "ready": 0,
+        "hidden": true,
+        "status": "영상을 불러오는 중입니다.",
+        "statusHidden": false,
+        "error": null,
+        "playDisabled": "false",
+        "muteDisabled": "false",
+        "activeTimers": []
+      },
+      "natural": {
+        "phase": "natural",
+        "events": [
+          {
+            "at": 1281.6000000000931,
+            "phase": "initial",
+            "media": 0,
+            "hidden": true,
+            "status": "영상을 불러오는 중입니다.",
+            "statusHidden": false,
+            "name": "waiting",
+            "ready": 0
+          },
+          {
+            "at": 2204.1999999997206,
+            "phase": "initial",
+            "media": 0.014032,
+            "hidden": true,
+            "status": "영상을 불러오는 중입니다.",
+            "statusHidden": false,
+            "name": "playing",
+            "ready": 4
+          },
+          {
+            "at": 12291.600000000093,
+            "phase": "natural",
+            "media": 0,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "seeking",
+            "ready": 1
+          },
+          {
+            "at": 12291.600000000093,
+            "phase": "natural",
+            "media": 0,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "waiting",
+            "ready": 1
+          },
+          {
+            "at": 12299.69999999972,
+            "phase": "natural",
+            "media": 0.000567,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "seeked",
+            "ready": 4
+          },
+          {
+            "at": 12299.69999999972,
+            "phase": "natural",
+            "media": 0.000617,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "playing",
+            "ready": 4
+          },
+          {
+            "at": 22400.100000000093,
+            "phase": "natural",
+            "media": 0,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "seeking",
+            "ready": 1
+          },
+          {
+            "at": 22400.19999999972,
+            "phase": "natural",
+            "media": 0,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "waiting",
+            "ready": 1
+          },
+          {
+            "at": 22408.100000000093,
+            "phase": "natural",
+            "media": 0.000421,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "seeked",
+            "ready": 4
+          },
+          {
+            "at": 22408.100000000093,
+            "phase": "natural",
+            "media": 0.000449,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "playing",
+            "ready": 4
+          },
+          {
+            "at": 32510.100000000093,
+            "phase": "natural",
+            "media": 0,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "seeking",
+            "ready": 1
+          },
+          {
+            "at": 32510.100000000093,
+            "phase": "natural",
+            "media": 0,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "waiting",
+            "ready": 1
+          },
+          {
+            "at": 32516.19999999972,
+            "phase": "natural",
+            "media": 0.000612,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "seeked",
+            "ready": 4
+          },
+          {
+            "at": 32516.399999999907,
+            "phase": "natural",
+            "media": 0.00072,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true,
+            "name": "playing",
+            "ready": 4
+          }
+        ],
+        "states": [
+          {
+            "at": 1270.1999999997206,
+            "phase": "initial",
+            "media": 0,
+            "hidden": true,
+            "status": "영상을 불러오는 중입니다.",
+            "statusHidden": false
+          },
+          {
+            "at": 1270.2999999998137,
+            "phase": "initial",
+            "media": 0,
+            "hidden": true,
+            "status": "영상을 불러오는 중입니다.",
+            "statusHidden": false
+          },
+          {
+            "at": 1281.6000000000931,
+            "phase": "initial",
+            "media": 0,
+            "hidden": true,
+            "status": "영상을 불러오는 중입니다.",
+            "statusHidden": false
+          },
+          {
+            "at": 1281.6000000000931,
+            "phase": "initial",
+            "media": 0,
+            "hidden": true,
+            "status": "영상을 불러오는 중입니다.",
+            "statusHidden": false
+          },
+          {
+            "at": 2204.2999999998137,
+            "phase": "initial",
+            "media": 0.014202,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true
+          },
+          {
+            "at": 2204.2999999998137,
+            "phase": "initial",
+            "media": 0.014202,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true
+          },
+          {
+            "at": 12299.899999999907,
+            "phase": "natural",
+            "media": 0.000793,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true
+          },
+          {
+            "at": 22408.399999999907,
+            "phase": "natural",
+            "media": 0.000667,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true
+          },
+          {
+            "at": 32516.600000000093,
+            "phase": "natural",
+            "media": 0.000992,
+            "hidden": false,
+            "status": "",
+            "statusHidden": true
+          }
+        ],
+        "boundaries": [
+          {
+            "before": {
+              "at": 12204.6,
+              "media": 10
+            },
+            "after": {
+              "at": 12304.6,
+              "media": 0
+            },
+            "gap": 100
+          },
+          {
+            "before": {
+              "at": 22338.1,
+              "media": 10
+            },
+            "after": {
+              "at": 22404.9,
+              "media": 0
+            },
+            "gap": 66.80000000000291
+          },
+          {
+            "before": {
+              "at": 32438.4,
+              "media": 10
+            },
+            "after": {
+              "at": 32521.7,
+              "media": 0
+            },
+            "gap": 83.29999999999927
+          }
+        ],
+        "appearance": [],
+        "samples": 1791
+      },
+      "naturalTimers": [
+        {
+          "created": 12291.69999999972,
+          "phase": "natural",
+          "id": 3,
+          "cleared": 12299.799999999814
+        },
+        {
+          "created": 22400.19999999972,
+          "phase": "natural",
+          "id": 4,
+          "cleared": 22408.100000000093
+        },
+        {
+          "created": 32510.100000000093,
+          "phase": "natural",
+          "id": 5,
+          "cleared": 32516.399999999907
+        }
+      ],
+      "bufferWaiting": {
+        "at": 34907.10000000009,
+        "time": 1.180133,
+        "paused": false,
+        "ready": 2,
+        "hidden": false,
+        "status": "",
+        "statusHidden": true,
+        "error": null,
+        "playDisabled": "false",
+        "muteDisabled": "false",
+        "activeTimers": [
+          {
+            "created": 34904.799999999814,
+            "phase": "buffer",
+            "id": 8
+          }
+        ]
+      },
+      "bufferLoading": {
+        "at": 35237.60000000009,
+        "time": 1.180133,
+        "paused": false,
+        "ready": 2,
+        "hidden": true,
+        "status": "영상을 불러오는 중입니다.",
+        "statusHidden": false,
+        "error": null,
+        "playDisabled": "false",
+        "muteDisabled": "false",
+        "activeTimers": []
+      },
+      "loadingDelay": 300.89999999990687,
+      "resumed": {
+        "at": 36948.69999999972,
+        "time": 1.249977,
+        "paused": false,
+        "ready": 4,
+        "hidden": false,
+        "status": "",
+        "statusHidden": true,
+        "error": null,
+        "playDisabled": "false",
+        "muteDisabled": "false",
+        "activeTimers": []
+      },
+      "closedTimers": [
+        {
+          "created": 38867.5,
+          "phase": "close-pending",
+          "id": 11,
+          "cleared": 38907.299999999814
+        }
+      ],
+      "reentry": {
+        "at": 40212.799999999814,
+        "time": 0.161141,
+        "paused": false,
+        "ready": 4,
+        "hidden": false,
+        "status": "",
+        "statusHidden": true,
+        "error": null,
+        "playDisabled": "false",
+        "muteDisabled": "false",
+        "activeTimers": []
+      },
+      "error": {
+        "at": 40891.799999999814,
+        "time": 0,
+        "paused": true,
+        "ready": 0,
+        "hidden": true,
+        "status": "영상을 재생할 수 없습니다.",
+        "statusHidden": false,
+        "error": 4,
+        "playDisabled": "true",
+        "muteDisabled": "true",
+        "activeTimers": []
+      },
+      "otherVideos": [
+        {
+          "name": "whale",
+          "time": 0.177404,
+          "loop": true,
+          "rate": 1,
+          "paused": false
+        },
+        {
+          "name": "jellyfish",
+          "time": 0.169151,
+          "loop": true,
+          "rate": 1,
+          "paused": false
+        }
+      ],
+      "allTimers": [
+        {
+          "created": 12291.69999999972,
+          "phase": "natural",
+          "id": 3,
+          "cleared": 12299.799999999814
+        },
+        {
+          "created": 22400.19999999972,
+          "phase": "natural",
+          "id": 4,
+          "cleared": 22408.100000000093
+        },
+        {
+          "created": 32510.100000000093,
+          "phase": "natural",
+          "id": 5,
+          "cleared": 32516.399999999907
+        },
+        {
+          "created": 34904.799999999814,
+          "phase": "buffer",
+          "id": 8,
+          "fired": 35205.69999999972
+        },
+        {
+          "created": 38867.5,
+          "phase": "close-pending",
+          "id": 11,
+          "cleared": 38907.299999999814
+        }
+      ],
+      "events": [
+        {
+          "at": 1281.6000000000931,
+          "phase": "initial",
+          "media": 0,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "waiting",
+          "ready": 0
+        },
+        {
+          "at": 2204.1999999997206,
+          "phase": "initial",
+          "media": 0.014032,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "playing",
+          "ready": 4
+        },
+        {
+          "at": 12291.600000000093,
+          "phase": "natural",
+          "media": 0,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeking",
+          "ready": 1
+        },
+        {
+          "at": 12291.600000000093,
+          "phase": "natural",
+          "media": 0,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "waiting",
+          "ready": 1
+        },
+        {
+          "at": 12299.69999999972,
+          "phase": "natural",
+          "media": 0.000567,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeked",
+          "ready": 4
+        },
+        {
+          "at": 12299.69999999972,
+          "phase": "natural",
+          "media": 0.000617,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "playing",
+          "ready": 4
+        },
+        {
+          "at": 22400.100000000093,
+          "phase": "natural",
+          "media": 0,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeking",
+          "ready": 1
+        },
+        {
+          "at": 22400.19999999972,
+          "phase": "natural",
+          "media": 0,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "waiting",
+          "ready": 1
+        },
+        {
+          "at": 22408.100000000093,
+          "phase": "natural",
+          "media": 0.000421,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeked",
+          "ready": 4
+        },
+        {
+          "at": 22408.100000000093,
+          "phase": "natural",
+          "media": 0.000449,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "playing",
+          "ready": 4
+        },
+        {
+          "at": 32510.100000000093,
+          "phase": "natural",
+          "media": 0,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeking",
+          "ready": 1
+        },
+        {
+          "at": 32510.100000000093,
+          "phase": "natural",
+          "media": 0,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "waiting",
+          "ready": 1
+        },
+        {
+          "at": 32516.19999999972,
+          "phase": "natural",
+          "media": 0.000612,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeked",
+          "ready": 4
+        },
+        {
+          "at": 32516.399999999907,
+          "phase": "natural",
+          "media": 0.00072,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "playing",
+          "ready": 4
+        },
+        {
+          "at": 32990.69999999972,
+          "phase": "lifecycle",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "pause",
+          "ready": 1
+        },
+        {
+          "at": 32990.69999999972,
+          "phase": "lifecycle",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeking",
+          "ready": 1
+        },
+        {
+          "at": 32991.39999999991,
+          "phase": "lifecycle",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeked",
+          "ready": 4
+        },
+        {
+          "at": 33642.69999999972,
+          "phase": "buffer",
+          "media": 0,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "waiting",
+          "ready": 0
+        },
+        {
+          "at": 33684.69999999972,
+          "phase": "buffer",
+          "media": 0.000463,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "playing",
+          "ready": 3
+        },
+        {
+          "at": 34904.60000000009,
+          "phase": "buffer",
+          "media": 1.180133,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "waiting",
+          "ready": 2
+        },
+        {
+          "at": 36932,
+          "phase": "buffer",
+          "media": 1.2333,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "playing",
+          "ready": 4
+        },
+        {
+          "at": 36962.19999999972,
+          "phase": "buffer",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "pause",
+          "ready": 1
+        },
+        {
+          "at": 36962.299999999814,
+          "phase": "buffer",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeking",
+          "ready": 1
+        },
+        {
+          "at": 36963,
+          "phase": "buffer",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeked",
+          "ready": 4
+        },
+        {
+          "at": 37591,
+          "phase": "close-pending",
+          "media": 0,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "waiting",
+          "ready": 0
+        },
+        {
+          "at": 37646.89999999991,
+          "phase": "close-pending",
+          "media": 0.000673,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "playing",
+          "ready": 4
+        },
+        {
+          "at": 38867.39999999991,
+          "phase": "close-pending",
+          "media": 1.18015,
+          "hidden": false,
+          "status": "",
+          "statusHidden": true,
+          "name": "waiting",
+          "ready": 2
+        },
+        {
+          "at": 38924.10000000009,
+          "phase": "close-pending",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "pause",
+          "ready": 1
+        },
+        {
+          "at": 38924.10000000009,
+          "phase": "close-pending",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeking",
+          "ready": 1
+        },
+        {
+          "at": 38924.39999999991,
+          "phase": "close-pending",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeked",
+          "ready": 3
+        },
+        {
+          "at": 39964.60000000009,
+          "phase": "reentry",
+          "media": 0,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "waiting",
+          "ready": 0
+        },
+        {
+          "at": 40014.39999999991,
+          "phase": "reentry",
+          "media": 0.00324,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "playing",
+          "ready": 4
+        },
+        {
+          "at": 40223.60000000009,
+          "phase": "reentry",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "pause",
+          "ready": 1
+        },
+        {
+          "at": 40223.69999999972,
+          "phase": "reentry",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeking",
+          "ready": 1
+        },
+        {
+          "at": 40224.299999999814,
+          "phase": "reentry",
+          "media": 0,
+          "hidden": true,
+          "status": "",
+          "statusHidden": true,
+          "name": "seeked",
+          "ready": 4
+        },
+        {
+          "at": 40851.60000000009,
+          "phase": "error",
+          "media": 0,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "waiting",
+          "ready": 0
+        },
+        {
+          "at": 40854.299999999814,
+          "phase": "error",
+          "media": 0,
+          "hidden": true,
+          "status": "영상을 불러오는 중입니다.",
+          "statusHidden": false,
+          "name": "error",
+          "ready": 0
+        },
+        {
+          "at": 40854.5,
+          "phase": "error",
+          "media": 0,
+          "hidden": true,
+          "status": "영상을 재생할 수 없습니다.",
+          "statusHidden": false,
+          "name": "pause",
+          "ready": 0
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "scope": "only startIntro changed",
+  "protectedHashes": {
+    "index.html": "d7e73a4912c3942b18ab878e46b23b2d402baa56f23edc36246993b0a738788c",
+    "css/common.css": "02ca06e9a1c69537ce721f2a3c4e98bce6d77723e0c5a7699ac772fe3572d19b",
+    "css/fonts.css": "c36bfdc97f615411153e5c81522e9045c393d948f28d1c73f411d0d08fb6f4cc",
+    "css/main.css": "f719f379706d106d41e520e2dc1023055289d84797a7e0616802d891eb15a27a",
+    "css/mobile.css": "ebb31ec2b15d9862283f9ecbf088e87f44ab93e7c03dbc8a7ff4391e598c26b6",
+    "css/reset.css": "afef88a18e7ec19d07d2648471f96eec943605e6324274849a283e2289105d6f",
+    "css/tablet.css": "b7905e31864443193da5d08c0bc81b5684fc8b49f5feb5ad5b11c01eeb69754b",
+    "js/common.js": "e783b0b4b0234bdfeab4f56aaf972ed1a92ef83a3c651626e7a654daf50bc4f2",
+    "js/footer-bubbles-data.js": "d1aca648b7b342ea5220c59d19952573f2b0e35f8bbad803c724190f26e6beab",
+    "js/main-visual.js": "cdbd3854a8839afcae6043fc4dbf734f3c9ad8927f1612d6caa3f0dba19395f1",
+    "js/main-wave-data.js": "4232753c1c38b366410caa4094c45d371e32dbc17875cc948fb7959c679dc9b4",
+    "js/vr-whale-mesh.js": "1b6c04f4e1bd0b27deeab0debb8bc754379b0b88f58b2648b8ca68027fb80255",
+    "images/vr_02.mp4": "74e7f86083c8e93b13bfe118ab8bfb37abf72645375ef06e004477ce3340d943",
+    "images/vr_03.mp4": "4dff95ce5a6cabffc24e7d60da1065491edfa86e10dea2390fffeeb3f27f917c",
+    "images/vr_04.mp4": "0c8fb8563ffb8bfb1cb4802fa07f891c7322aba99181eee99b41a3a4c7feb404"
+  },
+  "protectedFilesUnchanged": true
+}
