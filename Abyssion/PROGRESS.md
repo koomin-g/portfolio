@@ -1,6 +1,19 @@
 # PROGRESS.md
 
-최종 업데이트: 2026-12-23
+최종 업데이트: 2026-12-24
+
+## 11-1-3-2. 텍스트 등장 초기 노출 수정 및 하향 반복 재생 (2026-12-24)
+
+- AGENTS.md·최신 PROGRESS·실제 코드를 확인했다. 직전 최초 1회 재생 정책은 이번 하향 재진입 반복 정책으로 대체한다. 사이트 수정 파일은 css/main.css와 js/main.js의 텍스트 효과 블록뿐이다. HTML/공통 CSS·JS/반응형 CSS/에셋과 기존 섹션 JS·CSS 뒷부분은 동일하다.
+- **실제 원인:** 이전에는 IO 콜백이 animate()를 생성하기 전까지 원래 opacity:1/translate:none이 노출됐다. fill:backwards는 생성 이후만 보호했다. 세 너비에서 IO 콜백을 180ms 늦춘 계측으로 재현했다. 직전 검증의 생성 직후 초기값 확인은 콜백 이전 선노출을 포착하지 못했으며, 기존 transform 또는 Easing 문제가 아니다.
+- **수정:** 기존 장면 초기화 직후 microtask에서 화면 밖/비활성 대상에 armed 상태와 방향별 opacity:0/40px 준비 CSS를 먼저 적용한다. 효과는 fill:both로 대기·완료 프레임을 유지하고 묶음 완료 시 shown 적용 후 제거한다. 세대 번호로 취소된 효과의 완료 콜백을 무시한다. 초기화 시 이미 보이는 활성 텍스트와 중간 위치 새로고침은 숨겼다 재생하지 않고 정상 표시를 유지한다.
+- **반복 조건:** 기존 threshold:0 진입 시점 유지. 대상 전체가 뷰포트 하단 밖으로 나간 뒤 추가 40px 완충 범위까지 벗어났을 때만 재준비한다. 상향 진입은 즉시 정상 표시, 다음 하향 진입은 다시 재생한다. 경계 미세 왕복과 같은 주기의 About/전시 전환만으로는 중복 재생하지 않는다. About/전시의 원래 활성 시점·부모 Fade 지연을 유지한다.
+- **성능/접근성:** 진입/완전 이탈 IO 각 1개와 활성 상태 MO 1개. passive scroll 1개는 scrollY 방향 비교만 하며 레이아웃 측정이나 지속 rAF를 추가하지 않는다. 중복 초기화 방지, Reduced Motion 즉시 표시, JS 미실행 및 부분 실패 복구, 실패 후 늦은 콜백에 의한 재숨김 방지를 적용했다.
+- **설정 유지:** ease-in-out/1200ms/40px/200ms 순차 간격·11묶음 37요소·섹션별 등장 방향 동일. 개별 translate로 기존 transform을 보존한다.
+- **실제 브라우저 검증:** Windows Chrome159 헤드리스·로컬 HTTP /Abyssion/·DPR1, PC1920×1080/Tablet768×1024/Mobile400×854에서 최초 준비 및 순차 대기 중 숨김, 하향 재진입, 상향 정상 표시, 화면 경계 왕복, 빠른 스크롤, 중간 위치 새로고침을 통과했다. About소개 최초 3개→다음 하향 주기 누적 6개, 상향/경계 왕복 추가 0개. About01/02도 다음 주기에서 다시 재생했다. Reduced Motion 전환/중복 초기화/두 번째 효과 생성 실패 및 늦은 콜백/실제 JS 비활성화 복구를 세 너비에서 통과했다. 실기기·다른 브라우저 검증과 구분한다.
+- 기존 About전환/영상, Exhibition관련 슬라이드·PC Hover영상/모달, VR소개영상, Archive패널/복원, 예약웨이브·반전커서, Floor B1선택, Footer기존버블을 관련 회귀로 확인했다. 완료 후 대상 텍스트 배치/타이포그래피/섹션박스가 기존 기준과 동일하고 가로 넘침이 없었다. Runtime/console/HTTP/네트워크오류0건. 정상/안전동작 검증 소스 해시가 동일하다.
+- [상세 보고서](reports/text-reveal-repeat/REVIEW.md), [수정 전 재현](reports/text-reveal-repeat/before/checks.json), [3개 환경 검증](reports/text-reveal-repeat/after/checks.json), [접근성/실패/중복 가드](reports/text-reveal-repeat/guard/checks.json), [변경 범위](reports/text-reveal-repeat/scope-check.json). 진단도구 tools/check-text-reveal-repeat.cjs와 캡처/사본은 웹에 연결하지 않는다.
+- 소개글 배경 효과·Footer 물방울 팝·다른 디자인/인터랙션 변경, 전체통합검수·Git Commit·Push·배포 없이 다음 사용자 지시 대기.
 
 ## 11-1-3. 스크롤 텍스트 Easing 변경 (2026-12-23)
 

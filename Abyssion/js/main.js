@@ -1,33 +1,50 @@
 "use strict";
 
-// 스크롤 텍스트: 부모의 기존 Fade/transform과 분리해 자식의 translate/opacity만 1회 재생한다.
-(() => {
+// 기존 장면/슬라이드 초기화 뒤에 준비한다. 현재 화면의 텍스트는 다시 숨기지 않는다.
+queueMicrotask(() => {
   if (!("IntersectionObserver" in window) || !Element.prototype.animate || !CSS.supports("translate", "0px 0px")) return;
+  const root = document.documentElement;
+  if (root.hasAttribute("data-text-reveal-controller")) return;
+  root.dataset.textRevealController = "initializing";
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const records = [];
   const events = new AbortController();
   let observer;
+  let resetObserver;
   let activation;
   let stopped = false;
+  let lastScrollY = window.scrollY;
+  let downward = true;
 
-  const cancel = record => {
-    for (const animation of record.animations) animation.cancel();
+  // CSS 상태를 먼저 바꾼 뒤 효과를 제거해 종료/취소 시에도 중간 프레임이 남지 않는다.
+  const release = (record, state) => {
+    record.generation += 1;
+    record.state = state;
+    record.element.dataset.textReveal = state;
+    const animations = [...record.animations];
     record.animations.clear();
-    if (record.seen) record.element.dataset.textReveal = "done";
+    animations.forEach(animation => animation.cancel());
   };
+  const show = record => release(record, "shown");
+  const arm = record => {
+    if (stopped || motion.matches) return show(record);
+    if (record.state !== "armed") release(record, "armed");
+  };
+  const inViewport = box => box.top < innerHeight && box.bottom > 0 && box.left < innerWidth && box.right > 0;
+  const active = record => !record.watch.inert && record.watch.getAttribute("aria-hidden") !== "true";
   const failOpen = () => {
     stopped = true;
     observer?.disconnect();
+    resetObserver?.disconnect();
     activation?.disconnect();
     events.abort();
-    records.forEach(cancel);
+    records.forEach(show);
+    root.dataset.textRevealController = "failed";
   };
-  const active = record => !record.watch.inert && record.watch.getAttribute("aria-hidden") !== "true";
   const reveal = record => {
-    if (stopped || record.seen || !record.visible || !active(record)) return;
-    record.seen = true;
-    record.element.dataset.textReveal = "done";
-    if (motion.matches || document.hidden) return;
+    if (stopped || record.state !== "armed" || !record.visible || !active(record)) return;
+    if (!inViewport(record.element.getBoundingClientRect())) return;
+    if (motion.matches || document.hidden) return show(record);
     try {
       const style = getComputedStyle(record.element);
       const duration = parseFloat(style.getPropertyValue("--text-reveal-duration"));
@@ -40,20 +57,25 @@
       const parentDelay = parseFloat(style.transitionDelay) * 1000 || 0;
       const activationDelay = record.activatedAt === null ? 0
         : Math.max(0, parentDelay - (performance.now() - record.activatedAt));
-      record.element.dataset.textReveal = "running";
+      const generation = ++record.generation;
+      let remaining = record.items.length;
       record.items.forEach(({ element, order }) => {
         const animation = element.animate([
           { opacity: 0, translate: start },
           { opacity: 1, translate: "0px 0px" }
-        ], { duration, delay: activationDelay + order * step, easing, fill: "backwards" });
+        ], { duration, delay: activationDelay + order * step, easing, fill: "both" });
         animation.id = "text-reveal";
         record.animations.add(animation);
-        const finish = () => {
-          record.animations.delete(animation);
-          if (!record.animations.size) record.element.dataset.textReveal = "done";
-        };
-        animation.finished.then(finish, finish);
+        animation.finished.then(() => {
+          if (generation !== record.generation) return;
+          remaining -= 1;
+          if (!remaining) show(record);
+        }, () => {
+          if (generation === record.generation) show(record);
+        });
       });
+      record.state = "running";
+      record.element.dataset.textReveal = "running";
     } catch {
       // 초기화가 일부만 완료됐더라도 기존 텍스트 표시 상태로 모두 복구한다.
       failOpen();
@@ -64,10 +86,9 @@
     const add = (selector, direction, orders, watchSelector) => {
       document.querySelectorAll(selector).forEach(element => {
         element.classList.add("text-reveal-group");
-        element.dataset.textReveal = "pending";
         element.dataset.textRevealDirection = direction;
         const watch = watchSelector ? element.closest(watchSelector) : element;
-        records.push({ element, watch, direction, seen: false, visible: false, activatedAt: null,
+        records.push({ element, watch, direction, state: "shown", side: "inside", generation: 0, visible: false, activatedAt: null,
           active: !watch.inert && watch.getAttribute("aria-hidden") !== "true", animations: new Set(),
           items: [...element.children].map((child, index) => ({ element: child, order: orders[index] ?? index })) });
       });
@@ -82,11 +103,31 @@
     observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         const record = byElement.get(entry.target);
-        record.visible = entry.isIntersecting;
-        if (record.visible) reveal(record);
-        else cancel(record);
+        // 콜백이 늦게 도착해도 현재 위치를 확인해 화면 밖에서 재생하지 않는다.
+        const box = record.element.getBoundingClientRect();
+        record.visible = inViewport(box);
+        if (record.visible) {
+          const from = record.side;
+          record.side = "inside";
+          if (from === "above" || !downward) show(record);
+          else reveal(record);
+        } else {
+          record.side = box.bottom <= 0 ? "above" : "below";
+          if (record.side === "above" || record.state === "running") show(record);
+        }
       }
     }, { threshold: 0 });
+    // 경계의 미세 왕복에는 재무장하지 않는다. 화면 하단+40px 밖으로 완전히 나가야 한다.
+    resetObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) continue;
+        const record = byElement.get(entry.target);
+        if (record.element.getBoundingClientRect().top < innerHeight + 40) continue;
+        record.visible = false;
+        record.side = "below";
+        arm(record);
+      }
+    }, { rootMargin: "0px 0px 40px 0px", threshold: 0 });
     activation = new MutationObserver(() => {
       for (const record of records) {
         const next = active(record);
@@ -95,29 +136,47 @@
         if (next) {
           record.activatedAt = performance.now();
           reveal(record);
-        } else cancel(record);
+        } else if (record.state === "running") show(record);
       }
     });
     for (const record of records) {
+      const box = record.element.getBoundingClientRect();
+      record.visible = inViewport(box);
+      record.side = record.visible ? "inside" : box.bottom <= 0 ? "above" : "below";
+      // 중간 위치 복원/느린 초기화 때 이미 보이는 문장을 숨겼다가 다시 등장시키지 않는다.
+      if (motion.matches || record.side === "above" || (record.visible && active(record))) show(record);
+      else arm(record);
       observer.observe(record.element);
+      resetObserver.observe(record.element);
       if (record.element.matches(".about-story-content, .exhibition-caption")) {
         activation.observe(record.watch, { attributes: true, attributeFilter: ["inert", "aria-hidden"] });
       }
     }
+    root.dataset.textRevealController = "ready";
+    // 멀리 건너뛴 뒤 상향 복귀하는 경우도 구분한다. 좌표 읽기/비교만 하며 레이아웃은 측정하지 않는다.
+    window.addEventListener("scroll", () => {
+      const current = window.scrollY;
+      if (current !== lastScrollY) downward = current > lastScrollY;
+      lastScrollY = current;
+    }, { passive: true, signal: events.signal });
     motion.addEventListener("change", () => {
-      if (motion.matches) records.forEach(cancel);
-      records.forEach(reveal);
+      for (const record of records) {
+        if (!motion.matches && record.element.getBoundingClientRect().top >= innerHeight + 40) arm(record);
+        else show(record);
+      }
     }, { signal: events.signal });
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) records.forEach(cancel);
+      for (const record of records) {
+        if (record.state === "running" || (!document.hidden && inViewport(record.element.getBoundingClientRect()))) show(record);
+      }
     }, { signal: events.signal });
     window.addEventListener("pageshow", event => {
-      if (event.persisted) records.forEach(cancel);
+      if (event.persisted) records.filter(record => inViewport(record.element.getBoundingClientRect())).forEach(show);
     }, { signal: events.signal });
   } catch {
     failOpen();
   }
-})();
+});
 
 // 03. About: sticky 50%에서 시간 기반 전환. 강제 스크롤·이미지 이동 없음.
 (() => {

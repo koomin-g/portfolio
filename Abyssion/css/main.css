@@ -143,12 +143,30 @@
   width: 100%;
 }
 
-/* JS는 실제 진입 순간에만 재생한다. 초기 숨김 스타일을 두지 않아 실패 시에도 표시된다. */
+/* JS가 준비한 화면 밖의 텍스트만 숨긴다. 기본 HTML/초기화 실패는 원래 표시를 유지한다. */
 .text-reveal-group {
   --text-reveal-duration: 1200ms;
   --text-reveal-step: 200ms;
   --text-reveal-distance: 40px;
   --text-reveal-easing: ease-in-out;
+  --text-reveal-from-x: 0px;
+  --text-reveal-from-y: 0px;
+}
+
+.text-reveal-group[data-text-reveal-direction="up"] { --text-reveal-from-y: var(--text-reveal-distance); }
+.text-reveal-group[data-text-reveal-direction="down"] { --text-reveal-from-y: calc(-1 * var(--text-reveal-distance)); }
+.text-reveal-group[data-text-reveal-direction="right"] { --text-reveal-from-x: calc(-1 * var(--text-reveal-distance)); }
+
+.text-reveal-group:is([data-text-reveal="armed"], [data-text-reveal="running"]) > * {
+  opacity: 0;
+  translate: var(--text-reveal-from-x) var(--text-reveal-from-y);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-reveal-group:is([data-text-reveal="armed"], [data-text-reveal="running"]) > * {
+    opacity: 1 !important;
+    translate: none !important;
+  }
 }
 
 .about-intro {
