@@ -1570,6 +1570,460 @@ queueMicrotask(() => {
   update();
 })();
 
+// 11-1-3-3. VR 소개 영역과 이미지 상단의 장식 레이어를 정렬한다.
+(() => {
+  const track = document.querySelector(".vr-track");
+  const section = track?.closest(".vr-experience");
+  const flow = section?.querySelector(".vr-deep-flow");
+  const intro = section?.querySelector(".vr-intro");
+  const surface = track?.querySelector(".vr-water-surface");
+  const stage = track?.querySelector(".vr-stage");
+  const image = stage?.querySelector(".vr-background");
+  if (!flow || !intro || !surface || !image) return;
+
+  const deepFlow = matchMedia("(min-width: 601px)");
+  const tablet = matchMedia(document.querySelector('link[href="./css/tablet.css"]').media);
+  const flowArt = flow.querySelector(".vr-deep-flow-art");
+  const readingSpots = flowArt.querySelectorAll("#vr-flow-reading-mask ellipse");
+  const alignReadingMask = artBox => {
+    const introBox = intro.getBoundingClientRect();
+    const range = document.createRange();
+    const unitX = flowArt.viewBox.baseVal.width / artBox.width;
+    const unitY = flowArt.viewBox.baseVal.height / artBox.height;
+    const boxes = [...intro.children].map(text => {
+      range.selectNodeContents(text);
+      const ink = range.getBoundingClientRect();
+      const box = text.getBoundingClientRect();
+      // 등장 모션의 일시적인 이동을 제외한 실제 문구 위치에 맞춘다.
+      return [
+        (introBox.left + text.offsetLeft + ink.left - box.left + ink.width / 2 - artBox.left) * unitX,
+        (introBox.top + text.offsetTop + ink.top - box.top + ink.height / 2 - artBox.top) * unitY,
+        (ink.width / 2 + 44) * unitX,
+        (ink.height / 2 + 22) * unitY
+      ];
+    });
+    readingSpots.forEach((ellipse, index) => {
+      const [cx, cy, rx, ry] = boxes[index];
+      ellipse.setAttribute("cx", cx);
+      ellipse.setAttribute("cy", cy);
+      ellipse.setAttribute("rx", rx);
+      ellipse.setAttribute("ry", ry);
+    });
+  };
+  flow.querySelectorAll(".vr-flow-specks circle").forEach((speck, index) => {
+    speck.style.setProperty("--vr-flow-speck-phase", `${-((index * 1.618) % 6.65)}s`);
+  });
+  const alignBackground = () => {
+    if (deepFlow.matches) {
+      const sectionTop = section.getBoundingClientRect().top;
+      const height = track.getBoundingClientRect().top - sectionTop;
+      section.style.setProperty("--vr-flow-intro-height", `${height}px`);
+      if (tablet.matches) {
+        const artBox = flowArt.getBoundingClientRect();
+        const rise = sectionTop - flow.getBoundingClientRect().top;
+        if (artBox.width && artBox.height) {
+          section.style.setProperty("--vr-flow-shift-y", `${rise * flowArt.viewBox.baseVal.height / artBox.height}px`);
+          alignReadingMask(artBox);
+        }
+      }
+    }
+    if (!image.naturalWidth || !image.naturalHeight) return;
+    const imageBox = image.getBoundingClientRect();
+    if (!imageBox.width || !imageBox.height) return;
+    const stageBox = stage.getBoundingClientRect();
+    track.style.setProperty("--vr-water-scene-offset", `${stageBox.top - imageBox.top}px`);
+    if (deepFlow.matches) {
+      section.style.setProperty("--vr-flow-image-gap", `${Math.max(0, imageBox.top - stageBox.top)}px`);
+      return;
+    }
+
+    const imageScale = Math.max(imageBox.width / image.naturalWidth, imageBox.height / image.naturalHeight);
+    const coverWidth = image.naturalWidth * imageScale;
+    // 세로 이미지 해수면의 가장 밝은 띠 중심은 원본 가로의 약 33% 지점이다.
+    const sourceX = imageBox.left - stageBox.left + (imageBox.width - coverWidth) / 2 + .33 * coverWidth;
+    track.style.setProperty("--vr-water-source", `${sourceX}px`);
+  };
+  alignBackground();
+  image.addEventListener("load", alignBackground);
+  window.addEventListener("resize", alignBackground);
+  tablet.addEventListener("change", alignBackground);
+  document.fonts?.ready.then(() => { if (tablet.matches) alignBackground(); });
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(alignBackground);
+    observer.observe(intro);
+    observer.observe(image);
+    observer.observe(stage);
+  }
+
+  if (!("IntersectionObserver" in window)) return;
+  const visible = new Set();
+  const update = () => {
+    const active = !document.hidden && visible.has(deepFlow.matches ? flow : surface);
+    track.classList.toggle("is-water-visible", active);
+    flow.classList.toggle("is-flow-visible", active && deepFlow.matches);
+  };
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) visible.add(target);
+      else visible.delete(target);
+    }
+    update();
+  }, { rootMargin: "-50px 0px 0px" });
+  observer.observe(flow);
+  observer.observe(surface);
+  deepFlow.addEventListener("change", () => {
+    alignBackground();
+    update();
+  });
+  document.addEventListener("visibilitychange", update);
+})();
+
+// 11-1-3-3. 소개글 장식은 About 트랙의 실제 양 끝에 맞춘다.
+(() => {
+  const track = document.querySelector(".about-story-track");
+  if (!track) return;
+
+  const aboutWires = [
+    [[20, .32, 2.75, .16], [157, .81, 3.2, .37]],
+    [[177, 1.48, 3.85, .63], [26, .47, 3.05, .84]]
+  ];
+  const createSvg = (name, attributes) => {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+    return node;
+  };
+  const addStop = (gradient, offset, color, opacity) => {
+    gradient.append(createSvg("stop", { offset, "stop-color": color, "stop-opacity": opacity }));
+  };
+  const starPlacement = {
+    about: {
+      emphasis: true, counts: [13, 11], ranges: [[2.5, 32], [77, 97.5]], top: 4, bottom: 96,
+      tabletCounts: [9, 8], mobileCounts: [5, 4], mobileRanges: [[3.6, 6], [94, 96.4]]
+    },
+    exhibition: { counts: [8, 9], ranges: [[2, 29], [71, 98]], top: 4, bottom: 95 }
+  };
+  const starTablet = matchMedia("(max-width: 1024px)");
+  const starMobile = matchMedia("(max-width: 600px)");
+  const starReducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const between = (low, high) => low + Math.random() * (high - low);
+
+  const createStars = intro => {
+    const placement = starPlacement[intro];
+    const { emphasis } = placement;
+    const svg = createSvg("svg", { class: "intro-wireframe-stars", focusable: "false" });
+    if (emphasis) {
+      const definitions = createSvg("defs", {});
+      [["white", "#f0faff"], ["cyan", "#bceeff"]].forEach(([name, core]) => {
+        const glow = createSvg("radialGradient", { id: `about-star-${name}` });
+        addStop(glow, 0, core, 1);
+        addStop(glow, .38, core, .95);
+        addStop(glow, .57, "#70bcff", .36);
+        addStop(glow, 1, "#61b5ff", 0);
+        definitions.append(glow);
+      });
+      svg.append(definitions);
+    }
+    const marks = placement.counts.flatMap((count, side) => Array.from({ length: count }, (_, index) => {
+      const cross = !emphasis && index % 4 === 1;
+      const accent = emphasis && index % 4 === 1 && (index + side) % 3 !== 0;
+      const glow = emphasis ? accent : cross && (index + side + 1) % 3 === 1;
+      const tint = ["#79aeda", "#8ed6f4", "#daeeff"][(index + side) % 3];
+      const classNames = ["intro-wireframe-star"];
+      if (glow) classNames.push("intro-wireframe-star--glow");
+      if (emphasis) classNames.push("intro-wireframe-star--about");
+      if (accent) classNames.push("intro-wireframe-star--accent");
+      const mark = createSvg("svg", {
+        class: classNames.join(" "),
+        width: 8, height: 8
+      });
+      if (emphasis) {
+        const color = accent || (index + side) % 3 === 1 ? "white" : "cyan";
+        mark.append(createSvg("circle", {
+          cx: 0, cy: 0, r: accent ? between(4.1, 5.7) : between(1.9, 3.55),
+          fill: `url(#about-star-${color})`
+        }));
+      } else if (cross) {
+        const size = between(1.45, 2.8);
+        const stem = size * 1.18;
+        mark.append(createSvg("path", {
+          d: `M${-size} 0 L-.32 -.32 L0 ${-stem} L.32 -.32 L${size} 0 L.32 .32 L0 ${stem} L-.32 .32 Z`,
+          fill: tint
+        }));
+      } else {
+        mark.append(createSvg("circle", { cx: 0, cy: 0, r: between(.42, .84), fill: tint }));
+      }
+      svg.append(mark);
+      return { mark, side, index, cross, accent, y: null, animation: null };
+    }));
+    return { svg, marks, placement };
+  };
+
+  const stopStar = star => {
+    star.animation?.cancel();
+    star.animation = null;
+  };
+
+  const playStar = (star, placement, density, range, first) => {
+    const band = (placement.bottom - placement.top) / density;
+    const low = placement.top + band * star.index;
+    const high = low + band;
+    const middle = (low + high) / 2;
+    const useTop = star.y === null ? Math.random() < .5 : star.y >= middle;
+    // 첫 프레임과 마지막 프레임 모두 투명하므로 이때만 좌표를 바꾼다.
+    star.y = useTop ? between(low, middle - 2) : between(middle + 2, high);
+    star.mark.setAttribute("x", `${between(...range)}%`);
+    star.mark.setAttribute("y", `${star.y}%`);
+
+    const { emphasis } = placement;
+    const peak = emphasis
+      ? (star.accent ? between(.95, 1) : between(.66, .93))
+      : (star.cross ? between(.42, .72) : between(.25, .57));
+    const frames = [
+      { opacity: 0, easing: "ease-out" },
+      { opacity: peak, offset: emphasis ? between(.15, .25) : between(.34, .52), easing: "ease-in-out" },
+      { opacity: 0 }
+    ];
+    const target = emphasis ? star.mark.firstElementChild : star.mark;
+    const delay = emphasis
+      ? (first ? star.index * 25 + between(15, 210) : between(30, 145))
+      : (first ? star.index * 55 + between(25, 360) : between(75, 430));
+    const animation = target.animate(frames, {
+      duration: emphasis ? between(720, 1340) : between(800, 1800),
+      delay,
+      fill: "both"
+    });
+    star.animation = animation;
+    animation.finished.then(() => {
+      if (star.animation !== animation) return;
+      animation.cancel();
+      playStar(star, placement, density, range, false);
+    }, () => {});
+  };
+
+  const updateStars = ({ marks, placement }, visible) => {
+    if (!Element.prototype.animate) return;
+    const counts = starMobile.matches ? placement.mobileCounts ?? [3, 2]
+      : starTablet.matches ? placement.tabletCounts ?? [6, 5] : placement.counts;
+    const ranges = starMobile.matches ? placement.mobileRanges ?? [[1.4, 6.3], [93.8, 98.3]]
+      : starTablet.matches ? [[1.8, 15], [88.5, 98]] : placement.ranges;
+    marks.forEach(star => {
+      if (!visible || starReducedMotion.matches || star.index >= counts[star.side]) stopStar(star);
+      else if (!star.animation) playStar(star, placement, counts[star.side], ranges[star.side], true);
+    });
+  };
+
+  const drawAboutLights = (side, wires) => {
+    const svg = createSvg("svg", {
+      class: `intro-wireframe-side intro-wireframe-side--${side}`,
+      viewBox: "0 0 200 320",
+      preserveAspectRatio: "none",
+      focusable: "false"
+    });
+    const definitions = createSvg("defs", {});
+    const gradientId = `about-falling-light-${side}`;
+    const gradient = createSvg("linearGradient", {
+      id: gradientId, gradientUnits: "userSpaceOnUse", x1: 0, y1: -100, x2: 0, y2: 0
+    });
+    const trail = side === "left" ? "#4598e5" : "#5bbbea";
+    addStop(gradient, 0, trail, 0);
+    addStop(gradient, .45, trail, .25);
+    addStop(gradient, .8, trail, .66);
+    addStop(gradient, 1, "#b6e6ff", 1);
+    definitions.append(gradient);
+    svg.append(definitions);
+
+    wires.forEach(([x, length, time, phase]) => {
+      const beam = createSvg("path", {
+        class: "about-falling-light", d: `M${x} -100 V0`,
+        stroke: `url(#${gradientId})`, "stroke-width": length > 1 ? 1.8 : 1.2,
+        "stroke-linecap": "round", "vector-effect": "non-scaling-stroke"
+      });
+      beam.style.setProperty("--curtain-time", `${time}s`);
+      beam.style.setProperty("--curtain-delay", `${-time * phase}s`);
+      beam.style.setProperty("--curtain-length", length);
+      beam.style.setProperty("--curtain-brightness", length > 1 ? .86 : .7);
+      beam.style.setProperty("--curtain-rest", `${320 * phase}px`);
+      svg.append(beam);
+    });
+    return svg;
+  };
+
+  const drawCurtain = () => {
+    const svg = createSvg("svg", {
+      class: "exhibition-curtain", viewBox: "0 0 1000 320",
+      preserveAspectRatio: "none", focusable: "false"
+    });
+    const definitions = createSvg("defs", {});
+    const palette = [
+      ["#367bdc", "#77bafa"],
+      ["#4999dd", "#8de3fd"],
+      ["#6bb0e8", "#dfedff"],
+      ["#626ed6", "#b5bdff"]
+    ];
+    palette.forEach(([trail, tip], index) => {
+      const gradient = createSvg("linearGradient", {
+        id: `exhibition-curtain-light-${index}`, gradientUnits: "userSpaceOnUse",
+        x1: 0, y1: -100, x2: 0, y2: 0
+      });
+      addStop(gradient, 0, trail, 0);
+      addStop(gradient, .4, trail, .24);
+      addStop(gradient, .78, trail, .64);
+      addStop(gradient, 1, tip, 1);
+      definitions.append(gradient);
+    });
+    svg.append(definitions);
+
+    // 그룹마다 간격을 달리하고, 좁은 화면에서도 남는 선은 바깥쪽부터 고르게 배치한다.
+    const positions = [
+      [25, 46, 91, 126, 155, 220, 247, 296, 36, 74, 132, 195, 310, 43, 111, 147, 241, 270],
+      [973, 944, 919, 872, 846, 809, 759, 712, 961, 937, 896, 854, 724, 951, 860, 837, 791, 751, 689]
+    ];
+    positions.forEach((side, sideIndex) => {
+      const group = createSvg("g", {
+        class: `exhibition-curtain-side exhibition-curtain-side--${sideIndex ? "right" : "left"}`
+      });
+      side.forEach((x, index) => {
+        const bright = (index + sideIndex * 2) % 5 === 1;
+        const tint = bright ? 2 : (index + sideIndex) % 6 === 3 ? 3 : (index + sideIndex) % 2;
+        const beam = createSvg("path", {
+          class: bright ? "exhibition-curtain-beam exhibition-curtain-beam--glow" : "exhibition-curtain-beam",
+          d: `M${x} -100 V0`, stroke: `url(#exhibition-curtain-light-${tint})`,
+          "stroke-width": bright ? between(1.6, 2.5) : between(.7, 1.55),
+          "stroke-linecap": "round", "vector-effect": "non-scaling-stroke"
+        });
+        const time = between(2.5, 5);
+        const phase = ((index * 7 + sideIndex * 3) % side.length + between(.15, .85)) / side.length;
+        beam.style.setProperty("--curtain-time", `${time}s`);
+        beam.style.setProperty("--curtain-delay", `${-time * phase}s`);
+        beam.style.setProperty("--curtain-length", bright ? between(.85, 1.55) : between(.35, 1.4));
+        beam.style.setProperty("--curtain-brightness", bright ? between(.85, 1) : between(.48, .78));
+        beam.style.setProperty("--curtain-rest", `${320 * phase}px`);
+        group.append(beam);
+      });
+      svg.append(group);
+    });
+    return svg;
+  };
+
+  const layers = ["about", "exhibition"].map(intro => {
+    const layer = document.createElement("div");
+    layer.className = `intro-wireframe intro-wireframe--${intro}`;
+    layer.setAttribute("aria-hidden", "true");
+    const stars = createStars(intro);
+    layer.append(stars.svg);
+    if (intro === "about") {
+      const [left, right] = aboutWires;
+      layer.append(drawAboutLights("left", left), drawAboutLights("right", right));
+    } else {
+      layer.append(drawCurtain());
+    }
+    return { layer, stars };
+  });
+  track.append(...layers.map(({ layer }) => layer));
+  const exhibitionLayer = layers[1].layer;
+  const exhibitionIntro = document.querySelector(".exhibition-intro");
+  const placeExhibitionCurtain = () => {
+    const parent = starTablet.matches && !starMobile.matches ? exhibitionIntro : track;
+    if (parent && exhibitionLayer.parentNode !== parent) parent.append(exhibitionLayer);
+  };
+  placeExhibitionCurtain();
+  if (!("IntersectionObserver" in window)) return;
+
+  const visibleLayers = new Set();
+  const update = () => {
+    layers.forEach(({ layer, stars }) => {
+      const visible = !document.hidden && visibleLayers.has(layer);
+      layer.classList.toggle("is-visible", visible);
+      updateStars(stars, visible);
+    });
+  };
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) visibleLayers.add(target);
+      else visibleLayers.delete(target);
+    }
+    update();
+  });
+  layers.forEach(({ layer }) => observer.observe(layer));
+  document.addEventListener("visibilitychange", update);
+  starReducedMotion.addEventListener("change", update);
+  const resizeStars = () => {
+    placeExhibitionCurtain();
+    layers.forEach(({ stars }) => stars.marks.forEach(stopStar));
+    update();
+  };
+  starTablet.addEventListener("change", resizeStars);
+  starMobile.addEventListener("change", resizeStars);
+})();
+
+// 태블릿 Archive 입자는 소개 영역이 화면에 있을 때만 재생한다.
+(() => {
+  const archiveStage = document.querySelector(".archive-stage");
+  if (!archiveStage) return;
+
+  const tablet = matchMedia(document.querySelector('link[href="./css/tablet.css"]').media);
+  let visible = false;
+  let field = null;
+  const update = () => {
+    field?.classList.toggle("is-visible", !document.hidden && visible);
+  };
+  const observer = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (target === field) visible = isIntersecting;
+    }
+    update();
+  }) : null;
+
+  const createArchiveField = () => {
+    const field = document.createElement("div");
+    field.className = "archive-data-field";
+    field.setAttribute("aria-hidden", "true");
+    const positions = [
+      [13, 13], [90, 18], [21, 23], [78, 27], [7, 28], [94, 33],
+      [17, 36], [86, 40], [5, 43], [23, 45], [96, 45], [81, 50],
+      [11, 53], [88, 56], [19, 57], [4, 62], [92, 63], [75, 64],
+      [27, 65], [12, 68], [85, 70], [33, 72], [69, 73], [96, 74],
+      [8, 75], [48, 77], [22, 78], [79, 80], [60, 80], [89, 82],
+      [15, 83], [37, 84], [73, 85], [4, 86], [54, 88], [94, 89],
+      [23, 91], [67, 92], [83, 93], [43, 96],
+      [6, 18], [25, 16], [76, 15], [96, 23], [11, 32], [91, 29], [3, 49],
+      [98, 55], [16, 63], [84, 64], [32, 78], [65, 83], [29, 89], [72, 95]
+    ];
+    positions.forEach(([x, y], index) => {
+      const node = document.createElement("span");
+      const strong = index % 5 === 2;
+      const period = 3.2 + (index * 13 % 23) * .13;
+      node.style.setProperty("--node-x", `${x}%`);
+      node.style.setProperty("--node-y", `${y}%`);
+      node.style.setProperty("--node-size", `${strong ? 3.2 : 1.7 + (index % 4) * .27}px`);
+      node.style.setProperty("--node-color", strong ? "#e0f4ff" : index % 3 === 0 ? "#91d9ff" : "#61c5fd");
+      node.style.setProperty("--node-peak", strong ? ".98" : String(.65 + (index % 4) * .085));
+      node.style.setProperty("--node-period", `${period}s`);
+      node.style.setProperty("--node-phase", `${-period * (index * .618 % 1)}s`);
+      field.append(node);
+    });
+    return field;
+  };
+
+  const sync = () => {
+    if (!tablet.matches) {
+      if (field) {
+        observer?.unobserve(field);
+        field.remove();
+        field = null;
+      }
+      visible = false;
+      return;
+    }
+    field = createArchiveField();
+    archiveStage.append(field);
+    observer?.observe(field);
+  };
+  sync();
+  tablet.addEventListener("change", sync);
+  document.addEventListener("visibilitychange", update);
+})();
+
 // 08. Floor Guide — 이미지 준비 중에는 이전 장면을 유지한다.
 (() => {
   const guide = document.querySelector("#floor-guide");

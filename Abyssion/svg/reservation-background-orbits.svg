@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1671" height="1621" viewBox="0 -320 1671 1621">
+  <style>
+    svg:has(#tablet:target) .upper-decoration { display: none; }
+    .tablet-upper-decoration { display: none; }
+    svg:has(#tablet:target) .tablet-upper-decoration { display: inline; }
+    .tablet-upper-short-pulse { offset-path: url(#tablet-upper-short); --duration: 1.95s; }
+    .tablet-upper-mid-pulse { offset-path: url(#tablet-upper-mid); --duration: 2.35s; }
+    .tablet-upper-long-pulse { offset-path: url(#tablet-upper-long); --duration: 3.55s; }
+    .upper-pulse { offset-path: url(#upper-arc); --duration: 4.2s; }
+    .lower-pulse { offset-path: url(#lower-arc); --duration: 4.8s; }
+    .upper-echo { offset-path: url(#upper-companion); --duration: 5.6s; }
+    .lower-echo { offset-path: url(#lower-companion); --duration: 6.5s; }
+    .upper-image-pulse { offset-path: url(#upper-image-track); --duration: 2.83s; }
+    .lower-image-pulse { offset-path: url(#lower-image-track); --duration: 3.4s; }
+    .planet-pulse { offset-path: url(#planet-ring); --duration: 2.9s; }
+    .planet-inner-pulse { offset-path: url(#planet-inner-extension); --duration: 5.35s; }
+    .planet-outer-pulse { offset-path: url(#planet-outer-extension); --duration: 7.25s; }
+    @media (prefers-reduced-motion: no-preference) {
+      .pulse {
+        offset-anchor: 0 0;
+        offset-rotate: auto;
+        animation: travel var(--duration) linear var(--phase) infinite;
+      }
+      .pulse > use {
+        animation: shimmer var(--duration) linear var(--phase) infinite;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pulse { display: none; }
+    }
+    @keyframes travel {
+      from { offset-distance: 0%; }
+      to { offset-distance: 100%; }
+    }
+    @keyframes shimmer {
+      0%, 100% { opacity: 0; }
+      10% { opacity: .5; }
+      24%, 63% { opacity: 1; }
+      43% { opacity: .68; }
+      86% { opacity: .35; }
+    }
+  </style>
+  <view id="tablet" viewBox="0 -320 1671 1621"/>
+  <defs>
+    <linearGradient id="upper-light" gradientUnits="userSpaceOnUse" x1="530" y1="54" x2="1632" y2="-195">
+      <stop stop-color="#68b6dd" stop-opacity="0"/>
+      <stop offset=".12" stop-color="#7cbadf" stop-opacity=".36"/>
+      <stop offset=".35" stop-color="#64a4ca" stop-opacity=".16"/>
+      <stop offset=".59" stop-color="#71b6d8" stop-opacity=".36"/>
+      <stop offset=".79" stop-color="#437caa" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#437caa" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="lower-light" gradientUnits="userSpaceOnUse" x1="35" y1="1128" x2="1132" y2="850">
+      <stop stop-color="#368ba8" stop-opacity="0"/>
+      <stop offset=".25" stop-color="#438cae" stop-opacity=".23"/>
+      <stop offset=".48" stop-color="#66acd1" stop-opacity=".15"/>
+      <stop offset=".71" stop-color="#66acd1" stop-opacity=".39"/>
+      <stop offset=".88" stop-color="#83c7e6" stop-opacity=".23"/>
+      <stop offset="1" stop-color="#83c7e6" stop-opacity="0"/>
+    </linearGradient>
+    <path id="upper-arc" d="M530 54 C718 -163.5 1226 -177 1632 -127"/>
+    <path id="upper-companion" d="M548 68 C740 -143.4 1223 -159 1608 -113"/>
+    <!-- The guide traces fan out from the left-hand ring in raster coordinates. -->
+    <path id="tablet-upper-short" d="M257 55 C281 43 309 25 328 8 C348 -9 360 -39 376 -64"/>
+    <path id="tablet-upper-mid" d="M283 68 C303 58 323 46 335 36 C352 21 366 5 388 -28 S419 -73 443 -89"/>
+    <path id="tablet-upper-long" d="M310 93 C328 84 351 69 369 54 C405 24 417 -10 438 -33 C479 -78 551 -103 629 -103 C657 -103 687 -103 710 -104"/>
+    <linearGradient id="tablet-upper-light" gradientUnits="userSpaceOnUse" x1="0" y1="45" x2="0" y2="-115">
+      <stop stop-color="#6ebde5" stop-opacity=".45"/>
+      <stop offset=".36" stop-color="#9ad5ef" stop-opacity=".7"/>
+      <stop offset=".73" stop-color="#67acd4" stop-opacity=".56"/>
+      <stop offset="1" stop-color="#558bb6" stop-opacity=".28"/>
+    </linearGradient>
+    <linearGradient id="tablet-upper-tip-fade" x1="0%" x2="100%">
+      <stop offset=".52" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="tablet-upper-tip-mask" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox">
+      <rect width="1" height="1" fill="url(#tablet-upper-tip-fade)"/>
+    </mask>
+    <linearGradient id="tablet-upper-gap-fade" gradientUnits="userSpaceOnUse" x1="0" y1="-113" x2="0" y2="54">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".135" stop-color="#fff"/>
+      <stop offset=".67" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="tablet-upper-gap" maskUnits="userSpaceOnUse" x="205" y="-113" width="560" height="167">
+      <rect x="205" y="-113" width="560" height="167" fill="url(#tablet-upper-gap-fade)"/>
+    </mask>
+    <path id="lower-arc" d="M1132 850 C784 1048 440 1170 35 1128"/>
+    <path id="lower-companion" d="M1138 864 C797 1058 450 1184 66 1146"/>
+    <!-- Motion-only paths follow the raster highlights, then share the start of each main arc. -->
+    <path id="upper-image-track" d="M60 237 C190 253 330 211 450 123 C480 101 506 81.77 530 54 C575.12 1.8 638.672 -38.6496 714.8223 -69.2911"/>
+    <path id="lower-image-track" d="M1650 644 C1460 702 1278 766.93 1132 850 C1055.44 893.56 979.0736 933.4416 902.2087 968.7078"/>
+    <path id="planet-ring" d="M1350 858 C1350 816 1459 763 1553 758 C1614 754 1655 762 1656 793 C1658 846 1536 902 1436 903 C1384 904 1350 886 1350 858 Z"/>
+    <!-- Wider copies share the raster ring's center and tilt. Only their lower arcs are visible. -->
+    <path id="planet-inner-extension" d="M1197 886.05 C1197 808.35 1398.65 710.3 1572.55 701.05 C1685.4 693.65 1761.25 708.45 1763.1 765.8 C1766.8 863.85 1541.1 967.45 1356.1 969.3 C1259.9 971.15 1197 937.85 1197 886.05 Z"/>
+    <path id="planet-outer-extension" d="M1080 907.5 C1080 802.5 1352.5 670 1587.5 657.5 C1740 647.5 1842.5 667.5 1845 745 C1850 877.5 1545 1017.5 1295 1020 C1165 1022.5 1080 977.5 1080 907.5 Z"/>
+    <linearGradient id="planet-extension-light" gradientUnits="userSpaceOnUse" x1="0" y1="854" x2="0" y2="1035">
+      <stop stop-color="#3c6b89" stop-opacity="0"/>
+      <stop offset=".34" stop-color="#5885a3" stop-opacity=".15"/>
+      <stop offset=".61" stop-color="#77a7c4" stop-opacity=".39"/>
+      <stop offset="1" stop-color="#527c99" stop-opacity=".16"/>
+    </linearGradient>
+    <linearGradient id="planet-pulse-fade" gradientUnits="userSpaceOnUse" x1="0" y1="843" x2="0" y2="959">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <mask id="planet-visible-arc" maskUnits="userSpaceOnUse" x="1040" y="820" width="840" height="240">
+      <rect x="1040" y="820" width="840" height="240" fill="url(#planet-pulse-fade)"/>
+    </mask>
+    <filter id="scattered-light" x="-.05" y="-.12" width="1.1" height="1.24">
+      <feGaussianBlur stdDeviation="2.4"/>
+    </filter>
+    <linearGradient id="pulse-tail" gradientUnits="userSpaceOnUse" x1="-54" x2="3">
+      <stop stop-color="#53a1ca" stop-opacity="0"/>
+      <stop offset=".52" stop-color="#6ebce5" stop-opacity=".23"/>
+      <stop offset=".9" stop-color="#a1daf5" stop-opacity=".76"/>
+      <stop offset="1" stop-color="#d5f2ff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="pulse-halo">
+      <stop stop-color="#6fc4ef" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#4089be" stop-opacity="0"/>
+    </radialGradient>
+    <g id="orbit-light">
+      <ellipse cx="-7" rx="20" ry="6.5" fill="url(#pulse-halo)"/>
+      <path d="M-54 0 Q-24 -.45 -1 -1.3 Q5 0 -1 1.3 Q-24 .45 -54 0" fill="url(#pulse-tail)"/>
+      <ellipse rx="2.6" ry="1.5" fill="#d8f3ff"/>
+    </g>
+  </defs>
+  <g class="tablet-upper-decoration" mask="url(#tablet-upper-gap)">
+    <g fill="none" stroke="url(#tablet-upper-light)">
+      <g mask="url(#tablet-upper-tip-mask)">
+        <use href="#tablet-upper-long" stroke-width="3.7" opacity=".35" filter="url(#scattered-light)"/>
+        <use href="#tablet-upper-long" stroke-width="1.35"/>
+      </g>
+      <use href="#tablet-upper-short" stroke-width="1" opacity=".66" mask="url(#tablet-upper-tip-mask)"/>
+      <use href="#tablet-upper-mid" stroke-width="1.16" opacity=".79" mask="url(#tablet-upper-tip-mask)"/>
+    </g>
+    <g>
+      <g class="pulse tablet-upper-short-pulse" opacity=".54" style="--phase: -.47s"><use href="#orbit-light" transform="scale(.55)"/></g>
+      <g class="pulse tablet-upper-mid-pulse" opacity=".67" style="--phase: -1.35s"><use href="#orbit-light" transform="scale(.68)"/></g>
+      <g class="pulse tablet-upper-long-pulse" opacity=".83" style="--phase: -2.1s"><use href="#orbit-light" transform="scale(.86)"/></g>
+    </g>
+  </g>
+  <g fill="none">
+    <g stroke-width="3.5" opacity=".44" filter="url(#scattered-light)">
+      <use class="upper-decoration" href="#upper-arc" stroke="url(#upper-light)"/>
+      <use href="#lower-arc" stroke="url(#lower-light)"/>
+    </g>
+    <use class="upper-decoration" href="#upper-arc" stroke="url(#upper-light)" stroke-width="1.15"/>
+    <use href="#lower-arc" stroke="url(#lower-light)" stroke-width="1.2"/>
+    <use class="upper-decoration" href="#upper-companion" stroke="url(#upper-light)" stroke-width=".75" opacity=".43"/>
+    <use href="#lower-companion" stroke="url(#lower-light)" stroke-width=".75" opacity=".42"/>
+  </g>
+  <g fill="none" stroke="url(#planet-extension-light)">
+    <use href="#planet-inner-extension" stroke-width="1.05"/>
+    <use href="#planet-outer-extension" stroke-width=".85" opacity=".76"/>
+  </g>
+  <g opacity=".83">
+    <g class="pulse upper-pulse upper-decoration" style="--phase: -.5s"><use href="#orbit-light"/></g>
+    <g class="pulse upper-pulse upper-decoration" style="--phase: -1.7s"><use href="#orbit-light"/></g>
+    <g class="pulse upper-pulse upper-decoration" style="--phase: -3.25s"><use href="#orbit-light"/></g>
+    <g class="pulse lower-pulse" style="--phase: -.85s"><use href="#orbit-light"/></g>
+    <g class="pulse lower-pulse" style="--phase: -2.55s"><use href="#orbit-light"/></g>
+    <g class="pulse lower-pulse" style="--phase: -3.8s"><use href="#orbit-light"/></g>
+    <g class="pulse upper-image-pulse upper-decoration" style="--phase: -.64s"><use href="#orbit-light"/></g>
+    <g class="pulse lower-image-pulse" style="--phase: -1.63s"><use href="#orbit-light"/></g>
+  </g>
+  <g opacity=".47">
+    <g class="pulse upper-echo upper-decoration" style="--phase: -1.6s"><use href="#orbit-light" transform="scale(.62)"/></g>
+    <g class="pulse upper-echo upper-decoration" style="--phase: -4.0s"><use href="#orbit-light" transform="scale(.62)"/></g>
+    <g class="pulse lower-echo" style="--phase: -2.1s"><use href="#orbit-light" transform="scale(.62)"/></g>
+    <g class="pulse lower-echo" style="--phase: -5.6s"><use href="#orbit-light" transform="scale(.62)"/></g>
+  </g>
+  <g opacity=".72">
+    <g class="pulse planet-pulse" style="--phase: -.48s"><use href="#orbit-light" transform="scale(.76)"/></g>
+    <g class="pulse planet-pulse" style="--phase: -1.76s"><use href="#orbit-light" transform="scale(.68)"/></g>
+  </g>
+  <g opacity=".68" mask="url(#planet-visible-arc)">
+    <g class="pulse planet-inner-pulse" style="--phase: -3.65s"><use href="#orbit-light" transform="scale(.76)"/></g>
+    <g class="pulse planet-inner-pulse" style="--phase: -4.92s"><use href="#orbit-light" transform="scale(.65)"/></g>
+    <g class="pulse planet-outer-pulse" style="--phase: -5.25s"><use href="#orbit-light" transform="scale(.7)"/></g>
+    <g class="pulse planet-outer-pulse" style="--phase: -6.81s"><use href="#orbit-light" transform="scale(.61)"/></g>
+  </g>
+</svg>

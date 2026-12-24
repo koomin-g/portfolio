@@ -306,6 +306,24 @@
   --immersive-height: min(110vw, calc(100vh - var(--header-height)));
 }
 
+.exhibition-intro {
+  position: relative;
+  isolation: isolate;
+}
+
+.exhibition-intro > .intro-wireframe--exhibition {
+  --curtain-travel: 422px;
+  inset-block: calc(-1 * clamp(94px, 13vw, 142px)) -56px;
+  height: auto;
+  z-index: -1;
+  opacity: 1;
+  translate: none;
+  mask-image: radial-gradient(ellipse 34% 88% at 50% 58%, #0002 25%, #000 100%);
+}
+
+.exhibition-curtain-side { transform: scaleX(.86) scaleY(1.12); }
+.exhibition-curtain-beam:nth-child(-n + 15) { display: inline; }
+
 .exhibition-heading {
   margin-top: min(80px, 8vw);
   font-size: clamp(28px, 3.125vw, 32px);
@@ -465,7 +483,9 @@
 
 /* 09-5. VR Experience — 세로 선택 화면, PC와 공유하는 영상 모달 */
 .vr-experience {
-  margin-top: calc(174px - var(--section-gap));
+  --vr-exhibition-gap: 174px;
+  --vr-flow-rise: calc(var(--vr-exhibition-gap) - 90px);
+  margin-top: calc(var(--vr-exhibition-gap) - var(--section-gap));
 }
 
 .vr-label {
@@ -486,6 +506,50 @@
 .vr-track {
   height: auto;
   margin-top: min(180px, 17.58vw);
+}
+
+.vr-experience {
+  --vr-flow-overlap: clamp(115px, 18vw, 182px);
+}
+
+.vr-intro {
+  position: relative;
+  z-index: 2;
+}
+
+/* 배경만 전시 아래 여백으로 확장하고 소개와 이미지의 위치는 유지한다. */
+.vr-deep-flow {
+  z-index: 1;
+  top: calc(-1 * var(--vr-flow-rise));
+  height: calc(var(--vr-flow-art-height) + var(--vr-flow-rise));
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(to bottom, transparent, #000 40px,
+    #000 calc(var(--vr-flow-rise) + var(--vr-flow-intro-height) - 34px),
+    #000a calc(var(--vr-flow-rise) + var(--vr-flow-intro-height) + 44px), transparent),
+    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-composite: intersect;
+}
+
+.vr-deep-flow > .vr-deep-flow-art { overflow: visible; }
+.vr-water-overlap { display: none; }
+.vr-flow-wave-layer { mask: url(#vr-flow-reading-mask); }
+.vr-flow-waves--upper { transform: translateY(-69px); }
+.vr-flow-waves--middle { transform: translateY(calc(34px + .54 * var(--vr-flow-shift-y, 0px))) scaleY(.73); }
+.vr-flow-waves--lower { transform: translateY(calc(-139px + var(--vr-flow-shift-y, 0px))); }
+#vr-deep-flow-shapes > ellipse,
+#vr-flow-text-mask > ellipse,
+.vr-flow-specks { transform: translateY(var(--vr-flow-shift-y, 0px)); }
+
+.vr-flow-specks {
+  mask-image: linear-gradient(transparent, #000 13%);
+  mask-origin: view-box;
+  mask-clip: no-clip;
+}
+
+.vr-flow-specks circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  scale: 1.6;
 }
 
 .vr-stage {
@@ -701,10 +765,61 @@
 }
 
 .archive-copy {
-  position: static;
+  position: relative;
+  inset: auto;
+  isolation: isolate;
   transform: none;
   grid-row: 1;
   margin-bottom: min(54px, 5.3vw);
+}
+
+.archive-copy::before {
+  content: "";
+  position: absolute;
+  inset: -42px 0 -104px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 49% 50% at 50% 50%,
+    color-mix(in srgb, var(--color-background) 94%, transparent) 36%,
+    color-mix(in srgb, var(--color-background) 89%, transparent) 60%,
+    color-mix(in srgb, var(--color-background) 70%, transparent) 82%,
+    transparent);
+}
+
+.archive-data-field {
+  position: absolute;
+  grid-area: 1 / 1 / 2 / 2;
+  inset: -26px 0 calc(-1 * clamp(90px, 12vw, 126px));
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 78%, transparent);
+}
+
+.archive-data-field > span {
+  position: absolute;
+  left: var(--node-x);
+  top: var(--node-y);
+  width: var(--node-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--node-color);
+  box-shadow: 0 0 5px 1px #279ffdd0;
+  opacity: calc(.36 * var(--node-peak));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .archive-data-field > span {
+    animation: tablet-data-pulse var(--node-period) ease-in-out var(--node-phase) infinite paused;
+  }
+
+  .archive-data-field.is-visible > span { animation-play-state: running; }
+}
+
+@keyframes tablet-data-pulse {
+  0%, 8%, 88%, 100% { opacity: 0; }
+  32%, 45% { opacity: var(--node-peak); }
+  64% { opacity: calc(.66 * var(--node-peak)); }
 }
 
 .archive-label {
@@ -783,11 +898,25 @@
 
 .archive-guidance {
   position: relative;
+  isolation: isolate;
   bottom: auto;
   transform: none;
   margin-top: -7.5vw;
   padding-inline: var(--tablet-inset);
   text-wrap: balance;
+}
+
+.archive-guidance::before {
+  content: "";
+  position: absolute;
+  inset: -56px 0 -32px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 73% 52% at 50% 54%,
+    color-mix(in srgb, var(--color-background) 92%, transparent) 20%,
+    color-mix(in srgb, var(--color-background) 84%, transparent) 49%,
+    color-mix(in srgb, var(--color-background) 52%, transparent) 76%,
+    transparent);
 }
 
 .archive-prompt {
@@ -823,14 +952,14 @@
 /* 09-7. Reservation — 세로 티켓 640 × 880 */
 .reservation {
   margin-top: calc(168px - var(--section-gap));
+  --background-position-x: 16%;
 }
+
+/* 섹션 하단에서 궤도를 감쇠시켜 층별 안내의 긴 곡선으로 잇는다. */
+.reservation-background { --orbit-gap: 88px; }
 
 .reservation-content {
   padding-block: 84px 116px;
-}
-
-.reservation-background > img {
-  object-position: 16% center;
 }
 
 #reservation-title {
@@ -923,8 +1052,11 @@
 .floor-guide {
   margin-top: calc(204px - var(--section-gap));
   padding-block: min(80px, 8vw) min(96px, 10vw);
+  --background-position-x: 0%;
   background-position: left center;
 }
+
+.floor-orbit-layer { display: none; }
 
 .floor-heading {
   margin-bottom: min(22px, 3vw);

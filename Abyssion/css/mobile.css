@@ -701,7 +701,11 @@ html.is-mobile-menu-open body {
 
 /* 10-7. Reservation — 400px 시안, 세로 티켓 340 × 467.5 */
 .reservation-content { padding: 60px 30px 80px; }
-.reservation-background > img { object-position: calc(15% - max(0px, 50vw - 200px)) center; }
+.reservation {
+  --background-position-x: 15%;
+  --background-offset-x: max(0px, 50vw - 200px);
+}
+.reservation-background { --orbit-gap: var(--section-gap); }
 .reservation-label { gap: 10px; font-size: 20px; }
 .reservation-label::before,
 .reservation-label::after { width: 20px; }
@@ -760,6 +764,7 @@ html.is-mobile-menu-open body {
 /* 10-8. Floor Guide — 제목 아래 80px 안에 층 선택 탭을 배치한다. */
 .floor-guide {
   padding-block: 60px 130px;
+  --background-position-x: 56%;
   background-position: 56% center;
 }
 .floor-heading { margin-bottom: calc(var(--intro-image-gap) - 60px); }

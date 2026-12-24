@@ -204,7 +204,160 @@
 .about-story-track {
   --about-scroll-distance: 1200px;
   --about-scene-height: var(--immersive-height);
+  position: relative;
+  isolation: isolate;
   margin-top: 200px;
+}
+
+/* 11-1-3-3. About 이미지 양 끝에서 소개글 가장자리로 이어지는 와이어프레임 */
+.intro-wireframe {
+  --wireframe-stretch: 1.6;
+  position: absolute;
+  z-index: 0;
+  inset-inline: 0;
+  height: calc(var(--wireframe-height) * var(--wireframe-stretch));
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.intro-wireframe--about {
+  --wireframe-left: 19%;
+  --wireframe-right: 7%;
+  --wireframe-height: clamp(270px, 24vw, 440px);
+  bottom: calc(100% - 32px);
+}
+
+.intro-wireframe--exhibition {
+  --wireframe-height: clamp(260px, 22vw, 420px);
+  top: calc(100% - 32px);
+}
+
+.intro-wireframe-side {
+  position: absolute;
+  inset-block: 0;
+  width: 19%;
+  height: 100%;
+}
+
+.intro-wireframe-side--left { left: var(--wireframe-left); }
+.intro-wireframe-side--right { right: var(--wireframe-right); }
+
+.intro-wireframe-stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.intro-wireframe-star {
+  overflow: visible;
+  opacity: 0;
+}
+
+.intro-wireframe-star--glow {
+  filter: drop-shadow(0 0 2px #80cdf36b);
+}
+
+.intro-wireframe-star--about { opacity: 1; }
+
+.intro-wireframe-star--about > * {
+  opacity: 0;
+  transform-origin: 0 0;
+}
+
+.intro-wireframe-star--about.intro-wireframe-star--glow {
+  filter: drop-shadow(0 0 3px #61b5ff9e);
+}
+
+.intro-wireframe-star--about.intro-wireframe-star--accent {
+  filter: drop-shadow(0 0 4px #70bcffb8);
+}
+
+.intro-wireframe--exhibition .intro-wireframe-stars { opacity: .65; }
+
+.exhibition-curtain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+}
+
+.exhibition-curtain-side--right { transform-origin: right top; }
+
+.exhibition-curtain-beam { opacity: 0; }
+
+.exhibition-curtain-beam--glow {
+  filter: drop-shadow(0 0 2px #89ccff80);
+}
+
+.intro-wireframe.is-visible .exhibition-curtain-beam {
+  animation: exhibition-curtain-fall var(--curtain-time) linear var(--curtain-delay) infinite;
+}
+
+@keyframes exhibition-curtain-fall {
+  from { transform: translateY(0) scaleY(var(--curtain-length)); opacity: 0; }
+  16% { opacity: var(--curtain-brightness); }
+  76% { opacity: var(--curtain-brightness); }
+  to { transform: translateY(var(--curtain-travel, 320px)) scaleY(var(--curtain-length)); opacity: 0; }
+}
+
+.intro-wireframe--about .intro-wireframe-side {
+  mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+}
+
+.about-falling-light {
+  opacity: 0;
+  filter: drop-shadow(0 0 2px #65baff7d);
+}
+
+.intro-wireframe.is-visible .about-falling-light {
+  animation: exhibition-curtain-fall var(--curtain-time) linear var(--curtain-delay) infinite;
+}
+
+@media (max-width: 1024px) {
+  .intro-wireframe {
+    --wireframe-left: 8%;
+    --wireframe-right: 5%;
+    --wireframe-height: clamp(210px, 28vw, 280px);
+    --wireframe-stretch: 1.65;
+  }
+
+  .intro-wireframe-side { width: 16%; }
+  .exhibition-curtain-side { transform: scaleX(.65); }
+  .exhibition-curtain-beam:nth-child(n + 14) { display: none; }
+}
+
+@media (max-width: 600px) {
+  .intro-wireframe {
+    --wireframe-left: 0%;
+    --wireframe-right: 0%;
+    --wireframe-height: clamp(160px, 44vw, 215px);
+    --wireframe-stretch: 1.8;
+  }
+
+  .intro-wireframe-side { width: 7%; }
+  .intro-wireframe-side--right .about-falling-light:last-child { display: none; }
+  .exhibition-curtain-side { transform: scaleX(.2); }
+  .exhibition-curtain-beam:nth-child(n + 9) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-wireframe-stars { display: none; }
+
+  .about-falling-light,
+  .intro-wireframe.is-visible .about-falling-light {
+    animation: none;
+    transform: translateY(var(--curtain-rest)) scaleY(var(--curtain-length));
+    opacity: .34;
+  }
+
+  .exhibition-curtain-beam,
+  .intro-wireframe.is-visible .exhibition-curtain-beam {
+    animation: none;
+    transform: translateY(var(--curtain-rest)) scaleY(var(--curtain-length));
+    opacity: .32;
+  }
 }
 
 /* JS가 준비된 경우에만 sticky 감상 거리를 확보한다. */
@@ -629,9 +782,331 @@ html.is-exhibition-active {
 .vr-heading { margin-top: 80px; }
 .vr-description { margin-top: 54px; }
 .vr-track {
+  --vr-water-rise: clamp(190px, 18vw, 255px);
+  --vr-water-depth: calc(var(--vr-water-rise) * .6);
+  --vr-water-depth-stretch: 1;
+  position: relative;
   height: calc(var(--immersive-height) + var(--vr-scroll-distance));
   margin-top: 320px; /* 04-1의 소개문 하단→이미지 시작 간격 */
 }
+
+/* 11-1-3-3. 같은 해수면을 이미지 경계 양쪽에서 합성한다. */
+.vr-track.is-water-visible { --vr-water-play-state: running; }
+
+.vr-water-surface,
+.vr-water-overlap {
+  position: absolute;
+  inset-inline: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.vr-water-surface {
+  bottom: 100%;
+  height: var(--vr-water-rise);
+  mask-image: linear-gradient(to bottom, transparent, #000 43%, #000 88%, transparent);
+}
+
+.vr-water-overlap {
+  top: var(--vr-water-scene-offset, 0px);
+  height: calc(var(--vr-water-depth) * var(--vr-water-depth-stretch));
+  opacity: 0;
+  transition: opacity 240ms ease-out;
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(to bottom, #000, #000 64%, transparent);
+}
+
+.is-water-visible .vr-water-overlap { opacity: 1; }
+
+.vr-water-art {
+  position: absolute;
+  top: 0;
+  left: var(--vr-water-source, 33%);
+  width: clamp(640px, 100%, 1536px);
+  height: calc(var(--vr-water-rise) + var(--vr-water-depth));
+  transform: translateX(-38%);
+}
+
+.vr-water-overlap .vr-water-art {
+  top: calc(-1 * var(--vr-water-rise) * var(--vr-water-depth-stretch));
+  height: calc((var(--vr-water-rise) + var(--vr-water-depth)) * var(--vr-water-depth-stretch));
+  filter: brightness(1.35);
+}
+
+.vr-water-light {
+  opacity: .83;
+  transform-origin: 456px 181px;
+  animation: vr-water-light 5.8s ease-in-out -1.6s infinite;
+  animation-play-state: var(--vr-water-play-state, paused);
+}
+
+.vr-water-ripples { filter: drop-shadow(0 0 2px #55baf7a0); }
+
+.vr-water-ripple {
+  animation: var(--vr-ripple-motion) var(--vr-ripple-time) ease-in-out var(--vr-ripple-delay) infinite;
+  animation-play-state: var(--vr-water-play-state, paused);
+}
+
+.vr-water-ripple--upper {
+  --vr-ripple-motion: vr-water-upper;
+  --vr-ripple-time: 5.5s;
+  --vr-ripple-delay: -1.7s;
+  opacity: .59;
+}
+
+.vr-water-ripple--crest {
+  --vr-ripple-motion: vr-water-crest;
+  --vr-ripple-time: 4.6s;
+  --vr-ripple-delay: -.8s;
+  opacity: .85;
+}
+
+.vr-water-ripple--lower {
+  --vr-ripple-motion: vr-water-lower;
+  --vr-ripple-time: 5.9s;
+  --vr-ripple-delay: -3.2s;
+  opacity: .69;
+}
+
+.vr-water-ripple--edge {
+  --vr-ripple-motion: vr-water-edge;
+  --vr-ripple-time: 5.1s;
+  --vr-ripple-delay: -2.65s;
+  opacity: .48;
+}
+
+.vr-water-particles circle {
+  opacity: .42;
+  animation: vr-water-drift 7.8s ease-in-out -2.6s infinite;
+  animation-play-state: var(--vr-water-play-state, paused);
+}
+
+.vr-water-particles circle:nth-child(even) {
+  animation-duration: 6.6s;
+  animation-delay: -4.7s;
+  animation-direction: reverse;
+}
+
+.vr-water-particles circle:nth-child(3n) {
+  animation-duration: 8.4s;
+  animation-delay: -1.2s;
+}
+
+@keyframes vr-water-upper {
+  50% {
+    transform: translate(-25px, 5px);
+    d: path("M56 184 C174 198 239 160 335 175 C430 190 505 131 602 149 C721 170 786 177 910 164 C994 151 1066 167 1143 163");
+  }
+}
+
+@keyframes vr-water-crest {
+  50% {
+    transform: translate(31px, -6px);
+    d: path("M30 204 C153 184 229 215 328 192 C407 173 484 188 546 169 C634 142 739 183 842 188 C933 193 1031 165 1150 190");
+  }
+}
+
+@keyframes vr-water-lower {
+  50% {
+    transform: translate(-19px, 4px);
+    d: path("M144 209 C246 227 329 193 411 208 C480 220 548 212 612 191 C685 164 753 200 820 208 C892 218 956 186 1034 206");
+  }
+}
+
+@keyframes vr-water-edge {
+  50% {
+    transform: translate(17px, -10px);
+    d: path("M104 226 C183 209 259 239 346 216 C430 198 501 229 584 225 C667 218 722 194 790 207 C880 220 930 205 995 223");
+  }
+}
+
+@keyframes vr-water-light {
+  0%, 100% { opacity: .78; transform: rotate(-2.5deg) scaleX(.94); }
+  49% { opacity: 1; transform: rotate(4deg) scaleX(1.09); }
+}
+
+@keyframes vr-water-drift {
+  0%, 100% { transform: translate(0, 0); opacity: .31; }
+  42% { transform: translate(9px, -12px); opacity: .61; }
+  73% { transform: translate(-5px, -6px); opacity: .43; }
+}
+
+@media (max-width: 1024px) {
+  .vr-track {
+    --vr-water-rise: clamp(154px, 22vw, 215px);
+    --vr-water-depth-stretch: 1.65;
+  }
+}
+
+@media (max-width: 600px) {
+  .vr-track { --vr-water-rise: 140px; }
+  .vr-water-particles circle:nth-child(n + 6) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vr-water-ripple,
+  .vr-water-light,
+  .vr-water-particles circle { animation: none; }
+  .vr-water-overlap { transition: none; }
+}
+
+.vr-deep-flow,
+.vr-deep-flow-art { display: none; }
+
+@media (min-width: 601px) {
+  .vr-experience {
+    --vr-flow-intro-height: 620px;
+    --vr-flow-overlap: clamp(115px, 10vw, 180px);
+    --vr-flow-art-height: calc(var(--vr-flow-intro-height) + var(--vr-flow-image-gap, 0px) + var(--vr-flow-overlap));
+    position: relative;
+    isolation: isolate;
+  }
+
+  .vr-water-surface,
+  .vr-water-overlap .vr-water-art { display: none; }
+
+  .vr-deep-flow {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    display: block;
+    height: var(--vr-flow-intro-height);
+    overflow: hidden;
+    pointer-events: none;
+    mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 94%, transparent);
+  }
+
+  .vr-deep-flow.is-flow-visible { --vr-water-play-state: running; }
+
+  .vr-deep-flow-art {
+    position: absolute;
+    inset: 0 0 auto;
+    display: block;
+    width: 100%;
+    height: var(--vr-flow-art-height);
+    pointer-events: none;
+  }
+
+  .vr-water-overlap { height: calc(var(--vr-flow-image-gap, 0px) + var(--vr-flow-overlap)); }
+  .vr-water-overlap .vr-deep-flow-art { top: calc(-1 * var(--vr-flow-intro-height)); }
+
+  .vr-flow-waves {
+    fill: none;
+    stroke-linecap: round;
+  }
+
+  .vr-flow-wave {
+    opacity: var(--vr-flow-opacity);
+    vector-effect: non-scaling-stroke;
+    animation: vr-deep-flow-wave var(--vr-flow-period) ease-in-out var(--vr-flow-phase) infinite;
+    animation-play-state: var(--vr-water-play-state, paused);
+  }
+
+  .vr-flow-wave--glow { filter: drop-shadow(0 0 3px #559edc85); }
+
+  .vr-flow-wave--upper-main {
+    --vr-flow-crest: path("M-60 150 C152 80 289 44 475 146 C669 254 831 277 975 184 C1146 72 1320 46 1660 213");
+    --vr-flow-sway: 33px;
+    --vr-flow-lift: -11px;
+    --vr-flow-opacity: .72;
+    --vr-flow-period: 8.5s;
+    --vr-flow-phase: -2.1s;
+  }
+
+  .vr-flow-wave--upper-soft {
+    --vr-flow-crest: path("M-60 168 C144 117 274 168 441 218 C631 273 766 179 942 132 C1132 85 1320 171 1660 71");
+    --vr-flow-sway: -23px;
+    --vr-flow-lift: 9px;
+    --vr-flow-opacity: .51;
+    --vr-flow-period: 7.2s;
+    --vr-flow-phase: -4.6s;
+  }
+
+  .vr-flow-wave--middle-main {
+    --vr-flow-crest: path("M-60 339 C149 480 263 344 442 276 C642 199 722 421 932 497 C1134 573 1304 320 1660 373");
+    --vr-flow-sway: -42px;
+    --vr-flow-lift: 12px;
+    --vr-flow-opacity: .88;
+    --vr-flow-period: 6.7s;
+    --vr-flow-phase: -.3s;
+  }
+
+  .vr-flow-wave--middle-soft {
+    --vr-flow-crest: path("M-60 492 C145 419 275 355 464 414 C644 468 820 464 1007 342 C1224 202 1426 398 1660 442");
+    --vr-flow-sway: 27px;
+    --vr-flow-lift: -17px;
+    --vr-flow-opacity: .63;
+    --vr-flow-period: 8s;
+    --vr-flow-phase: -2.75s;
+  }
+
+  .vr-flow-wave--middle-far {
+    --vr-flow-crest: path("M-60 298 C152 377 292 346 474 355 C652 366 791 357 964 314 C1148 268 1346 411 1660 375");
+    --vr-flow-sway: 18px;
+    --vr-flow-lift: 8px;
+    --vr-flow-opacity: .4;
+    --vr-flow-period: 8.9s;
+    --vr-flow-phase: -6.2s;
+  }
+
+  .vr-flow-wave--lower-main {
+    --vr-flow-crest: path("M-60 541 C147 410 309 505 494 528 C701 551 826 660 1023 600 C1231 539 1386 496 1660 559");
+    --vr-flow-sway: 39px;
+    --vr-flow-lift: 7px;
+    --vr-flow-opacity: .82;
+    --vr-flow-period: 7.7s;
+    --vr-flow-phase: -3.8s;
+  }
+
+  .vr-flow-wave--lower-soft {
+    --vr-flow-crest: path("M-60 579 C142 624 284 539 485 561 C669 581 813 598 1013 548 C1225 494 1396 446 1660 592");
+    --vr-flow-sway: -28px;
+    --vr-flow-lift: 11px;
+    --vr-flow-opacity: .61;
+    --vr-flow-period: 6s;
+    --vr-flow-phase: -1.35s;
+  }
+
+  .vr-flow-specks circle {
+    opacity: .44;
+    animation: vr-deep-flow-speck 8.3s ease-in-out infinite;
+    animation-delay: var(--vr-flow-speck-phase, 0s);
+    animation-play-state: var(--vr-water-play-state, paused);
+  }
+
+  .vr-flow-specks circle:nth-child(4n + 2) { animation-duration: 7.2s; }
+  .vr-flow-specks circle:nth-child(4n + 3) { animation-duration: 9.1s; }
+  .vr-flow-specks circle:nth-child(4n) { animation-duration: 6.8s; }
+  .vr-flow-specks circle:nth-child(5n + 2) {
+    animation-name: vr-deep-flow-speck-drift;
+    filter: drop-shadow(0 0 2px #75c5f4ac);
+  }
+
+  @keyframes vr-deep-flow-wave {
+    50% {
+      d: var(--vr-flow-crest);
+      transform: translate(var(--vr-flow-sway), var(--vr-flow-lift));
+    }
+  }
+
+  @keyframes vr-deep-flow-speck {
+    0%, 100% { opacity: .12; }
+    38% { opacity: .74; }
+    73% { opacity: .32; }
+  }
+
+  @keyframes vr-deep-flow-speck-drift {
+    0%, 100% { opacity: .12; transform: translate(0, 0); }
+    41% { opacity: .8; transform: translate(5px, -7px); }
+    72% { opacity: .32; transform: translate(-3px, -3px); }
+  }
+}
+
+@media (min-width: 601px) and (prefers-reduced-motion: reduce) {
+  .vr-flow-wave,
+  .vr-flow-specks circle { animation: none; }
+}
+
 .vr-stage {
   position: sticky;
   top: var(--header-height);
@@ -1155,15 +1630,46 @@ html.is-archive-restoring { scroll-behavior: auto; }
 .archive-close:focus-visible,.archive-prev:focus-visible,.archive-next:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
 
 /* 07. Reservation: 일반 흐름 / 1520:460 티켓 / 분리 장식만 모션 */
-.reservation { position: relative; isolation: isolate; }
+.reservation { position: relative; isolation: isolate; --background-position-x: 50%; }
 .reservation-background { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.reservation-background > img { width: 100%; height: 100%; object-fit: cover; }
+.reservation-background > img:first-child {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: calc(var(--background-position-x) - var(--background-offset-x, 0px)) center;
+}
 .reservation-background::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(to bottom, var(--color-background), transparent 160px),
     linear-gradient(to top, var(--color-background), transparent 160px);
+}
+.reservation-background,
+.floor-orbit-layer {
+  container-type: size;
+  overflow-x: clip;
+}
+.reservation-background {
+  --background-width: 1671;
+  --orbit-top: 320;
+  --orbit-bottom: 360;
+  --orbit-gap: var(--section-gap);
+}
+/* Match the raster cover scale and crop before extending past its edges. */
+.background-orbit {
+  position: absolute;
+  z-index: 1;
+  width: max(100cqw, 100cqh * var(--background-width) / 941);
+  max-width: none;
+  height: auto;
+  left: calc(var(--background-position-x) - var(--background-offset-x, 0px));
+  top: 50%;
+  translate: calc(-1 * var(--background-position-x)) calc(-100% * (470.5 + var(--orbit-top)) / (941 + var(--orbit-top) + var(--orbit-bottom, 0)));
+}
+.reservation-background .background-orbit {
+  --orbit-edge: calc(100% * 790.5 / 1621 + 50cqh + var(--orbit-gap));
+  mask-image: linear-gradient(to bottom, #000 calc(var(--orbit-edge) - 56px), transparent var(--orbit-edge));
 }
 .reservation-content { padding-top: 100px; padding-bottom: 260px; }
 .reservation-heading { text-align: center; }
@@ -1261,11 +1767,22 @@ html.is-archive-restoring { scroll-behavior: auto; }
 
 /* 08. Floor Guide — 1520px 배치 SVG의 이미지와 선택 스택 좌표를 비율로 적용한다. */
 .floor-guide {
+  position: relative;
+  isolation: isolate;
+  --background-position-x: 50%;
   padding: 120px 0 144px;
   background:
     linear-gradient(to bottom, var(--color-background), transparent 200px),
     linear-gradient(to top, var(--color-background), transparent 200px),
-    url("../images/store_bk.png") center / cover no-repeat;
+    url("../images/store_bk.png") var(--background-position-x) center / cover no-repeat;
+}
+.floor-orbit-layer {
+  --background-width: 1672;
+  --orbit-top: 300;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
 }
 
 .floor-heading {

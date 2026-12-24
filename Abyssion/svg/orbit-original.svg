@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1671" height="1621" viewBox="0 -320 1671 1621">
+  <defs>
+    <linearGradient id="upper-light" gradientUnits="userSpaceOnUse" x1="530" y1="54" x2="1632" y2="-195">
+      <stop stop-color="#68b6dd" stop-opacity="0"/>
+      <stop offset=".12" stop-color="#7cbadf" stop-opacity=".36"/>
+      <stop offset=".35" stop-color="#64a4ca" stop-opacity=".16"/>
+      <stop offset=".59" stop-color="#71b6d8" stop-opacity=".36"/>
+      <stop offset=".79" stop-color="#437caa" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#437caa" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="scattered-light" x="-.05" y="-.12" width="1.1" height="1.24">
+      <feGaussianBlur stdDeviation="2.4"/>
+    </filter>
+  </defs>
+  <g fill="none" stroke="url(#upper-light)">
+    <g stroke-width="3.5" opacity=".44" filter="url(#scattered-light)">
+      <use href="#upper-arc"/>
+    </g>
+    <g stroke-width="1.15">
+      <path id="upper-arc" d="M530 54 C718 -163.5 1226 -177 1632 -127"/>
+    </g>
+    <path id="upper-companion" d="M548 68 C740 -143.4 1223 -159 1608 -113" stroke-width=".75" opacity=".43"/>
+  </g>
+</svg>

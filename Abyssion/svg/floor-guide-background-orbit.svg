@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="1241" viewBox="0 -300 1672 1241">
+  <style>
+    .floor-pulse { offset-path: url(#floor-ring); --duration: 9.2s; }
+    .floor-inner-pulse { offset-path: url(#floor-inner-extension); --duration: 10.95s; }
+    .floor-outer-pulse { offset-path: url(#floor-outer-extension); --duration: 12.9s; }
+    @media (prefers-reduced-motion: no-preference) {
+      .pulse {
+        offset-anchor: 0 0;
+        offset-rotate: auto;
+        animation: travel var(--duration) linear var(--phase) infinite;
+      }
+      .pulse > use {
+        animation: shimmer var(--duration) linear var(--phase) infinite;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pulse { display: none; }
+    }
+    @keyframes travel {
+      from { offset-distance: 0%; }
+      to { offset-distance: 100%; }
+    }
+    @keyframes shimmer {
+      0%, 100% { opacity: 0; }
+      10% { opacity: .5; }
+      24%, 63% { opacity: 1; }
+      43% { opacity: .68; }
+      86% { opacity: .35; }
+    }
+  </style>
+  <defs>
+    <!-- Motion-only trace of the ring in store_bk.png. -->
+    <path id="floor-ring" d="M1020 506 C1020 348 1180 188 1340 154 C1501 120 1640 198 1640 345 C1640 493 1508 623 1352 697 C1200 770 1095 713 1046 624 C1029 593 1020 551 1020 506 Z"/>
+    <!-- Concentric extensions preserve the raster ring's proportions and orientation. -->
+    <path id="floor-inner-extension" d="M961.1 521.39 C961.1 333.37 1151.5 142.97 1341.9 102.51 C1533.49 62.05 1698.9 154.87 1698.9 329.8 C1698.9 505.92 1541.82 660.62 1356.18 748.68 C1175.3 835.55 1050.35 767.72 992.04 661.81 C971.81 624.92 961.1 574.94 961.1 521.39 Z"/>
+    <path id="floor-outer-extension" d="M896 538.4 C896 317.2 1120 93.2 1344 45.6 C1569.4 -2 1764 107.2 1764 313 C1764 520.2 1579.2 702.2 1360.8 805.8 C1148 908 1001 828.2 932.4 703.6 C908.6 660.2 896 601.4 896 538.4 Z"/>
+    <linearGradient id="floor-extension-light" gradientUnits="userSpaceOnUse" x1="1540" y1="16" x2="1070" y2="800">
+      <stop stop-color="#3b8eae" stop-opacity=".31"/>
+      <stop offset=".22" stop-color="#49a7bd" stop-opacity=".48"/>
+      <stop offset=".48" stop-color="#2c7395" stop-opacity=".25"/>
+      <stop offset=".67" stop-color="#398aa4" stop-opacity=".27"/>
+      <stop offset="1" stop-color="#28617e" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="floor-pulse-fade" gradientUnits="userSpaceOnUse" x1="0" y1="270" x2="0" y2="810">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".32"/>
+    </linearGradient>
+    <mask id="floor-content-fade" maskUnits="userSpaceOnUse" x="850" y="0" width="950" height="900">
+      <rect x="850" y="0" width="950" height="900" fill="url(#floor-pulse-fade)"/>
+    </mask>
+    <linearGradient id="pulse-tail" gradientUnits="userSpaceOnUse" x1="-47" x2="3">
+      <stop stop-color="#419eb9" stop-opacity="0"/>
+      <stop offset=".51" stop-color="#63b7ce" stop-opacity=".23"/>
+      <stop offset=".9" stop-color="#91e0ef" stop-opacity=".76"/>
+      <stop offset="1" stop-color="#d6f9ff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="pulse-halo">
+      <stop stop-color="#65c6e0" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#33819c" stop-opacity="0"/>
+    </radialGradient>
+    <g id="orbit-light">
+      <ellipse cx="-7" rx="18" ry="6" fill="url(#pulse-halo)"/>
+      <path d="M-47 0 Q-20 -.45 -1 -1.2 Q5 0 -1 1.2 Q-20 .45 -47 0" fill="url(#pulse-tail)"/>
+      <ellipse rx="2.4" ry="1.4" fill="#adeaf0"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="url(#floor-extension-light)">
+    <use href="#floor-inner-extension" stroke-width="1.1"/>
+    <use href="#floor-outer-extension" stroke-width=".95" opacity=".76"/>
+  </g>
+  <g opacity=".66">
+    <g class="pulse floor-pulse" style="--phase: -.8s"><use href="#orbit-light" transform="scale(.76)"/></g>
+    <g class="pulse floor-pulse" style="--phase: -3.35s"><use href="#orbit-light" transform="scale(.64)"/></g>
+    <g class="pulse floor-pulse" style="--phase: -6.8s"><use href="#orbit-light" transform="scale(.7)"/></g>
+  </g>
+  <g opacity=".61" mask="url(#floor-content-fade)">
+    <g class="pulse floor-inner-pulse" style="--phase: -1.75s"><use href="#orbit-light" transform="scale(.72)"/></g>
+    <g class="pulse floor-inner-pulse" style="--phase: -6.08s"><use href="#orbit-light" transform="scale(.62)"/></g>
+    <g class="pulse floor-outer-pulse" style="--phase: -3.15s"><use href="#orbit-light" transform="scale(.66)"/></g>
+    <g class="pulse floor-outer-pulse" style="--phase: -8.55s"><use href="#orbit-light" transform="scale(.58)"/></g>
+  </g>
+</svg>
