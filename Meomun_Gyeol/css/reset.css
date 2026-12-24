@@ -1,7 +1,3 @@
-/* Web fonts: Pretendard is the primary font; MaruBuri is available as a fallback. */
-@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css");
-@import url("https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css");
-
 *,
 *::before,
 *::after {

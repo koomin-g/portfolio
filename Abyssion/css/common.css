@@ -295,20 +295,71 @@ body {
 }
 
 .footer-bubbles g[id^="bubble-"] {
-  animation: footer-rise calc(var(--duration) * var(--rise-scale)) linear
-    calc(var(--delay) * var(--rise-scale)) infinite paused;
-}
-
-.footer-bubbles.is-running g[id^="bubble-"] {
-  animation-play-state: running;
+  translate: 0 calc(var(--bubble-birth) - var(--origin-y));
 }
 
 /* 원본 transform의 회전과 X 좌표를 유지하고 세로 이동만 더한다. */
 @keyframes footer-rise {
-  from { translate: 0 calc(100% - var(--origin-y)); opacity: 0; }
+  from { translate: 0 calc(var(--bubble-birth) - var(--origin-y)); opacity: 0; }
   6% { opacity: var(--strength); }
   55% { opacity: calc(var(--strength) * .8); }
   to { translate: 0 calc(0px - var(--origin-y)); opacity: 0; }
+}
+
+.footer-bubble-particles {
+  fill: #8EDAFF;
+  opacity: 0;
+}
+
+.footer-bubble-ring {
+  fill: none;
+  stroke: #A5DFFF;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .footer-bubbles g[id^="bubble-"] {
+    --bubble-cycle: var(--pop-cycle, calc(var(--duration) * var(--rise-scale)));
+    --footer-bubble-delay: var(--pop-delay, var(--delay));
+    opacity: 0;
+    animation-name: var(--pop-rise, footer-rise), var(--pop-hold, none), var(--pop-opacity, none);
+    animation-duration: var(--bubble-cycle);
+    animation-timing-function: linear;
+    animation-delay: var(--footer-bubble-delay);
+    animation-iteration-count: infinite;
+    animation-play-state: paused;
+    animation-composition: replace, replace, add;
+  }
+
+  .footer-bubble-shell,
+  .footer-bubble-ring,
+  .footer-bubble-particles > circle {
+    animation: var(--pop-animation) var(--bubble-cycle) linear
+      var(--footer-bubble-delay) infinite paused;
+  }
+
+  .footer-bubble-shell {
+    --pop-animation: var(--pop-shell);
+  }
+
+  .footer-bubble-ring {
+    --pop-animation: var(--pop-ring);
+  }
+
+  .footer-bubble-particles {
+    opacity: 1;
+  }
+
+  .footer-bubble-particles > circle {
+    --pop-animation: var(--pop-particle);
+    opacity: 0;
+  }
+
+  .footer-bubbles.is-running :is(g[id^="bubble-"], .footer-bubble-shell, .footer-bubble-ring, .footer-bubble-particles > circle) {
+    animation-play-state: running;
+  }
 }
 
 /* 1920px 시안의 푸터 전용 여백: 구분선 162px, 콘텐츠 186px. */

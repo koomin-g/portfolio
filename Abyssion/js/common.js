@@ -307,13 +307,16 @@
   });
 })();
 
-// Footer 구분선에서 Floor Guide 상단까지 하나의 버블 레이어로 연결한다.
+// 푸터 최하단에서 Floor Guide 상단까지 하나의 버블 레이어로 연결한다.
 (() => {
   const footer = document.querySelector(".site-footer");
   const layer = footer?.querySelector(".footer-bubbles");
   const guide = document.querySelector("#floor-guide");
   if (!layer || !guide) return;
   const divider = footer.querySelector(".footer-bottom");
+  const quickLinksTitle = footer.querySelector("#footer-links-title");
+  if (!divider || !quickLinksTitle) return;
+  const topButton = document.querySelector(".top-button");
   const mobile = matchMedia("(max-width: 600px)");
   const tablet = matchMedia("(max-width: 1024px)");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -322,6 +325,46 @@
   let device;
   let request;
   let localSources;
+  let pops = [];
+  let popStyle;
+
+  // 가로순 목록을 비슷한 개수의 구간으로 나눠 각 구간에서 하나를 선택한다.
+  const spread = (items, count) => Array.from({ length: count }, (_, index) =>
+    items[Math.floor((index + .5) * items.length / count)]);
+
+  const alternateSides = ([left, right]) => left.flatMap((item, index) =>
+    index < right.length ? [item, right[index]] : [item]).concat(right.slice(left.length));
+
+  const addPop = (bubble, index, start, duration, order) => {
+    const name = `footer-pop-rise-${index}`;
+    const shell = bubble.ownerDocument.createElementNS(bubble.namespaceURI, "g");
+    shell.classList.add("footer-bubble-shell");
+    shell.append(...bubble.children);
+
+    const ring = bubble.ownerDocument.createElementNS(bubble.namespaceURI, "circle");
+    ring.classList.add("footer-bubble-ring");
+    ring.setAttribute("r", shell.querySelector("circle").r.baseVal.value * 1.35);
+    const particles = shell.cloneNode(false);
+    particles.setAttribute("class", "footer-bubble-particles");
+    [18, 20, 22, 24, 26, 28].forEach((distance, direction) => {
+      const particle = bubble.ownerDocument.createElementNS(bubble.namespaceURI, "circle");
+      const angle = (direction + .5) * 2 * Math.PI / 6;
+      particle.setAttribute("r", "1.61");
+      particle.style.setProperty("--pop-x", distance * Math.cos(angle) + "px");
+      particle.style.setProperty("--pop-y", distance * Math.sin(angle) + "px");
+      particles.append(particle);
+    });
+    bubble.append(shell, ring, particles);
+    bubble.style.setProperty("--pop-hold", name + "-hold");
+    bubble.style.setProperty("--pop-opacity", name + "-opacity");
+    bubble.style.setProperty("--pop-shell", name + "-shell");
+    bubble.style.setProperty("--pop-ring", name + "-ring");
+    bubble.style.setProperty("--pop-particle", name + "-particle");
+    const transforms = bubble.transform.baseVal;
+    const scale = transforms.numberOfItems > 2 ? transforms.getItem(2).matrix.a : 1;
+    pops.push({ bubble, name, start, duration, order, particles, scale,
+      ringRadius: ring.r.baseVal.value });
+  };
 
   // 로컬 파일 미리보기에서는 브라우저가 file:// SVG fetch를 허용하지 않는다.
   const readSource = async (name, signal) => {
@@ -343,19 +386,104 @@
   const fit = () => {
     const box = footer.getBoundingClientRect();
     const top = guide.getBoundingClientRect().top;
-    const bottom = divider.getBoundingClientRect().top;
+    const bottom = box.bottom;
     const height = bottom - top;
-    const footerHeight = bottom - box.top;
-    if (footerHeight <= 0 || height <= 0) return;
+    const dividerTop = divider.getBoundingClientRect().top;
+    const oldFooterHeight = dividerTop - box.top;
+    if (oldFooterHeight <= 0 || height <= 0) return;
     layer.style.top = top - box.top + "px";
     layer.style.height = height + "px";
-    // 이동 거리와 같은 비율로 주기와 음수 지연을 늘려 속도와 초기 분포를 유지한다.
-    layer.style.setProperty("--rise-scale", height / footerHeight);
+
     const svg = layer.firstElementChild;
-    // 뷰포트의 세로 범위만 조정해 X와 Y의 배율을 동일하게 유지한다.
     if (svg && box.width) {
       const view = svg.viewBox.baseVal;
-      view.height = height * view.width / box.width;
+      const unitsPerPixel = view.width / box.width;
+      view.height = height * unitsPerPixel;
+      // 최하단에서 파동과 입자가 잘리지 않는 최소 여백만 둔다.
+      const inset = Math.max(32, ...pops.map(pop => 2 * pop.ringRadius * pop.scale / unitsPerPixel + 2));
+      const distance = height - inset;
+      if (distance <= 0) return;
+      const riseScale = distance / oldFooterHeight;
+      layer.style.setProperty("--bubble-birth", distance * unitsPerPixel + "px");
+      layer.style.setProperty("--rise-scale", riseScale);
+
+      // 팝 중심은 제목의 윗선을 통과한 뒤에만 나타날 수 있다.
+      const titleTop = quickLinksTitle.getBoundingClientRect().top;
+      const minimumTravel = Math.max(0, bottom - inset - titleTop);
+      const travelRange = distance - inset - minimumTravel;
+      const bands = [
+        pops.filter(pop => pop.start < .5),
+        pops.filter(pop => pop.start >= .5),
+      ];
+      bands.forEach((band, bandIndex) => {
+        if (!band.length) return;
+        band.sort((a, b) => a.order - b.order);
+        const travelTime = pop => (minimumTravel + pop.start * travelRange) * pop.duration / oldFooterHeight;
+        const first = band.reduce((earlier, pop) => travelTime(pop) < travelTime(earlier) ? pop : earlier);
+        band.splice(band.indexOf(first), 1);
+        band.unshift(first);
+        const travelTimes = band.map(travelTime);
+        const earliest = travelTimes[0];
+        const cycle = Math.max(...travelTimes) + .95 + 1.15 * bandIndex;
+        band.forEach((pop, index) => {
+          const popTime = travelTimes[index];
+          const slot = (index + (index % 2 ? .64 : .29)) / band.length * cycle;
+          // 양의 지연으로 시작 프레임만 늦춘다. 매 반복은 같은 최하단 위치에서 시작한다.
+          const delay = (earliest + slot - popTime + cycle) % cycle;
+          pop.timing = { cycle, popTime };
+          pop.bubble.style.setProperty("--pop-cycle", cycle + "s");
+          pop.bubble.style.setProperty("--pop-delay", delay + "s");
+          pop.bubble.style.setProperty("--pop-rise", pop.name + "-rise");
+        });
+      });
+      const rules = pops.map(pop => {
+        const { name, duration, particles, scale } = pop;
+        const riseCycle = duration * riseScale;
+        const { cycle, popTime } = pop.timing;
+        const pathStart = 100 * popTime / riseCycle;
+        const start = 100 * popTime / cycle;
+        const swell = start - 100 * .09 / cycle;
+        const peak = start - 100 * .016 / cycle;
+        const end = start + 100 * .4 / cycle;
+        const travel = popTime / riseCycle * distance * unitsPerPixel;
+        const fadeAtPop = pathStart < 6 ? pathStart / 6
+          : pathStart < 55 ? 1 - .2 * (pathStart - 6) / 49 : .8 * (100 - pathStart) / 45;
+        // 입자 이동 거리를 SVG와 원본 물방울의 배율에 관계없이 CSS px로 유지한다.
+        particles.style.scale = unitsPerPixel / scale;
+        return `
+          @keyframes ${name}-rise {
+            from { opacity: 0; }
+            ${pathStart > 6 ? `${6 * riseCycle / cycle}% { opacity: var(--strength); }` : ""}
+            ${pathStart > 55 ? `${55 * riseCycle / cycle}% { opacity: calc(var(--strength) * .8); }` : ""}
+            ${start}% { opacity: calc(var(--strength) * ${fadeAtPop}); }
+            to { opacity: 0; }
+          }
+          @keyframes ${name}-hold {
+            from { translate: 0 calc(var(--bubble-birth) - var(--origin-y)); }
+            ${start}%, to { translate: 0 calc(var(--bubble-birth) - var(--origin-y) - ${travel}px); }
+          }
+          @keyframes ${name}-opacity {
+            from { opacity: 0; animation-timing-function: step-end; }
+            ${start}%, to { opacity: 1; }
+          }
+          @keyframes ${name}-shell {
+            from, ${swell}% { opacity: 1; scale: 1; }
+            ${swell}% { animation-timing-function: ease-out; }
+            ${peak}% { opacity: 1; scale: 1.35; animation-timing-function: step-end; }
+            ${start}%, to { opacity: 0; }
+          }
+          @keyframes ${name}-ring {
+            from { opacity: 0; scale: 1; animation-timing-function: step-end; }
+            ${start}% { opacity: .8; scale: 1; animation-timing-function: ease-out; }
+            ${end}%, to { opacity: 0; scale: 2; }
+          }
+          @keyframes ${name}-particle {
+            from { opacity: 0; translate: 0 0; fill: #D0F2FF; animation-timing-function: step-end; }
+            ${start}% { opacity: 1; translate: 0 0; fill: #D0F2FF; animation-timing-function: ease-out; }
+            ${end}%, to { opacity: 0; translate: var(--pop-x) var(--pop-y); fill: #8EDAFF; }
+          }`;
+      }).join("");
+      if (popStyle.textContent !== rules) popStyle.textContent = rules;
     }
   };
 
@@ -376,14 +504,63 @@
       const source = await readSource(device, signal);
       if (signal.aborted) return;
       const svg = new DOMParser().parseFromString(source, "image/svg+xml").documentElement;
-      const originalHeight = svg.viewBox.baseVal.height;
-      svg.querySelectorAll('g[id^="bubble-"]').forEach(bubble => {
+      const originals = [...svg.querySelectorAll('g[id^="bubble-"]')];
+      const bubbles = originals.flatMap((bubble, index) => {
+        if (index % 2) return [bubble];
+        const copy = bubble.cloneNode(true);
+        copy.id += "-copy";
+        bubble.after(copy);
+        return [bubble, copy];
+      });
+      const popCount = Math.round(bubbles.length * .6);
+      const middleCount = Math.round(popCount / 2);
+      const readX = bubble => bubble.transform.baseVal.getItem(0).matrix.e;
+      const center = svg.viewBox.baseVal.width / 2;
+      const sides = [
+        bubbles.filter(bubble => readX(bubble) < center).sort((a, b) => readX(a) - readX(b)),
+        bubbles.filter(bubble => readX(bubble) >= center).sort((a, b) => readX(b) - readX(a)),
+      ];
+      const leftPopCount = Math.round(popCount * sides[0].length / bubbles.length);
+      const footerBox = footer.getBoundingClientRect();
+      const button = topButton?.getBoundingClientRect();
+      const targetX = button && footerBox.width
+        ? (button.left + button.width / 2 - footerBox.left) * svg.viewBox.baseVal.width / footerBox.width
+        : svg.viewBox.baseVal.width * .95;
+      // TOP 버튼 가로 구간에 서로 다른 원본 X의 팝 대상을 유지한다.
+      const rightByDistance = [...sides[1]].sort((a, b) => Math.abs(readX(a) - targetX) - Math.abs(readX(b) - targetX));
+      const usedX = new Set();
+      const distinctRight = rightByDistance.filter(bubble => {
+        const x = readX(bubble);
+        if (usedX.has(x)) return false;
+        usedX.add(x);
+        return true;
+      });
+      const lane = new Set(distinctRight.slice(0, 4));
+      const baseRight = spread(sides[1], popCount - leftPopCount);
+      const otherRight = spread(baseRight.filter(bubble => !lane.has(bubble)), baseRight.length - lane.size);
+      const selected = [spread(sides[0], leftPopCount), [...lane, ...otherRight].sort((a, b) => readX(b) - readX(a))];
+      const leftMiddleCount = Math.round(middleCount * selected[0].length / popCount);
+      const middle = [spread(selected[0], leftMiddleCount), spread(selected[1], middleCount - leftMiddleCount)];
+      const middleBubbles = new Set(middle.flat());
+      const upper = selected.map(side => side.filter(bubble => !middleBubbles.has(bubble)));
+      const middleSlots = new Map(alternateSides(middle).map((bubble, index) => [bubble, index]));
+      const upperSlots = new Map(alternateSides(upper).map((bubble, index) => [bubble, index]));
+      pops = [];
+      popStyle = svg.ownerDocument.createElementNS(svg.namespaceURI, "style");
+      svg.append(popStyle);
+      bubbles.forEach((bubble, index) => {
         const { e: x, f: y } = bubble.transform.baseVal.getItem(0).matrix;
-        const duration = 12 + x % 8;
+        const duration = (12 + x % 8) * 2 / 3 / 1.3;
         bubble.style.setProperty("--origin-y", y + "px");
         bubble.style.setProperty("--strength", bubble.getAttribute("opacity"));
         bubble.style.setProperty("--duration", duration + "s");
-        bubble.style.setProperty("--delay", (y / originalHeight - 1) * duration + "s");
+        bubble.style.setProperty("--delay", ((index * .61803398875) % 1) * 9 + "s");
+        if (middleSlots.has(bubble) || upperSlots.has(bubble)) {
+          const inMiddle = middleSlots.has(bubble);
+          const slot = inMiddle ? middleSlots.get(bubble) : upperSlots.get(bubble);
+          const start = (inMiddle ? 0 : .5) + .5 * (((slot + .5) * .61803398875) % 1);
+          addPop(bubble, index, start, duration, slot);
+        }
       });
       layer.replaceChildren(svg);
       fit();
@@ -398,6 +575,7 @@
   resize.observe(guide);
   resize.observe(footer);
   resize.observe(divider);
+  resize.observe(quickLinksTitle);
   fit();
   // 진입 전에 정지된 첫 화면을 준비하고 실제 교차 시점에만 재생한다.
   new IntersectionObserver(([entry]) => {
