@@ -1,5 +1,22 @@
 "use strict";
 
+// defer 순서상 가장 먼저 실행된다. 일반 페이지에서는 캡처 스크립트를 요청하지 않는다.
+const abyssionCapture = new URLSearchParams(location.search).get("capture") === "1"
+  ? { title: document.title } : null;
+if (abyssionCapture) {
+  document.documentElement.dataset.capture = "loading";
+  document.title = "[캡처 준비 중] " + abyssionCapture.title;
+  document.addEventListener("DOMContentLoaded", () => {
+    const script = document.createElement("script");
+    script.src = "./js/capture.js";
+    script.onerror = () => {
+      document.documentElement.dataset.capture = "error";
+      document.title = "[캡처 준비 실패] " + abyssionCapture.title;
+    };
+    document.head.append(script);
+  }, { once: true });
+}
+
 // Main Visual 전용: DOM 파싱 후 다른 섹션/영상 로딩을 기다리지 않고 초기화한다.
 // Main Visual 웨이브: PNG 질감의 경로 방향 이류. 전체 이미지 회전/밝기 pulse 없음.
 (() => {
@@ -97,7 +114,7 @@
     request = requestAnimationFrame(animate);
   };
   const update = () => {
-    const active = ready && visible && !document.hidden && !motion.matches;
+    const active = !abyssionCapture && ready && visible && !document.hidden && !motion.matches;
     frame.classList.toggle("is-texture-ready", ready && !motion.matches);
     if (active && !request) request = requestAnimationFrame(animate);
     else if (!active && request) {
@@ -109,6 +126,7 @@
   const initialize = () => {
     if (ready || !image.naturalWidth) return;
     ready = true;
+    if (abyssionCapture) elapsed = 2400;
     resize();
     update();
   };
@@ -124,8 +142,14 @@
 (() => {
   const video = document.querySelector(".main-visual-video");
   if (!video) return;
+  if (abyssionCapture) {
+    video.autoplay = false;
+    video.pause();
+    return;
+  }
 
   const media = video.parentElement;
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
   let frameId;
   const showFallback = () => {
     if (frameId !== undefined) video.cancelVideoFrameCallback(frameId);
@@ -134,7 +158,7 @@
   };
   const reveal = () => {
     frameId = undefined;
-    if (!video.error && !video.paused && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+    if (!motion.matches && !video.error && !video.paused && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
       media.classList.add("has-video-frame");
     }
   };
@@ -152,5 +176,9 @@
     video.addEventListener(event, showFallback);
   }
   video.querySelector("source")?.addEventListener("error", showFallback);
+  motion.addEventListener("change", () => {
+    showFallback();
+    video.load(); // source의 media 조건을 설정 변경 시에도 다시 평가한다.
+  });
   if (!video.paused && video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) onPlaying();
 })();

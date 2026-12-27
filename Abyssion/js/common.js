@@ -199,7 +199,7 @@
     if (!header.contains(event.target)) closeMenu();
   });
 
-  const updateScroll = () => header.classList.toggle("is-scrolled", (savedMobileScroll?.y ?? window.scrollY) > 0);
+  const updateScroll = () => header.classList.toggle("is-scrolled", !abyssionCapture && (savedMobileScroll?.y ?? window.scrollY) > 0);
   updateScroll();
   window.addEventListener("scroll", updateScroll, { passive: true });
 
@@ -242,7 +242,7 @@
   const button = document.querySelector(".top-button");
   const mainVisual = document.querySelector("#main-visual");
   const floorGuide = document.querySelector("#floor-guide");
-  if (!button || !mainVisual) return;
+  if (!button || !mainVisual || abyssionCapture) return;
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let visible = false;
@@ -577,6 +577,13 @@
   resize.observe(divider);
   resize.observe(quickLinksTitle);
   fit();
+  if (abyssionCapture) {
+    nearby = true;
+    const prepare = () => { abyssionCapture.footer = sync(); };
+    prepare();
+    for (const query of [mobile, tablet]) query.addEventListener("change", prepare);
+    return;
+  }
   // 진입 전에 정지된 첫 화면을 준비하고 실제 교차 시점에만 재생한다.
   new IntersectionObserver(([entry]) => {
     nearby = entry.isIntersecting;
@@ -592,6 +599,7 @@
 
 // Custom Cursor — 포인터 입력만 관찰하며 기존 클릭/포커스/선택 이벤트는 유지한다.
 (() => {
+  if (abyssionCapture) return;
   const media = matchMedia("(min-width: 1025px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
   const root = document.documentElement;
   const actionable = 'a[href], button, [role="button"], [role="link"], summary';

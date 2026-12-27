@@ -950,10 +950,8 @@ html.is-exhibition-active {
   .vr-water-overlap { transition: none; }
 }
 
-.vr-deep-flow,
-.vr-deep-flow-art { display: none; }
-
-@media (min-width: 601px) {
+/* 세 화면에서 동일한 SVG 경로와 재생 주기를 공유한다. */
+@media all {
   .vr-experience {
     --vr-flow-intro-height: 620px;
     --vr-flow-overlap: clamp(115px, 10vw, 180px);
@@ -1102,9 +1100,9 @@ html.is-exhibition-active {
   }
 }
 
-@media (min-width: 601px) and (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
   .vr-flow-wave,
-  .vr-flow-specks circle { animation: none; }
+  .vr-flow-specks circle:nth-child(n) { animation: none; }
 }
 
 .vr-stage {
@@ -1131,9 +1129,12 @@ html.is-exhibition-active {
   content: "";
   position: absolute;
   inset: 0;
+  /* 세로로 긴 창에서 이미지가 먼저 끝나면 실제 경계까지 배경색을 유지한다. */
   background:
-    linear-gradient(to bottom, var(--color-background), transparent 200px),
-    linear-gradient(to top, var(--color-background), transparent 200px);
+    linear-gradient(to bottom, var(--color-background) var(--vr-flow-image-gap, 0px),
+      transparent calc(var(--vr-flow-image-gap, 0px) + 200px)),
+    linear-gradient(to top, var(--color-background) var(--vr-image-bottom-gap, 0px),
+      transparent calc(var(--vr-image-bottom-gap, 0px) + 200px));
   pointer-events: none;
 }
 .vr-background,
@@ -1371,9 +1372,10 @@ html.is-vr-active body { padding-right: var(--vr-scrollbar-space, 0px); }
 .vr-intro-play[aria-pressed="true"] .vr-intro-play-icon { display: none; }
 .vr-intro-play[aria-pressed="true"] .vr-intro-pause-icon { display: block; }
 .vr-player.is-intro .vr-player-help { z-index: 2; }
+.vr-player.is-intro .vr-player-look-guide { bottom: 120px; z-index: 2; }
 .vr-player:not(.is-intro) .vr-intro-tip,
 .vr-player.is-intro .vr-view-tip,
-.vr-player.is-intro .vr-player-look-guide { display: none; }
+.vr-player.is-intro .vr-player-look-guide > svg { display: none; }
 /* 06. Deep Archive: 비대칭 메인 + 300px Sticky + 카드 위치별 공통 패널 */
 .deep-archive {
   --archive-scroll-distance: 300px;
@@ -1774,8 +1776,9 @@ html.is-archive-restoring { scroll-behavior: auto; }
   background:
     linear-gradient(to bottom, var(--color-background), transparent 200px),
     linear-gradient(to top, var(--color-background), transparent 200px),
-    url("../images/store_bk.png") var(--background-position-x) center / cover no-repeat;
+    var(--floor-background, none) var(--background-position-x) center / cover no-repeat;
 }
+.floor-guide.is-background-ready { --floor-background: url("../images/store_bk.webp"); }
 .floor-orbit-layer {
   --background-width: 1672;
   --orbit-top: 300;
@@ -1783,6 +1786,33 @@ html.is-archive-restoring { scroll-behavior: auto; }
   inset: 0;
   z-index: -1;
   pointer-events: none;
+}
+
+@keyframes archive-data-pulse {
+  0%, 8%, 88%, 100% { opacity: 0; }
+  32%, 45% { opacity: var(--node-peak); }
+  64% { opacity: calc(.66 * var(--node-peak)); }
+}
+
+.floor-sparkles {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent);
+}
+
+.floor-sparkles circle {
+  opacity: calc(.3 * var(--node-peak));
+  filter: drop-shadow(0 0 2px #279ffdb0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .floor-sparkles circle {
+    animation: archive-data-pulse var(--node-period) ease-in-out var(--node-phase) infinite paused;
+  }
+  .floor-sparkles.is-visible circle { animation-play-state: running; }
 }
 
 .floor-heading {
@@ -1805,6 +1835,7 @@ html.is-archive-restoring { scroll-behavior: auto; }
 }
 
 .floor-scenes {
+  position: relative;
   display: grid;
   min-width: 0;
 }
@@ -1820,6 +1851,17 @@ html.is-archive-restoring { scroll-behavior: auto; }
 .floor-scene[aria-hidden="false"] {
   opacity: 1;
   pointer-events: auto;
+}
+
+.content-error {
+  position: absolute;
+  z-index: 3;
+  inset: 40% 5% auto;
+  padding: 12px;
+  background: var(--color-background);
+  color: var(--color-text-main);
+  text-align: center;
+  pointer-events: none;
 }
 
 .floor-scene img {
@@ -1895,4 +1937,35 @@ html.is-archive-restoring { scroll-behavior: auto; }
 @media (prefers-reduced-motion: reduce) {
   .floor-scene { transition: none; }
   .floor-choice:hover .floor-sweep { animation: none; }
+}
+
+/* ?capture=1 전용. 스크롤에 붙는 프레임만 문서 좌표에 고정한다. */
+html[data-capture] .site-header { position: absolute; }
+html[data-capture] .top-button { display: none; }
+html[data-capture] :is(.exhibition-gallery, .vr-stage, .archive-stage) {
+  position: relative;
+  top: 0;
+}
+/* 비활성 본문은 동일한 그리드 셀에 두어 첫 장면의 정렬을 유지한다. */
+html[data-capture] .about-story-image--dimension { display: none; }
+html[data-capture] .about-story-content--dimension { visibility: hidden; }
+html[data-capture] :is(.main-visual-fallback, .exhibition-card, .exhibition-video) {
+  transition: none;
+}
+html[data-capture] .intro-wireframe-stars { display: block; }
+html[data-capture] :is(.about-falling-light, .exhibition-curtain-beam) {
+  animation-play-state: paused !important;
+}
+
+/* 동작 줄이기에서도 캡처할 정지 프레임만 생성한다. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-capture] .intro-wireframe.is-visible :is(.about-falling-light, .exhibition-curtain-beam) {
+    animation: exhibition-curtain-fall var(--curtain-time) linear var(--curtain-delay) infinite paused;
+  }
+  html[data-capture] :is(.archive-data-field > span, .floor-sparkles circle) {
+    animation: archive-data-pulse var(--node-period) ease-in-out var(--node-phase) infinite paused;
+  }
+  html[data-capture] .footer-bubbles g[id^="bubble-"] {
+    animation: footer-rise calc(var(--duration) * var(--rise-scale)) linear var(--delay) infinite paused;
+  }
 }

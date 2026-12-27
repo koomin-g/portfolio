@@ -810,16 +810,10 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .archive-data-field > span {
-    animation: tablet-data-pulse var(--node-period) ease-in-out var(--node-phase) infinite paused;
+    animation: archive-data-pulse var(--node-period) ease-in-out var(--node-phase) infinite paused;
   }
 
   .archive-data-field.is-visible > span { animation-play-state: running; }
-}
-
-@keyframes tablet-data-pulse {
-  0%, 8%, 88%, 100% { opacity: 0; }
-  32%, 45% { opacity: var(--node-peak); }
-  64% { opacity: calc(.66 * var(--node-peak)); }
 }
 
 .archive-label {
@@ -952,11 +946,13 @@
 /* 09-7. Reservation — 세로 티켓 640 × 880 */
 .reservation {
   margin-top: calc(168px - var(--section-gap));
-  --background-position-x: 16%;
+  --background-position-x: 21%;
 }
 
-/* 섹션 하단에서 궤도를 감쇠시켜 층별 안내의 긴 곡선으로 잇는다. */
-.reservation-background { --orbit-gap: 88px; }
+/* 정적 배경만 Archive 안내 뒤까지 확장한다. */
+.archive-stage { z-index: 1; }
+.reservation-background { top: -335px; translate: 0 80px; }
+.reservation-background .background-orbit { display: none; }
 
 .reservation-content {
   padding-block: 84px 116px;

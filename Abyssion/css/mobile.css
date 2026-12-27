@@ -702,10 +702,12 @@ html.is-mobile-menu-open body {
 /* 10-7. Reservation — 400px 시안, 세로 티켓 340 × 467.5 */
 .reservation-content { padding: 60px 30px 80px; }
 .reservation {
-  --background-position-x: 15%;
-  --background-offset-x: max(0px, 50vw - 200px);
+  --background-position-x: 21%;
 }
-.reservation-background { --orbit-gap: var(--section-gap); }
+/* 정적 배경만 Archive 안내 뒤까지 확장한다. */
+.archive-stage { z-index: 1; }
+.reservation-background { top: calc(-180px - 20vw); translate: 0 40px; }
+.reservation-background .background-orbit { display: none; }
 .reservation-label { gap: 10px; font-size: 20px; }
 .reservation-label::before,
 .reservation-label::after { width: 20px; }
@@ -831,3 +833,86 @@ html.is-mobile-menu-open body {
   letter-spacing: .025em;
   word-break: keep-all;
 }
+
+/* 소개 배경은 본문 흐름과 분리하고 좌우 여백에 빛을 남긴다. */
+.intro-wireframe--about {
+  --wireframe-left: 2%;
+  --wireframe-right: 2%;
+  --wireframe-height: clamp(210px, 55vw, 250px);
+}
+.intro-wireframe-side { width: 11%; }
+.intro-wireframe-side--right .about-falling-light:last-child { display: inline; }
+
+.exhibition-intro { position: relative; isolation: isolate; }
+.exhibition-intro > .intro-wireframe--exhibition {
+  --curtain-travel: 422px;
+  inset-block: -76px -44px;
+  height: auto;
+  z-index: -1;
+  opacity: 1;
+  translate: none;
+  mask-image: radial-gradient(ellipse 45% 85% at 50% 58%, #0002 32%, #000);
+}
+.exhibition-curtain-side { transform: scaleX(.72) scaleY(1.12); }
+
+/* 전시 아래 여백에서 시작해 VR 이미지 상단에서 사라진다. */
+.vr-experience {
+  --vr-flow-rise: 72px;
+  --vr-flow-overlap: clamp(56px, 15vw, 84px);
+}
+.vr-intro { position: relative; z-index: 2; }
+.vr-water-overlap, .floor-orbit-layer { display: none; }
+.vr-deep-flow {
+  z-index: 1;
+  top: calc(-1 * var(--vr-flow-rise));
+  height: calc(var(--vr-flow-art-height) + var(--vr-flow-rise));
+  mix-blend-mode: screen;
+  opacity: .78;
+  mask-image: linear-gradient(transparent, #000 36px, #000 calc(100% - var(--vr-flow-overlap) - 24px), transparent),
+    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-composite: intersect;
+}
+.vr-deep-flow > .vr-deep-flow-art { overflow: visible; }
+.vr-flow-wave-layer { mask: url(#vr-flow-reading-mask); opacity: .84; }
+#vr-flow-reading-shade stop:first-child { stop-opacity: .78; }
+#vr-flow-reading-shade stop:nth-child(2) { stop-opacity: .68; }
+#vr-flow-reading-shade stop:nth-child(3) { stop-opacity: .35; }
+.vr-flow-waves--upper { transform: translateY(-64px) scaleY(.74); }
+.vr-flow-waves--middle { transform: translateY(54px) scaleY(.6); }
+.vr-flow-waves--lower { transform: translateY(304px) scaleY(.68); }
+.vr-flow-specks circle:nth-child(3n) { display: none; }
+.vr-flow-specks circle { transform-box: fill-box; transform-origin: center; scale: 1.8 1.25; }
+
+.archive-data-field {
+  position: absolute;
+  grid-area: 1 / 1 / 2 / 2;
+  inset: -20px 0 -36px;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 78%, transparent);
+}
+
+.archive-data-field > span {
+  position: absolute;
+  left: var(--node-x);
+  top: var(--node-y);
+  width: var(--node-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--node-color);
+  box-shadow: 0 0 5px 1px #279ffdd0;
+  opacity: calc(.36 * var(--node-peak));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .archive-data-field > span {
+    animation: archive-data-pulse var(--node-period) ease-in-out var(--node-phase) infinite paused;
+  }
+
+  .archive-data-field.is-visible > span { animation-play-state: running; }
+}
+
+.archive-data-field > span:nth-child(3n) { display: none; }
+.archive-data-field > span { scale: .8; }
+.archive-copy { z-index: 1; }
