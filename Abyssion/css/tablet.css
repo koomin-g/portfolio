@@ -374,14 +374,26 @@
 }
 
 .exhibition-card::before {
-  background:
-    linear-gradient(to bottom, var(--color-background), transparent 44%),
-    linear-gradient(to top, var(--color-background), transparent 32%);
+  background: linear-gradient(to top, var(--color-background), transparent 32%);
 }
 
 .exhibition-caption {
-  padding: min(7.23vw, 7vh) var(--tablet-inset);
+  --caption-padding-block: min(7.23vw, 7vh);
+  position: relative;
+  isolation: isolate;
+  padding: var(--caption-padding-block) var(--tablet-inset);
   transition: opacity calc(var(--exhibition-transition) / 2) ease calc(var(--exhibition-transition) / 2);
+}
+
+.exhibition-caption::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 calc(var(--caption-padding-block) - 88px);
+  z-index: -1;
+  background: linear-gradient(to bottom,
+    var(--color-background),
+    color-mix(in srgb, var(--color-background) 82%, transparent) calc(100% - 80px),
+    transparent);
 }
 
 .exhibition-card[inert] .exhibition-caption {
@@ -894,7 +906,7 @@
   position: relative;
   isolation: isolate;
   bottom: auto;
-  transform: none;
+  transform: translateY(-30px);
   margin-top: -7.5vw;
   padding-inline: var(--tablet-inset);
   text-wrap: balance;
