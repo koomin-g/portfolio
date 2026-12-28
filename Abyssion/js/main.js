@@ -1,15 +1,23 @@
 "use strict";
 
 const contentErrorMessage = "콘텐츠를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.";
+// playing 직후에도 첫 프레임이 화면에 전달될 때까지 대표 이미지를 유지한다.
+const onVideoFrame = (video, show) => {
+  const reveal = () => {
+    if (!video.paused && !video.error && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) show();
+  };
+  if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(reveal);
+  else requestAnimationFrame(() => requestAnimationFrame(reveal));
+};
 const reportContentError = (status, failed) => {
   status.textContent = failed ? contentErrorMessage : "";
   status.hidden = !failed;
 };
 const decodeOnDemand = image => {
-  if (image.dataset.src && (!image.src || (image.complete && !image.naturalWidth))) {
-    image.src = image.dataset.src;
+  if (image.dataset.src && !image.src) {
+    image.src = resolvedImage(image.dataset.src);
   }
-  return image.decode();
+  return decodeImage(image);
 };
 // 화면에 가까워지거나 키보드로 바로 진입할 때 한 번만 준비한다.
 const prepareNearby = (section, prepare) => {
@@ -259,9 +267,9 @@ queueMicrotask(() => {
     });
   };
 
-  video.addEventListener("playing", () => {
+  video.addEventListener("playing", () => onVideoFrame(video, () => {
     if (shouldPlay) video.classList.add("is-playing");
-  });
+  }));
   video.addEventListener("error", showPoster);
   document.addEventListener("visibilitychange", syncVideo);
   new IntersectionObserver(([entry]) => {
@@ -411,8 +419,7 @@ queueMicrotask(() => {
       if (hovered === video) hovered = null;
       syncPreview();
     });
-    video.addEventListener("playing", () => {
-      if (video.paused) return;
+    video.addEventListener("playing", () => onVideoFrame(video, () => {
       if (selected === video) {
         screen.classList.add("is-ready");
       } else if (preview === video) {
@@ -421,7 +428,7 @@ queueMicrotask(() => {
         const next = videos[(i + 1) % videos.length];
         if (slider.matches && !mobile.matches && !paused && !next.src) loadVideo(next, "metadata");
       }
-    });
+    }));
     video.addEventListener("error", () => {
       slides[i].classList.remove("is-playing");
       if (selected === video) {
@@ -718,7 +725,7 @@ queueMicrotask(() => {
   const viewport = player.querySelector(".vr-player-viewport");
   const revealFirstVideoFrame = (video, options) => {
     video.addEventListener("playing", () => {
-      const reveal = () => video.classList.add("is-ready");
+      const reveal = () => { if (!video.error) video.classList.add("is-ready"); };
       if (video.requestVideoFrameCallback) {
         const frame = video.requestVideoFrameCallback(reveal);
         options.signal.addEventListener("abort", () => video.cancelVideoFrameCallback(frame), { once: true });
@@ -741,6 +748,8 @@ queueMicrotask(() => {
   const startView = (scene) => {
     const video = scene.querySelector(".vr-view-video");
     const poster = scene.querySelector(".vr-view-fallback");
+    const errorStatus = scene.querySelector(".vr-intro-status");
+    reportContentError(errorStatus, false);
     const mute = player.querySelector(".vr-player-mute");
     const originalTitle = mute.title;
     const events = new AbortController();
@@ -791,8 +800,8 @@ queueMicrotask(() => {
     // 최초 프레임 이후에는 반복 경계와 버퍼링 중에도 마지막 화면을 유지한다.
     revealFirstVideoFrame(video, options);
     video.addEventListener("error", () => {
-      reportContentError(status, true);
-      closeExperience();
+      video.classList.remove("is-ready");
+      reportContentError(errorStatus, true);
     }, options);
 
     const syncMute = () => {
@@ -1059,6 +1068,11 @@ queueMicrotask(() => {
   const scrollArea = dialog.querySelector(".archive-panel-scroll");
   const scene = section.querySelector(".archive-scene");
   const artwork = scene.querySelector("image");
+  // PC 하단 장식은 SVG가 실제로 불러온 배경을 공유한다.
+  artwork.addEventListener("load", () => {
+    const url = new URL(artwork.href.baseVal, document.baseURI);
+    section.style.setProperty("--archive-background", `url("${url.href}")`);
+  });
   const cards = [...scene.querySelectorAll(".archive-card image")];
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let entered = false;
@@ -1153,7 +1167,8 @@ queueMicrotask(() => {
     if (mobile.matches) artwork.setAttribute("y", 236);
     else artwork.removeAttribute("y");
     artwork.setAttribute("preserveAspectRatio", desktop ? "xMidYMid slice" : "xMidYMid meet");
-    artwork.setAttribute("href", mobile.matches ? "./images/archive_bk_mobile.jpg" : pad ? "./images/archive_bk_pad.jpg" : "./images/archive_bk.jpg");
+    const background = mobile.matches ? "./images/archive_bk_mobile.webp" : pad ? "./images/archive_bk_pad.webp" : "./images/archive_bk.webp";
+    artwork.setAttribute("href", resolvedImage(background));
     cards.forEach((image, i) => {
       image.parentElement.classList.remove("is-mouse-hover");
       const rect = [...desktopRects[i]];
@@ -1162,16 +1177,13 @@ queueMicrotask(() => {
         rect.splice(0, 4, x, y, width, rect[3] * width / rect[2]);
       }
       ["x", "y", "width", "height"].forEach((name, j) => image.setAttribute(name, rect[j]));
-      image.setAttribute("href", image.dataset.src);
+      image.setAttribute("href", resolvedImage(image.dataset.src));
     });
     if (waiting) {
       observer.observe(compact() ? scene : section);
       // 느린 로딩에서도 세 패널의 순서와 시간차를 유지한다.
       Promise.allSettled([artwork, ...cards].map(image => {
-        if (desktop) return image.decode?.();
-        const preload = new Image();
-        preload.src = image.getAttribute("href");
-        return preload.decode();
+        return image.decode ? decodeImage(image) : preloadImage(image.getAttribute("href"));
       })).then(() => {
         if (version !== sceneVersion) return;
         ready = true;
@@ -1193,11 +1205,11 @@ queueMicrotask(() => {
   const status = section.querySelector(".archive-status");
   const root = document.documentElement;
   const creatures = [
-    { name: "심해아귀", english: "Deep-sea Anglerfish", image: "./images/archive_panel_01.png", center: 0.404,
+    { name: "심해아귀", english: "Deep-sea Anglerfish", image: "./images/archive_panel_01.webp", center: 0.404,
       depth: "100 – 4,500 m", size: "최대 약 20 cm", diet: "주로 갑각류", feature: "머리의 발광 돌기를 이용한 먹이 유인" },
-    { name: "대왕오징어", english: "Giant Squid", image: "./images/archive_panel_02.png", center: 0.596,
+    { name: "대왕오징어", english: "Giant Squid", image: "./images/archive_panel_02.webp", center: 0.596,
       depth: "약 300 – 1,000 m", size: "최대 약 13 m", diet: "심해 어류, 오징어류", feature: "거대한 눈과 긴 촉수를 이용한 사냥" },
-    { name: "발광해파리", english: "Bioluminescent Jellyfish", image: "./images/archive_panel_03.png", center: 0.792,
+    { name: "발광해파리", english: "Bioluminescent Jellyfish", image: "./images/archive_panel_03.webp", center: 0.792,
       depth: "약 500 – 5,000 m", size: "몸체 지름 최대 약 15 cm", diet: "플랑크톤, 소형 갑각류", feature: "생물 발광을 이용한 포식자 교란" },
   ];
   let state = "idle";
@@ -1228,7 +1240,7 @@ queueMicrotask(() => {
     if (assets) return assets;
     assets = Promise.all([
       // 패널 장식은 HTML 인라인 SVG다. file://에서 차단되는 fetch를 사용하지 않는다.
-      ...creatures.map(async creature => { const image = new Image(); image.src = creature.image; await image.decode(); }),
+      ...creatures.map(creature => preloadImage(creature.image)),
       decodeOnDemand(dialog.querySelector(".archive-panel-background")),
     ]).catch(error => { assets = null; throw error; });
     return assets;
@@ -1239,7 +1251,7 @@ queueMicrotask(() => {
     if (mobile.matches) scrollArea.scrollTop = 0;
     displayed = desired;
     panel.dataset.creature = displayed;
-    dialog.querySelector(".archive-creature-image").src = creature.image;
+    dialog.querySelector(".archive-creature-image").src = resolvedImage(creature.image);
     dialog.querySelector("#archive-creature-name").textContent = creature.name;
     dialog.querySelector(".archive-creature-en").textContent = creature.english;
     for (const key of ["depth", "size", "diet", "feature"]) dialog.querySelector(`[data-fact="${key}"]`).textContent = creature[key];
@@ -2156,7 +2168,6 @@ queueMicrotask(() => {
 (() => {
   const guide = document.querySelector("#floor-guide");
   if (!guide) return;
-  prepareNearby(guide, () => guide.classList.add("is-background-ready"));
   const buttons = guide.querySelectorAll(".floor-choice");
   const scenes = guide.querySelectorAll(".floor-scene");
   const horizontalTabs = window.matchMedia("(max-width: 1024px)");
@@ -2164,12 +2175,20 @@ queueMicrotask(() => {
   const overview = selector.querySelector('[aria-controls="floor-overview"]');
   const status = guide.querySelector(".content-error");
   const initialImage = guide.querySelector("#floor-overview img");
+  prepareNearby(guide, () => {
+    const background = preloadImage("./images/store_bk.webp").then(url => {
+      guide.style.setProperty("--floor-background", `url("${url}")`);
+    });
+    if (abyssionCapture) abyssionCapture.floor = background;
+    else background.catch(() => reportContentError(status, true));
+  });
   const checkOverview = () => {
     if (initialImage.closest("figure").getAttribute("aria-hidden") === "false") {
       reportContentError(status, initialImage.complete && !initialImage.naturalWidth);
     }
   };
   initialImage.addEventListener("error", checkOverview);
+  initialImage.addEventListener("load", checkOverview);
   checkOverview();
   // 모바일과 태블릿은 시안의 OVERVIEW → B1 → 1F → 2F → 3F 순서로 키보드도 이동한다.
   const syncFloorOrder = () => {
@@ -2189,7 +2208,6 @@ queueMicrotask(() => {
       const image = scene.querySelector("img");
       reportContentError(status, false);
       try {
-        if (image === initialImage && image.complete && !image.naturalWidth) image.src = image.src;
         await decodeOnDemand(image);
       } catch {
         if (!image.naturalWidth) {

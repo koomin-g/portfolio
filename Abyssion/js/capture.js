@@ -11,29 +11,24 @@
 
   // 캡처 중 포인터가 지나가도 메뉴나 카드의 활성 상태를 바꾸지 않는다.
   for (const area of document.querySelectorAll(".site-header, main, .site-footer")) area.inert = true;
-  const imageReady = async url => {
-    const image = new Image();
-    image.src = url;
-    await image.decode();
-  };
   const loadImages = async () => {
     const tasks = [];
     for (const image of document.images) {
       if (image.closest("dialog, .exhibition-card[inert], .floor-scene[aria-hidden=true]") ||
           !image.getAttribute("src") || !image.getClientRects().length) continue;
       image.loading = "eager";
-      tasks.push(image.decode());
+      tasks.push(decodeImage(image));
     }
     for (const image of document.querySelectorAll("main svg image")) {
       if (!image.closest("svg").getClientRects().length) continue;
       const url = image.href.baseVal;
-      if (url) tasks.push(image.decode ? image.decode() : imageReady(url));
+      if (url) tasks.push(image.decode ? decodeImage(image) : preloadImage(url));
     }
     for (const [selector, pseudo] of [[".floor-guide", null], [".archive-stage", "::before"]]) {
       const style = getComputedStyle(document.querySelector(selector), pseudo);
       if (style.display === "none") continue;
       for (const match of style.backgroundImage.matchAll(/url\("([^"]+)"\)/g)) {
-        tasks.push(imageReady(match[1]));
+        tasks.push(preloadImage(match[1]));
       }
     }
     await Promise.all(tasks);
@@ -54,15 +49,18 @@
   };
 
   const waitFor = (video, event) => new Promise((resolve, reject) => {
-    const done = () => {
+    const done = signal => {
       video.removeEventListener(event, done);
-      video.removeEventListener("error", done);
-      if (video.error) reject(new Error(video.currentSrc));
+      video.removeEventListener("error", done, true);
+      if (signal?.type === "error" || video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+        reject(new DOMException(video.currentSrc, "NetworkError"));
+      }
       else resolve();
     };
     video.addEventListener(event, done);
-    video.addEventListener("error", done);
-    if (video.error) done();
+    // MAIN의 <source> 오류는 video 자체에 버블링되지 않는다.
+    video.addEventListener("error", done, true);
+    if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) done();
   });
   const freezeVideo = async video => {
     video.autoplay = false;
@@ -91,7 +89,15 @@
   const prepare = async id => {
     await frame();
     const videos = document.querySelectorAll(".main-visual-video, .exhibition-card:not([inert]) video");
-    await Promise.all([loadImages(), document.fonts.ready, abyssionCapture.footer, ...Array.from(videos, freezeVideo)]);
+    await Promise.all([loadImages(), document.fonts.ready, abyssionCapture.footer, abyssionCapture.floor,
+      ...Array.from(videos, async video => {
+        try {
+          await freezeVideo(video);
+        } catch (error) {
+          if (error.name !== "NetworkError") throw error;
+          video.parentElement.classList.remove("has-video-frame", "is-playing");
+        }
+      })]);
     if (id !== version) return;
     if (!document.querySelector(".footer-bubbles svg") || [...document.fonts].some(font => font.status === "error")) {
       throw new Error("푸터 SVG 또는 웹폰트 로딩 실패");

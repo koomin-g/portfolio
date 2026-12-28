@@ -97,12 +97,12 @@
       <!-- 영상 전용 배경: 로딩 전에는 Secondary 색상만 표시한다. -->
       <div class="main-visual-media" aria-hidden="true">
         <video class="main-visual-video" autoplay muted loop playsinline preload="auto" tabindex="-1">
-          <source media="(max-width: 600px) and (prefers-reduced-motion: no-preference)" src="./images/main-mobile-720p.mp4" type="video/mp4" data-mobile>
+          <source media="(max-width: 600px) and (prefers-reduced-motion: no-preference)" src="./images/main-mobile.mp4" type="video/mp4" data-mobile>
           <source media="(width > 600px) and (prefers-reduced-motion: no-preference)" src="./images/main-optimized.mp4" type="video/mp4">
         </video>
         <picture>
-          <source media="(max-width: 600px)" srcset="./images/main.jpg" type="image/jpeg">
-          <img class="main-visual-fallback" src="./images/main.jpg" alt=""
+          <source media="(max-width: 600px)" srcset="./images/main-mobile.webp" type="image/webp">
+          <img class="main-visual-fallback" src="./images/main.webp" alt=""
             width="1916" height="1080" decoding="async" fetchpriority="low">
         </picture>
       </div>
@@ -143,10 +143,10 @@
       <div class="about-story-track">
         <div class="about-story">
           <div class="about-story-media" aria-hidden="true">
-            <img class="about-story-image about-story-image--origin" src="./images/about_01.jpg" alt="" width="1620" height="971">
+            <img class="about-story-image about-story-image--origin" src="./images/about_01.webp" alt="" width="1620" height="971">
             <div class="about-story-image about-story-image--dimension">
-              <img data-src="./images/about_02.jpg" alt="" width="1620" height="971">
-              <video class="about-dimension-video" data-src="./images/about_02.mp4" data-mobile-src="./images/about_02-mobile-720p.mp4"
+              <img data-src="./images/about_02.webp" alt="" width="1620" height="971">
+              <video class="about-dimension-video" data-src="./images/about_02.mp4"
                 autoplay muted loop playsinline preload="none"></video>
             </div>
           </div>
@@ -189,7 +189,7 @@
         <div class="exhibition-gallery">
           <div class="exhibition-cards">
             <article class="exhibition-card">
-              <img class="exhibition-image" loading="lazy" src="./images/exhibition_01-q90.webp" alt="" width="1672" height="941">
+              <img class="exhibition-image" loading="lazy" src="./images/exhibition_01.webp" alt="" width="1672" height="941">
               <video class="exhibition-image exhibition-video" data-src="./images/exhibition_01.mp4" data-mobile-src="./images/exhibition_01-mobile-720p.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
               <div class="exhibition-card-shade" aria-hidden="true"></div>
               <div class="exhibition-caption">
@@ -203,7 +203,7 @@
               </button>
             </article>
             <article class="exhibition-card">
-              <img class="exhibition-image" loading="lazy" src="./images/exhibition_02-q90.webp" alt="" width="1670" height="941">
+              <img class="exhibition-image" loading="lazy" src="./images/exhibition_02.webp" alt="" width="1670" height="941">
               <video class="exhibition-image exhibition-video" data-src="./images/exhibition_02.mp4" data-mobile-src="./images/exhibition_02-mobile-720p.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
               <div class="exhibition-card-shade" aria-hidden="true"></div>
               <div class="exhibition-caption">
@@ -217,7 +217,7 @@
               </button>
             </article>
             <article class="exhibition-card">
-              <img class="exhibition-image" loading="lazy" src="./images/exhibition_03-q90.webp" alt="" width="1672" height="941">
+              <img class="exhibition-image" loading="lazy" src="./images/exhibition_03.webp" alt="" width="1672" height="941">
               <video class="exhibition-image exhibition-video" data-src="./images/exhibition_03.mp4" data-mobile-src="./images/exhibition_03-mobile-720p.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
               <div class="exhibition-card-shade" aria-hidden="true"></div>
               <div class="exhibition-caption">
@@ -421,9 +421,9 @@
         <div class="vr-stage">
           <div class="vr-scene">
           <picture>
-            <source media="(max-width: 600px)" srcset="./images/vr_01_pad.jpg" width="1086" height="1448">
-            <source media="(min-width: 601px) and (max-width: 1024px)" srcset="./images/vr_01_pad.jpg" width="1086" height="1448">
-            <img class="vr-background" loading="lazy" src="./images/vr_01.jpg" alt="" width="1670" height="941">
+            <source media="(max-width: 600px)" srcset="./images/vr_01_pad.webp" width="1086" height="1448">
+            <source media="(min-width: 601px) and (max-width: 1024px)" srcset="./images/vr_01_pad.webp" width="1086" height="1448">
+            <img class="vr-background" loading="lazy" src="./images/vr_01.webp" alt="" width="1670" height="941">
           </picture>
           <div class="vr-water-overlap" aria-hidden="true">
             <svg class="vr-water-art" viewBox="0 0 1200 360" preserveAspectRatio="none" focusable="false">
@@ -521,7 +521,7 @@
     <!-- 07. Reservation: 일반 스크롤 / 배경과 티켓·콘텐츠 분리 -->
     <section id="reservation" class="section reservation" aria-labelledby="reservation-title">
       <div class="reservation-background" aria-hidden="true">
-        <img loading="lazy" src="./images/reservation_bk.jpg" alt="" width="1671" height="941">
+        <img loading="lazy" src="./images/reservation_bk.webp" alt="" width="1671" height="941">
         <picture>
           <source media="(min-width: 601px) and (max-width: 1024px)" srcset="./svg/reservation-background-orbits.svg#tablet">
           <img class="background-orbit" loading="lazy" src="./svg/reservation-background-orbits.svg" alt="" width="1671" height="1621">
@@ -615,7 +615,7 @@
         <div class="floor-scenes" aria-live="polite" aria-atomic="true">
           <p class="content-error" role="status" hidden></p>
           <figure class="floor-scene" id="floor-overview" aria-hidden="false">
-            <img loading="lazy" src="./images/store_01-q90.webp" alt="어비션 건물 외관" decoding="async" fetchpriority="low">
+            <img loading="lazy" src="./images/store_01.webp" alt="어비션 건물 외관" decoding="async" fetchpriority="low">
             <figcaption>
               <p class="floor-label" lang="en">ABYSSION — OVERVIEW</p>
               <h3 class="section-title-ko">심해와 우주가 만나는 공간</h3>
@@ -623,7 +623,7 @@
             </figcaption>
           </figure>
           <figure class="floor-scene" id="floor-B1" aria-hidden="true">
-            <img data-src="./images/store_02_bar-q90.webp" alt="지하 1층 바" decoding="async" fetchpriority="low">
+            <img data-src="./images/store_02_bar.webp" alt="지하 1층 바" decoding="async" fetchpriority="low">
             <figcaption>
               <p class="floor-label" lang="en">B1 — BAR</p>
               <h3 class="section-title-ko">심연에 머무르는 시간</h3>
@@ -631,7 +631,7 @@
             </figcaption>
           </figure>
           <figure class="floor-scene" id="floor-1F" aria-hidden="true">
-            <img data-src="./images/store_03_cafe-q90.webp" alt="1층 카페 및 로비" decoding="async" fetchpriority="low">
+            <img data-src="./images/store_03_cafe.webp" alt="1층 카페 및 로비" decoding="async" fetchpriority="low">
             <figcaption>
               <p class="floor-label" lang="en">1F — CAFE & LOBBY</p>
               <h3 class="section-title-ko">푸른 여정 속 잠시의 쉼</h3>
@@ -639,7 +639,7 @@
             </figcaption>
           </figure>
           <figure class="floor-scene" id="floor-2F" aria-hidden="true">
-            <img data-src="./images/store_04_vr-q90.webp" alt="2층 VR 체험 공간" decoding="async" fetchpriority="low">
+            <img data-src="./images/store_04_vr.webp" alt="2층 VR 체험 공간" decoding="async" fetchpriority="low">
             <figcaption>
               <p class="floor-label" lang="en">2F — VR EXPERIENCE</p>
               <h3 class="section-title-ko">더 깊은 심연으로</h3>
@@ -647,7 +647,7 @@
             </figcaption>
           </figure>
           <figure class="floor-scene" id="floor-3F" aria-hidden="true">
-            <img data-src="./images/store_05_ex-q90.webp" alt="3층 전시 공간" decoding="async" fetchpriority="low">
+            <img data-src="./images/store_05_ex.webp" alt="3층 전시 공간" decoding="async" fetchpriority="low">
             <figcaption>
               <p class="floor-label" lang="en">3F — EXHIBITION</p>
               <h3 class="section-title-ko">심연과 우주가 만나는 순간</h3>
@@ -734,7 +734,7 @@
   <footer id="site-footer" class="site-footer">
     <!-- 배경 이미지: 원본 비율을 유지하며 콘텐츠와 분리 -->
     <div class="footer-background" aria-hidden="true">
-      <img loading="lazy" src="./images/footer_bk.jpg" alt="" width="1672" height="941">
+      <img loading="lazy" src="./images/footer_bk.webp" alt="" width="1672" height="941">
     </div>
     <div class="footer-bubbles" aria-hidden="true"></div>
 
@@ -797,6 +797,7 @@
   <dialog id="vr-player" class="vr-player" aria-labelledby="vr-player-title">
     <div class="vr-player-viewport">
       <div class="vr-view-scene" data-vr-scene="whale" hidden>
+        <p class="vr-intro-status" role="status" aria-live="polite" hidden></p>
         <img class="vr-view-fallback" data-src="./images/vr_02-poster.webp" alt="">
         <video id="vr-whale-video" class="vr-view-video" data-src="./images/vr_02.mp4" data-mobile-src="./images/vr_02-mobile-720p.mp4" autoplay loop preload="none" playsinline muted aria-label="고래와의 유영"></video>
         <div class="vr-intro-playbar vr-tablet-playbar" hidden>
@@ -807,6 +808,7 @@
         </div>
       </div>
       <div class="vr-view-scene" data-vr-scene="jellyfish" hidden>
+        <p class="vr-intro-status" role="status" aria-live="polite" hidden></p>
         <img class="vr-view-fallback" data-src="./images/vr_03-poster.webp" alt="">
         <video id="vr-jellyfish-video" class="vr-view-video" data-src="./images/vr_03.mp4" data-mobile-src="./images/vr_03-mobile-720p.mp4" autoplay loop preload="none" playsinline muted aria-label="해파리의 군무"></video>
         <div class="vr-intro-playbar vr-tablet-playbar" hidden>
@@ -818,7 +820,7 @@
       </div>
       <!-- 소개 영상은 사람을 선택할 때만 data-src를 실제 src로 연결한다. -->
       <div class="vr-intro-scene" data-vr-scene="intro" hidden>
-        <img class="vr-intro-fallback" data-src="./images/vr_04-q90.webp" alt="" aria-hidden="true">
+        <img class="vr-intro-fallback" data-src="./images/vr_04.webp" alt="" aria-hidden="true">
         <video id="vr-intro-video" class="vr-intro-video" data-src="./images/vr_04.mp4" data-mobile-src="./images/vr_04-mobile-720p.mp4" preload="none" loop playsinline muted aria-label="VR 소개 영상"></video>
         <p class="vr-intro-status" role="status" aria-live="polite" hidden></p>
         <div class="vr-intro-playbar">
@@ -871,9 +873,9 @@
   <dialog id="archive-dialog" class="archive-dialog" aria-labelledby="archive-creature-name">
     <div class="archive-panel-position">
       <div class="archive-panel">
-        <img class="archive-panel-background" data-src="./images/archive_panel-q90.webp" alt="" width="1199" height="1312">
+        <img class="archive-panel-background" data-src="./images/archive_panel.webp" alt="" width="1199" height="1312">
         <div class="archive-panel-shade" aria-hidden="true"></div>
-        <!-- archive_panel_ui.svg의 테두리/아이콘만 인라인 재사용. 전체 면 fill은 투명하게 두고 archive_panel.png를 배경으로 표시한다. -->
+        <!-- archive_panel_ui.svg의 테두리/아이콘만 인라인 재사용. 전체 면 fill은 투명하게 두고 archive_panel.webp를 배경으로 표시한다. -->
         <div class="archive-panel-ui" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="580" height="840" viewBox="0 0 580 840"><defs><linearGradient id="archive-ui-edge"><stop stop-color="#75C8FF"/><stop offset="1" stop-color="#7064C9"/></linearGradient></defs><rect x="1" y="1" width="578" height="838" rx="16" fill="none" stroke="url(#archive-ui-edge)" stroke-width="1.5"/><g font-family="Pretendard, Noto Sans KR, sans-serif" fill="#D9DFE5"><path d="M530 28l20 20m0-20l-20 20" stroke="#D9DFE5" stroke-width="1.5"/><path d="M40 500H540" stroke="#34536D" stroke-width="1"/><path d="M40 562H540" stroke="#34536D" stroke-width="1"/><path d="M40 624H540" stroke="#34536D" stroke-width="1"/><path d="M40 686H540" stroke="#34536D" stroke-width="1"/><path d="M40 748H540" stroke="#34536D"/><path d="M210 781l-9 9 9 9M370 781l9 9-9 9" fill="none" stroke="#D9DFE5" stroke-width="2"/></g></svg></div>
         <div class="archive-panel-scroll" tabindex="-1" aria-label="생물 상세 정보 스크롤 영역">
         <div class="archive-panel-content" aria-live="polite" aria-atomic="true">

@@ -4,6 +4,65 @@ const mobileVideoViewport = matchMedia("(max-width: 600px)");
 const getDeferredVideoSource = video =>
   (mobileVideoViewport.matches && video.dataset.mobileSrc) || video.dataset.src;
 
+// 같은 경로의 WebP가 실패했을 때만 대체본을 요청한다. picture의 기기별 분기는 유지한다.
+const imageAlternates = new Map();
+const pictureSource = image => [...(image.closest("picture")?.querySelectorAll("source") || [])]
+  .find(item => !item.media || matchMedia(item.media).matches);
+const imageURL = image => {
+  if (image instanceof SVGImageElement) return image.getAttribute("href");
+  const source = pictureSource(image);
+  return source ? new URL(source.srcset, document.baseURI).href : image.src;
+};
+const useAlternate = image => {
+  const url = imageURL(image);
+  if (!url || !/\/images\/[\w-]+\.webp$/.test(url)) return false;
+  const key = new URL(url, document.baseURI).href;
+  const alternate = key.endsWith("/Abyssion_silver_wave-mobile.webp")
+    ? key.replace("-mobile.webp", ".png")
+    : key.endsWith("/main-mobile.webp") ? key.replace("-mobile.webp", ".jpg")
+    : key.replace(/\.webp$/, /\/archive_(p|panel)_0[123]\.webp$/.test(key) ? ".png" : ".jpg");
+  imageAlternates.set(key, alternate);
+  if (image instanceof SVGImageElement) {
+    image.setAttribute("href", alternate);
+  } else {
+    const source = pictureSource(image);
+    if (source) {
+      source.srcset = alternate;
+      source.removeAttribute("type");
+    } else if (image.src === key) {
+      image.src = alternate;
+    } else return false;
+  }
+  return true;
+};
+document.addEventListener("error", ({ target }) => {
+  if (target instanceof HTMLImageElement || target instanceof SVGImageElement) useAlternate(target);
+}, true);
+// defer 스크립트 실행 전에 실패한 즉시 로드 이미지도 처리한다.
+for (const image of document.images) {
+  if (image.complete && !image.naturalWidth && image.src) useAlternate(image);
+}
+
+const resolvedImage = url => imageAlternates.get(new URL(url, document.baseURI).href) || url;
+const decodeImage = async image => {
+  const original = imageURL(image);
+  try {
+    await image.decode();
+  } catch (error) {
+    // error 이벤트가 먼저 대체 경로를 적용한 경우에도 그 디코딩까지 기다린다.
+    if (original === imageURL(image) && !useAlternate(image)) throw error;
+    // picture가 변경된 source를 다시 선택한 뒤 디코딩한다.
+    if (pictureSource(image)) await new Promise(resolve => requestAnimationFrame(resolve));
+    await image.decode();
+  }
+};
+const preloadImage = async url => {
+  const image = new Image();
+  image.src = resolvedImage(url);
+  await decodeImage(image);
+  return image.src;
+};
+
 // defer 순서상 가장 먼저 실행된다. 일반 페이지에서는 캡처 스크립트를 요청하지 않는다.
 const abyssionCapture = new URLSearchParams(location.search).get("capture") === "1"
   ? { title: document.title } : null;

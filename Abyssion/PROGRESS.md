@@ -2,6 +2,33 @@
 
 최종 업데이트: 2026-12-28
 
+## 이미지 대체 경로 및 3차 백업 (2026-12-28, 로컬)
+
+- images/ 119,119,186 → 93,769,706 B (25,349,480 B, 약 21.28% 감소). WebP 31개, JPG 24개, PNG 7개, MP4 15개. archive.jpg는 이전 합성 시안 보관용이며 사이트는 archive_bk 계열을 사용한다.
+- C:/GitHub/Abyssion_Backup/images/에서 JPG 11개 및 투명 archive_p_01~03.png, archive_panel_01~03.png 6개를 복사했다. 기존 Abyssion_silver_wave.png는 캔버스와 모바일 대체용으로 유지한다. 모바일과 PC의 MAIN JPG는 main.jpg 한 파일을 공유한다.
+- JPG 품질 90, 해상도 유지. PNG 11개(archive, archive_panel, exhibition_01~03, store_01, store_02_bar, store_03_cafe, store_04_vr, store_05_ex, vr_04)와 PNG가 없는 VR 대표 이미지 2개(vr_02-poster, vr_03-poster)에서 JPG를 생성했다. 기존 WebP와 동영상은 재인코딩하지 않았다.
+- 외부 백업으로 14개(47,493,843 B) 이동 후 SHA-256 일치 확인. about_01.png, about_02.png, archive.png, archive_panel.png, exhibition_01.png, exhibition_02.png, exhibition_03.png, footer_bk.png, reservation_bk.png, store_bk.png, vr_01.png, vr_04.png, main.mp4, Abyssion_silver_wave.webp. 실제 웨이브용 PNG와 -mobile.webp는 그대로다. 이전 tools/wave-optimization 비교 HTML에서 옛 PNG로 재현할 때는 백업이 필요하다.
+- js/main-visual.js의 WebP 오류 처리와 디코딩 대기는 일반 이미지, picture, SVG 및 동적 로딩에서 JPG 또는 투명 PNG만 한 번 선택한다. js/main.js와 css/main.css에서 ARCHIVE와 FLOOR 배경은 실제 로드한 경로를 공유한다. ABOUT·EXHIBITION은 첫 프레임 이후 전환한다. index.html과 JS에서 VR 고래·해파리 오류 시 모달을 유지하고 대표 이미지 위에 기존 오류 문구를 표시한다. js/capture.js는 대체 이미지 준비를 기다리고 영상 오류 시 대표 이미지를 유지한다.
+- 로컬 Chrome 400/1024/1920px 캡처에서 정상 및 WebP 차단 분기 확인. PC 장식 배경 URL 해석과 모바일·태블릿 picture 디코딩 대기 문제 수정 후 해당 조건 재확인. 정상 환경 JPG 중복 요청 없음. 모바일 MAIN 지연 후 재생, ABOUT·전시 첫 영상 전환, VR 고래·소개 영상 지연 및 오류, 캡처 MP4 차단, 푸터 WebP/JPG 동시 차단 시 각 1회 요청 확인. WebP 31개에 대응하는 대체본 크기·디코딩 및 참조 경로 검사 통과. 실기기 전체 QA는 생략했다.
+- 복구 시 위 14개를 기존 이름으로 images/에 복사하고 동명 파일은 비교 후 처리한다. index.html, css/main.css, js/main.js, js/main-visual.js, js/capture.js에서 이번 대체 처리와 영상 전환 변경만 되돌린다. 이전 미커밋 WebP 경로 변경이 있으므로 파일 전체를 HEAD로 되돌리지 않는다. 새 JPG 13개는 외부 별도 폴더에 보관하고 복원본 17개는 기존 백업과 일치를 확인한 후 필요시 별도 보관한다. 커밋·푸시·배포 없음.
+
+## 사용자 경량 미디어 경로 적용 및 2차 백업 (2026-12-28, 로컬)
+
+- index.html, css/main.css, js/main.js에서 일반 이미지 22개와 ARCHIVE 생물 이미지 3개를 사용자 WebP로 연결했다. MAIN은 모바일 main-mobile.webp, 그 외 main.webp로 분기한다. 실버 웨이브, 파비콘, OG, 캡처 로직은 유지했다.
+- 패널 3개는 1536×1024로 동일하고 알파 채널 차이가 없다. 배경색 합성 후 강한 수평 방향 명암 변화의 평균 크기는 원본의 93~95%다. 이름과 설명은 HTML 텍스트로 유지한다.
+- 600px 이하 MAIN은 main-mobile.mp4로 변경했다. ABOUT 02는 모바일 별도 지정만 제거해 about_02.mp4를 공용으로 쓴다. 두 ABOUT 영상은 24fps, 241프레임, BT.709이며 공용본 1204×720, 이전 모바일본 1206×720이다. 크기를 맞춰 비교한 SSIM은 전체 0.9803, U 0.9809, V 0.9854다. EXHIBITION·VR 모바일 영상 6개와 PC·태블릿 영상 선택은 유지했다.
+- 로컬 Chrome 400/1024/1920px 일반·캡처 모드 점검에서 요청 오류가 없었고 캡처 상태는 모두 ready였다. 400px 일반 모드에서 MAIN과 ABOUT 02의 재생 진행을 확인했다. 신규 WebP 25개 디코딩 및 변경 경로 존재 확인. 실기기 육안 비교나 전체 QA는 생략했다.
+- images/ 용량 137,107,112 → 119,119,186 B. C:/GitHub/Abyssion_Backup/images/에 JPG 11개, -q90.webp 10개, archive_panel_01~03.png 3개, main-mobile-720p.mp4와 about_02-mobile-720p.mp4를 이동했다. 총 26개 17,987,926 B이며 기존 백업과 충돌 없이 SHA-256 일치를 확인했다.
+- 복구 시 위 백업에서 이번 JPG 11개와 -q90.webp 10개, 패널 PNG 3개, 영상 2개만 프로젝트 images/에 같은 이름으로 복사한다. 동명 파일이 있으면 덮어쓰기 전에 비교한다. 이후 054174a의 index.html, css/main.css, js/main.js와 비교해 이번 경로와 MAIN source 타입, ABOUT data-mobile-src 변경만 되돌린다. 이전 백업 PNG 15개는 별도 보관한다. 커밋·푸시·배포 없음.
+
+## 현재 미디어 참조 점검 및 외부 백업 (2026-12-28, 로컬)
+
+- 사용자 교체 이후 현재 작업 트리를 기준으로 HTML·CSS·JS·SVG의 이미지와 영상 경로를 조사했다. srcset, data-src, data-mobile-src, Archive 배경·카드, VR 모달, Floor Guide 및 캡처 모드의 리소스 선택을 확인했다. 참조 파일 53개의 경로 및 파일명 대소문자 일치, 이미지 디코딩과 MP4 비디오 트랙 판독을 확인했으며 누락 없음.
+- MAIN·ABOUT 02·EXHIBITION 3종·VR 3종은 600px 이하에서 `*-mobile-720p.mp4`, 601px 이상에서는 기존 고화질 경로를 선택한다. Archive 배경은 PC·태블릿·모바일별 JPG, VR 배경은 PC용 vr_01.jpg와 태블릿·모바일용 vr_01_pad.jpg를 선택한다. 캡처 모드도 같은 영상 분기와 기존 대표 프레임 처리를 사용한다.
+- 사용자 교체 커밋 054174a에서 추가·변경한 미디어는 모두 유지했다. 이 중 27개(main-mobile.mp4, about_01.webp 등)는 현재 웹사이트가 참조하지 않는다. 원본 main.mp4, SVG 작업 기록과 연결된 store_bk.png, 과거 웨이브 비교 HTML의 직접 참조 파일 11개 및 SVG 제작용 에셋도 보존했다.
+- 미사용 PNG 15개를 C:/GitHub/Abyssion_Backup/images/로 이동했다. 기존 파일명과 상대 경로를 보존했고 SHA-256 일치를 확인했다. 이동량 30,992,386 B. `images/`의 이미지·영상 용량은 168,099,498 → 137,107,112 B(18.44% 감소).
+- 이동 파일은 `archive_bk.png`, `archive_bk_mobile.png`, `archive_bk_pad.png`, `archive_mobile.png`, `archive_pad.png`, `archive_p_01.png`, `archive_p_02.png`, `archive_p_03.png`, `main.png`, `store_01.png`, `store_02_bar.png`, `store_03_cafe.png`, `store_04_vr.png`, `store_05_ex.png`, `vr_01_pad.png`다. 참조 코드 변경, 추가 압축 및 커밋·푸시·배포 없음.
+
 ## 이미지 및 모바일 720p 영상 배포 (2026-12-28)
 
 - 7744b35를 main에 푸시했다. GitHub Pages의 신규 모바일 MP4 8개와 About 01 JPG가 모두 HTTP 200 및 로컬과 같은 파일 크기로 응답했다. 공개 페이지 400×844에서 메인·About 02·전시 01·VR 04가 각각 720p 파일을 HTTP 206으로 요청해 재생됐고, 이 흐름에서 고화질 MP4 요청은 없었다. 메인 대체 JPG 선택, VR 소개 상태 문구 숨김, 파비콘·OG 이미지 경로를 확인했다.
