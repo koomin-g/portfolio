@@ -2,7 +2,12 @@
 
 최종 업데이트: 2026-12-28
 
-## 모바일 성능 점검 및 로컬 최적화 (2026-12-28, 미배포)
+## 모바일 최적화 배포 완료 (2026-12-28)
+
+- 4ebe325를 main에 푸시하고 GitHub Pages 배포 성공 확인. https://koomin-g.github.io/portfolio/Abyssion/ 에서 Chrome 모바일 에뮬레이션 400×844 DPR 2로 점검했다. 페이지 HTTP 200, 문서 폭 400px, main-mobile.mp4 HTTP 206 재생, main-mobile.webp와 Abyssion_silver_wave-mobile.webp 각각 HTTP 200 및 디코딩 확인. 기존 PC 메인 영상과 배경·링 PNG는 모바일 첫 화면에서 요청되지 않았다.
+- About 02 재생과 메인 일시 정지, 전시 영상 재생, 예약 티켓 모션 활성화, 상단 복귀 후 메인 재생, 파비콘 경로 및 OG 메타태그 유지 확인. ?capture=1에서 준비 완료, 영상 정지, About 02 숨김 확인. 원본 에셋과 작업용 폴더 제외 규칙 유지. 실기기 성능은 미검증이다.
+
+## 모바일 성능 점검 및 로컬 최적화 (2026-12-28, 배포 전 측정)
 
 - 공개 버전 9665fc6, Chrome 모바일 에뮬레이션 400×844 DPR 2, 새 컨텍스트, 속도 제한 없이 DOMContentLoaded 6초 뒤 탐색과 리소스의 transferSize 합계 25,934,612 B. 이후 9초간 하단까지 스크롤하고 2.5초 대기한 누적 74,108,913 B. 공개 사이트에서 같은 URL에 transferSize가 0보다 큰 요청이 반복된 사례는 이 측정에서 없었다. 미디어 범위 요청과 진행 중인 다운로드는 Resource Timing에서 일부 제외될 수 있다.
 - 공개 경로 232개 HEAD Content-Length 합계(압축 전, 미사용 원본 포함). MP4 181,243,833 B, PNG 63,047,549 B, WebP 31,874,130 B, JPG 50,658 B, SVG 4,579,941 B, WOFF2 2,995,364 B, JS 414,360 B, CSS 189,139 B. 최초에는 웹폰트 14개와 비활성 tablet.css도 요청됐다. tablet.css는 압축 전 25,906 B이며 회전 시 스타일 적용을 위해 기존 미디어 조건을 유지했다.
