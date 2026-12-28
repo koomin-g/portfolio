@@ -252,7 +252,8 @@ queueMicrotask(() => {
     }
     // 첫 장면과 메인 비주얼 로딩 중에는 MP4를 요청하지 않는다.
     video.autoplay = true;
-    if (!video.src) video.src = video.dataset.src;
+    const source = getDeferredVideoSource(video);
+    if (video.getAttribute("src") !== source) video.src = source;
     video.play().catch((error) => {
       if (error.name !== "AbortError") showPoster();
     });
@@ -377,7 +378,8 @@ queueMicrotask(() => {
 
   const loadVideo = (video, preload) => {
     video.preload = preload;
-    if (!video.src) video.src = video.dataset.src;
+    const source = getDeferredVideoSource(video);
+    if (video.getAttribute("src") !== source) video.src = source;
   };
 
   // 미리보기 전환은 먼저 이전 영상을 멈추고, 실제 재생이 시작된 뒤 사진을 가린다.
@@ -804,7 +806,7 @@ queueMicrotask(() => {
       syncMute();
     }, options);
     syncMute();
-    video.src = video.dataset.src;
+    video.src = getDeferredVideoSource(video);
     video.load();
     if (compact.matches) video.play().catch(syncPlayback);
     return () => {
@@ -835,7 +837,7 @@ queueMicrotask(() => {
     const status = scene.querySelector(".vr-intro-status");
     const playButton = scene.querySelector(".vr-intro-play");
     const muteButton = player.querySelector(".vr-player-mute");
-    const source = video.dataset.src?.trim() ?? "";
+    const source = getDeferredVideoSource(video)?.trim() ?? "";
     const events = new AbortController();
     const options = { signal: events.signal };
     let stopped = false;
@@ -1151,7 +1153,7 @@ queueMicrotask(() => {
     if (mobile.matches) artwork.setAttribute("y", 236);
     else artwork.removeAttribute("y");
     artwork.setAttribute("preserveAspectRatio", desktop ? "xMidYMid slice" : "xMidYMid meet");
-    artwork.setAttribute("href", mobile.matches ? "./images/archive_bk_mobile.webp" : pad ? "./images/archive_bk_pad.webp" : "./images/archive_bk.webp");
+    artwork.setAttribute("href", mobile.matches ? "./images/archive_bk_mobile.jpg" : pad ? "./images/archive_bk_pad.jpg" : "./images/archive_bk.jpg");
     cards.forEach((image, i) => {
       image.parentElement.classList.remove("is-mouse-hover");
       const rect = [...desktopRects[i]];

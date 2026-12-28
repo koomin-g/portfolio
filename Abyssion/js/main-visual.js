@@ -1,5 +1,9 @@
 "use strict";
 
+const mobileVideoViewport = matchMedia("(max-width: 600px)");
+const getDeferredVideoSource = video =>
+  (mobileVideoViewport.matches && video.dataset.mobileSrc) || video.dataset.src;
+
 // defer 순서상 가장 먼저 실행된다. 일반 페이지에서는 캡처 스크립트를 요청하지 않는다.
 const abyssionCapture = new URLSearchParams(location.search).get("capture") === "1"
   ? { title: document.title } : null;
@@ -196,10 +200,12 @@ if (abyssionCapture) {
     syncPlayback();
   }).observe(media);
   document.addEventListener("visibilitychange", syncPlayback);
-  motion.addEventListener("change", () => {
+  const reloadVideo = () => {
     showFallback();
-    video.load(); // source의 media 조건을 설정 변경 시에도 다시 평가한다.
+    video.load();
     syncPlayback();
-  });
+  };
+  motion.addEventListener("change", reloadVideo);
+  mobileVideoViewport.addEventListener("change", reloadVideo);
   if (!video.paused && video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) onPlaying();
 })();

@@ -68,7 +68,13 @@
     video.autoplay = false;
     video.pause();
     video.preload = "auto";
-    if (!video.currentSrc && !video.src) video.src = video.dataset.src || video.querySelector("source:last-of-type").src;
+    const source = getDeferredVideoSource(video);
+    if (source) {
+      if (video.getAttribute("src") !== source) video.src = source;
+    } else {
+      const selected = video.querySelector(mobileVideoViewport.matches ? "source[data-mobile]" : "source:last-of-type");
+      if ((video.src || video.currentSrc) !== selected.src) video.src = selected.src;
+    }
     if (!video.readyState) await waitFor(video, "loadedmetadata");
     const time = video.duration * .35;
     if (Math.abs(video.currentTime - time) > .01 || video.seeking) {

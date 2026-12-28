@@ -1423,7 +1423,7 @@ html.is-vr-active body { padding-right: var(--vr-scrollbar-space, 0px); }
   background: linear-gradient(to bottom, transparent,
       color-mix(in srgb, var(--color-background) 8%, transparent) 40%,
       color-mix(in srgb, var(--color-background) 8%, transparent) 75%, transparent),
-    url("../images/archive_bk.webp") center bottom / 100% auto no-repeat;
+    url("../images/archive_bk.jpg") center bottom / 100% auto no-repeat;
   mask-image: linear-gradient(to bottom, transparent, #000 40%, #000 75%, transparent);
   pointer-events: none;
 }
@@ -1787,7 +1787,7 @@ html.is-archive-restoring { scroll-behavior: auto; }
     linear-gradient(to top, var(--color-background), transparent 200px),
     var(--floor-background, none) var(--background-position-x) center / cover no-repeat;
 }
-.floor-guide.is-background-ready { --floor-background: url("../images/store_bk.webp"); }
+.floor-guide.is-background-ready { --floor-background: url("../images/store_bk.jpg"); }
 .floor-orbit-layer {
   --background-width: 1672;
   --orbit-top: 300;
