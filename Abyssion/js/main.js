@@ -222,6 +222,20 @@ queueMicrotask(() => {
 
   const video = scene.querySelector(".about-dimension-video");
   if (abyssionCapture) return;
+  const poster = scene.querySelector(".about-story-image--dimension img");
+  const preparePoster = () => {
+    if (!poster.src) poster.src = poster.dataset.src;
+  };
+  if (mobile.matches) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      preparePoster();
+      observer.disconnect();
+    }, { rootMargin: "400px 0px" });
+    observer.observe(scene);
+  } else {
+    preparePoster();
+  }
   let visible = false;
   let shouldPlay = false;
 
@@ -255,6 +269,7 @@ queueMicrotask(() => {
   }).observe(scene);
 
   const setScene = (nextDimension) => {
+    if (nextDimension) preparePoster();
     activeDimension = nextDimension;
     scene.classList.toggle("is-dimension", nextDimension);
     origin.setAttribute("aria-hidden", String(nextDimension));
@@ -272,8 +287,8 @@ queueMicrotask(() => {
     }, 400);
   };
 
-  const update = () => {
-    frame = null;
+  let distance, stickyTop;
+  const measureScene = () => {
     const sceneHeight = scene.getBoundingClientRect().height;
     track.style.setProperty("--about-scene-height", `${sceneHeight}px`);
     if (mobile.matches) {
@@ -281,8 +296,12 @@ queueMicrotask(() => {
     } else {
       track.style.removeProperty("--about-scroll-distance");
     }
-    const distance = parseFloat(getComputedStyle(track).getPropertyValue("--about-scroll-distance"));
-    const stickyTop = parseFloat(getComputedStyle(scene).top);
+    distance = parseFloat(getComputedStyle(track).getPropertyValue("--about-scroll-distance"));
+    stickyTop = parseFloat(getComputedStyle(scene).top);
+    schedule();
+  };
+  const update = () => {
+    frame = null;
     const progress = clamp((stickyTop - track.getBoundingClientRect().top) / distance);
     // 하향50%, 상향48%: 경계 부근24px의 작은 왕복 스크롤은 무시한다.
     const nextDimension = activeDimension ? progress >= 0.48 : progress >= 0.5;
@@ -306,17 +325,18 @@ queueMicrotask(() => {
   };
 
   track.classList.add("is-enhanced");
+  measureScene();
   updateMotion();
   // 화면 회전이나 뒤늦은 서체·반응형 스타일 적용 후 실제 장면 높이와 시작점을 다시 읽는다.
   if ("ResizeObserver" in window) {
-    const resize = new ResizeObserver(schedule);
+    const resize = new ResizeObserver(measureScene);
     resize.observe(scene);
     resize.observe(track.closest("#about"));
   }
   window.addEventListener("scroll", schedule, { passive: true });
-  window.addEventListener("resize", schedule);
-  window.addEventListener("load", schedule);
-  window.addEventListener("pageshow", schedule);
+  window.addEventListener("resize", measureScene);
+  window.addEventListener("load", measureScene);
+  window.addEventListener("pageshow", measureScene);
   motion.addEventListener("change", updateMotion);
 })();
 
@@ -395,9 +415,9 @@ queueMicrotask(() => {
         screen.classList.add("is-ready");
       } else if (preview === video) {
         slides[i].classList.add("is-playing");
-        // 현재 영상 재생 이후에만 다음 전시의 메타데이터를 준비한다.
+        // 모바일은 빠른 스크롤 중 다음 영상까지 요청하지 않도록 실제 전환 시 로드한다.
         const next = videos[(i + 1) % videos.length];
-        if (slider.matches && !paused && !next.src) loadVideo(next, "metadata");
+        if (slider.matches && !mobile.matches && !paused && !next.src) loadVideo(next, "metadata");
       }
     });
     video.addEventListener("error", () => {
@@ -1442,7 +1462,8 @@ queueMicrotask(() => {
     dots: [...group.querySelectorAll("circle")].map(node => ({ node, x: Number(node.getAttribute("cx")), y: Number(node.getAttribute("cy")) })),
   }));
   const flowGuides = Object.fromEntries(["main", "sub"].map(kind => {
-    const node = section.querySelector(`#reservation-flow-${kind}`);
+    // 고정 경로는 문서에서 분리해 매 프레임 SVG 쓰기 후 레이아웃 계산을 피한다.
+    const node = section.querySelector(`#reservation-flow-${kind}`).cloneNode(false);
     return [kind, { node, length: node.getTotalLength() }];
   }));
   const flows = [...section.querySelectorAll(".reservation-flow-particle")].map((node, index) => ({
@@ -1462,9 +1483,10 @@ queueMicrotask(() => {
   const portrait = () => mobile.matches || tablet.matches;
   const createEdgeRenderer = () => {
     const edgeOutline = section.querySelector(mobile.matches ? "#mobile-outline" : tablet.matches ? "#pad-outline" : "#reservation-Ticket_Outline");
-    const edgeLength = edgeOutline.getTotalLength();
+    const guide = edgeOutline.cloneNode(false);
+    const edgeLength = guide.getTotalLength();
     const wrapEdge = distance => ((distance % edgeLength) + edgeLength) % edgeLength;
-    const edgePoint = distance => edgeOutline.getPointAtLength(wrapEdge(distance));
+    const edgePoint = distance => guide.getPointAtLength(wrapEdge(distance));
     const edgeGlows = [1, 2, 3].map(number => {
       const node = section.querySelector(`.reservation-motion--edge-glow-0${number}`);
       const [x, y] = portrait() ? [[490, 2], [149, 878], [490, 878]][number - 1]
@@ -1538,6 +1560,8 @@ queueMicrotask(() => {
   const renderWaves = time => {
     const updateDots = time - lastParticleFrame >= 1 / 15;
     waveSets.forEach(wave => {
+      // 세로 티켓의 SVG use는 메인 파동만 참조한다.
+      if (portrait() && wave.kind === "sub") return;
       wave.paths.forEach(path => {
         const values = [...path.tokens];
         path.pairs.forEach(point => { values[point.slot] = (point.y + displacement(point.x, time, wave.kind, path.phase)).toFixed(2); });
@@ -1606,7 +1630,7 @@ queueMicrotask(() => {
     visible = entries[0].isIntersecting;
     update();
   });
-  observer.observe(section);
+  observer.observe(section.querySelector(".reservation-ticket"));
   reducedMotion.addEventListener("change", update);
   document.addEventListener("visibilitychange", update);
   const choices = section.querySelectorAll(".reservation-choice");

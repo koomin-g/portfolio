@@ -29,7 +29,8 @@
   <link rel="stylesheet" href="./css/main.css">
   <link rel="stylesheet" href="./css/tablet.css" media="(min-width: 601px) and (max-width: 1024px)">
   <link rel="stylesheet" href="./css/mobile.css" media="(max-width: 600px)">
-  <link rel="preload" as="image" href="./images/Abyssion_silver_wave.png" fetchpriority="high">
+  <link rel="preload" as="image" media="(width > 600px)" href="./images/Abyssion_silver_wave.png" fetchpriority="high">
+  <link rel="preload" as="image" media="(max-width: 600px)" href="./images/Abyssion_silver_wave-mobile.webp" type="image/webp" fetchpriority="high">
   <script src="./js/main-wave-data.js" defer fetchpriority="high"></script>
   <script src="./js/main-visual.js" defer fetchpriority="high"></script>
   <script src="./js/common.js" defer></script>
@@ -96,16 +97,23 @@
       <!-- 영상 전용 배경: 로딩 전에는 Secondary 색상만 표시한다. -->
       <div class="main-visual-media" aria-hidden="true">
         <video class="main-visual-video" autoplay muted loop playsinline preload="auto" tabindex="-1">
+          <source media="(max-width: 600px) and (prefers-reduced-motion: no-preference)" src="./images/main-mobile.mp4" type="video/mp4">
           <source media="(prefers-reduced-motion: no-preference)" src="./images/main-optimized.mp4" type="video/mp4">
         </video>
-        <img class="main-visual-fallback" src="./images/main.png" alt=""
-          width="1916" height="1080" decoding="async" fetchpriority="low">
+        <picture>
+          <source media="(max-width: 600px)" srcset="./images/main-mobile.webp" type="image/webp">
+          <img class="main-visual-fallback" src="./images/main.png" alt=""
+            width="1916" height="1080" decoding="async" fetchpriority="low">
+        </picture>
       </div>
       <div class="main-visual-content">
         <p class="main-visual-eyebrow" lang="en">IMMERSIVE EXHIBITION</p>
         <div class="main-visual-brand">
           <div class="main-visual-wave-frame" aria-hidden="true">
-            <img class="main-visual-wave" src="./images/Abyssion_silver_wave.png" alt="" width="1998" height="787" loading="eager" fetchpriority="high" decoding="async">
+            <picture>
+              <source media="(max-width: 600px)" srcset="./images/Abyssion_silver_wave-mobile.webp" type="image/webp">
+              <img class="main-visual-wave" src="./images/Abyssion_silver_wave.png" alt="" width="1998" height="787" loading="eager" fetchpriority="high" decoding="async">
+            </picture>
             <canvas class="main-visual-wave-texture main-visual-wave-texture--back" width="1998" height="787"></canvas>
             <!-- 경로는 측정에만 사용하며 화면에는 그리지 않는다. -->
             <svg class="main-visual-wave-path" viewBox="0 0 1998 787" width="1998" height="787" hidden="hidden">
@@ -137,8 +145,8 @@
           <div class="about-story-media" aria-hidden="true">
             <img class="about-story-image about-story-image--origin" src="./images/about_01.webp" alt="" width="1620" height="971">
             <div class="about-story-image about-story-image--dimension">
-              <img src="./images/about_02.webp" alt="" width="1620" height="971">
-              <video class="about-dimension-video" data-src="./images/about_02.mp4" poster="./images/about_02.webp"
+              <img data-src="./images/about_02.webp" alt="" width="1620" height="971">
+              <video class="about-dimension-video" data-src="./images/about_02.mp4"
                 autoplay muted loop playsinline preload="none"></video>
             </div>
           </div>

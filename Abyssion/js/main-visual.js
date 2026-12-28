@@ -130,7 +130,10 @@ if (abyssionCapture) {
     resize();
     update();
   };
-  new IntersectionObserver(entries => { visible = entries[0].isIntersecting; update(); }).observe(section);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }).observe(frame);
   new ResizeObserver(resize).observe(frame);
   motion.addEventListener("change", update);
   document.addEventListener("visibilitychange", update);
@@ -175,10 +178,28 @@ if (abyssionCapture) {
   for (const event of ["error", "emptied", "pause", "waiting"]) {
     video.addEventListener(event, showFallback);
   }
-  video.querySelector("source")?.addEventListener("error", showFallback);
+  for (const source of video.querySelectorAll("source")) source.addEventListener("error", showFallback);
+  let visible = true;
+  const syncPlayback = () => {
+    if (!visible || document.hidden || motion.matches) {
+      video.autoplay = false;
+      video.pause();
+    } else {
+      video.autoplay = true;
+      if (video.paused) video.play().catch(error => {
+        if (error.name !== "AbortError") showFallback();
+      });
+    }
+  };
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncPlayback();
+  }).observe(media);
+  document.addEventListener("visibilitychange", syncPlayback);
   motion.addEventListener("change", () => {
     showFallback();
     video.load(); // source의 media 조건을 설정 변경 시에도 다시 평가한다.
+    syncPlayback();
   });
   if (!video.paused && video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) onPlaying();
 })();
