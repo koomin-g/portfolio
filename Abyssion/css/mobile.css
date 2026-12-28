@@ -384,14 +384,26 @@ html.is-mobile-menu-open body {
 .exhibition-card:first-child .exhibition-image { object-position: 50% center; }
 
 .exhibition-card::before {
-  background:
-    linear-gradient(to bottom, var(--color-background), transparent 44%),
-    linear-gradient(to top, var(--color-background), transparent 32%);
+  background: linear-gradient(to top, var(--color-background), transparent 32%);
 }
 
 .exhibition-caption {
+  position: relative;
+  isolation: isolate;
   padding: 20px 30px;
   transition: opacity 300ms ease 300ms;
+}
+/* 본문이 줄바꿈되어도 마지막 줄 아래부터 배경을 걷어낸다. */
+.exhibition-caption::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -88px;
+  z-index: -1;
+  background: linear-gradient(to bottom,
+    var(--color-background),
+    color-mix(in srgb, var(--color-background) 72%, transparent) 40%,
+    color-mix(in srgb, var(--color-background) 82%, transparent) calc(100% - 104px),
+    transparent);
 }
 .exhibition-card[inert] .exhibition-caption { opacity: 0; transition-delay: 0s; }
 .exhibition-name { margin-top: 20px; font-size: 32px; }
@@ -459,11 +471,6 @@ html.is-mobile-menu-open body {
     --immersive-height: max(420px, calc(100svh - var(--header-height)));
   }
   .exhibition-caption { padding-block: 16px; }
-  .exhibition-card::before {
-    background:
-      linear-gradient(to bottom, var(--color-background), color-mix(in srgb, var(--color-background) 80%, transparent) 45%, transparent 85%),
-      linear-gradient(to top, var(--color-background), transparent 32%);
-  }
   .exhibition-name { margin-top: 8px; font-size: 28px; }
   .exhibition-subtitle { margin-top: 12px; font-size: 20px; }
   .exhibition-summary { margin-top: 12px; line-height: 1.5; }
@@ -606,6 +613,8 @@ html.is-mobile-menu-open body {
   grid-row: 2;
   height: auto;
   aspect-ratio: 860 / 1360;
+  /* 모바일 원화의 발광 물결 아래 빈 배경은 안내 영역과 공유한다. */
+  margin-bottom: -16vw;
   transform: none;
   clip-path: none;
   mask-image: linear-gradient(transparent, black 10%, black 90%, transparent);
@@ -625,9 +634,28 @@ html.is-mobile-menu-open body {
   }
   .archive-scene.is-entering .archive-target { pointer-events: visibleFill; }
 }
-.archive-guidance { position: relative; bottom: auto; transform: none; margin-top: -30.930233vw; padding-inline: 30px; text-wrap: balance; }
+.archive-guidance {
+  position: relative;
+  bottom: auto;
+  transform: none;
+  margin-top: 24px;
+  gap: 16px;
+  padding-inline: 30px;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+.archive-guidance::before {
+  content: "";
+  position: absolute;
+  inset: -24px 0 -36px;
+  z-index: -1;
+  background: radial-gradient(ellipse 52% 52% at center,
+    color-mix(in srgb, var(--color-background) 92%, transparent) 46%,
+    color-mix(in srgb, var(--color-background) 76%, transparent) 72%,
+    transparent);
+}
 .archive-prompt { opacity: 1; font-size: 16px; font-weight: 300; letter-spacing: 0; }
-.archive-disclaimer { margin-top: 100px; font-size: 14px; font-weight: 300; line-height: 1.5; letter-spacing: 0; }
+.archive-disclaimer { font-size: 14px; font-weight: 300; line-height: 1.5; letter-spacing: 0; }
 
 .archive-dialog { height: 100dvh; }
 .archive-dialog.is-visible::backdrop { background-color: rgb(3 10 19 / 65%); }
