@@ -545,7 +545,7 @@ html.is-mobile-menu-open body {
 }
 .vr-player .vr-player-look-guide,
 .vr-player .vr-player-help { display: none; }
-.vr-player .vr-view-video { transform: none; transition: none; }
+.vr-player :is(.vr-view-video, .vr-view-fallback) { transform: none; }
 .vr-player .vr-view-scene::after {
   background:
     linear-gradient(to bottom, var(--color-background), transparent var(--vr-ui-top-shade)),
@@ -556,8 +556,8 @@ html.is-mobile-menu-open body {
   --vr-intro-bottom-shade: var(--vr-ui-bottom-shade);
   --vr-intro-shade-color: var(--color-background);
 }
-[data-vr-scene="whale"] .vr-view-video { object-position: 54% center; }
-[data-vr-scene="jellyfish"] .vr-view-video { object-position: 85% center; }
+[data-vr-scene="whale"] :is(.vr-view-video, .vr-view-fallback) { object-position: 54% center; }
+[data-vr-scene="jellyfish"] :is(.vr-view-video, .vr-view-fallback) { object-position: 85% center; }
 
 .vr-player .vr-intro-playbar { bottom: calc(var(--vr-ui-guide-bottom) + 48px); }
 .vr-player .vr-intro-playbar:not([hidden]) { display: flex; }

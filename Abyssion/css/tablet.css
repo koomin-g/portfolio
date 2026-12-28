@@ -675,9 +675,8 @@
   display: none;
 }
 
-.vr-player .vr-view-video {
+.vr-player :is(.vr-view-video, .vr-view-fallback) {
   transform: none;
-  transition: none;
 }
 
 .vr-player .vr-view-scene::after {
@@ -694,11 +693,11 @@
 
 /* 고래는 양 끝 시점의 크롭을 균형 있게, 해파리는 오른쪽 큰 갓을 우선한다.
    좌우로 시점이 바뀌는 고래 영상의 전 구도를 세로 cover에 담을 수는 없다. */
-[data-vr-scene="whale"] .vr-view-video {
+[data-vr-scene="whale"] :is(.vr-view-video, .vr-view-fallback) {
   object-position: 54% center;
 }
 
-[data-vr-scene="jellyfish"] .vr-view-video {
+[data-vr-scene="jellyfish"] :is(.vr-view-video, .vr-view-fallback) {
   object-position: 85% center;
 }
 

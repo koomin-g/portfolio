@@ -714,6 +714,20 @@ queueMicrotask(() => {
   let suppressFullscreenClose = false;
 
   const viewport = player.querySelector(".vr-player-viewport");
+  const revealFirstVideoFrame = (video, options) => {
+    video.addEventListener("playing", () => {
+      const reveal = () => video.classList.add("is-ready");
+      if (video.requestVideoFrameCallback) {
+        const frame = video.requestVideoFrameCallback(reveal);
+        options.signal.addEventListener("abort", () => video.cancelVideoFrameCallback(frame), { once: true });
+      } else {
+        // 구형 브라우저에서는 다음 페인트까지 대표 이미지를 유지한다.
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          if (!options.signal.aborted) reveal();
+        }));
+      }
+    }, { ...options, once: true });
+  };
   const bindPlaybackKey = (toggle, options) => {
     player.addEventListener("keydown", (event) => {
       if (event.code !== "Space" && event.key !== " ") return;
@@ -724,6 +738,7 @@ queueMicrotask(() => {
   };
   const startView = (scene) => {
     const video = scene.querySelector(".vr-view-video");
+    const poster = scene.querySelector(".vr-view-fallback");
     const mute = player.querySelector(".vr-player-mute");
     const originalTitle = mute.title;
     const events = new AbortController();
@@ -745,6 +760,7 @@ queueMicrotask(() => {
       if (compact.matches) {
         zoom = 1.03;
         video.style.removeProperty("transform");
+        poster.style.removeProperty("transform");
       }
     };
     syncTabletPlayback();
@@ -757,6 +773,7 @@ queueMicrotask(() => {
       frame = null;
       if (compact.matches) video.style.removeProperty("transform");
       else video.style.transform = `scale(${zoom})`;
+      poster.style.transform = video.style.transform;
     };
     const scheduleView = () => {
       if (frame === null) frame = requestAnimationFrame(renderView);
@@ -769,10 +786,8 @@ queueMicrotask(() => {
       scheduleView();
     }, { ...options, passive: false });
 
-    // 최초 재생 때만 표시하고 반복 경계에서는 같은 영상 레이어를 유지한다.
-    video.addEventListener("playing", () => {
-      video.classList.add("is-ready");
-    }, { ...options, once: true });
+    // 최초 프레임 이후에는 반복 경계와 버퍼링 중에도 마지막 화면을 유지한다.
+    revealFirstVideoFrame(video, options);
     video.addEventListener("error", () => {
       reportContentError(status, true);
       closeExperience();
@@ -801,6 +816,7 @@ queueMicrotask(() => {
       player.addEventListener("close", () => {
         video.classList.remove("is-ready");
         video.style.removeProperty("transform");
+        poster.style.removeProperty("transform");
         // 소스를 해제하고 load()로 재생 위치와 버퍼를 초기화한다.
         video.removeAttribute("src");
         video.load();
@@ -824,8 +840,6 @@ queueMicrotask(() => {
     const options = { signal: events.signal };
     let stopped = false;
     let failed = false;
-    let hasPlayed = false;
-    let loadingTimer = null;
     const previousMute = {
       disabled: muteButton.getAttribute("aria-disabled"),
       pressed: muteButton.getAttribute("aria-pressed"),
@@ -837,35 +851,10 @@ queueMicrotask(() => {
       status.hidden = !message;
     };
     const available = () => Boolean(source) && !failed && !video.error;
-    const showFallback = () => { video.hidden = true; };
-    const clearLoadingTimer = () => {
-      window.clearTimeout(loadingTimer);
-      loadingTimer = null;
-    };
-    const showLoading = () => {
-      showFallback();
-      setStatus("영상을 불러오는 중입니다.");
-    };
-    const waitForPlayback = () => {
-      if (stopped || failed) return;
-      if (!hasPlayed) {
-        showLoading();
-        return;
-      }
-      // 재생 후 순간 대기에서는 마지막 프레임을 유지한다. 반복 waiting도 같은 타이머를 쓴다.
-      if (loadingTimer !== null) return;
-      loadingTimer = window.setTimeout(() => {
-        loadingTimer = null;
-        if (!stopped && !failed && !video.paused && video.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) {
-          showLoading();
-        }
-      }, 300);
-    };
     const fail = () => {
-      clearLoadingTimer();
       failed = true;
       video.pause();
-      showFallback();
+      video.hidden = true;
       setStatus(contentErrorMessage);
       syncControls();
     };
@@ -877,20 +866,14 @@ queueMicrotask(() => {
       muteButton.setAttribute("aria-disabled", String(!available()));
       muteButton.setAttribute("aria-pressed", String(video.muted));
       muteButton.querySelector("span").textContent = video.muted ? "음소거 해제" : "음소거";
-      muteButton.title = available() ? "" : source ? "영상을 불러올 수 없습니다." : "영상 준비 중";
+      muteButton.title = available() ? "" : "영상을 불러올 수 없습니다.";
     };
     const play = async () => {
       if (stopped || !available()) return;
       try {
         await video.play();
       } catch (error) {
-        if (stopped) return;
-        if (error.name === "NotAllowedError") {
-          clearLoadingTimer();
-          showFallback();
-          setStatus("재생 버튼을 눌러 영상을 시작해 주세요.");
-          syncControls();
-        } else fail();
+        if (!stopped && error.name !== "AbortError") syncControls();
       }
     };
     const togglePlayback = () => {
@@ -906,23 +889,14 @@ queueMicrotask(() => {
     for (const name of ["play", "pause", "volumechange"]) {
       video.addEventListener(name, syncControls, options);
     }
-    video.addEventListener("playing", () => {
-      clearLoadingTimer();
-      hasPlayed = true;
-      video.hidden = false;
-      setStatus("");
-      syncControls();
-    }, options);
-    video.addEventListener("waiting", waitForPlayback, options);
-    video.addEventListener("pause", clearLoadingTimer, options);
+    revealFirstVideoFrame(video, options);
     video.addEventListener("error", fail, options);
     player.addEventListener("close", () => {
-      clearLoadingTimer();
       // Fade가 끝난 뒤 디코더/네트워크를 해제한다. 다음 진입은 항상0초부터 시작한다.
       video.pause();
       video.removeAttribute("src");
       video.load();
-      video.hidden = true;
+      video.classList.remove("is-ready");
       for (const [attribute, value] of [["aria-disabled", previousMute.disabled], ["aria-pressed", previousMute.pressed], ["title", previousMute.title]]) {
         if (value === null) muteButton.removeAttribute(attribute);
         else muteButton.setAttribute(attribute, value);
@@ -931,11 +905,11 @@ queueMicrotask(() => {
     }, { once: true });
     video.loop = true;
     if (compact.matches) video.muted = true;
-    showFallback();
+    video.hidden = false;
+    setStatus("");
     if (source) {
       video.src = source;
       video.load();
-      setStatus("영상을 불러오는 중입니다.");
       syncControls();
       play();
     } else {
@@ -944,12 +918,9 @@ queueMicrotask(() => {
     }
     return () => {
       stopped = true;
-      clearLoadingTimer();
       events.abort();
-      // 종료 시작에 재생/음성을 멈추고 위치를 초기화한다. Fade 동안 대체 이미지를 유지한다.
+      // 종료 페이드 동안 현재 화면을 유지한다.
       video.pause();
-      showFallback();
-      video.currentTime = 0;
     };
   };
 

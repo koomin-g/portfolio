@@ -1219,17 +1219,26 @@ html.is-vr-active body { padding-right: var(--vr-scrollbar-space, 0px); }
 .vr-player-viewport,
 .vr-view-scene { position: absolute; inset: 0; overflow: hidden; }
 .vr-view-scene[hidden] { display: none; }
+.vr-view-fallback,
 .vr-view-video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
-  visibility: hidden;
   pointer-events: none;
   transform: scale(1.03);
-  transition: transform 180ms ease-out;
 }
-.vr-view-video.is-ready { visibility: visible; }
+.vr-view-video,
+.vr-intro-video {
+  opacity: 0;
+  transition: opacity min(200ms, var(--vr-player-fade)) ease-out;
+}
+.vr-view-video {
+  transition: opacity min(200ms, var(--vr-player-fade)) ease-out, transform 180ms ease-out;
+}
+:is(.vr-view-video, .vr-intro-video).is-ready { opacity: 1; }
 .vr-view-scene::after {
   --shade: color-mix(in srgb, var(--color-background) 65%, transparent);
   content: "";

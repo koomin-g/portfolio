@@ -797,6 +797,7 @@
   <dialog id="vr-player" class="vr-player" aria-labelledby="vr-player-title">
     <div class="vr-player-viewport">
       <div class="vr-view-scene" data-vr-scene="whale" hidden>
+        <img class="vr-view-fallback" data-src="./images/vr_02-poster.webp" alt="">
         <video id="vr-whale-video" class="vr-view-video" data-src="./images/vr_02.mp4" autoplay loop preload="none" playsinline muted aria-label="고래와의 유영"></video>
         <div class="vr-intro-playbar vr-tablet-playbar" hidden>
           <button class="vr-player-control vr-intro-play" type="button" aria-controls="vr-whale-video" aria-pressed="false">
@@ -806,6 +807,7 @@
         </div>
       </div>
       <div class="vr-view-scene" data-vr-scene="jellyfish" hidden>
+        <img class="vr-view-fallback" data-src="./images/vr_03-poster.webp" alt="">
         <video id="vr-jellyfish-video" class="vr-view-video" data-src="./images/vr_03.mp4" autoplay loop preload="none" playsinline muted aria-label="해파리의 군무"></video>
         <div class="vr-intro-playbar vr-tablet-playbar" hidden>
           <button class="vr-player-control vr-intro-play" type="button" aria-controls="vr-jellyfish-video" aria-pressed="false">
@@ -817,7 +819,7 @@
       <!-- 소개 영상은 사람을 선택할 때만 data-src를 실제 src로 연결한다. -->
       <div class="vr-intro-scene" data-vr-scene="intro" hidden>
         <img class="vr-intro-fallback" data-src="./images/vr_04.webp" alt="" aria-hidden="true">
-        <video id="vr-intro-video" class="vr-intro-video" data-src="./images/vr_04.mp4" preload="none" loop playsinline muted aria-label="VR 소개 영상" hidden></video>
+        <video id="vr-intro-video" class="vr-intro-video" data-src="./images/vr_04.mp4" preload="none" loop playsinline muted aria-label="VR 소개 영상"></video>
         <p class="vr-intro-status" role="status" aria-live="polite" hidden></p>
         <div class="vr-intro-playbar">
           <button class="vr-player-control vr-intro-play" type="button" aria-controls="vr-intro-video" aria-pressed="false" aria-disabled="true">
