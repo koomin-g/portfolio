@@ -4,6 +4,8 @@
 
 ## GitHub Pages 최종 배포 (2026-12-28)
 
+- 8746d18 푸시 및 GitHub Pages 배포 성공. 배포 후 아래 세 크기로 공개 URL을 다시 열어 섹션을 순회했다. 모두 HTTP 200, 문서 폭과 뷰포트 폭 일치, 태블릿·모바일 CSS 적용, 메인 영상 readyState 4, SVG 표시 요소 및 웹폰트 로드 확인. 관측한 요청에 HTTP 오류와 페이지 실행 오류가 없었다. 파비콘과 OG 이미지 및 메타태그도 재확인했다. 실기기와 외부 SNS 캐시 미검증.
+- 추적 해제 1,089개. 신규 PC 캡처 포함 로컬 1,090개의 경로·내용 SHA-256 합산값이 작업 전후 일치했다. 배포 후 reports/capture-effects/1920x896.png, tools/build-main-wave-data.cjs, 시안/01-1_헤더_메인.jpg는 캐시 우회 요청에서 각각 HTTP 404였다.
 - https://koomin-g.github.io/portfolio/Abyssion/ · koomin-g/portfolio main 브랜치의 기존 배포 경로를 유지한다.
 - 기존 공개 페이지에서 Chrome 1920×896, 1024×896, 400×844 점검. 모두 HTTP 200, 가로 넘침과 폰트 오류 없음. 파비콘(180×180)과 OG 이미지(1200×630)는 로컬과 동일하며 OG 제목·설명·절대 URL이 요청값과 일치했다.
 - 실행 경로에서 reports, tools, 시안 참조가 없음을 확인했다. 사전 생성한 웨이브와 푸터 데이터는 js에 있다. 세 폴더는 로컬에 보존하고 Abyssion/.gitignore로 신규 추적을 막아 배포 대상에서 제외한다.
