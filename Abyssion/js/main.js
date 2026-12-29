@@ -378,6 +378,7 @@ queueMicrotask(() => {
   const videos = slides.map(slide => slide.querySelector("video"));
   const screen = expanded.querySelector(".exhibition-screen");
   const poster = screen.querySelector("img");
+  const details = screen.querySelector(".exhibition-details-copy");
   let hovered = null;
   let preview = null;
   let selected = null;
@@ -581,7 +582,13 @@ queueMicrotask(() => {
       syncPreview();
       hovered = null;
       poster.src = slides[i].querySelector("img").src;
-      expanded.setAttribute("aria-labelledby", slides[i].querySelector("h3").id);
+      // 카드의 줄바꿈과 언어 속성은 유지하고 모달 제목에는 고유 ID를 사용한다.
+      const copy = slides[i].querySelector(".exhibition-caption").cloneNode(true);
+      const title = copy.querySelector("h3");
+      expanded.dataset.exhibition = formatPage(i + 1);
+      title.id = "exhibition-expanded-title";
+      details.replaceChildren(...copy.children);
+      expanded.setAttribute("aria-labelledby", title.id);
       // 같은 요소를 옮겨 버퍼와 재생 위치를 유지한다.
       poster.after(selected);
       selected.muted = true;

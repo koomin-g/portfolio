@@ -737,7 +737,7 @@ html.is-exhibition-active {
 }
 
 /* 좁은 PC 화면에서도 오른쪽 빛의 구체와 관람객을 함께 보여 준다. */
-.exhibition-expanded[aria-labelledby="exhibition-name-03"] :is(.exhibition-video, .exhibition-poster) {
+.exhibition-expanded[data-exhibition="03"] :is(.exhibition-video, .exhibition-poster) {
   object-position: 90% center;
 }
 
@@ -756,6 +756,71 @@ html.is-exhibition-active {
 .exhibition-close span { display: grid; place-items: center; }
 .exhibition-close span::before { width: 20px; transform: rotate(45deg); }
 .exhibition-close span::after { width: 20px; transform: rotate(-45deg); }
+
+@media (width > 1024px) {
+  .exhibition-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(to bottom, var(--color-background), transparent 17%, transparent 82%, var(--color-background)),
+      linear-gradient(90deg, #10182b 0%, rgb(16 24 43 / 94%) 8%, rgb(16 24 43 / 78%) max(23%, 410px), transparent max(50%, 790px));
+  }
+
+  .exhibition-details {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: safe center;
+    padding: 32px 7.76vw calc(32px + 7vh);
+    overflow-y: auto;
+    text-align: left;
+    opacity: 0;
+    transition: opacity 180ms ease-out;
+  }
+
+  .exhibition-expanded.is-visible .exhibition-details {
+    opacity: 1;
+    transition: opacity 320ms ease-out 160ms;
+  }
+
+  .exhibition-details .exhibition-name {
+    margin-top: 30px;
+    font-size: clamp(44px, 3.33333vw, 64px);
+    color: #fff;
+  }
+
+  .exhibition-details .exhibition-subtitle { color: #fff; }
+
+  .exhibition-detail-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: none;
+    width: 220px;
+    height: 56px;
+    margin-top: clamp(36px, 6.48vh, 70px);
+    padding: 0 19px 0 29px;
+    border: 1px solid rgb(155 175 194 / 80%);
+    color: var(--color-text-main);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: .05em;
+    cursor: default;
+  }
+
+  .exhibition-close { top: 9.26vh; z-index: 3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exhibition-expanded .exhibition-details,
+  .exhibition-expanded.is-visible .exhibition-details { transition: none; }
+}
 
 /* 05-1. VR Experience: 소개문은 일반 흐름, 이미지에만 300px Sticky. */
 .vr-experience {
